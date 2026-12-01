@@ -9,7 +9,7 @@ export default function SiteHeader() {
   const { count } = useCart();
   return (
     <>
-      <div className="announcement">A considered edit of everyday essentials&nbsp; · &nbsp;Complimentary delivery on qualifying orders</div>
+      <div className="announcement">A considered edit of everyday essentials&nbsp; · &nbsp;The first collection is taking shape</div>
       <header className="header">
         <Link className="wordmark" href="/">EUNICE'S STORE</Link>
         <nav className="nav" aria-label="Main navigation">
