@@ -1,0 +1,50 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import type { StoreProduct } from "../lib/products";
+import { formatPrice, products } from "../lib/products";
+import AddToBagButton from "./AddToBagButton";
+import ProductCard from "./ProductCard";
+
+export default function ProductDetail({ product }: { product: StoreProduct }) {
+  const relatedProducts = products.filter(
+    (item) => item.id !== product.id && item.category === product.category,
+  );
+  const recommendations = relatedProducts.length
+    ? relatedProducts
+    : products.filter((item) => item.id !== product.id).slice(0, 2);
+
+  return (
+    <>
+      <nav className="breadcrumbs" aria-label="Breadcrumb">
+        <Link href="/">Home</Link><span>/</span><Link href="/shop">Shop</Link><span>/</span><span aria-current="page">{product.name}</span>
+      </nav>
+      <section className="product-detail">
+        <div className="product-detail-image">
+          <Image src={product.image} alt={product.imageAlt} fill priority sizes="(max-width: 800px) 100vw, 58vw" />
+          <span className="product-detail-index">THE EDIT · 01</span>
+        </div>
+        <div className="product-detail-copy">
+          <span className="eyebrow">{product.category}</span>
+          <h1>{product.name}</h1>
+          <strong className="product-detail-price">{formatPrice(product.priceKobo)}</strong>
+          <p className="product-detail-description">{product.description}</p>
+          <p className="product-detail-note">A considered piece for everyday living. Product details and imagery are being refined as the collection takes shape.</p>
+          <AddToBagButton productId={product.id} />
+          <div className="product-detail-meta">
+            <div><span>THE APPROACH</span><p>Useful pieces, thoughtful details and a point of view that feels at home in your space.</p></div>
+            <div><span>NEED A HAND?</span><p>Have a question about this piece? <Link href="/contact">Get in touch.</Link></p></div>
+          </div>
+          <Link className="text-link" href="/shop">Back to the collection</Link>
+        </div>
+      </section>
+      {recommendations.length > 0 && (
+        <section className="section related-section">
+          <div className="section-heading"><div><span className="eyebrow">Keep looking</span><h2>More to consider.</h2></div><Link className="text-link" href="/shop">View all pieces</Link></div>
+          <div className="product-grid">{recommendations.slice(0, 2).map((item, index) => <ProductCard key={item.id} product={item} index={index} />)}</div>
+        </section>
+      )}
+    </>
+  );
+}
