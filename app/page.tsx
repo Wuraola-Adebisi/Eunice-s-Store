@@ -4,6 +4,7 @@ import OfferBanner from "./components/OfferBanner";
 import FeaturedProducts from "./components/FeaturedProducts";
 import BrandStatement from "./components/BrandStatement";
 import StorePromises from "./components/StorePromises";
+import ReviewSection from "./components/ReviewSection";
 
 export default function HomePage() {
   return (
@@ -13,6 +14,7 @@ export default function HomePage() {
         <OfferBanner />
         <FeaturedProducts />
         <BrandStatement />
+        <ReviewSection />
         <StorePromises />
       </main>
     </SiteShell>
