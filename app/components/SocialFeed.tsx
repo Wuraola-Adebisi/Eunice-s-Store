@@ -1,11 +1,17 @@
 import Script from "next/script";
 
-const instagramPosts = [
-  { id: "DfZxHhqDutf", url: "https://www.instagram.com/p/DfZxHhqDutf/?img_index=1", label: "Instagram post one" },
-  { id: "DfAD8-7uDTa", url: "https://www.instagram.com/p/DfAD8-7uDTa/", label: "Instagram post two" },
-  { id: "DczCyLCjpWI", url: "https://www.instagram.com/p/DczCyLCjpWI/?img_index=1", label: "Instagram post three" },
-  { id: "DcL4134l97B", url: "https://www.instagram.com/p/DcL4134l97B/?img_index=1", label: "Instagram post four" },
+const sourcePosts = [
+  { id: "DfZxHhqDutf", url: "https://www.instagram.com/p/DfZxHhqDutf/?img_index=1" },
+  { id: "DfAD8-7uDTa", url: "https://www.instagram.com/p/DfAD8-7uDTa/" },
+  { id: "DczCyLCjpWI", url: "https://www.instagram.com/p/DczCyLCjpWI/?img_index=1" },
+  { id: "DcL4134l97B", url: "https://www.instagram.com/p/DcL4134l97B/?img_index=1" },
 ];
+
+// Nine cards for the launch layout. Replace these repeated links as new posts are ready.
+const instagramPosts = Array.from({ length: 9 }, (_, index) => ({
+  ...sourcePosts[index % sourcePosts.length],
+  key: `instagram-post-${index + 1}`,
+}));
 
 export default function SocialFeed() {
   return (
@@ -18,15 +24,15 @@ export default function SocialFeed() {
         <p>Find the latest pieces, little moments and ideas from our social pages.</p>
       </div>
 
-      <div className="social-posts">
-        {instagramPosts.map((post) => (
-          <article className="social-post" key={post.id}>
+      <div className="social-posts" aria-label="Instagram posts">
+        {instagramPosts.map((post, index) => (
+          <article className="social-post" key={post.key}>
             <div className="social-embed">
               <blockquote
                 className="instagram-media"
                 data-instgrm-permalink={post.url}
                 data-instgrm-version="14"
-                aria-label={post.label}
+                aria-label={`Instagram post ${index + 1}`}
               >
                 <a href={post.url} target="_blank" rel="noopener noreferrer">
                   View this post on Instagram
