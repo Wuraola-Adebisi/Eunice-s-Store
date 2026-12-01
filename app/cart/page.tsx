@@ -15,7 +15,7 @@ export default function CartPage() {
           <h1>Your cart.</h1>
           <p>Review the pieces you’ve picked. Your cart stays with you as you browse.</p>
         </section>
-        <CartPageContent products={products} offerCode="FIRST10" />
+        <CartPageContent products={products} />
       </main>
     </SiteShell>
   );

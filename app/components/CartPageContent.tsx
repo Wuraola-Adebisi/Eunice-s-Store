@@ -6,7 +6,7 @@ import { useCart } from "./useCart";
 import CartItemRow from "./CartItemRow";
 import CartSummary from "./CartSummary";
 
-export default function CartPageContent({ products, offerCode = "FIRST10" }: { products: StoreProduct[]; offerCode?: string }) {
+export default function CartPageContent({ products }: { products: StoreProduct[] }) {
   const { items, updateQuantity, removeItem } = useCart();
   const lines = items.flatMap((line) => {
     const product = products.find((item) => item.id === line.productId);
@@ -37,7 +37,7 @@ export default function CartPageContent({ products, offerCode = "FIRST10" }: { p
             onRemove={() => removeItem(product.id)} />
         ))}
       </div>
-      <CartSummary count={count} subtotal={subtotal} offerCode={offerCode} />
+      <CartSummary count={count} subtotal={subtotal} />
     </section>
   );
 }
