@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 export default function ProductGallery({ name, image, imageAlt, images = [] }: { name: string; image: string; imageAlt: string; images?: string[] }) {
-  const galleryImages = Array.from(new Set([image, ...images].filter(Boolean)));
+  // Keep repeated image entries: they provide temporary gallery positions until more product photography is available.
+  const galleryImages = [image, ...images].filter(Boolean);
   const [activeIndex, setActiveIndex] = useState(0);
   const [zoomOpen, setZoomOpen] = useState(false);
   const activeImage = galleryImages[activeIndex] ?? image;
@@ -39,7 +40,7 @@ export default function ProductGallery({ name, image, imageAlt, images = [] }: {
         <div className="product-gallery-thumbnails" aria-label="Product images">
           {galleryImages.map((src, index) => (
             <button
-              key={src}
+              key={index}
               type="button"
               className={index === activeIndex ? "is-active" : ""}
               onClick={() => setActiveIndex(index)}
