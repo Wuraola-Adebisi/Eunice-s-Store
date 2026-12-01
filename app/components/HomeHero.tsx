@@ -6,13 +6,34 @@ export default function HomeHero() {
     <section className="hero">
       <div className="hero-copy">
         <span className="eyebrow">The first edit · Thoughtfully selected</span>
-        <h1>MAKE ROOM<br /><em>FOR</em> BETTER.</h1>
-        <p>Everyday essentials, considered properly. A softer kind of statement for the spaces you live in and the moments that make them yours.</p>
-        <div className="actions"><Link className="button-primary" href="/shop">Explore the collection</Link><Link className="button-secondary" href="/about">Our point of view</Link></div>
+        <h1>
+          MAKE ROOM
+          <br />
+          <em>FOR</em> BETTER.
+        </h1>
+        <p>
+          Everyday essentials, considered properly. A softer kind of statement
+          for the spaces you live in and the moments that make them yours.
+        </p>
+        <div className="actions">
+          <Link className="button-primary" href="/shop">
+            Explore the collection
+          </Link>
+          <Link className="button-secondary" href="/about">
+            Our point of view
+          </Link>
+        </div>
       </div>
       <div className="hero-art">
-        <Image src="https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Magniberg_Bedding_2019_lfpaf8.jpg" alt="Editorial bedding inspiration in a calm, considered bedroom" fill priority sizes="(max-width: 800px) 100vw, 50vw" className="hero-photo" />
-        <span className="art-label">Eunice's Store · The edit no. 01</span>
+        <Image
+          src="https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Magniberg_Bedding_2019_lfpaf8.jpg"
+          alt="Editorial bedding inspiration in a calm, considered bedroom"
+          fill
+          priority
+          sizes="(max-width: 800px) 100vw, 50vw"
+          className="hero-photo"
+        />
+        <span className="art-label">Eunice&apos;s Store · The edit no. 01</span>
         <span className="hero-image-caption">A little more considered.</span>
       </div>
     </section>
