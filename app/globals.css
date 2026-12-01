@@ -700,3 +700,34 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible { 
   .offer-main p { font-size: 13px; }
   .offer-action { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 }
+
+
+/* Contact page social links */
+.contact-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, .7fr);
+  align-items: start;
+  gap: clamp(28px, 6vw, 88px);
+}
+.contact-socials {
+  display: grid;
+  border-top: 1px solid var(--line, #d8d8d8);
+}
+.contact-socials a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  min-height: 62px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line, #d8d8d8);
+  color: var(--blue-deep);
+  font-size: 16px;
+}
+.contact-socials a span:last-child {
+  color: var(--blue);
+}
+@media(max-width:620px) {
+  .contact-content { grid-template-columns: 1fr; gap: 24px; }
+  .contact-socials a { min-height: 56px; font-size: 15px; }
+}
