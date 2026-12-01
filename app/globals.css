@@ -467,3 +467,135 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible { 
 @media(max-width:620px) {
   .mobile-nav-backdrop,.mobile-nav { top:calc(var(--nav-height) + 30px); }
 }
+
+
+/* Storefront refinement: one product per row and larger, clearer type */
+.product-grid,
+.shop-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: clamp(34px, 5vw, 64px);
+}
+.product-card {
+  width: 100%;
+}
+.product-visual {
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+}
+.product-info h3 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.08;
+}
+.product-info p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.product-price {
+  font-size: 14px;
+}
+.product-category,
+.product-index,
+.product-note,
+.eyebrow {
+  font-size: 11px;
+}
+.nav a,
+.header-link,
+.cart-link {
+  font-size: 12px;
+}
+.cart-link-label {
+  font-size: inherit;
+}
+.button-primary,
+.button-secondary {
+  font-size: 12px;
+}
+.section-heading h2 {
+  font-size: clamp(46px, 5.6vw, 76px);
+}
+.section-heading p,
+.hero-copy p,
+.page-hero p {
+  font-size: 16px;
+}
+.catalogue-count,
+.catalogue-search input,
+.category-filter {
+  font-size: 14px;
+}
+.cart-empty p,
+.summary-row,
+.content-page p,
+.content-page li {
+  font-size: 15px;
+}
+.cart-line-info h2 {
+  font-size: 30px;
+}
+.cart-line-info p {
+  font-size: 14px;
+}
+.cart-line-price {
+  font-size: 14px;
+}
+.footer-brand p,
+.footer-links a {
+  font-size: 14px;
+}
+.trust-item strong {
+  font-size: 12px;
+}
+.trust-item span {
+  font-size: 13px;
+}
+@media (max-width: 620px) {
+  .product-visual {
+    aspect-ratio: 5 / 4;
+  }
+  .product-info {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .product-info h3 {
+    font-size: 28px;
+  }
+  .product-info p {
+    font-size: 14px;
+  }
+  .product-price {
+    font-size: 13px;
+  }
+  .product-copy {
+    min-width: 0;
+  }
+  .add-to-bag {
+    width: auto;
+    min-width: 150px;
+    font-size: 11px;
+  }
+  .section-heading h2 {
+    font-size: 44px;
+  }
+  .section-heading p,
+  .hero-copy p,
+  .page-hero p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 380px) {
+  .product-grid,
+  .shop-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .product-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .product-price {
+    order: 0;
+  }
+}
