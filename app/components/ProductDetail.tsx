@@ -1,17 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { StoreProduct } from "../lib/products";
-import { formatPrice, products } from "../lib/products";
+import { formatPrice } from "../lib/products";
 import AddToBagButton from "./AddToBagButton";
 import ProductCard from "./ProductCard";
 
-export default function ProductDetail({ product }: { product: StoreProduct }) {
-  const relatedProducts = products.filter(
+export default function ProductDetail({ product, allProducts }: { product: StoreProduct; allProducts: StoreProduct[] }) {
+  const relatedProducts = allProducts.filter(
     (item) => item.id !== product.id && item.category === product.category,
   );
   const recommendations = relatedProducts.length
     ? relatedProducts
-    : products.filter((item) => item.id !== product.id).slice(0, 2);
+    : allProducts.filter((item) => item.id !== product.id).slice(0, 2);
 
   return (
     <>
