@@ -26,8 +26,9 @@ export default function SiteHeader() {
 
   return (
     <>
-      <div className="announcement">A considered edit of everyday essentials <span aria-hidden="true">·</span> The first collection is taking shape</div>
-      <header className="header">
+      <div className="site-header-wrap">
+        <div className="announcement">A considered edit of everyday essentials <span aria-hidden="true">·</span> The first collection is taking shape</div>
+        <header className="header">
         <Link className="wordmark" href="/" aria-label="Eunice's Store home" onClick={() => setOpen(false)}>EUNICE'S STORE</Link>
         <nav className="nav" aria-label="Main navigation">
           {navigation.slice(0, 3).map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
@@ -42,7 +43,8 @@ export default function SiteHeader() {
             <span>{open ? "Close" : "Menu"}</span>
           </button>
         </div>
-      </header>
+        </header>
+      </div>
       {open && (
         <>
           <button className="mobile-nav-backdrop" type="button" aria-label="Close navigation menu" onClick={() => setOpen(false)} />
