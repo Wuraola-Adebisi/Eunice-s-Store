@@ -1,5 +1,3 @@
-import Script from "next/script";
-
 const sourcePosts = [
   { id: "DfZxHhqDutf", url: "https://www.instagram.com/p/DfZxHhqDutf/?img_index=1" },
   { id: "DfAD8-7uDTa", url: "https://www.instagram.com/p/DfAD8-7uDTa/" },
@@ -7,7 +5,7 @@ const sourcePosts = [
   { id: "DcL4134l97B", url: "https://www.instagram.com/p/DcL4134l97B/?img_index=1" },
 ];
 
-// Nine cards for the launch layout. Replace these repeated links as new posts are ready.
+// Repeat the supplied posts for the nine-card launch layout until newer links are available.
 const instagramPosts = Array.from({ length: 9 }, (_, index) => ({
   ...sourcePosts[index % sourcePosts.length],
   key: `instagram-post-${index + 1}`,
@@ -27,19 +25,22 @@ export default function SocialFeed() {
       <div className="social-posts" aria-label="Instagram posts">
         {instagramPosts.map((post, index) => (
           <article className="social-post" key={post.key}>
-            <div className="social-embed">
-              <blockquote
-                className="instagram-media"
-                data-instgrm-permalink={post.url}
-                data-instgrm-version="14"
-                aria-label={`Instagram post ${index + 1}`}
-              >
-                <a href={post.url} target="_blank" rel="noopener noreferrer">
-                  View this post on Instagram
-                </a>
-              </blockquote>
-            </div>
-            <a href={post.url} target="_blank" rel="noopener noreferrer">
+            <a
+              className="social-post-image"
+              href={post.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View Instagram post ${index + 1}`}
+            >
+              <img
+                src={`https://www.instagram.com/p/${post.id}/media/?size=l`}
+                alt={`Eunice’s Store Instagram post ${index + 1}`}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+              />
+              <span className="social-image-overlay" aria-hidden="true">↗</span>
+            </a>
+            <a className="social-post-link" href={post.url} target="_blank" rel="noopener noreferrer">
               View on Instagram <span aria-hidden="true">↗</span>
             </a>
           </article>
@@ -48,10 +49,10 @@ export default function SocialFeed() {
 
       <div className="social-follow">
         <span>More from Eunice’s Store</span>
-        <a href="https://www.instagram.com/_inmyfiles/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-        <a href="https://www.tiktok.com/@_inmyfiles" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+        <a className="social-follow-button" href="https://www.instagram.com/_inmyfiles/" target="_blank" rel="noopener noreferrer">
+          Follow on Instagram <span aria-hidden="true">↗</span>
+        </a>
       </div>
-      <Script src="https://www.instagram.com/embed.js" strategy="afterInteractive" />
     </section>
   );
 }
