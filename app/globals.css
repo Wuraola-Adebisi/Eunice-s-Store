@@ -599,3 +599,104 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible { 
     order: 0;
   }
 }
+
+
+/* Homepage welcome offer */
+.offer-banner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px 36px;
+  align-items: center;
+  padding: 34px var(--page-x);
+  background: #eaf0fc;
+  border-top: 1px solid #d9e3f6;
+  border-bottom: 1px solid #d9e3f6;
+}
+.offer-kicker {
+  grid-column: 1 / -1;
+  color: var(--blue);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+.offer-main {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 4vw, 54px);
+}
+.offer-discount {
+  color: var(--blue);
+  font: clamp(48px, 7vw, 88px)/.9 'Bebas Neue', sans-serif;
+  white-space: nowrap;
+}
+.offer-main h2 {
+  margin: 0 0 6px;
+  color: var(--blue-deep);
+  font: clamp(26px, 3.2vw, 40px)/1 'Cormorant Garamond', serif;
+  font-weight: 600;
+}
+.offer-main p {
+  max-width: 440px;
+  margin: 0;
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.offer-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--blue-deep);
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: .8px;
+}
+.offer-action strong {
+  display: inline-block;
+  padding: 7px 10px;
+  border: 1px dashed #8ba6dc;
+  background: rgba(255,255,255,.65);
+  letter-spacing: 1.5px;
+}
+.offer-action a {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--blue);
+  padding-bottom: 5px;
+  color: var(--blue);
+  text-transform: uppercase;
+}
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+.footer-socials span {
+  flex-basis: 100%;
+  color: var(--blue-deep);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.footer-socials a {
+  color: var(--blue);
+  font-size: 13px;
+  border-bottom: 1px solid #9bb2e4;
+  padding-bottom: 3px;
+}
+@media(max-width:620px) {
+  .offer-banner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 28px var(--page-x);
+  }
+  .offer-kicker { grid-column: auto; }
+  .offer-main { align-items: flex-start; gap: 16px; }
+  .offer-discount { font-size: 48px; }
+  .offer-main h2 { font-size: 30px; }
+  .offer-main p { font-size: 13px; }
+  .offer-action { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+}
