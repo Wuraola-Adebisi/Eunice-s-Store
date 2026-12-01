@@ -4,9 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { formatPrice } from "../lib/products";
 
-const PROMO_CODE = "FIRST10";
-
-export default function CartSummary({ count, subtotal }: { count: number; subtotal: number }) {
+export default function CartSummary({ count, subtotal, offerCode = "FIRST10" }: { count: number; subtotal: number; offerCode?: string }) {
   const [code, setCode] = useState("");
   const [applied, setApplied] = useState(false);
   const [message, setMessage] = useState("");
@@ -14,13 +12,13 @@ export default function CartSummary({ count, subtotal }: { count: number; subtot
   const total = Math.max(0, subtotal - discount);
 
   function applyCode() {
-    if (code.trim().toUpperCase() !== PROMO_CODE) {
+    if (code.trim().toUpperCase() !== offerCode.trim().toUpperCase()) {
       setApplied(false);
       setMessage("That code is not recognised. Check it and try again.");
       return;
     }
     setApplied(true);
-    setMessage("FIRST10 applied: 10% off your sample subtotal.");
+    setMessage(`${offerCode} applied: 10% off your sample subtotal.`);
   }
 
   function removeCode() {
@@ -43,7 +41,7 @@ export default function CartSummary({ count, subtotal }: { count: number; subtot
         </div>
         {message && <p className={applied ? "promo-message is-success" : "promo-message"} role="status">{message}</p>}
       </div>
-      {applied && <div className="summary-row"><span>FIRST10 discount</span><strong>−{formatPrice(discount)}</strong></div>}
+      {applied && <div className="summary-row"><span>{offerCode} discount</span><strong>−{formatPrice(discount)}</strong></div>}
       <div className="summary-row summary-total"><span>Estimated total</span><strong>{formatPrice(total)}</strong></div>
       <p className="summary-note">Sample prices only. The offer is calculated on this cart for design review. Delivery and final prices will be confirmed before checkout opens.</p>
       <button className="button-primary checkout-button" type="button" disabled>Checkout opens at launch</button>
