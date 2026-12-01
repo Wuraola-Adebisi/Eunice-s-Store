@@ -52,7 +52,7 @@ export default function SiteHeader() {
           </nav>
 
           <Link className="wordmark" href="/" aria-label="Eunice's Store home">
-            Eunice's Store
+            Eunice&apos;s Store
           </Link>
 
           <div className="header-actions">
@@ -100,7 +100,7 @@ export default function SiteHeader() {
             onClick={() => setOpen(false)}
           />
           <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
-            <span className="mobile-nav-heading">Explore Eunice's Store</span>
+            <span className="mobile-nav-heading">Explore Eunice&apos;s Store</span>
             {navigation.map((item) => (
               <Link
                 key={item.href}
