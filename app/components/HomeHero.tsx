@@ -1,33 +1,31 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getHomepageContent } from "../lib/store-content";
 
-export default function HomeHero() {
+const DEFAULT_HERO_IMAGE = "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Magniberg_Bedding_2019_lfpaf8.jpg";
+
+export default async function HomeHero() {
+  const content = await getHomepageContent();
+
   return (
     <section className="hero">
       <div className="hero-copy">
-        <span className="eyebrow">The first edit · Thoughtfully selected</span>
+        <span className="eyebrow">{content?.heroEyebrow || "The first edit · Thoughtfully selected"}</span>
         <h1>
-          MAKE ROOM
-          <br />
-          <em>FOR</em> BETTER.
+          {content?.heroTitle || <>MAKE ROOM<br /><em>FOR</em> BETTER.</>}
         </h1>
         <p>
-          Everyday essentials, considered properly. A softer kind of statement
-          for the spaces you live in and the moments that make them yours.
+          {content?.heroDescription || "Everyday essentials, considered properly. A softer kind of statement for the spaces you live in and the moments that make them yours."}
         </p>
         <div className="actions">
-          <Link className="button-primary" href="/shop">
-            Explore the collection
-          </Link>
-          <Link className="button-secondary" href="/about">
-            Our point of view
-          </Link>
+          <Link className="button-primary" href="/shop">Explore the collection</Link>
+          <Link className="button-secondary" href="/about">Our point of view</Link>
         </div>
       </div>
       <div className="hero-art">
         <Image
-          src="https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Magniberg_Bedding_2019_lfpaf8.jpg"
-          alt="Editorial bedding inspiration in a calm, considered bedroom"
+          src={content?.heroImage || DEFAULT_HERO_IMAGE}
+          alt={content?.heroImageAlt || "Editorial bedding inspiration in a calm, considered bedroom"}
           fill
           priority
           sizes="(max-width: 800px) 100vw, 50vw"
