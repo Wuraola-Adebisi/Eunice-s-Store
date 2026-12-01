@@ -1,3 +1,5 @@
+import Script from "next/script";
+
 const instagramPosts = [
   { id: "DfZxHhqDutf", url: "https://www.instagram.com/p/DfZxHhqDutf/?img_index=1", label: "Instagram post one" },
   { id: "DfAD8-7uDTa", url: "https://www.instagram.com/p/DfAD8-7uDTa/", label: "Instagram post two" },
@@ -19,13 +21,18 @@ export default function SocialFeed() {
       <div className="social-posts">
         {instagramPosts.map((post) => (
           <article className="social-post" key={post.id}>
-            <iframe
-              src={`https://www.instagram.com/p/${post.id}/embed/`}
-              title={post.label}
-              loading="lazy"
-              allow="clipboard-write; encrypted-media; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
+            <div className="social-embed">
+              <blockquote
+                className="instagram-media"
+                data-instgrm-permalink={post.url}
+                data-instgrm-version="14"
+                aria-label={post.label}
+              >
+                <a href={post.url} target="_blank" rel="noopener noreferrer">
+                  View this post on Instagram
+                </a>
+              </blockquote>
+            </div>
             <a href={post.url} target="_blank" rel="noopener noreferrer">
               View on Instagram <span aria-hidden="true">↗</span>
             </a>
@@ -38,6 +45,7 @@ export default function SocialFeed() {
         <a href="https://www.instagram.com/_inmyfiles/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
         <a href="https://www.tiktok.com/@_inmyfiles" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
       </div>
+      <Script src="https://www.instagram.com/embed.js" strategy="afterInteractive" />
     </section>
   );
 }
