@@ -1,6 +1,8 @@
 import { sanityClient } from "./sanity";
 import { products as mockProducts, type StoreProduct } from "./products";
 
+const MAX_LAUNCH_PRODUCTS = 2;
+
 const PRODUCTS_QUERY = `*[_type == "product" && isActive == true && defined(slug.current)] | order(sortOrder asc, _createdAt desc) {
   "id": slug.current,
   name,
@@ -46,13 +48,13 @@ function mapProduct(item: SanityProduct): StoreProduct | null {
 }
 
 export async function getStoreProducts(): Promise<StoreProduct[]> {
-  if (!sanityClient) return mockProducts;
+  if (!sanityClient) return mockProducts.slice(0, MAX_LAUNCH_PRODUCTS);
   try {
     const items = await sanityClient.fetch<SanityProduct[]>(PRODUCTS_QUERY, {}, { next: { revalidate: 60, tags: ["store-products"] } });
-    return items.map(mapProduct).filter((item): item is StoreProduct => item !== null);
+    return items.map(mapProduct).filter((item): item is StoreProduct => item !== null).slice(0, MAX_LAUNCH_PRODUCTS);
   } catch (error) {
     console.error("Unable to fetch Sanity products; using the mock catalogue for this request.", error);
-    return mockProducts;
+    return mockProducts.slice(0, MAX_LAUNCH_PRODUCTS);
   }
 }
 
