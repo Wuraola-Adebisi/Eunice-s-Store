@@ -126,3 +126,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .footer-top,.footer-bottom { flex-direction:column; }
   .footer-links { flex-wrap:wrap; }
 }
+
+.mobile-nav { position:sticky; top:var(--nav-height); z-index:29; display:flex; flex-direction:column; gap:0; padding:8px var(--page-x) 18px; background:white; border-bottom:1px solid var(--line); }
+.mobile-nav a { padding:14px 0; border-bottom:1px solid var(--line); color:var(--blue-deep); font:11px 'DM Mono',monospace; letter-spacing:1px; text-transform:uppercase; }
+.mobile-nav a:last-child { border-bottom:0; }
+@media(min-width:621px) { .mobile-nav { display:none; } }
