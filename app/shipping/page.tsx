@@ -4,7 +4,7 @@ export const metadata = { title: "Shipping and delivery", description: "Delivery
 
 export default function ShippingPage() {
   return <SiteShell><main>
-    <section className="page-hero"><span className="eyebrow">Delivery information</span><h1>SHIPPING.</h1><p>Delivery options and costs should be clear before you pay. Here is how we will communicate them.</p></section>
+    <section className="page-hero"><span className="eyebrow">Delivery information</span><h1>Shipping.</h1><p>Delivery options and costs should be clear before you pay. Here is how we will communicate them.</p></section>
     <section className="content-page legal-content">
       <p className="legal-updated">Store information · Last updated 1 December 2026</p>
       <p><strong>Delivery base:</strong> Ibadan, Oyo State, Nigeria. The sample delivery areas and estimates below are planning details for the storefront and must be confirmed with the selected courier before paid orders begin.</p>

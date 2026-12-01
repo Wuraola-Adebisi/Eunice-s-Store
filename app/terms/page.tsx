@@ -4,7 +4,7 @@ export const metadata = { title: "Terms and conditions", description: "Website a
 
 export default function TermsPage() {
   return <SiteShell><main>
-    <section className="page-hero"><span className="eyebrow">The important details</span><h1>TERMS.</h1><p>Clear information about browsing the website and, when sales open, placing an order.</p></section>
+    <section className="page-hero"><span className="eyebrow">The important details</span><h1>Terms.</h1><p>Clear information about browsing the website and, when sales open, placing an order.</p></section>
     <section className="content-page legal-content">
       <p className="legal-updated">Store information · Last updated 1 December 2026</p>
       <p><strong>Store:</strong> Eunice&apos;s Store, based in Ibadan, Oyo State, Nigeria. <strong>Customer support:</strong> hello@eunicestore.com. These are provisional trading details for the current website build.</p>

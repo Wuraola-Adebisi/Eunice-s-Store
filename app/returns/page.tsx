@@ -4,7 +4,7 @@ export const metadata = { title: "Return policy", description: "How to request h
 
 export default function ReturnsPage() {
   return <SiteShell><main>
-    <section className="page-hero"><span className="eyebrow">The aftercare</span><h1>RETURN POLICY.</h1><p>If something is not right, tell us. We will explain the next steps clearly and handle requests fairly.</p></section>
+    <section className="page-hero"><span className="eyebrow">The aftercare</span><h1>Return policy.</h1><p>If something is not right, tell us. We will explain the next steps clearly and handle requests fairly.</p></section>
     <section className="content-page legal-content">
       <p className="legal-updated">Store information · Last updated 1 December 2026</p>
       <p>For return, exchange or refund requests, email hello@eunicestore.com with your order reference. We will reply with the next steps and the appropriate return instructions.</p>

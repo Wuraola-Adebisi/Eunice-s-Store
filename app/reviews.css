@@ -1,30 +1,31 @@
-/* Review cards and sample testimonial layout */
-.reviews-section { background:var(--paper); }
-.reviews-heading { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,.7fr); align-items:end; gap:32px; margin-bottom:34px; }
-.reviews-heading h2 { max-width:720px; margin:14px 0 0; color:var(--blue-deep); font:clamp(42px,5.4vw,72px)/.98 'Cormorant Garamond',serif; font-weight:500; }
-.reviews-intro p { max-width:440px; margin:0 0 12px; color:var(--body); font-size:15px; line-height:1.8; }
-.reviews-preview-label { color:var(--muted); font:10px 'DM Mono',monospace; letter-spacing:.8px; text-transform:uppercase; }
-.reviews-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:16px; }
-.review-card { display:flex; min-height:300px; flex-direction:column; padding:clamp(22px,3vw,34px); border:1px solid #dce4f3; background:#fff; }
-.review-card-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
-.review-stars { color:var(--blue); font-size:15px; letter-spacing:2px; }
-.review-product { color:var(--muted); font:9px 'DM Mono',monospace; letter-spacing:.5px; text-transform:uppercase; }
-.review-card h3 { margin:28px 0 10px; color:var(--blue-deep); font:27px/1.05 'Cormorant Garamond',serif; font-weight:600; }
-.review-quote { margin:0; color:var(--body); font-size:14px; line-height:1.85; }
-.review-author { display:flex; align-items:center; gap:11px; margin-top:auto; padding-top:28px; }
-.review-avatar { display:grid; width:38px; height:38px; flex:0 0 38px; place-items:center; border-radius:50%; background:var(--blue-pale); color:var(--blue-deep); font:17px 'Cormorant Garamond',serif; }
-.review-author div { display:flex; flex-direction:column; gap:3px; }
-.review-author strong { color:var(--blue-deep); font-size:12px; }
-.review-author div span { color:var(--muted); font-size:11px; }
-.reviews-footer { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-top:26px; padding-top:20px; border-top:1px solid var(--line); }
-.reviews-footer p { margin:0; color:var(--body); font-size:14px; }
-.reviews-footer .text-link { margin-top:0; }
-@media(max-width:900px) { .reviews-grid { grid-template-columns:1fr 1fr; } }
-@media(max-width:620px) {
-  .reviews-heading { grid-template-columns:1fr; gap:14px; }
-  .reviews-heading h2 { font-size:44px; }
-  .reviews-grid { grid-template-columns:1fr; gap:12px; }
-  .review-card { min-height:260px; }
-  .review-card h3 { margin-top:22px; font-size:26px; }
-  .reviews-footer { align-items:flex-start; flex-direction:column; gap:6px; }
+/* Review cards: solid colour tiles on cream */
+.reviews-section { padding-top: clamp(72px, 9vw, 120px); padding-bottom: 0; }
+.reviews-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .7fr); align-items: end; gap: 32px; margin-bottom: clamp(32px, 4vw, 56px); }
+.reviews-heading h2 { max-width: 700px; margin: 8px 0 0; color: var(--blue); font-size: clamp(38px, 5vw, 70px); line-height: 1; }
+.reviews-intro p { max-width: 440px; margin: 0 0 10px; color: var(--body); font-size: 16px; line-height: 1.65; }
+.reviews-preview-label { color: var(--muted); font-size: 13px; }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+.review-card { display: flex; min-height: 300px; flex-direction: column; padding: clamp(22px, 3vw, 32px); border-radius: var(--radius); background: var(--sky); color: var(--blue-deep); }
+.review-card:nth-child(4n + 2) { background: var(--butter); }
+.review-card:nth-child(4n + 3) { background: var(--lilac); }
+.review-card:nth-child(4n + 4) { background: var(--peach); }
+.review-card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.review-stars { font-size: 16px; letter-spacing: 2px; }
+.review-product { font-size: 13px; opacity: .75; }
+.review-card h3 { margin: 26px 0 10px; color: var(--blue-deep); font-size: 28px; line-height: 1.05; }
+.review-quote { margin: 0; font-size: 16px; line-height: 1.65; }
+.review-author { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 26px; }
+.review-avatar { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 50%; background: var(--white); color: var(--blue); font: 18px var(--display); }
+.review-author div { display: flex; flex-direction: column; gap: 2px; }
+.review-author strong { font-size: 15px; font-weight: 600; }
+.review-author div span { font-size: 14px; opacity: .75; }
+.reviews-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+.reviews-footer p { margin: 0; color: var(--body); font-size: 15px; }
+.reviews-footer .text-link { margin-top: 0; }
+@media (max-width: 900px) { .reviews-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) {
+  .reviews-heading { grid-template-columns: 1fr; gap: 14px; }
+  .reviews-grid { grid-template-columns: 1fr; gap: 12px; }
+  .review-card { min-height: 250px; }
+  .reviews-footer { align-items: flex-start; flex-direction: column; gap: 6px; }
 }

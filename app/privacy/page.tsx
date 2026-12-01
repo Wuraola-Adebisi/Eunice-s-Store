@@ -4,7 +4,7 @@ export const metadata = { title: "Privacy policy", description: "How Eunice's St
 
 export default function PrivacyPage() {
   return <SiteShell><main>
-    <section className="page-hero"><span className="eyebrow">Your information</span><h1>PRIVACY.</h1><p>We collect as little as we reasonably can, explain why we need it and handle it with care.</p></section>
+    <section className="page-hero"><span className="eyebrow">Your information</span><h1>Privacy.</h1><p>We collect as little as we reasonably can, explain why we need it and handle it with care.</p></section>
     <section className="content-page legal-content">
       <p className="legal-updated">Store information · Last updated 1 December 2026</p>
       <p>Eunice&apos;s Store is presented here as a small online retail business based in Ibadan, Oyo State, Nigeria. The trading name and contact details on this page are provisional store details for this website build.</p>

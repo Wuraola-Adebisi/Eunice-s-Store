@@ -10,7 +10,7 @@ export default function ShopPage() {
       <main>
         <section className="page-hero shop-hero">
           <span className="eyebrow">The collection · Edit no. 01</span>
-          <h1>THE GOOD<br />LIVING EDIT.</h1>
+          <h1>The good<br />living edit.</h1>
           <p>Pieces for softer mornings, slower evenings and spaces that feel unmistakably yours. Explore the first edit.</p>
         </section>
         <ShopCatalogue products={products.slice(0, 2)} />

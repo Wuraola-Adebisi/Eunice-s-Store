@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { StoreProduct } from "../lib/products";
-import ProductCard from "./ProductCard";
+import ProductRow from "./ProductRow";
 
 export default function ShopCatalogue({ products }: { products: StoreProduct[] }) {
   const categories = useMemo(
@@ -25,7 +25,7 @@ export default function ShopCatalogue({ products }: { products: StoreProduct[] }
   return (
     <section className="section shop-catalogue">
       <div className="catalogue-toolbar">
-        <span className="eyebrow">The first edit</span>
+        <span className="catalogue-title">The first edit</span>
         <span className="catalogue-count">{visibleProducts.length} of {products.length} pieces</span>
       </div>
       <div className="catalogue-controls">
@@ -42,12 +42,12 @@ export default function ShopCatalogue({ products }: { products: StoreProduct[] }
         </div>
       </div>
       {visibleProducts.length ? (
-        <div className="product-grid shop-grid">
-          {visibleProducts.map((product, index) => <div id={product.id} key={product.id}><ProductCard product={product} index={index} /></div>)}
+        <div className="product-rows">
+          {visibleProducts.map((product, index) => <div id={product.id} key={product.id}><ProductRow product={product} index={index} /></div>)}
         </div>
       ) : (
         <div className="catalogue-empty">
-          <span className="eyebrow">No matches just yet</span>
+          <span className="catalogue-title">No matches just yet</span>
           <p>{products.length ? "Try another search or view the full collection." : "New pieces are being added. Please check back soon."}</p>
           {products.length > 0 && <button type="button" className="text-link" onClick={() => { setSearch(""); setActiveCategory("All pieces"); }}>Clear filters</button>}
         </div>

@@ -12,7 +12,6 @@ export default function ProductGallery({ name, image, imageAlt, images = [] }: {
     <div className="product-gallery">
       <div className="product-gallery-main">
         <Image src={activeImage} alt={imageAlt} fill priority sizes="(max-width: 800px) 100vw, 58vw" />
-        <span className="product-detail-index">THE EDIT · {String(activeIndex + 1).padStart(2, "0")}</span>
         <span className="product-gallery-count">{String(activeIndex + 1).padStart(2, "0")} / {String(galleryImages.length).padStart(2, "0")}</span>
       </div>
       {galleryImages.length > 1 && (

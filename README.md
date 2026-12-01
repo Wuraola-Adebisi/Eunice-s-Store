@@ -10,6 +10,11 @@ An editorial ecommerce storefront with a distinctive royal-blue identity and a f
 - Browser-persisted cart for the current preview
 - Planned live integrations: server-side order service, payment provider and transactional email
 
+## Design system
+- Palette: royal blue (#1749B8), deep navy, cream, lime (#E3F56B) accent, plus sky, butter, lilac and peach product tones
+- Typography: Bagel Fat One for display, Outfit for text
+- Zigzag product rows, solid colour buy panel with quantity stepper, scalloped section edges, newsletter footer and a single hero entrance animation
+
 ## Current catalogue
 The storefront currently uses a local mock catalogue containing two products. Product names, descriptions, images and prices can be updated in `app/lib/products.ts` as the launch range is confirmed.
 

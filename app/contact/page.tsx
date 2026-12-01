@@ -8,7 +8,7 @@ export default function ContactPage() {
       <main>
         <section className="page-hero">
           <span className="eyebrow">We&apos;re listening</span>
-          <h1>LET&apos;S TALK.</h1>
+          <h1>Let&apos;s talk.</h1>
           <p>
             Questions about a product, an order or the store? Send us a note and we&apos;ll point you in the right direction.
           </p>

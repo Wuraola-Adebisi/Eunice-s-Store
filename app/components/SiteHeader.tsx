@@ -30,8 +30,7 @@ export default function SiteHeader() {
     <>
       <div className="site-header-wrap">
         <div className="announcement">
-          A considered edit of everyday essentials{" "}
-          <span aria-hidden="true">·</span> The first collection is taking shape
+          The first collection is taking shape
         </div>
 
         <header className="header">
@@ -41,7 +40,7 @@ export default function SiteHeader() {
             aria-label="Eunice&apos;s Store home"
             onClick={() => setOpen(false)}
           >
-            EUNICE&apos;S STORE
+            Eunice&apos;s Store
           </Link>
 
           <nav className="nav" aria-label="Main navigation">
@@ -109,7 +108,7 @@ export default function SiteHeader() {
                 onClick={() => setOpen(false)}
               >
                 {item.label}
-                <span aria-hidden="true">↗</span>
+                <span aria-hidden="true">+</span>
               </Link>
             ))}
             <p>Thoughtfully chosen. Never just more.</p>

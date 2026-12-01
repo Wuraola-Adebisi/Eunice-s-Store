@@ -9,9 +9,9 @@ export default function AboutPage() {
         <section className="page-hero">
           <span className="eyebrow">Our point of view</span>
           <h1>
-            GOOD THINGS.
+            Good things.
             <br />
-            GOOD REASONS.
+            Good reasons.
           </h1>
           <p>
             We&apos;re building a store around a simple idea: what you bring into

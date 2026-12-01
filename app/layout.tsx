@@ -3,7 +3,6 @@ import { CartProvider } from "./components/CartProvider";
 import { products } from "./lib/products";
 import { getSiteUrl } from "./lib/site";
 import "./globals.css";
-import "./storefront.css";
 import "./reviews.css";
 
 const siteUrl = getSiteUrl();
