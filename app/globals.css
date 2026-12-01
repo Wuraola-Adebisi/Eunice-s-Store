@@ -523,3 +523,75 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -.01
   }
   .social-embed { min-height: 420px; }
 }
+
+
+/* Instagram strip: image-led cards with no embedded Instagram interface */
+.social-post {
+  padding: 10px;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.social-post-image {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(145deg, var(--sky), var(--lilac) 52%, var(--butter));
+}
+.social-post-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+.social-post-image:hover img { transform: scale(1.035); }
+.social-image-overlay {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--blue-deep);
+  font-size: 21px;
+}
+.social-post > .social-post-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 4px 0;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+}
+.social-follow { align-items: center; }
+.social-follow-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1.5px solid var(--blue);
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--cream) !important;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background .2s, color .2s, transform .2s;
+}
+.social-follow-button:hover {
+  transform: translateY(-2px);
+  background: var(--lime);
+  color: var(--blue-deep) !important;
+}
+@media (max-width: 620px) {
+  .social-post-image { aspect-ratio: 4 / 5; }
+  .social-follow-button { width: 100%; }
+}
