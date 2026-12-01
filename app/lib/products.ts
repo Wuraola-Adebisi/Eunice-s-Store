@@ -7,6 +7,7 @@ export type StoreProduct = {
   category: string;
   image: string;
   imageAlt: string;
+  galleryImages?: string[];
   isFeatured?: boolean;
   availability?: "inStock" | "outOfStock" | "comingSoon";
 };
