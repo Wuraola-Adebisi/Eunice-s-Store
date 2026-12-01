@@ -13,7 +13,7 @@ export default function SiteFooter() {
           <div className="footer-socials" aria-label="Follow Eunice's Store">
             <span>Come say hello</span>
             <a href="https://www.instagram.com/_inmyfiles/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-            <a href="https://www.tiktok.com/@eunicesstore" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+            <a href="https://www.tiktok.com/@_inmyfiles" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
           </div>
         </div>
         <div className="footer-links">
