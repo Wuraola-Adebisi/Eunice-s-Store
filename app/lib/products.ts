@@ -7,6 +7,7 @@ export type StoreProduct = {
   category: string;
   image: string;
   imageAlt: string;
+  isFeatured?: boolean;
 };
 
 export const products: StoreProduct[] = [
