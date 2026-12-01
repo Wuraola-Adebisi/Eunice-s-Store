@@ -5,6 +5,7 @@ import FeaturedProducts from "./components/FeaturedProducts";
 import BrandStatement from "./components/BrandStatement";
 import StorePromises from "./components/StorePromises";
 import ReviewSection from "./components/ReviewSection";
+import SocialFeed from "./components/SocialFeed";
 
 export default function HomePage() {
   return (
@@ -15,6 +16,7 @@ export default function HomePage() {
         <FeaturedProducts />
         <BrandStatement />
         <ReviewSection />
+        <SocialFeed />
         <StorePromises />
       </main>
     </SiteShell>
