@@ -14,6 +14,36 @@ const PRODUCTS_QUERY = `*[_type == "product" && isActive == true && defined(slug
   isFeatured
 }`;
 
+const HOMEPAGE_QUERY = `*[_type == "homePage" && _id == "homePage"][0] {
+  heroEyebrow,
+  heroTitle,
+  heroDescription,
+  "heroImage": heroImage.asset->url,
+  "heroImageAlt": heroImage.alt,
+  offerEnabled,
+  offerEyebrow,
+  offerTitle,
+  offerDescription,
+  "offerImage": offerImage.asset->url,
+  "offerImageAlt": offerImage.alt,
+  offerCode
+}`;
+
+export type HomepageContent = {
+  heroEyebrow?: string;
+  heroTitle?: string;
+  heroDescription?: string;
+  heroImage?: string;
+  heroImageAlt?: string;
+  offerEnabled?: boolean;
+  offerEyebrow?: string;
+  offerTitle?: string;
+  offerDescription?: string;
+  offerImage?: string;
+  offerImageAlt?: string;
+  offerCode?: string;
+};
+
 type SanityProduct = {
   id?: string;
   name?: string;
@@ -38,6 +68,7 @@ function mapProduct(item: SanityProduct): StoreProduct | null {
     category: item.category || "Other",
     image: item.image,
     imageAlt: item.imageAlt || item.name,
+    isFeatured: item.isFeatured === true,
   };
 }
 
@@ -53,7 +84,13 @@ export async function getStoreProducts(): Promise<StoreProduct[]> {
   }
 }
 
-export async function getStoreProduct(slug: string): Promise<StoreProduct | undefined> {
-  const products = await getStoreProducts();
-  return products.find((product) => product.id === slug);
+export async function getHomepageContent(): Promise<HomepageContent | null> {
+  if (!sanityClient) return null;
+
+  try {
+    return await sanityClient.fetch<HomepageContent | null>(HOMEPAGE_QUERY, {}, { next: { revalidate: 60, tags: ["store-homepage"] } });
+  } catch (error) {
+    console.error("Unable to fetch Sanity homepage content; using the built-in homepage copy.", error);
+    return null;
+  }
 }
