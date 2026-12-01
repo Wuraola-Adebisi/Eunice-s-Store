@@ -27,7 +27,7 @@ export default function SiteFooter() {
             <strong>Need to know</strong>
             <Link href="/faq">FAQs</Link>
             <Link href="/shipping">Shipping</Link>
-            <Link href="/returns">Returns</Link>
+            <Link href="/returns">Returns &amp; refunds</Link>
           </div>
           <div>
             <strong>The details</strong>
