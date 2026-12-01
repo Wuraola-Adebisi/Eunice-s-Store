@@ -9,7 +9,7 @@ export default function PrivacyPage() {
       <p className="legal-updated">Draft for launch review · Last updated 1 December 2026</p>
       <p><strong>Before publication:</strong> Add the store operator&apos;s full legal name, business address and privacy contact. This Nigeria-focused draft must be checked against the final business structure, data flows and service providers.</p>
       <h2>1. Who is responsible?</h2>
-      <p>The data controller is <strong>[full legal name of owner or registered business]</strong>, trading as Eunice's Store, at <strong>[business address]</strong> (“we”, “us” or “the Store”). Privacy requests: <strong>[privacy contact email]</strong>.</p>
+      <p>The data controller is <strong>[full legal name of owner or registered business]</strong>, trading as Eunice&apos;s Store, at <strong>[business address]</strong> (“we”, “us” or “the Store”). Privacy requests: <strong>[privacy contact email]</strong>.</p>
       <h2>2. Information we may collect</h2>
       <ul><li>Contact and delivery details you provide, including name, email, telephone number and delivery address.</li><li>Order and transaction details, such as order references, items, payment status and customer-service correspondence. Full card details should be handled by the payment provider, not stored by the Store.</li><li>Technical information such as IP address, browser type, pages visited and diagnostic logs supplied by hosting or security providers.</li><li>Information you choose to send through our social media accounts.</li></ul>
       <p>The current catalogue and cart use sample product information and browser local storage. Checkout and customer accounts are not enabled, and this website does not currently ask visitors to submit payment details.</p>
