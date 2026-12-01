@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
-import { isStoreBackendConfigured, storeDb } from "../../../../lib/server-store";
+import { isStoreBackendConfigured, storeDb } from "../../../lib/server-store";
 
 export const runtime = "nodejs";
 
