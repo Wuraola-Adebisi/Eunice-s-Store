@@ -25,8 +25,8 @@ export default function CartPageContent() {
       <section className="cart-layout">
         <div className="cart-empty">
           <span className="eyebrow">A little space for good things</span>
-          <h2>Your bag is waiting.</h2>
-          <p>There’s nothing in it yet. Take a look through the collection and add a piece that belongs with you.</p>
+          <h2>Your cart is empty.</h2>
+          <p>There’s nothing in your cart yet. Take a look through the collection and add a piece that belongs with you.</p>
           <Link className="button-primary" href="/shop">Explore the collection</Link>
         </div>
       </section>
