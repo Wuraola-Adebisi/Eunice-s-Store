@@ -35,6 +35,9 @@ Keep components focused. Move reusable interface elements into their own files a
 - Quantity updates and item removal
 - Shopping bag persistence in browser local storage
 - Reduced-motion support and hover/focus feedback
+- Mobile-first layouts for the homepage, catalogue, product pages, bag and content pages
+- Touch-sized controls, a persistent mobile shopping-bag link and an accessible collapsible navigation menu
+- Mobile catalogue search with horizontally scrollable category filters
 
 ## Local development
 ```bash
