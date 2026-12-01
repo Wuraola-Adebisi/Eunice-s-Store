@@ -10,16 +10,14 @@ export default function ContactPage() {
           <span className="eyebrow">We&apos;re listening</span>
           <h1>LET&apos;S TALK.</h1>
           <p>
-            Questions about a product, an order or the store? We&apos;ll make it
-            easy to get the right answer.
+            Questions about a product, an order or the store? Send us a note and we&apos;ll point you in the right direction.
           </p>
         </section>
         <section className="content-page contact-content">
           <div>
             <h2>Customer support</h2>
             <p>
-              Our official email and support hours will be published here before
-              the store opens for orders.
+              Email us at <a href="mailto:hello@eunicestore.com">hello@eunicestore.com</a>. We aim to reply Monday to Friday, 9:00 am–5:00 pm (WAT).
             </p>
             <p>
               In the meantime, follow along on social media for new pieces,
