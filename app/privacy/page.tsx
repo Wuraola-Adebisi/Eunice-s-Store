@@ -7,7 +7,7 @@ export default function PrivacyPage() {
     <section className="page-hero"><span className="eyebrow">Your information</span><h1>PRIVACY.</h1><p>We collect as little as we reasonably can, explain why we need it and handle it with care.</p></section>
     <section className="content-page legal-content">
       <p className="legal-updated">Draft for launch review · Last updated 1 December 2026</p>
-      <p><strong>Before publication:</strong> Add the store operator's full legal name, business address and privacy contact. This Nigeria-focused draft must be checked against the final business structure, data flows and service providers.</p>
+      <p><strong>Before publication:</strong> Add the store operator&apos;s full legal name, business address and privacy contact. This Nigeria-focused draft must be checked against the final business structure, data flows and service providers.</p>
       <h2>1. Who is responsible?</h2>
       <p>The data controller is <strong>[full legal name of owner or registered business]</strong>, trading as Eunice's Store, at <strong>[business address]</strong> (“we”, “us” or “the Store”). Privacy requests: <strong>[privacy contact email]</strong>.</p>
       <h2>2. Information we may collect</h2>
@@ -20,13 +20,13 @@ export default function PrivacyPage() {
       <h2>5. Service providers and international transfers</h2>
       <p>We may use providers for website hosting, image delivery, payment processing, customer communications, analytics and order fulfilment. Some providers may process information outside Nigeria. Before launch, we will identify the providers actually in use and apply safeguards required by applicable data-protection law. We do not sell personal information.</p>
       <h2>6. Retention</h2>
-      <p>We keep information only for as long as reasonably needed for the purpose collected, including order support, accounting, tax, dispute handling and legal obligations. Records no longer required will be securely deleted or anonymised under the Store's retention schedule.</p>
+      <p>We keep information only for as long as reasonably needed for the purpose collected, including order support, accounting, tax, dispute handling and legal obligations. Records no longer required will be securely deleted or anonymised under the Store&apos;s retention schedule.</p>
       <h2>7. Your rights</h2>
       <p>Subject to applicable law, you may request access to your personal information, correction, deletion, restriction or objection to certain processing, portability where applicable, and withdrawal of consent. You may also lodge a complaint with the Nigeria Data Protection Commission. We will verify requests proportionately and respond within the time required by law.</p>
       <h2>8. Cookies and local storage</h2>
-      <p>The current cart stores selected product IDs and quantities in your browser's local storage so the cart remains available on that device. This is not a server-side customer account. If analytics, advertising or other non-essential cookies are introduced, this notice and any required consent controls will be updated before use.</p>
+      <p>The current cart stores selected product IDs and quantities in your browser&apos;s local storage so the cart remains available on that device. This is not a server-side customer account. If analytics, advertising or other non-essential cookies are introduced, this notice and any required consent controls will be updated before use.</p>
       <h2>9. Security and children</h2>
-      <p>We use reasonable technical and organisational safeguards appropriate to the information handled, but no internet transmission or storage system can be guaranteed completely secure. The Store is intended for adults making purchases and does not knowingly seek to collect children's personal information.</p>
+      <p>We use reasonable technical and organisational safeguards appropriate to the information handled, but no internet transmission or storage system can be guaranteed completely secure. The Store is intended for adults making purchases and does not knowingly seek to collect children&apos;s personal information.</p>
       <h2>10. Changes and contact</h2>
       <p>We may update this notice when the website or services change. The current version and effective date will appear here. For privacy requests use <strong>[privacy contact email]</strong>. Do not treat this page as final until the operator details, service providers, retention schedule and contact route have been completed.</p>
     </section>
