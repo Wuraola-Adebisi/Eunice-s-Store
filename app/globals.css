@@ -457,3 +457,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible { 
 @media(prefers-reduced-motion:reduce) {
   .mobile-nav { animation:none; }
 }
+
+
+/* Keep the announcement and main navigation in one predictable sticky stack */
+.site-header-wrap { position:sticky; top:0; z-index:30; }
+.header { position:relative; top:auto; z-index:1; }
+.mobile-nav-backdrop { top:calc(var(--nav-height) + 30px); }
+.mobile-nav { top:calc(var(--nav-height) + 30px); }
+@media(max-width:620px) {
+  .mobile-nav-backdrop,.mobile-nav { top:calc(var(--nav-height) + 30px); }
+}
