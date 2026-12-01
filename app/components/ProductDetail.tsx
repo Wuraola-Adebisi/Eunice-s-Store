@@ -6,12 +6,8 @@ import AddToBagButton from "./AddToBagButton";
 import ProductCard from "./ProductCard";
 
 export default function ProductDetail({ product, allProducts }: { product: StoreProduct; allProducts: StoreProduct[] }) {
-  const relatedProducts = allProducts.filter(
-    (item) => item.id !== product.id && item.category === product.category,
-  );
-  const recommendations = relatedProducts.length
-    ? relatedProducts
-    : allProducts.filter((item) => item.id !== product.id).slice(0, 2);
+  const relatedProducts = allProducts.filter((item) => item.id !== product.id && item.category === product.category);
+  const recommendations = relatedProducts.length ? relatedProducts : allProducts.filter((item) => item.id !== product.id).slice(0, 2);
 
   return (
     <>
@@ -29,7 +25,7 @@ export default function ProductDetail({ product, allProducts }: { product: Store
           <strong className="product-detail-price">{formatPrice(product.priceKobo)}</strong>
           <p className="product-detail-description">{product.description}</p>
           <p className="product-detail-note">A considered piece for everyday living. Product details and imagery are being refined as the collection takes shape.</p>
-          <AddToBagButton productId={product.id} />
+          <AddToBagButton productId={product.id} availability={product.availability} />
           <div className="product-detail-meta">
             <div><span>THE APPROACH</span><p>Useful pieces, thoughtful details and a point of view that feels at home in your space.</p></div>
             <div><span>NEED A HAND?</span><p>Have a question about this piece? <Link href="/contact">Get in touch.</Link></p></div>
