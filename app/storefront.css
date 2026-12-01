@@ -1,0 +1,43 @@
+
+.offer-banner { display:grid; grid-template-columns:minmax(240px,.82fr) minmax(0,1.18fr); gap:clamp(24px,5vw,64px); align-items:stretch; padding:clamp(26px,4vw,48px) var(--page-x); background:#eaf0fc; border-top:1px solid #d9e3f6; border-bottom:1px solid #d9e3f6; }
+.offer-image { position:relative; min-height:250px; overflow:hidden; background:#d5deef; }
+.offer-image img { object-fit:cover; object-position:center 54%; }
+.offer-image span { position:absolute; z-index:1; left:16px; bottom:16px; color:#fff; font:10px 'DM Mono',monospace; letter-spacing:1.4px; text-shadow:0 1px 8px rgba(0,0,0,.35); }
+.offer-copy { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+.offer-kicker { color:var(--blue); font:10px 'DM Mono',monospace; letter-spacing:1.7px; text-transform:uppercase; }
+.offer-main { display:flex; align-items:center; gap:clamp(18px,4vw,42px); margin:20px 0 24px; }
+.offer-discount { color:var(--blue); font:clamp(52px,6vw,82px)/.9 'Bebas Neue',sans-serif; white-space:nowrap; }
+.offer-main h2 { margin:0 0 6px; color:var(--blue-deep); font:clamp(28px,3.2vw,42px)/1 'Cormorant Garamond',serif; font-weight:600; }
+.offer-main p { max-width:390px; margin:0; color:var(--body); font-size:15px; line-height:1.65; }
+.offer-action { display:flex; flex-wrap:wrap; align-items:center; gap:18px; color:var(--blue-deep); font:11px 'DM Mono',monospace; letter-spacing:.8px; }
+.offer-action strong { display:inline-block; margin-left:6px; padding:7px 10px; border:1px dashed #8ba6dc; background:rgba(255,255,255,.65); letter-spacing:1.5px; }
+.offer-action a { display:inline-flex; gap:12px; align-items:center; border-bottom:1px solid var(--blue); padding-bottom:5px; color:var(--blue); text-transform:uppercase; }
+.offer-footnote { max-width:520px; margin:16px 0 0; color:var(--muted); font-size:11px; line-height:1.6; }
+.promo-entry { margin:20px 0; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.promo-entry label { display:block; margin-bottom:9px; color:var(--blue-deep); font:10px 'DM Mono',monospace; letter-spacing:1px; text-transform:uppercase; }
+.promo-controls { display:flex; gap:8px; }
+.promo-controls input { min-width:0; width:100%; padding:11px 12px; border:1px solid #cbd4e4; border-radius:0; background:#fff; color:var(--ink); font:12px 'DM Sans',sans-serif; }
+.promo-button { min-width:76px; padding:0 12px; border:1px solid var(--blue); background:var(--blue); color:white; cursor:pointer; font:10px 'DM Mono',monospace; text-transform:uppercase; }
+.promo-remove { background:white; color:var(--blue); }
+.promo-message { margin:8px 0 0; color:#9b3434; font-size:11px; line-height:1.5; }
+.promo-message.is-success { color:#17633b; }
+.summary-total { font-weight:700; }
+.summary-total strong { font-size:14px; }
+.legal-updated { color:var(--muted)!important; font:10px 'DM Mono',monospace!important; letter-spacing:.8px; text-transform:uppercase; }
+.legal-content h2 { margin-top:34px; }
+.legal-content p,.legal-content li { font-size:14px; line-height:1.85; }
+.legal-content strong { color:var(--blue-deep); }
+.faq-item { padding-bottom:16px; border-bottom:1px solid var(--line); }
+.faq-item h2 { margin-top:28px; }
+.not-found-page,.error-page { min-height:58vh; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:80px var(--page-x); background:var(--paper); }
+.not-found-page h1,.error-page h1 { margin:16px 0; color:var(--blue-deep); font:clamp(54px,8vw,100px)/.9 'Bebas Neue',sans-serif; }
+.not-found-page p,.error-page p { max-width:480px; margin-bottom:24px; color:var(--body); font-size:15px; line-height:1.8; }
+@media(max-width:700px) {
+  .offer-banner { grid-template-columns:1fr; gap:20px; }
+  .offer-image { min-height:230px; aspect-ratio:16/9; }
+  .offer-main { align-items:flex-start; gap:16px; margin:16px 0 20px; }
+  .offer-discount { font-size:52px; }
+  .offer-main h2 { font-size:30px; }
+  .offer-main p { font-size:14px; }
+  .offer-action { gap:14px; }
+}
