@@ -1,9 +1,12 @@
 import SiteShell from "../components/SiteShell";
 import ShopCatalogue from "../components/ShopCatalogue";
+import { getStoreProducts } from "../lib/store-content";
 
 export const metadata = { title: "Shop the collection" };
 
-export default function ShopPage() {
+export default async function ShopPage() {
+  const products = await getStoreProducts();
+
   return (
     <SiteShell>
       <main>
@@ -12,7 +15,7 @@ export default function ShopPage() {
           <h1>THE GOOD<br />LIVING EDIT.</h1>
           <p>Pieces for softer mornings, slower evenings and spaces that feel unmistakably yours. Explore the first edit.</p>
         </section>
-        <ShopCatalogue />
+        <ShopCatalogue products={products} />
       </main>
     </SiteShell>
   );
