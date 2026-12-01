@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { products } from "../lib/products";
+import type { StoreProduct } from "../lib/products";
 import { useCart } from "./useCart";
 import CartItemRow from "./CartItemRow";
 import CartSummary from "./CartSummary";
 
-export default function CartPageContent() {
+export default function CartPageContent({ products }: { products: StoreProduct[] }) {
   const { items, updateQuantity, removeItem } = useCart();
 
   const lines = items.flatMap((line) => {
