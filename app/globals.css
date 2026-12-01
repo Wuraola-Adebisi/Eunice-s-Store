@@ -480,3 +480,46 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -.01
   .hero-arch { width: min(100%, 440px); }
   .social-embed { min-height: 360px; }
 }
+
+
+/* Nine-post social strip: one horizontal track at every viewport size */
+.social-posts {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(280px, 326px);
+  grid-template-columns: none;
+  gap: 20px;
+  align-items: start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px 18px;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--blue) transparent;
+}
+.social-post {
+  width: 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.social-embed {
+  min-height: 460px;
+}
+.social-embed .instagram-media {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+.social-embed iframe {
+  max-width: 100% !important;
+}
+@media (max-width: 620px) {
+  .social-posts {
+    grid-auto-columns: minmax(280px, 82vw);
+    gap: 14px;
+    margin-right: calc(-1 * var(--page-x));
+    padding-right: var(--page-x);
+  }
+  .social-embed { min-height: 420px; }
+}
