@@ -1,0 +1,3 @@
+import SiteShell from "../components/SiteShell";
+export const metadata = { title: "Terms and conditions" };
+export default function TermsPage() { return <SiteShell><main><section className="page-hero"><span className="eyebrow">The important details</span><h1>TERMS.</h1><p>The terms that govern use of this website and purchases from the store.</p></section><section className="content-page"><h2>Coming before launch</h2><p>Final terms will identify the store operator, applicable law, order acceptance, pricing, payment, delivery, cancellations, liability and dispute handling. This page is a launch requirement, not a substitute for legal review.</p></section></main></SiteShell>; }
