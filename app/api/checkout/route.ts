@@ -46,7 +46,7 @@ export async function POST(request: Request) {
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !phone || !address || !city || !state) {
     return NextResponse.json({ error: "Complete your name, email, phone number and delivery address." }, { status: 400 });
   }
-  if (!Array.isArray(body.items) || body.items.length < 1 || body.items.length > 20) {
+  if (!Array.isArray(body.items) || body.items.length < 1 || body.items.length > 20 || body.items.some((line) => !line || typeof line.productId !== "string")) {
     return NextResponse.json({ error: "Your cart is empty or contains too many items." }, { status: 400 });
   }
 
