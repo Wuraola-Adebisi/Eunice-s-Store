@@ -7,7 +7,7 @@ export default function NotFound() {
       <main className="not-found-page">
         <span className="eyebrow">A little detour</span>
         <h1>NOT FOUND.</h1>
-        <p>We couldn't find that page. It may have moved, or the link may be incorrect.</p>
+        <p>We couldn&apos;t find that page. It may have moved, or the link may be incorrect.</p>
         <Link className="button-primary" href="/">Back to the homepage</Link>
       </main>
     </SiteShell>
