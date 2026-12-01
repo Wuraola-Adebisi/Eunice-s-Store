@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useCart } from "./useCart";
 
@@ -9,6 +9,8 @@ export default function CheckoutConfirmation({ reference }: { reference: string 
   const [orderNumber, setOrderNumber] = useState("");
   const [message, setMessage] = useState("Please keep this page open while we confirm your payment.");
   const { clearCart } = useCart();
+  const clearCartRef = useRef(clearCart);
+  clearCartRef.current = clearCart;
 
   useEffect(() => {
     let active = true;
@@ -25,7 +27,7 @@ export default function CheckoutConfirmation({ reference }: { reference: string 
           setOrderNumber(result.orderNumber || "");
           setStatus("paid");
           setMessage("Your payment is confirmed. Your order is now recorded.");
-          clearCart();
+          clearCartRef.current();
         } else if (response.status === 409) {
           setStatus("pending");
           setMessage(result.message || "Payment is not confirmed yet. Please wait before retrying.");
@@ -40,7 +42,7 @@ export default function CheckoutConfirmation({ reference }: { reference: string 
         setMessage("We could not reach the payment verification service. Please contact the store before trying again.");
       });
     return () => { active = false; };
-  }, [reference, clearCart]);
+  }, [reference]);
 
   return (
     <section className="checkout-result">
