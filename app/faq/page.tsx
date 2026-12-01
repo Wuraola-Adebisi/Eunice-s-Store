@@ -9,7 +9,7 @@ const questions = [
   ["Which payment methods will you accept?", "Secure online payment is planned. Available methods and currencies will be shown at checkout once the payment provider and business account are configured."],
   ["How does the FIRST10 code work?", "The preview lets you enter FIRST10 in your cart to see a 10% calculation on sample prices. It is a design-stage promotion and is not redeemable against a live order yet."],
   ["Can I return an item?", "The final returns process will be published before checkout opens. Your rights under applicable consumer-protection law will continue to apply."],
-  ["How can I contact you?", "You can reach the Store through Instagram or TikTok for now. Dedicated customer-support details will be published before orders open."]
+  ["How can I contact you?", "You can reach the Store through Instagram or TikTok for now. Email hello@eunicestore.com. Support hours are Monday to Friday, 9:00 am–5:00 pm (WAT)."]
 ];
 
 export default function FAQPage() {
