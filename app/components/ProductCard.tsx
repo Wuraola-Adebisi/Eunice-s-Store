@@ -7,7 +7,7 @@ import AddToBagButton from "./AddToBagButton";
 export default function ProductCard({ product, index = 0 }: { product: StoreProduct; index?: number }) {
   return (
     <article className="product-card">
-      <Link href={`/shop#${product.id}`} className="product-visual" aria-label={`View ${product.name}`}>
+      <Link href={`/shop/${product.id}`} className="product-visual" aria-label={`View ${product.name}`}>
         <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 620px) 100vw, 50vw" className="product-photo" />
         <span className="product-index">0{index + 1} / THE EDIT</span>
         <span className="product-note">Made for everyday living</span>
