@@ -6,19 +6,14 @@ import { useCart } from "./useCart";
 import CartItemRow from "./CartItemRow";
 import CartSummary from "./CartSummary";
 
-export default function CartPageContent({ products }: { products: StoreProduct[] }) {
+export default function CartPageContent({ products, offerCode = "FIRST10" }: { products: StoreProduct[]; offerCode?: string }) {
   const { items, updateQuantity, removeItem } = useCart();
-
   const lines = items.flatMap((line) => {
     const product = products.find((item) => item.id === line.productId);
     return product ? [{ ...line, product }] : [];
   });
-
   const count = lines.reduce((total, line) => total + line.quantity, 0);
-  const subtotal = lines.reduce(
-    (total, line) => total + line.product.priceKobo * line.quantity,
-    0,
-  );
+  const subtotal = lines.reduce((total, line) => total + line.product.priceKobo * line.quantity, 0);
 
   if (!lines.length) {
     return (
@@ -37,16 +32,12 @@ export default function CartPageContent({ products }: { products: StoreProduct[]
     <section className="cart-layout">
       <div className="cart-lines">
         {lines.map(({ product, quantity }) => (
-          <CartItemRow
-            key={product.id}
-            product={product}
-            quantity={quantity}
+          <CartItemRow key={product.id} product={product} quantity={quantity}
             onQuantityChange={(next) => updateQuantity(product.id, next)}
-            onRemove={() => removeItem(product.id)}
-          />
+            onRemove={() => removeItem(product.id)} />
         ))}
       </div>
-      <CartSummary count={count} subtotal={subtotal} />
+      <CartSummary count={count} subtotal={subtotal} offerCode={offerCode} />
     </section>
   );
 }
