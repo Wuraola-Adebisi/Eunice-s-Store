@@ -3,12 +3,13 @@ import Link from "next/link";
 
 export default function HomeHero() {
   return (
-    <section className="hero scallop-bottom">
+    <section className="hero scallop-bottom" aria-labelledby="home-hero-heading">
       <svg className="hero-swoosh" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 96 C 120 20, 260 20, 380 62 S 560 92, 600 40" />
       </svg>
       <div className="hero-copy">
-        <h1>
+        <span className="hero-eyebrow">THE FIRST EDIT · EUNICE’S STORE</span>
+        <h1 id="home-hero-heading">
           Make room
           <br />
           for better.
@@ -33,6 +34,7 @@ export default function HomeHero() {
             alt="Calm bedroom styled with neutral bedding"
             fill
             priority
+            unoptimized
             sizes="(max-width: 800px) 90vw, 40vw"
             className="hero-photo"
           />
