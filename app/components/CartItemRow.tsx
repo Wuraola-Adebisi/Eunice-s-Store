@@ -13,7 +13,7 @@ export default function CartItemRow({ product, quantity, onQuantityChange, onRem
   return (
     <article className="cart-line">
       <div className="cart-line-art">
-        <Image src={product.image} alt={product.imageAlt} fill sizes="150px" />
+        <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 620px) 96px, 150px" />
       </div>
       <div className="cart-line-info">
         <span className="eyebrow">{product.category}</span>
@@ -25,7 +25,7 @@ export default function CartItemRow({ product, quantity, onQuantityChange, onRem
               {[1,2,3,4,5,6,7,8,9,10].map((number) => <option key={number} value={number}>{number}</option>)}
             </select>
           </label>
-          <button className="remove-link" type="button" onClick={onRemove}>Remove</button>
+          <button className="remove-link" type="button" onClick={onRemove} aria-label={`Remove ${product.name} from your bag`}>Remove</button>
         </div>
       </div>
       <strong className="cart-line-price">{formatPrice(product.priceKobo * quantity)}</strong>
