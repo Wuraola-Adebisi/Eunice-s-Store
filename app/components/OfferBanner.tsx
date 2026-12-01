@@ -25,7 +25,7 @@ export default function OfferBanner() {
           <span>USE CODE <strong>FIRST10</strong></span>
           <Link href="/shop" aria-label="Shop the collection and use the welcome offer">Shop the collection <span aria-hidden="true">↗</span></Link>
         </div>
-        <p className="offer-footnote">Enter the code in your cart. Offer is for one use per customer and cannot be combined with another discount.</p>
+        <p className="offer-footnote">Enter the code in your cart. Preview offer. Final dates and eligibility will be confirmed before launch.</p>
       </div>
     </section>
   );
