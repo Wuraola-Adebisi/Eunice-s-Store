@@ -1,11 +1,11 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { products } from "../lib/products";
+import { getStoreProducts } from "../lib/store-content";
 
-export default function OfferBanner() {
-  const featured = products[0];
+export default async function OfferBanner() {
+  const featured = (await getStoreProducts())[0];
+  if (!featured) return null;
+
   return (
     <section className="offer-banner" aria-labelledby="offer-heading">
       <div className="offer-image">
