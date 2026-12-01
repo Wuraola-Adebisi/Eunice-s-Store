@@ -59,9 +59,9 @@ export default function SiteHeader() {
             <Link
               className="cart-link"
               href="/cart"
-              aria-label={`Shopping bag, ${count} ${count === 1 ? "item" : "items"}`}
+              aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}
             >
-              <span className="cart-link-label">Bag</span>
+              <span className="cart-link-label">Cart</span>
               <span className="cart-count">{count}</span>
             </Link>
 
