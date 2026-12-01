@@ -1,13 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { products } from "../lib/products";
 import { CartContext } from "./CartContext";
 import type { CartLine, CartContextValue } from "../types/cart";
 
 const STORAGE_KEY = "eunices-store-cart";
 const MAX_ITEM_QUANTITY = 99;
-const validProductIds = new Set(products.map((product) => product.id));
 
 function readStoredCart(): CartLine[] {
   try {
@@ -18,7 +16,8 @@ function readStoredCart(): CartLine[] {
     return parsed.filter((line): line is CartLine =>
       line &&
       typeof line.productId === "string" &&
-      validProductIds.has(line.productId) &&
+      line.productId.length > 0 &&
+      line.productId.length <= 120 &&
       Number.isInteger(line.quantity) &&
       line.quantity > 0
     ).map((line) => ({ ...line, quantity: Math.min(line.quantity, MAX_ITEM_QUANTITY) }));
@@ -54,7 +53,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     items,
     count: items.reduce((total, item) => total + item.quantity, 0),
     addItem: (productId) => {
-      if (!validProductIds.has(productId)) return;
+      if (!productId || productId.length > 120) return;
       setItems((current) => {
         const existing = current.find((item) => item.productId === productId);
         return existing
