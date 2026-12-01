@@ -1,0 +1,3 @@
+import SiteShell from "../components/SiteShell";
+export const metadata = { title: "Shipping" };
+export default function ShippingPage() { return <SiteShell><main><section className="page-hero"><span className="eyebrow">Delivery information</span><h1>SHIPPING.</h1><p>Clear delivery information is part of a good shopping experience.</p></section><section className="content-page"><h2>Nigeria and international delivery</h2><p>We intend to serve customers in Nigeria and selected international destinations. Shipping zones, carriers, delivery estimates, duties and fees will be confirmed and published before checkout is enabled.</p></section></main></SiteShell>; }
