@@ -4,10 +4,11 @@ import type { StoreProduct } from "../lib/products";
 import { formatPrice } from "../lib/products";
 import AddToBagButton from "./AddToBagButton";
 import ProductCard from "./ProductCard";
+import ReviewSection from "./ReviewSection";
 
 export default function ProductDetail({ product, allProducts }: { product: StoreProduct; allProducts: StoreProduct[] }) {
   const relatedProducts = allProducts.filter((item) => item.id !== product.id && item.category === product.category);
-  const recommendations = relatedProducts.length ? relatedProducts : allProducts.filter((item) => item.id !== product.id).slice(0, 2);
+  const recommendations = relatedProducts.length ? relatedProducts : allProducts.filter((item) => item.id !== product.id).slice(0, 1);
 
   return (
     <>
@@ -30,13 +31,19 @@ export default function ProductDetail({ product, allProducts }: { product: Store
             <div><span>THE APPROACH</span><p>Useful pieces, thoughtful details and a point of view that feels at home in your space.</p></div>
             <div><span>NEED A HAND?</span><p>Have a question about this piece? <Link href="/contact">Get in touch.</Link></p></div>
           </div>
+          <div className="product-policy-links">
+            <Link href="/shipping">Shipping information</Link>
+            <Link href="/returns">Returns and refunds</Link>
+            <Link href="#reviews">Customer reviews</Link>
+          </div>
           <Link className="text-link" href="/shop">Back to the collection</Link>
         </div>
       </section>
+      <ReviewSection productName={product.name} />
       {recommendations.length > 0 && (
         <section className="section related-section">
           <div className="section-heading"><div><span className="eyebrow">Keep looking</span><h2>More to consider.</h2></div><Link className="text-link" href="/shop">View all pieces</Link></div>
-          <div className="product-grid">{recommendations.slice(0, 2).map((item, index) => <ProductCard key={item.id} product={item} index={index} />)}</div>
+          <div className="product-grid">{recommendations.slice(0, 1).map((item, index) => <ProductCard key={item.id} product={item} index={index} />)}</div>
         </section>
       )}
     </>
