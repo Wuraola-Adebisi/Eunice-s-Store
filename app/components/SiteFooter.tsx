@@ -5,13 +5,16 @@ export default function SiteFooter() {
     <footer className="footer">
       <div className="footer-top">
         <div className="footer-brand">
-          <Link className="wordmark" href="/">
-            EUNICE&apos;S STORE
-          </Link>
+          <Link className="wordmark" href="/">EUNICE&apos;S STORE</Link>
           <p>
             Good things earn their place. A thoughtful edit of pieces made to
             be used, loved and kept close.
           </p>
+          <div className="footer-socials" aria-label="Follow Eunice's Store">
+            <span>Come say hello</span>
+            <a href="https://www.instagram.com/_inmyfiles/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a href="https://www.tiktok.com/@eunicesstore" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+          </div>
         </div>
         <div className="footer-links">
           <div>
