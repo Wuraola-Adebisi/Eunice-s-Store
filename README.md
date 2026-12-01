@@ -4,27 +4,34 @@ An editorial ecommerce storefront with a distinctive royal-blue identity and a f
 
 ## Stack
 - Next.js App Router, React and TypeScript
-- Component-driven page composition
 - Custom responsive CSS with reduced-motion support
 - Cloudinary-hosted editorial imagery
-- Browser-persisted cart for the current preview
-- Planned live integrations: server-side order service, payment provider and transactional email
+- Browser-persisted cart
+- Supabase for private order records
+- Paystack hosted checkout, server-side verification and signed webhooks
 
 ## Design system
 - Palette: royal blue (#1749B8), deep navy, cream, lime (#E3F56B) accent, plus sky, butter, lilac and peach product tones
 - Typography: Bagel Fat One for display, Outfit for text
-- Zigzag product rows, solid colour buy panel with quantity stepper, scalloped section edges, newsletter footer and a single hero entrance animation
+- Zigzag product rows, solid colour buy panel, scalloped section edges and a single hero entrance animation
 
 ## Current catalogue
-The storefront currently uses a local mock catalogue containing two products. Product names, descriptions, images and prices can be updated in `app/lib/products.ts` as the launch range is confirmed.
+The storefront currently uses a local mock catalogue containing two products. Product names, descriptions, images and prices can be updated in `app/lib/products.ts`. Checkout recalculates prices from this catalogue on the server and ignores browser-supplied prices.
 
-## Current functionality
-- Responsive homepage and shop catalogue
-- Product detail routes, catalogue search and category filters
-- Cart add/remove/quantity updates and browser local storage
-- Sample review cards for layout preview
-- Nigeria-focused draft terms, privacy, shipping and return policy pages
-- Dynamic sitemap, robots rules, baseline security response headers, branded not-found and route-error pages
+## Checkout architecture
+- The cart is a browser-side convenience, not proof of an order.
+- Checkout validates customer and delivery details and rechecks product IDs, availability, quantities and prices on the server.
+- Orders are stored in the private Supabase `store_orders` table.
+- Paystack initializes a hosted transaction; the customer is redirected to Paystack.
+- The return page verifies the transaction server-to-server and compares amount and currency against the stored order.
+- The signed Paystack webhook independently verifies successful payments and updates order status.
+- Card details are handled by Paystack and are not stored by this application.
+- No discount is applied. The former FIRST10 preview is not a live promotion.
+
+## Environment configuration
+Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `PAYSTACK_SECRET_KEY` as server-only environment variables. Set `STORE_DELIVERY_FEE_KOBO` only after delivery rates are approved. Keep `STORE_CHECKOUT_ENABLED=false` until product prices, delivery fees, legal pages, test transactions and fulfilment have been checked.
+
+Never expose the Supabase service role key or Paystack secret key in client-side code or `NEXT_PUBLIC_*` variables.
 
 ## Local development
 ```bash
@@ -32,17 +39,11 @@ npm install
 npm run dev
 ```
 
-## Environment configuration
-Set `NEXT_PUBLIC_SITE_URL` to the canonical production origin in Vercel Project Settings → Environment Variables. The sitemap and robots routes use the Vercel deployment URL automatically when this variable is absent, and localhost during local development.
-
-## Before accepting orders
-1. Replace mock content with approved product data, images, variants and prices.
-2. Add the registered/legal operator name, business address, support email, telephone and verified returns address to the legal pages.
-3. Confirm delivery zones, carriers, fees, delivery estimates, duties and refund processes.
-4. Obtain Nigeria-qualified legal review of the terms and privacy notice against the actual business and data flows.
-5. Connect a server-side order service and database; validate product prices, promotions and inventory on the server.
-6. Configure the payment provider, payment verification and signed webhooks. Never trust a browser redirect or callback as proof of payment.
-7. Add order confirmation, dispatch, cancellation and refund notifications, plus customer-support procedures.
-8. Test the full order, payment, refund and delivery journeys before enabling checkout.
-
-Checkout remains disabled. The cart is a browser-side convenience, not an order record or proof of purchase. FIRST10 is a design-stage discount preview, not a live commercial offer.
+## Before accepting live orders
+1. Confirm product data, prices, stock and variants.
+2. Confirm delivery zones, carriers, fees, delivery estimates and refund processes.
+3. Complete legal business details and review the privacy, terms, shipping and returns pages.
+4. Add Supabase and Paystack credentials to Vercel.
+5. Test successful, declined, abandoned and duplicate payment attempts using Paystack test credentials.
+6. Verify webhook delivery, amount mismatches, order confirmation and fulfilment workflows.
+7. Only then switch to live Paystack credentials and enable checkout.
