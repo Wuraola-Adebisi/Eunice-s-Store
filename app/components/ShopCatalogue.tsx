@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { StoreProduct } from "../lib/products";
 import ProductCard from "./ProductCard";
-import { products } from "../lib/products";
 
-export default function ShopCatalogue() {
+export default function ShopCatalogue({ products }: { products: StoreProduct[] }) {
   const categories = useMemo(
     () => ["All pieces", ...Array.from(new Set(products.map((product) => product.category)))],
-    [],
+    [products],
   );
   const [activeCategory, setActiveCategory] = useState("All pieces");
   const [search, setSearch] = useState("");
@@ -20,7 +20,7 @@ export default function ShopCatalogue() {
         .some((value) => value.toLowerCase().includes(query));
       return matchesCategory && matchesSearch;
     });
-  }, [activeCategory, search]);
+  }, [activeCategory, products, search]);
 
   return (
     <section className="section shop-catalogue">
@@ -48,11 +48,11 @@ export default function ShopCatalogue() {
       ) : (
         <div className="catalogue-empty">
           <span className="eyebrow">No matches just yet</span>
-          <p>Try another search or view the full collection.</p>
-          <button type="button" className="text-link" onClick={() => { setSearch(""); setActiveCategory("All pieces"); }}>Clear filters</button>
+          <p>{products.length ? "Try another search or view the full collection." : "New pieces are being added. Please check back soon."}</p>
+          {products.length > 0 && <button type="button" className="text-link" onClick={() => { setSearch(""); setActiveCategory("All pieces"); }}>Clear filters</button>}
         </div>
       )}
-      <p className="catalogue-note">Sample products and prices are being used for this design review. Final product specifications, photography and prices will be confirmed before launch.</p>
+      <p className="catalogue-note">Product details and prices are provided by the store and may change before an order is placed.</p>
     </section>
   );
 }
