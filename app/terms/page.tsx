@@ -6,8 +6,8 @@ export default function TermsPage() {
   return <SiteShell><main>
     <section className="page-hero"><span className="eyebrow">The important details</span><h1>TERMS.</h1><p>Clear information about browsing the website and, when sales open, placing an order.</p></section>
     <section className="content-page legal-content">
-      <p className="legal-updated">Draft for launch review · Last updated 1 December 2026</p>
-      <p><strong>Store operator:</strong> [full legal name], trading as Eunice&apos;s Store, [business address], [customer support email]. This draft is not ready to govern paid orders until these details and the commercial terms are confirmed.</p>
+      <p className="legal-updated">Store information · Last updated 1 December 2026</p>
+      <p><strong>Store:</strong> Eunice&apos;s Store, based in Ibadan, Oyo State, Nigeria. <strong>Customer support:</strong> hello@eunicestore.com. These are provisional trading details for the current website build.</p>
       <h2>1. About these terms</h2><p>These terms apply to your use of this website. When checkout is enabled, they will also apply to orders placed with the Store. Use the website lawfully and do not interfere with its operation. Any purchase will also be subject to product, delivery, payment and returns information displayed before an order is submitted.</p>
       <h2>2. Product information</h2><p>We aim to describe products accurately and show representative images. Colours may vary slightly between screens. Availability, dimensions, materials, care instructions, variants and other important specifications must be shown before a product is offered for sale. The current catalogue contains mock products, images and prices for design review only; it is not an invitation to purchase.</p>
       <h2>3. Prices and promotions</h2><p>Prices and the amount payable, including applicable charges, must be disclosed before payment. Delivery charges, taxes or duties will be identified where applicable. Promotions are subject to eligibility and expiry terms shown with them. FIRST10 currently demonstrates a 10% cart calculation on sample prices; it is not a live commercial offer until its dates, exclusions and redemption rules are confirmed.</p>
@@ -19,7 +19,7 @@ export default function TermsPage() {
       <h2>9. Liability</h2><p>Nothing in these terms excludes or limits liability where doing so would be unlawful, including liability that cannot legally be excluded and consumer rights that cannot be waived. Subject to that, the Store is not responsible for losses caused by misuse of the website or events beyond its reasonable control.</p>
       <h2>10. Privacy</h2><p>Our handling of personal information is explained in the Privacy Policy.</p>
       <h2>11. Governing law and disputes</h2><p>These terms are intended to be governed by the laws of the Federal Republic of Nigeria, subject to mandatory consumer protections and the jurisdiction of competent courts. We encourage customers to contact the Store first. This does not prevent a customer from using any regulatory or legal remedy available.</p>
-      <h2>12. Changes and contact</h2><p>The effective date will be updated when these terms change. Questions: [customer support email]. Complete the operator identity, address, payment, delivery, promotion and dispute details and obtain Nigeria-qualified legal review before enabling checkout.</p>
+      <h2>12. Changes and contact</h2><p>The effective date will be updated when these terms change. Questions: hello@eunicestore.com. These terms should be reviewed against the final registered business details and sales arrangements before paid checkout is enabled.</p>
     </section>
   </main></SiteShell>;
 }
