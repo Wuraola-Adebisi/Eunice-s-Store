@@ -4,7 +4,7 @@
 .reviews-heading h2 { max-width:720px; margin:14px 0 0; color:var(--blue-deep); font:clamp(42px,5.4vw,72px)/.98 'Cormorant Garamond',serif; font-weight:500; }
 .reviews-intro p { max-width:440px; margin:0 0 12px; color:var(--body); font-size:15px; line-height:1.8; }
 .reviews-preview-label { color:var(--muted); font:10px 'DM Mono',monospace; letter-spacing:.8px; text-transform:uppercase; }
-.reviews-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.reviews-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:16px; }
 .review-card { display:flex; min-height:300px; flex-direction:column; padding:clamp(22px,3vw,34px); border:1px solid #dce4f3; background:#fff; }
 .review-card-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
 .review-stars { color:var(--blue); font-size:15px; letter-spacing:2px; }
