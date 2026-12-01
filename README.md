@@ -27,6 +27,8 @@ Keep components focused. Move reusable interface elements into their own files a
 
 ## Current functionality
 - Responsive homepage and shop catalogue
+- Static product detail routes with page-specific metadata and related-piece recommendations
+- Catalogue search and category filters
 - Six temporary catalogue entries using the supplied Cloudinary image URLs
 - Sample NGN prices for visual review only
 - Add-to-bag interactions and live bag count
