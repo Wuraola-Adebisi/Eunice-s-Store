@@ -1,46 +1,39 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { CartContext } from "./CartContext";
+import type { CartLine, CartContextValue } from "../types/cart";
 
-type CartLine = { productId: string; quantity: number };
-type CartContextValue = {
-  items: CartLine[];
-  count: number;
-  addItem: (productId: string) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
-  removeItem: (productId: string) => void;
-  clearCart: () => void;
-};
-
-const CartContext = createContext<CartContextValue | null>(null);
 const STORAGE_KEY = "eunices-store-cart";
+
+function readStoredCart(): CartLine[] {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (!saved) return [];
+    const parsed: unknown = JSON.parse(saved);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((line): line is CartLine =>
+      line && typeof line.productId === "string" &&
+      Number.isInteger(line.quantity) && line.quantity > 0
+    );
+  } catch {
+    window.localStorage.removeItem(STORAGE_KEY);
+    return [];
+  }
+}
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartLine[]>([]);
-  const [ready, setReady] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed: unknown = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          setItems(parsed.filter((line): line is CartLine =>
-            line && typeof line.productId === "string" &&
-            Number.isInteger(line.quantity) && line.quantity > 0
-          ));
-        }
-      }
-    } catch {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } finally {
-      setReady(true);
-    }
+    setItems(readStoredCart());
+    setHydrated(true);
   }, []);
 
   useEffect(() => {
-    if (ready) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-  }, [items, ready]);
+    if (hydrated) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  }, [items, hydrated]);
 
   const value = useMemo<CartContextValue>(() => ({
     items,
@@ -60,10 +53,4 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }), [items]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
-}
-
-export function useCart() {
-  const context = useContext(CartContext);
-  if (!context) throw new Error("useCart must be used inside CartProvider");
-  return context;
 }
