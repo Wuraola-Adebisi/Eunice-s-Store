@@ -1,0 +1,3 @@
+import SiteShell from "../components/SiteShell";
+export const metadata = { title: "Privacy" };
+export default function PrivacyPage() { return <SiteShell><main><section className="page-hero"><span className="eyebrow">Your information</span><h1>PRIVACY.</h1><p>We take the handling of customer information seriously.</p></section><section className="content-page"><h2>Privacy policy in preparation</h2><p>Before collecting customer information, we will publish a policy explaining what data is collected, why it is needed, how it is used, the service providers involved, retention periods and how customers can exercise their rights.</p></section></main></SiteShell>; }
