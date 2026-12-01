@@ -1,19 +1,31 @@
+"use client";
+
+import Image from "next/image";
 import Link from "next/link";
+import { products } from "../lib/products";
 
 export default function OfferBanner() {
+  const featured = products[0];
   return (
     <section className="offer-banner" aria-labelledby="offer-heading">
-      <div className="offer-kicker">A little welcome from us</div>
-      <div className="offer-main">
-        <span className="offer-discount">10% OFF</span>
-        <div>
-          <h2 id="offer-heading">Your first order.</h2>
-          <p>Something lovely for your space, with a little saving to go with it.</p>
-        </div>
+      <div className="offer-image">
+        <Image src={featured.image} alt={featured.imageAlt} fill sizes="(max-width: 700px) 100vw, 38vw" priority />
+        <span>THE FIRST EDIT</span>
       </div>
-      <div className="offer-action">
-        <span>USE CODE <strong>FIRST10</strong></span>
-        <Link href="/shop" aria-label="Shop the collection and use the welcome offer">Shop now <span aria-hidden="true">↗</span></Link>
+      <div className="offer-copy">
+        <div className="offer-kicker">A little welcome from us</div>
+        <div className="offer-main">
+          <span className="offer-discount">10% OFF</span>
+          <div>
+            <h2 id="offer-heading">Your first order.</h2>
+            <p>A little something towards the pieces you have your eye on.</p>
+          </div>
+        </div>
+        <div className="offer-action">
+          <span>USE CODE <strong>FIRST10</strong></span>
+          <Link href="/shop" aria-label="Shop the collection and use the welcome offer">Shop the collection <span aria-hidden="true">↗</span></Link>
+        </div>
+        <p className="offer-footnote">Enter the code in your cart. Offer is for one use per customer and cannot be combined with another discount.</p>
       </div>
     </section>
   );
