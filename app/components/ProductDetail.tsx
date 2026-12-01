@@ -42,7 +42,7 @@ export default function ProductDetail({ product, allProducts }: { product: Store
       <ReviewSection productName={product.name} />
       {recommendations.length > 0 && (
         <section className="section related-section">
-          <div className="section-heading"><div><span className="eyebrow">Keep looking</span><h2>More to consider.</h2></div><Link className="text-link" href="/shop">View all pieces</Link></div>
+          <div className="section-heading"><div><span className="eyebrow">A thoughtful pairing</span><h2>Complete the edit.</h2><p>There are only two pieces in this first collection. Here is the other one, chosen to sit naturally alongside this piece.</p></div><Link className="text-link" href="/shop">View both pieces</Link></div>
           <div className="product-grid">{recommendations.slice(0, 1).map((item, index) => <ProductCard key={item.id} product={item} index={index} />)}</div>
         </section>
       )}
