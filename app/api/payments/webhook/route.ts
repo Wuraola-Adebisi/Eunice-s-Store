@@ -24,6 +24,7 @@ export async function POST(request: Request) {
   }
 
   const payment = event.data;
+  if (typeof payment.reference !== "string" || !payment.reference) return NextResponse.json({ received: true });
   try {
     const orders = await storeDb(`store_orders?payment_reference=eq.${encodeURIComponent(payment.reference)}&select=order_number,total_kobo,payment_status`);
     const order = Array.isArray(orders) ? orders[0] : null;
