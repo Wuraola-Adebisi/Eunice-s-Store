@@ -2,8 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Heart, Search, ShoppingBag, X } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import SearchOverlay from "./SearchOverlay";
 import { useCart } from "./useCart";
+import { useDialog } from "./useDialog";
+import { useWishlist } from "./WishlistProvider";
 
 const navigation = [
   { href: "/", label: "Home" },
@@ -13,109 +17,127 @@ const navigation = [
   { href: "/contact", label: "Contact" },
 ];
 
+const ANNOUNCE_KEY = "eunices-store-announcement";
+
 export default function SiteHeader() {
-  const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [announcementHidden, setAnnouncementHidden] = useState(false);
   const pathname = usePathname();
-  const { count } = useCart();
+  const { count, bump, openDrawer } = useCart();
+  const { count: savedCount } = useWishlist();
+
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const closeSearch = useCallback(() => setSearchOpen(false), []);
+  const menuRef = useDialog(menuOpen, closeMenu);
 
   useEffect(() => {
-    if (!open) return;
-
-    function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
-    }
-
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [open]);
-
-  useEffect(() => {
-    setOpen(false);
+    setMenuOpen(false);
+    setSearchOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(ANNOUNCE_KEY) === "hidden") setAnnouncementHidden(true);
+    } catch {
+      // Session storage can be unavailable; the bar simply shows.
+    }
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.style.setProperty("--announce-height", announcementHidden ? "0px" : "34px");
+  }, [announcementHidden]);
+
+  useEffect(() => {
+    function onScroll() {
+      setCompact(window.scrollY > 24);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  function hideAnnouncement() {
+    setAnnouncementHidden(true);
+    try {
+      window.sessionStorage.setItem(ANNOUNCE_KEY, "hidden");
+    } catch {
+      // Ignore storage errors.
+    }
+  }
 
   return (
     <>
       <div className="site-header-wrap">
-        <div className="announcement">Thoughtful pieces for everyday living</div>
+        {!announcementHidden && (
+          <div className="announcement">
+            <span>Thoughtful pieces for everyday living</span>
+            <button type="button" className="announcement-close" aria-label="Dismiss announcement" onClick={hideAnnouncement}>
+              <X size={16} aria-hidden="true" />
+            </button>
+          </div>
+        )}
 
-        <header className="header">
+        <header className={compact ? "header is-compact" : "header"}>
           <nav className="nav" aria-label="Main navigation">
             {navigation.slice(0, 4).map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
-              >
-                {item.label}
-              </Link>
+              <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</Link>
             ))}
           </nav>
 
-          <Link className="wordmark" href="/" aria-label="Eunice's Store home">
-            Eunice&apos;s Store
-          </Link>
+          <Link className="wordmark" href="/" aria-label="Eunice's Store home">Eunice&apos;s Store</Link>
 
           <div className="header-actions">
-            <Link
-              className="header-link"
-              href="/contact"
-              aria-current={pathname === "/contact" ? "page" : undefined}
-            >
-              Contact
+            <Link className="header-link" href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>Contact</Link>
+            <button type="button" className="icon-button" aria-label="Search the shop" onClick={() => setSearchOpen(true)}>
+              <Search size={22} strokeWidth={1.9} aria-hidden="true" />
+            </button>
+            <Link className="icon-button saved-link" href="/saved" aria-label={`Saved items, ${savedCount}`}>
+              <Heart size={22} strokeWidth={1.9} aria-hidden="true" />
+              {savedCount > 0 && <span className="icon-badge">{savedCount}</span>}
             </Link>
-            <Link
-              className="cart-link"
-              href="/cart"
-              aria-label={`Shopping bag, ${count} ${count === 1 ? "item" : "items"}`}
-              aria-current={pathname === "/cart" ? "page" : undefined}
-            >
-              <span className="cart-link-label">Bag</span>
-              <span className="cart-count" aria-live="polite">{count}</span>
-            </Link>
-
+            <button type="button" className="icon-button bag-button" aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`} onClick={openDrawer}>
+              <ShoppingBag size={22} strokeWidth={1.9} aria-hidden="true" />
+              {count > 0 && <span key={bump} className={bump > 0 ? "icon-badge is-bump" : "icon-badge"}>{count}</span>}
+            </button>
             <button
               className="mobile-menu"
               type="button"
-              aria-expanded={open}
-              aria-controls="mobile-navigation"
-              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-              onClick={() => setOpen((value) => !value)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMenuOpen(true)}
             >
-              <span className={open ? "menu-icon is-open" : "menu-icon"} aria-hidden="true">
-                <span />
-                <span />
-              </span>
-              <span>{open ? "Close" : "Menu"}</span>
+              <span className="menu-icon" aria-hidden="true"><span /><span /></span>
+              <span>Menu</span>
             </button>
           </div>
         </header>
       </div>
 
-      {open && (
-        <>
-          <button
-            className="mobile-nav-backdrop"
-            type="button"
-            aria-label="Close navigation menu"
-            onClick={() => setOpen(false)}
-          />
-          <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
-            <span className="mobile-nav-heading">Explore Eunice&apos;s Store</span>
+      {menuOpen && (
+        <div ref={menuRef} id="mobile-menu" className="menu-overlay" role="dialog" aria-modal="true" aria-label="Menu" tabIndex={-1}>
+          <div className="menu-top">
+            <Link className="wordmark" href="/" onClick={closeMenu}>Eunice&apos;s Store</Link>
+            <button type="button" className="icon-button" aria-label="Close menu" onClick={closeMenu}><X size={26} aria-hidden="true" /></button>
+          </div>
+          <button type="button" className="menu-search" onClick={() => { closeMenu(); setSearchOpen(true); }}>
+            <Search size={20} aria-hidden="true" /> Search the shop
+          </button>
+          <nav className="menu-links" aria-label="Mobile navigation">
             {navigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-                <span aria-hidden="true">↗</span>
-              </Link>
+              <Link key={item.href} href={item.href} onClick={closeMenu} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</Link>
             ))}
-            <p>Thoughtful pieces for everyday living.</p>
+            <Link href="/saved" onClick={closeMenu}>Saved{savedCount > 0 ? ` (${savedCount})` : ""}</Link>
           </nav>
-        </>
+          <div className="menu-foot">
+            <a href="https://www.instagram.com/_inmyfiles/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.tiktok.com/@_inmyfiles" target="_blank" rel="noopener noreferrer">TikTok</a>
+          </div>
+        </div>
       )}
+
+      <SearchOverlay open={searchOpen} onClose={closeSearch} />
     </>
   );
 }

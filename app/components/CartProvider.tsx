@@ -34,6 +34,8 @@ function readStoredCart(): CartLine[] {
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartLine[]>([]);
   const [hydrated, setHydrated] = useState(false);
+  const [bump, setBump] = useState(0);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
     setItems(readStoredCart());
@@ -52,15 +54,21 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<CartContextValue>(() => ({
     items,
     count: items.reduce((total, item) => total + item.quantity, 0),
-    addItem: (productId) => {
+    bump,
+    drawerOpen,
+    openDrawer: () => setDrawerOpen(true),
+    closeDrawer: () => setDrawerOpen(false),
+    addItem: (productId, quantity = 1) => {
       if (!productId || productId.length > 120) return;
+      const amount = Math.max(1, Math.floor(quantity));
+      setBump((current) => current + 1);
       setItems((current) => {
         const existing = current.find((item) => item.productId === productId);
         return existing
           ? current.map((item) => item.productId === productId
-            ? { ...item, quantity: Math.min(item.quantity + 1, MAX_ITEM_QUANTITY) }
+            ? { ...item, quantity: Math.min(item.quantity + amount, MAX_ITEM_QUANTITY) }
             : item)
-          : [...current, { productId, quantity: 1 }];
+          : [...current, { productId, quantity: Math.min(amount, MAX_ITEM_QUANTITY) }];
       });
     },
     updateQuantity: (productId, quantity) => setItems((current) =>
@@ -72,7 +80,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     ),
     removeItem: (productId) => setItems((current) => current.filter((item) => item.productId !== productId)),
     clearCart: () => setItems([]),
-  }), [items]);
+  }), [items, bump, drawerOpen]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

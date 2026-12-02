@@ -13,10 +13,12 @@ type Props = {
   /** Optional price chip shown between the stepper and the button. */
   price?: string;
   variant?: "primary" | "light";
+  /** Called just before the cart drawer opens, for example to close a modal. */
+  onAdded?: () => void;
 };
 
-export default function AddToBagButton({ productId, availability = "inStock", showQuantity = false, price, variant = "primary" }: Props) {
-  const { addItem } = useCart();
+export default function AddToBagButton({ productId, availability = "inStock", showQuantity = false, price, variant = "primary", onAdded }: Props) {
+  const { addItem, openDrawer } = useCart();
   const labelId = useId();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
@@ -24,9 +26,11 @@ export default function AddToBagButton({ productId, availability = "inStock", sh
 
   function handleAdd() {
     if (unavailable) return;
-    for (let index = 0; index < quantity; index += 1) addItem(productId);
+    addItem(productId, quantity);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1800);
+    onAdded?.();
+    openDrawer();
   }
 
   const label = availability === "outOfStock"
@@ -34,7 +38,7 @@ export default function AddToBagButton({ productId, availability = "inStock", sh
     : availability === "comingSoon"
       ? "Coming soon"
       : added
-        ? showQuantity ? `${quantity} ${quantity === 1 ? "item" : "items"} added` : "Added to cart"
+        ? "Added to cart"
         : "Add to cart";
 
   const style = variant === "light" ? "button-light" : "button-primary";
@@ -53,7 +57,6 @@ export default function AddToBagButton({ productId, availability = "inStock", sh
       )}
       {showQuantity && price && <span className="purchase-price">{price}</span>}
       <button className={`${style} add-to-bag ${added ? "is-added" : ""}`} type="button" onClick={handleAdd} disabled={unavailable} aria-live="polite">{label}</button>
-      {showQuantity && added && <p className="add-to-cart-feedback" role="status"><a href="/cart">View your cart</a> or keep browsing.</p>}
     </div>
   );
 }

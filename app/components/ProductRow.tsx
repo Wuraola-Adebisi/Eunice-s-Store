@@ -3,16 +3,22 @@ import Link from "next/link";
 import type { StoreProduct } from "../lib/products";
 import { formatPrice } from "../lib/products";
 import AddToBagButton from "./AddToBagButton";
+import QuickViewButton from "./QuickViewButton";
+import WishlistButton from "./WishlistButton";
 
 export default function ProductRow({ product, index = 0 }: { product: StoreProduct; index?: number }) {
   const number = String(index + 1).padStart(2, "0");
   return (
-    <article className="product-row" data-tone={product.tone}>
-      <Link href={`/shop/${product.id}`} className="product-row-media" aria-label={`View ${product.name}`}>
-        <span className="product-row-frame">
-          <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 800px) 90vw, 45vw" className="product-photo" />
-        </span>
-      </Link>
+    <article className="product-row" data-tone={product.tone ?? "sky"}>
+      <div className="product-row-media">
+        <Link href={`/shop/${product.id}`} className="product-row-link" aria-label={`View ${product.name}`}>
+          <span className="product-row-frame">
+            <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 900px) 92vw, 45vw" className="product-photo" />
+          </span>
+        </Link>
+        <WishlistButton productId={product.id} name={product.name} />
+        <QuickViewButton product={product} />
+      </div>
       <div className="product-row-copy">
         <span className="product-row-index">{number}</span>
         <span className="product-category">{product.category}</span>

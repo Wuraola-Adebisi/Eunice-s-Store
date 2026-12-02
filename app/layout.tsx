@@ -1,11 +1,19 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { CartProvider } from "./components/CartProvider";
+import { WishlistProvider } from "./components/WishlistProvider";
 import { products } from "./lib/products";
 import { getSiteUrl } from "./lib/site";
 import "./globals.css";
 import "./reviews.css";
 
 const siteUrl = getSiteUrl();
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#1749b8",
+};
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -35,7 +43,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-NG">
-      <body><CartProvider>{children}</CartProvider></body>
+      <body><CartProvider><WishlistProvider>{children}</WishlistProvider></CartProvider></body>
     </html>
   );
 }
