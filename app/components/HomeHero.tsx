@@ -15,23 +15,21 @@ export default function HomeHero() {
           for better.
         </h1>
         <p>
-          Everyday essentials, chosen with care for the rooms you live in and
-          the small routines that fill them.
+          Thoughtful home pieces for calmer rooms and everyday rituals.
+          A considered edit, made to help your space feel more like yours.
         </p>
         <div className="actions">
           <Link className="button-primary" href="/shop">
-            Explore the collection
-          </Link>
-          <Link className="button-secondary" href="/about">
-            Our point of view
+            Explore the first edit
           </Link>
         </div>
+        <p className="hero-note">A small collection. A little more intention in the everyday.</p>
       </div>
       <div className="hero-art">
         <div className="hero-arch">
           <Image
             src="https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Magniberg_Bedding_2019_lfpaf8.jpg"
-            alt="Calm bedroom styled with neutral bedding"
+            alt="A softly styled bedroom with neutral bedding"
             fill
             priority
             unoptimized
