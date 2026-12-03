@@ -1,13 +1,12 @@
 import SiteShell from "./components/SiteShell";
 import HomeHero from "./components/HomeHero";
-import OfferBanner from "./components/OfferBanner";
 import FeaturedProducts from "./components/FeaturedProducts";
 import BrandStatement from "./components/BrandStatement";
 import StorePromises from "./components/StorePromises";
 import CategoryTiles from "./components/CategoryTiles";
 import FaqPreview from "./components/FaqPreview";
-import ReviewSection from "./components/ReviewSection";
 import SocialFeed from "./components/SocialFeed";
+import ShoppingReasons from "./components/ShoppingReasons";
 
 export default function HomePage() {
   return (
@@ -15,11 +14,10 @@ export default function HomePage() {
       <main>
         <HomeHero />
         <StorePromises />
-        <OfferBanner />
-        <CategoryTiles />
         <FeaturedProducts />
+        <ShoppingReasons />
+        <CategoryTiles />
         <BrandStatement />
-        <ReviewSection />
         <SocialFeed />
         <FaqPreview />
       </main>

@@ -1,11 +1,10 @@
-import { MessageCircle, RotateCcw, ScanSearch, Sparkles, Truck } from "lucide-react";
+import { CheckCircle2, Heart, Layers3, MessageCircle } from "lucide-react";
 
 const promises = [
-  { text: "Considered selection", Icon: Sparkles },
-  { text: "Delivery in Ibadan, Lagos and beyond", Icon: Truck },
-  { text: "Clear information on every piece", Icon: ScanSearch },
-  { text: "7 day change-of-mind returns", Icon: RotateCcw },
-  { text: "Real answers when you need them", Icon: MessageCircle },
+  { text: "A small, considered collection", Icon: Layers3 },
+  { text: "Pieces chosen for everyday spaces", Icon: Heart },
+  { text: "Clear product information as the store opens", Icon: CheckCircle2 },
+  { text: "Questions are always welcome", Icon: MessageCircle },
 ];
 
 function Group({ hidden = false }: { hidden?: boolean }) {
@@ -21,10 +20,9 @@ function Group({ hidden = false }: { hidden?: boolean }) {
   );
 }
 
-/** A slow strip of store promises. It pauses on hover or touch and stands still for reduced motion. */
 export default function StorePromises() {
   return (
-    <section className="promise-marquee" aria-label="Our commitments">
+    <section className="promise-marquee" aria-label="What guides the collection">
       <div className="promise-track">
         <Group />
         <Group hidden />
