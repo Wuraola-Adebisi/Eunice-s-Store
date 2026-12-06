@@ -14,16 +14,12 @@ export default function HomeHero() {
           <br />
           for better.
         </h1>
-        <p>
-          Thoughtful home pieces for calmer rooms and everyday rituals.
-          A considered edit, made to help your space feel more like yours.
-        </p>
+        <p>Home pieces for softer mornings, slower evenings and the everyday in between.</p>
         <div className="actions">
-          <Link className="button-primary" href="/shop">
-            Explore the first edit
+          <Link className="button-primary" href="#first-edit">
+            Shop the edit
           </Link>
         </div>
-        <p className="hero-note">A small collection. A little more intention in the everyday.</p>
       </div>
       <div className="hero-art">
         <div className="hero-arch">
