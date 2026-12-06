@@ -16,18 +16,17 @@ export type StoreProduct = {
   tone?: ProductTone;
 };
 
-// Temporary catalogue entries for the current launch range.
-// Gallery slots reuse the current product photography until additional photos are available.
+// Mock launch catalogue. Product imagery is reused until individual photography is ready.
 export const products: StoreProduct[] = [
   {
     id: "everyday-bedding",
     name: "The Everyday Set",
-    description: "An easy foundation for a bedroom that feels calm, collected and entirely your own.",
+    description: "An easy, relaxed bedding set made for the everyday reset.",
     priceKobo: 6800000,
     currency: "NGN",
     category: "Bed linen",
     image: "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Magniberg_Bedding_2019_lfpaf8.jpg",
-    imageAlt: "Minimal bedding and bedroom styling",
+    imageAlt: "A softly layered neutral bed",
     galleryImages: [
       "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Magniberg_Bedding_2019_lfpaf8.jpg",
       "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Magniberg_Bedding_2019_lfpaf8.jpg",
@@ -38,18 +37,34 @@ export const products: StoreProduct[] = [
   {
     id: "soft-living",
     name: "The Soft Living Edit",
-    description: "Thoughtful textures and understated details for the slower parts of the day.",
+    description: "A mix of soft home accents to bring warmth and texture to your space.",
     priceKobo: 9200000,
     currency: "NGN",
     category: "Home textiles",
     image: "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Life_-_Fashion_Journal_ap2mps.jpg",
-    imageAlt: "Editorial home and lifestyle styling",
+    imageAlt: "A warm, softly styled living space",
     galleryImages: [
       "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Life_-_Fashion_Journal_ap2mps.jpg",
       "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Life_-_Fashion_Journal_ap2mps.jpg",
       "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Life_-_Fashion_Journal_ap2mps.jpg",
     ],
     tone: "lilac",
+  },
+  {
+    id: "sunday-throw",
+    name: "The Sunday Throw",
+    description: "A cosy finishing layer for the sofa, the bed or a slow evening in.",
+    priceKobo: 5400000,
+    currency: "NGN",
+    category: "Throws & blankets",
+    image: "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Life_-_Fashion_Journal_ap2mps.jpg",
+    imageAlt: "A softly layered home textile detail",
+    galleryImages: [
+      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Life_-_Fashion_Journal_ap2mps.jpg",
+      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Life_-_Fashion_Journal_ap2mps.jpg",
+      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Life_-_Fashion_Journal_ap2mps.jpg",
+    ],
+    tone: "butter",
   },
 ];
 

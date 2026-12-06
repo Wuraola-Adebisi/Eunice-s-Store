@@ -1,31 +1,23 @@
-import Link from "next/link";
 import { products } from "../lib/products";
-import ProductCard from "./ProductCard";
 import ProductRow from "./ProductRow";
 
 export default function FeaturedProducts() {
-  const selection = products.slice(0, 2);
   return (
-    <section className="section featured-section" id="favourites">
+    <section className="section featured-section homepage-products" id="first-edit" aria-labelledby="featured-heading">
       <div className="section-heading">
-        <h2>The first few favourites.</h2>
+        <div>
+          <span className="eyebrow">THE COLLECTION</span>
+          <h2 id="featured-heading">The first edit.</h2>
+        </div>
         <div className="section-intro">
-          <p>A small collection for slower mornings and the everyday routines in between.</p>
-          <Link className="text-link" href="/shop">View the collection</Link>
+          <p>Three pieces to make home feel more like yours.</p>
         </div>
       </div>
-      {selection.length > 0 ? (
-        <>
-          <div className="product-rows is-desktop">
-            {selection.map((product, index) => <ProductRow key={product.id} product={product} index={index} />)}
-          </div>
-          <div className="product-carousel" aria-label="Featured pieces">
-            {selection.map((product) => <ProductCard key={product.id} product={product} />)}
-          </div>
-        </>
-      ) : (
-        <p className="catalogue-note">The next collection is being prepared. Check back soon.</p>
-      )}
+      <div className="product-rows">
+        {products.slice(0, 3).map((product, index) => (
+          <ProductRow key={product.id} product={product} index={index} />
+        ))}
+      </div>
     </section>
   );
 }
