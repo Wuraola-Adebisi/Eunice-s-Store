@@ -8,7 +8,6 @@ import OfferBanner from "./components/OfferBanner";
 import BrandStatement from "./components/BrandStatement";
 import ReviewSection from "./components/ReviewSection";
 import FaqPreview from "./components/FaqPreview";
-import HomeSocialLinks from "./components/HomeSocialLinks";
 
 export default function HomePage() {
   return (
@@ -16,12 +15,11 @@ export default function HomePage() {
       <main>
         <HomeHero />
         <FeaturedProducts />
+        <OfferBanner />
         <StorePromises />
         <CategoryTiles />
-        <OfferBanner />
         <BrandStatement />
         <ReviewSection />
-        <HomeSocialLinks />
         <FaqPreview />
       </main>
     </SiteShell>
