@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
 import AnnouncementBar from "../AnnouncementBar";
+import ScrollProgress from "../ScrollProgress";
 import { useCart } from "../useCart";
 
 /** A short header for ad traffic: logo, cart and nothing else to wander off to. */
@@ -10,6 +11,7 @@ export default function LandingHeader() {
   const { count, bump, openDrawer } = useCart();
   return (
     <div className="site-header-wrap">
+      <ScrollProgress />
       <AnnouncementBar />
       <header className="header lp-header">
         <Link className="wordmark" href="/" aria-label="Eunice's Store home">Eunice&apos;s Store</Link>

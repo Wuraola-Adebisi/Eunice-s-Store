@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Check, ShieldCheck, Truck } from "lucide-react";
 import type { ProductRecord } from "../lib/cms";
@@ -7,6 +6,7 @@ import { offersOf } from "../lib/offers";
 import { formatPrice, isOnSale } from "../lib/products";
 import type { StoreSettings } from "../lib/settings";
 import QuickAdd from "./QuickAdd";
+import SpotlightGallery from "./SpotlightGallery";
 import WishlistButton from "./WishlistButton";
 import { ProductArt, Sticker, Sparkle, Stars } from "./landing/Graphics";
 
@@ -25,18 +25,9 @@ export default function ProductSpotlight({ product, settings, index }: { product
     <section className={`spot ${flip ? "is-flip" : ""}`} id={`p-${product.id}`} data-theme={theme} aria-labelledby={`h-${product.id}`}>
       <div className="spot-grid">
         <div className="spot-media">
-          <Link href={`/shop/${product.id}`} className="spot-main" aria-label={`Open the ${product.name} page`}>
-            <Image src={photos[0]} alt={product.imageAlt} fill priority={index === 0} sizes="(max-width: 860px) 100vw, 50vw" />
-          </Link>
+          <SpotlightGallery photos={photos} alt={product.imageAlt} href={`/shop/${product.id}`} name={product.name} priority={index === 0} />
           <Sticker text={product.landing.sticker} className="spot-sticker" />
           <Sparkle className="spot-sparkle" size={30} />
-          {photos.length > 1 && (
-            <ul className="spot-thumbs">
-              {photos.slice(1).map((src, i) => (
-                <li key={src}><Link href={`/shop/${product.id}`} aria-label={`More photos of ${product.name}`}><Image src={src} alt="" fill sizes="120px" /></Link>{i === 2 && <span />}</li>
-              ))}
-            </ul>
-          )}
         </div>
 
         <article className="spot-card">

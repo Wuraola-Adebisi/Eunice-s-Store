@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { burst } from "../lib/confetti";
 import Link from "next/link";
 import { useCart } from "./useCart";
 import type { ClientProduct } from "./StoreData";
@@ -11,12 +12,17 @@ export default function QuickAdd({ product, full = false }: { product: ClientPro
   const [choice, setChoice] = useState<Record<string, string>>(() => Object.fromEntries(product.options.filter((o) => !/size/i.test(o.name)).map((o) => [o.name, o.values[0]])));
   const [error, setError] = useState("");
   const unavailable = product.availability !== "inStock";
+  const button = useRef<HTMLButtonElement>(null);
+  const [added, setAdded] = useState(false);
   const sized = product.options.find((o) => /size/i.test(o.name));
 
   function add() {
     if (sized && !choice[sized.name]) { setError(`Choose a ${sized.name.toLowerCase()}`); return; }
     addItem(product.id, 1, choice);
-    openDrawer();
+    burst(button.current);
+    setAdded(true);
+    window.setTimeout(() => setAdded(false), 1600);
+    window.setTimeout(openDrawer, 350);
   }
 
   if (unavailable) return <span className="button-light add-to-bag is-disabled">{product.availability === "comingSoon" ? "Coming soon" : "Sold out"}</span>;
@@ -33,7 +39,7 @@ export default function QuickAdd({ product, full = false }: { product: ClientPro
       ))}
       {error && <p className="quick-error" role="alert">{error}</p>}
       <div className="quick-actions">
-        <button type="button" className="button-primary add-to-bag" onClick={add}>Quick add</button>
+        <button type="button" ref={button} className={`button-primary add-to-bag ${added ? "is-added" : ""}`} onClick={add}>{added ? "Added \u2713" : "Quick add"}</button>
         <Link className="button-light add-to-bag" href={`/shop/${product.id}`}>{full ? "Full details" : "View offer"}</Link>
       </div>
     </div>

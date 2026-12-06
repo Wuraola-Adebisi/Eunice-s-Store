@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { burst } from "../../lib/confetti";
 import { Check, ShieldCheck, Truck, Lock } from "lucide-react";
 import type { ProductRecord } from "../../lib/cms";
 import type { StoreSettings } from "../../lib/settings";
@@ -24,6 +25,8 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
   const initial = () => Object.fromEntries(options.map((option) => [option.name, needsChoice(option.name) ? "" : option.values[0]]));
   const [choices, setChoices] = useState<Record<string, string>[]>(() => [initial()]);
   const [error, setError] = useState("");
+  const cta = useRef<HTMLButtonElement>(null);
+  const [added, setAdded] = useState(false);
   const minDelivery = product.freeDeliveryMinUnits ?? 0;
   const minGift = product.giftMinUnits ?? 0;
 
@@ -62,7 +65,10 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
       else grouped.set(key, { options: unit, quantity: 1 });
     }
     for (const entry of grouped.values()) addItem(product.id, entry.quantity, entry.options);
-    openDrawer();
+    burst(cta.current);
+    setAdded(true);
+    window.setTimeout(() => setAdded(false), 1600);
+    window.setTimeout(openDrawer, 350);
   }
 
   return (
@@ -127,8 +133,8 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
         {error && <p className="lp-error" role="alert">{error}</p>}
         {gift?.name && minGift > 0 && qty >= minGift && <p className="lp-gift">Free with this order: <strong>{gift.name}</strong></p>}
 
-        <button type="button" className="lp-cta" onClick={add} disabled={unavailable} data-purchase-anchor>
-          {unavailable ? "Not available right now" : <>Add to cart <span aria-hidden="true">·</span> {formatPrice(pay)}</>}
+        <button type="button" ref={cta} className={`lp-cta ${added ? "is-added" : ""}`} onClick={add} disabled={unavailable} data-purchase-anchor>
+          {unavailable ? "Not available right now" : added ? "Added to cart \u2713" : <>Add to cart <span aria-hidden="true">·</span> <span key={pay} className="price-pop">{formatPrice(pay)}</span></>}
         </button>
 
         <ul className="lp-reassure">

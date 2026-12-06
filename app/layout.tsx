@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { CartProvider } from "./components/CartProvider";
 import { WishlistProvider } from "./components/WishlistProvider";
 import { getAllProducts, getSettings, toClientProduct } from "./lib/cms";
+import RevealOnScroll from "./components/RevealOnScroll";
 import { StoreDataProvider, type ClientProduct } from "./components/StoreData";
 import { getSiteUrl } from "./lib/site";
 import "@fontsource-variable/inter";
@@ -53,6 +54,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body>
         <StoreDataProvider value={{ products, settings }}>
           <CartProvider><WishlistProvider>{children}</WishlistProvider></CartProvider>
+          <RevealOnScroll />
         </StoreDataProvider>
       </body>
     </html>
