@@ -194,7 +194,7 @@ export default function LandingPage({ product, settings, index, related = [] }: 
     ),
   };
 
-  const whites = [benefits, story, reviews, details, more, faq].filter(Boolean) as Block[];
+  const whites = [benefits, story, reviews, details, faq].filter(Boolean) as Block[];
   const accents = [offerBlock, steps, delivery, trust, final].filter(Boolean) as Block[];
   const first: Theme = index % 2 === 0 ? "neon" : "blue";
   const other: Theme = first === "neon" ? "blue" : "neon";
@@ -210,6 +210,8 @@ export default function LandingPage({ product, settings, index, related = [] }: 
   // The final call to action always closes the page, then the FAQ sits just before it.
   const finalIdx = ordered.findIndex((o) => o.block.id === "final");
   if (finalIdx !== -1 && finalIdx !== last) ordered.push(ordered.splice(finalIdx, 1)[0]);
+  // "You may also like" comes after everything about this product.
+  if (more) ordered.push({ block: more, theme: "white" });
 
   return (
     <main className="lp" data-product={product.id}>

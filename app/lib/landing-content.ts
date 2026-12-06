@@ -165,5 +165,10 @@ export function commonFaqs(settings: { returnDays: number }, offerLines: string[
     ["What offers does this product have?", offerLines.length ? `${offerLines.join(". ")}. Offers are applied automatically at checkout.` : "There is no special offer on this product right now. Check the homepage for others."],
     ["Can I return it?", `If you change your mind, contact us within ${settings.returnDays} days of delivery. Items must be unused and in their original packaging. Faulty or wrong items are covered separately. The returns page has the full policy.`],
     ["How do I pay?", "You pay online on a secure Bachs page after you fill in your delivery details. We never see or store your card details."],
+    ["Why can't I pay on delivery?", "We only dispatch orders that are already paid for. Riders and park agents carry parcels, not cash, and unpaid orders are the main reason parcels get refused at the door and sent back at our cost. Paying first keeps prices low and means your order leaves as soon as it is packed. Your 4-digit code and the returns policy protect you: you only hand over the code once the parcel is in your hands and looks right."],
+    ["Is it safe to pay before I receive it?", "Yes. Payment goes through Bachs, not to a personal account. We are a registered business and our certificate is on this page. If something is wrong with your order, contact us and we will fix it or refund you under the returns policy."],
+    ["Can I change or cancel my order?", "Message us as soon as you can after paying. If your order has not been dispatched we can change the details or cancel it. Once it is on the way we cannot cancel it, but you can still return it under the returns policy."],
+    ["How do I track my order?", "Open the track order page and enter your order number and the email you used. Your confirmation email also has the link. We email you again when it is dispatched and when it arrives."],
+    ["What if my parcel arrives damaged or wrong?", "Do not give the rider your code. Check the parcel first, take a photo if something is off and contact us straight away. We will replace it or refund you."],
   ];
 }
