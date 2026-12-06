@@ -1,0 +1,88 @@
+import { getSiteUrl } from "./site";
+import { getAllProducts, getSettings, giftOf } from "./cms";
+import { createBachsCheckout, fetchCheckoutPaid } from "./bachs";
+import { sendOrderEmail } from "./emails";
+import { attachCheckout, createOrder, getOrderById, markPaid, type OrderItem } from "./orders";
+import { priceCart, type DeliveryChoice } from "./pricing";
+import { newOrderNumber } from "./codes";
+import { secret } from "./db";
+
+export type CheckoutInput = {
+  customer: { name: string; email: string; phone: string };
+  delivery: { type: "home" | "park"; parkId?: string; address?: string; city?: string; state?: string; notes?: string };
+  items: { productId: string; quantity: number; options?: Record<string, string> }[];
+};
+
+const clean = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
+
+/** Validates the buyer's cart against live product data, prices it on the server and opens Bachs checkout. */
+export async function startCheckout(input: CheckoutInput) {
+  if (secret("STORE_CHECKOUT_ENABLED") !== "true") throw new HttpError(503, "Checkout is not open yet.");
+  const [catalogue, settings] = await Promise.all([getAllProducts(), getSettings()]);
+  const name = clean(input.customer?.name, 120);
+  const email = clean(input.customer?.email, 254);
+  const phone = clean(input.customer?.phone, 40);
+  if (!name || !/^\S+@\S+\.\S+$/.test(email) || phone.replace(/\D/g, "").length < 7) throw new HttpError(400, "Enter your name, a valid email and a phone number.");
+
+  const delivery: DeliveryChoice = { type: input.delivery?.type === "park" ? "park" : "home", parkId: input.delivery?.parkId };
+  if (delivery.type === "park" && !settings.parks.some((park) => park.id === delivery.parkId)) throw new HttpError(400, "Choose a pickup park.");
+  const address = clean(input.delivery?.address, 500);
+  const city = clean(input.delivery?.city, 120);
+  const state = clean(input.delivery?.state, 120);
+  if (delivery.type === "home" && (!address || !city || !state)) throw new HttpError(400, "Enter your street address, city and state.");
+
+  const lines = (input.items ?? []).slice(0, 40).map((line) => {
+    const product = catalogue.find((item) => item.id === line.productId);
+    if (!product || product.availability === "outOfStock" || product.availability === "comingSoon") throw new HttpError(400, "An item in your cart is not available.");
+    const quantity = Math.min(Math.max(Math.floor(Number(line.quantity)), 1), 99);
+    const options: Record<string, string> = {};
+    for (const option of product.landing.options) {
+      const chosen = line.options?.[option.name];
+      if (!chosen || !option.values.includes(chosen)) throw new HttpError(400, `Choose a ${option.name.toLowerCase()} for ${product.name}.`);
+      options[option.name] = chosen;
+    }
+    return { product, quantity, options };
+  });
+  if (!lines.length) throw new HttpError(400, "Your cart is empty.");
+
+  const priced = priceCart(lines, settings, delivery, giftOf);
+  const items: OrderItem[] = priced.lines.map((line) => ({
+    productId: line.product.id, name: line.product.name, image: line.product.image, options: line.options,
+    quantity: line.quantity, freeUnits: line.freeUnits, unitKobo: line.product.priceKobo, totalKobo: line.totalKobo,
+  }));
+  const id = crypto.randomUUID();
+  const number = newOrderNumber();
+  await createOrder({
+    id, number, email, name, phone, deliveryType: delivery.type, parkId: priced.park?.id ?? null, parkName: priced.park?.name ?? null,
+    address: delivery.type === "home" ? address : null, city: delivery.type === "home" ? city : priced.park?.city ?? null, state: delivery.type === "home" ? state : null,
+    notes: clean(input.delivery?.notes, 500) || null, items, gifts: priced.gifts,
+    subtotalKobo: priced.subtotalKobo, savingsKobo: priced.savingsKobo, deliveryFeeKobo: priced.deliveryFeeKobo, totalKobo: priced.totalKobo,
+  });
+  const order = (await getOrderById(id))!;
+  const checkout = await createBachsCheckout(order, getSiteUrl().toString().replace(/\/$/, ""));
+  await attachCheckout(id, checkout.checkoutId);
+  return { orderId: id, url: checkout.url };
+}
+
+/** Confirms payment with Bachs, then marks the order paid and sends the confirmation email once. */
+export async function settleOrder(orderId: string) {
+  let order = await getOrderById(orderId);
+  if (!order) return null;
+  if (order.status === "pending" && order.bachsCheckoutId) {
+    const result = await fetchCheckoutPaid(order.bachsCheckoutId, order.totalKobo);
+    if (result.paid && (await markPaid(order.id))) {
+      order = (await getOrderById(order.id))!;
+      const settings = await getSettings();
+      await sendOrderEmail("confirmation", order, settings, getSiteUrl().toString());
+    } else {
+      order = (await getOrderById(order.id))!;
+    }
+  }
+  return order;
+}
+
+export class HttpError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+  }
+}

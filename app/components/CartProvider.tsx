@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { CartContext } from "./CartContext";
 import type { CartLine, CartContextValue } from "../types/cart";
+import { lineKey } from "../lib/pricing";
 
 const STORAGE_KEY = "eunices-store-cart";
 const MAX_ITEM_QUANTITY = 99;
@@ -20,7 +21,7 @@ function readStoredCart(): CartLine[] {
       line.productId.length <= 120 &&
       Number.isInteger(line.quantity) &&
       line.quantity > 0
-    ).map((line) => ({ ...line, quantity: Math.min(line.quantity, MAX_ITEM_QUANTITY) }));
+    ).map((line) => ({ ...line, options: line.options && typeof line.options === "object" ? line.options : {}, quantity: Math.min(line.quantity, MAX_ITEM_QUANTITY) }));
   } catch {
     try {
       window.localStorage.removeItem(STORAGE_KEY);
@@ -58,27 +59,28 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     drawerOpen,
     openDrawer: () => setDrawerOpen(true),
     closeDrawer: () => setDrawerOpen(false),
-    addItem: (productId, quantity = 1) => {
+    addItem: (productId, quantity = 1, options = {}) => {
       if (!productId || productId.length > 120) return;
       const amount = Math.max(1, Math.floor(quantity));
+      const key = lineKey(productId, options);
       setBump((current) => current + 1);
       setItems((current) => {
-        const existing = current.find((item) => item.productId === productId);
+        const existing = current.find((item) => lineKey(item.productId, item.options) === key);
         return existing
-          ? current.map((item) => item.productId === productId
+          ? current.map((item) => lineKey(item.productId, item.options) === key
             ? { ...item, quantity: Math.min(item.quantity + amount, MAX_ITEM_QUANTITY) }
             : item)
-          : [...current, { productId, quantity: Math.min(amount, MAX_ITEM_QUANTITY) }];
+          : [...current, { productId, options, quantity: Math.min(amount, MAX_ITEM_QUANTITY) }];
       });
     },
-    updateQuantity: (productId, quantity) => setItems((current) =>
+    updateQuantity: (key, quantity) => setItems((current) =>
       quantity < 1
-        ? current.filter((item) => item.productId !== productId)
-        : current.map((item) => item.productId === productId
+        ? current.filter((item) => lineKey(item.productId, item.options) !== key)
+        : current.map((item) => lineKey(item.productId, item.options) === key
           ? { ...item, quantity: Math.min(Math.floor(quantity), MAX_ITEM_QUANTITY) }
           : item)
     ),
-    removeItem: (productId) => setItems((current) => current.filter((item) => item.productId !== productId)),
+    removeItem: (key) => setItems((current) => current.filter((item) => lineKey(item.productId, item.options) !== key)),
     clearCart: () => setItems([]),
   }), [items, bump, drawerOpen]);
 

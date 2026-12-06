@@ -4,8 +4,8 @@ import { getSiteUrl } from "./lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();
-  const catalogue = products.slice(0, 2);
-  const staticRoutes = ["", "/shop", "/about", "/contact", "/faq", "/shipping", "/returns", "/privacy", "/terms"];
+  const catalogue = products;
+  const staticRoutes = ["", "/shop", "/contact", "/faq", "/shipping", "/returns", "/privacy", "/terms"];
   return [
     ...staticRoutes.map((route) => ({
       url: new URL(route, base).toString(),

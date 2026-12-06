@@ -1,24 +1,19 @@
-import Link from "next/link";
+import Image from "next/image";
+import { getAllProducts } from "../lib/cms";
 
-export default function BrandStatement() {
+export default async function BrandStatement() {
+  const [a, b] = await getAllProducts();
   return (
-    <>
-      <section className="blue-band scallop-top scallop-bottom">
-        <h2>Make everyday<br />feel considered.</h2>
-        <div>
-          <p>We believe the things we live with should feel as good as they look. Good textures, useful details and a point of view that makes a space feel like yours.</p>
-          <div className="actions"><Link className="button-primary" href="/about">The thinking behind the store</Link></div>
-        </div>
-      </section>
-      <section className="editorial-strip">
-        <div className="editorial-image editorial-image-one" role="img" aria-label="Close view of home textiles" />
-        <div className="editorial-copy">
-          <h2>Good things, well chosen.</h2>
-          <p>From the feel of a fabric to the finish of a detail, we look at what makes a product worth bringing home.</p>
-          <Link className="button-secondary" href="/shop">Find your favourites</Link>
-        </div>
-        <div className="editorial-image editorial-image-two" role="img" aria-label="Arranged homeware and gift details" />
-      </section>
-    </>
+    <section className="brand-story" aria-labelledby="brand-heading">
+      <div className="brand-story-copy">
+        <h2 id="brand-heading">Small shop. Clear promises.</h2>
+        <p>Eunice&apos;s Store sells a few things we would buy ourselves. Every order has a clear price, a delivery window you can see before you pay, and a 4-digit code so your parcel only goes to you.</p>
+        <ul className="brand-points"><li>Free delivery when you buy 2</li><li>Pay for 2 when you buy 3</li><li>Park pickup or home delivery</li><li>7-day returns on unused items</li></ul>
+      </div>
+      <div className="brand-story-photos">
+        {a && <span><Image src={a.image} alt="" fill sizes="25vw" /></span>}
+        {b && <span><Image src={b.image} alt="" fill sizes="25vw" /></span>}
+      </div>
+    </section>
   );
 }

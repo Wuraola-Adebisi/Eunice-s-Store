@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { CartProvider } from "./components/CartProvider";
 import { WishlistProvider } from "./components/WishlistProvider";
-import { products } from "./lib/products";
+import { getAllProducts, getSettings, toClientProduct } from "./lib/cms";
+import { StoreDataProvider, type ClientProduct } from "./components/StoreData";
 import { getSiteUrl } from "./lib/site";
+import "@fontsource-variable/inter";
 import "./globals.css";
-import "./reviews.css";
+import "./landing.css";
 
 const siteUrl = getSiteUrl();
 
@@ -12,7 +14,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#1749b8",
+  themeColor: "#ffffff",
 };
 
 export const metadata: Metadata = {
@@ -29,21 +31,30 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Eunice's Store",
     locale: "en_NG",
-    images: [{ url: products[0].image, width: 1200, height: 1500, alt: products[0].imageAlt }],
+    images: [{ url: "/products/cushion/2.jpg", width: 736, height: 1104, alt: "Velvet cushions" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Eunice's Store",
     description: "Considered essentials. Thoughtfully chosen.",
-    images: [products[0].image],
+    images: ["/products/cushion/2.jpg"],
   },
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+// Content comes from the database, so pages are built per request.
+export const dynamic = "force-dynamic";
+
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const [records, settings] = await Promise.all([getAllProducts(), getSettings()]);
+  const products: ClientProduct[] = records.map(toClientProduct);
   return (
     <html lang="en-NG">
-      <body><CartProvider><WishlistProvider>{children}</WishlistProvider></CartProvider></body>
+      <body>
+        <StoreDataProvider value={{ products, settings }}>
+          <CartProvider><WishlistProvider>{children}</WishlistProvider></CartProvider>
+        </StoreDataProvider>
+      </body>
     </html>
   );
 }

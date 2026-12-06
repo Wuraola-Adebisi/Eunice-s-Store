@@ -2,11 +2,13 @@
 
 import { ArrowUp, MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useStoreData } from "./StoreData";
 
-const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
 
 export default function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
+  const { settings } = useStoreData();
+  const WHATSAPP_NUMBER = (settings.whatsappNumber || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
 
   useEffect(() => {
     function onScroll() {

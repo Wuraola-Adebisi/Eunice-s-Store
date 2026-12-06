@@ -1,19 +1,20 @@
 import SiteShell from "../components/SiteShell";
 import ShopCatalogue from "../components/ShopCatalogue";
-import { products } from "../lib/products";
+import { getAllProducts, toClientProduct } from "../lib/cms";
+import type { ClientProduct } from "../components/StoreData";
 
-export const metadata = { title: "Shop the collection" };
+export const metadata = { title: "Shop" };
+const sorts = ["featured", "newest", "popular", "price-asc", "price-desc"] as const;
 
-export default function ShopPage() {
+export default async function ShopPage({ searchParams }: { searchParams: Promise<{ sort?: string; category?: string }> }) {
+  const { sort, category } = await searchParams;
+  const records = await getAllProducts();
+  const products: ClientProduct[] = records.map(toClientProduct);
   return (
     <SiteShell>
       <main>
-        <section className="page-hero shop-hero">
-          <span className="eyebrow">The collection · Edit no. 01</span>
-          <h1>The good<br />living edit.</h1>
-          <p>Pieces for softer mornings, slower evenings and spaces that feel unmistakably yours. Explore the first edit.</p>
-        </section>
-        <ShopCatalogue products={products} />
+        <section className="page-hero"><h1>Shop</h1><p>Buy 2 and delivery is free. Buy 3 and pay for 2.</p></section>
+        <ShopCatalogue products={products} initialSort={(sorts as readonly string[]).includes(sort ?? "") ? (sort as (typeof sorts)[number]) : "featured"} initialCategory={category} />
       </main>
     </SiteShell>
   );

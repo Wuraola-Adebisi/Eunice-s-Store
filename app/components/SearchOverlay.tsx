@@ -6,20 +6,20 @@ import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { formatPrice } from "../lib/products";
-import { getStoreProducts } from "../lib/store-content";
+import { useStoreData } from "./StoreData";
 import { useDialog } from "./useDialog";
 
 export default function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
   const ref = useDialog(open, onClose);
   const router = useRouter();
   const [query, setQuery] = useState("");
+  const { products: catalogue } = useStoreData();
 
   const results = useMemo(() => {
     const term = query.trim().toLowerCase();
-    const catalogue = getStoreProducts();
     if (!term) return catalogue;
     return catalogue.filter((product) => [product.name, product.description, product.category].some((value) => value.toLowerCase().includes(term)));
-  }, [query]);
+  }, [query, catalogue]);
 
   if (!open) return null;
 

@@ -1,4 +1,15 @@
-import Link from "next/link";
 import SiteShell from "../components/SiteShell";
-export const metadata = { title: "Track your order", description: "Get help with an Eunice's Store order." };
-export default function TrackOrderPage() { return <SiteShell><main><section className="page-hero"><span className="eyebrow">Where is my order?</span><h1>Track your order.</h1><p>We can help you find the latest update on your delivery.</p></section><section className="content-page legal-content"><h2>Get an order update</h2><p>Have your order number ready and email <a href="mailto:hello@eunicestore.com?subject=Order%20tracking%20request">hello@eunicestore.com</a>. Include the name and email address used when placing the order so our team can locate it.</p><p>If your order has been dispatched, include the tracking reference from your dispatch confirmation when contacting the delivery partner.</p><Link className="button-primary" href="/contact">Contact customer support</Link></section></main></SiteShell>; }
+import TrackOrderForm from "../components/TrackOrderForm";
+
+export const metadata = { title: "Track your order", description: "Check the status of your Eunice's Store order." };
+
+export default function TrackOrderPage() {
+  return (
+    <SiteShell>
+      <main>
+        <section className="page-hero"><h1>Track your order</h1><p>Enter your order number and the email you used at checkout.</p></section>
+        <section className="content-page"><TrackOrderForm /></section>
+      </main>
+    </SiteShell>
+  );
+}

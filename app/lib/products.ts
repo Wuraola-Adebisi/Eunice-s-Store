@@ -14,57 +14,105 @@ export type StoreProduct = {
   availability?: "inStock" | "outOfStock" | "comingSoon";
   /** Solid background colour used behind this product's image and buy panel. */
   tone?: ProductTone;
+  /** Short line shown under the name on cards and landing pages. */
+  tagline?: string;
+  /** Original price in kobo. When higher than priceKobo the product is shown as on sale. */
+  compareAtPriceKobo?: number;
+  /** Short label shown on product cards, for example "New". Sale is added automatically. */
+  badge?: string;
+  isNew?: boolean;
+  isBestseller?: boolean;
+  /** Offers that belong to this product only. Leave a field out to turn that offer off. */
+  /** Every Nth unit is free (3 means buy 2, get 1 free). */
+  freeUnitEvery?: number;
+  /** Units of this product that unlock free delivery for the whole order. */
+  freeDeliveryMinUnits?: number;
+  /** Units of this product that unlock its free gift. */
+  giftMinUnits?: number;
 };
 
-// Mock launch catalogue. Product imagery is reused until individual photography is ready.
+export function isOnSale(product: StoreProduct) {
+  return typeof product.compareAtPriceKobo === "number" && product.compareAtPriceKobo > product.priceKobo;
+}
+
+export function salePercent(product: StoreProduct) {
+  if (!isOnSale(product)) return 0;
+  return Math.round((1 - product.priceKobo / (product.compareAtPriceKobo as number)) * 100);
+}
+
+// Launch catalogue. Photos are placeholders until your own product photography is ready.
+// Edit text, prices and images from /admin, which saves over these defaults.
 export const products: StoreProduct[] = [
   {
-    id: "everyday-bedding",
-    name: "The Everyday Set",
-    description: "An easy, relaxed bedding set made for the everyday reset.",
-    priceKobo: 6800000,
+    id: "velvet-cushion",
+    freeUnitEvery: 3,
+    freeDeliveryMinUnits: 3,
+    name: "Velvet Accent Cushion",
+    tagline: "Colour for the sofa, the bed and the corner that needs it.",
+    description: "A soft velvet cushion in bold stripes, colour blocks and checks to liven up a sofa, bed or reading chair.",
+    priceKobo: 1850000,
     currency: "NGN",
-    category: "Bed linen",
-    image: "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Magniberg_Bedding_2019_lfpaf8.jpg",
-    imageAlt: "A softly layered neutral bed",
-    galleryImages: [
-      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Magniberg_Bedding_2019_lfpaf8.jpg",
-      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Magniberg_Bedding_2019_lfpaf8.jpg",
-      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Magniberg_Bedding_2019_lfpaf8.jpg",
-    ],
+    category: "Cushions",
+    image: "/products/cushion/2.jpg",
+    imageAlt: "Stack of striped and colour-block velvet cushions",
+    galleryImages: ["/products/cushion/1.jpg", "/products/cushion/3.jpg"],
+    isFeatured: true,
+    availability: "inStock",
+    tone: "peach",
+    isBestseller: true,
+  },
+  {
+    id: "retro-runner-sneakers",
+    freeDeliveryMinUnits: 2,
+    name: "Retro Runner Sneakers",
+    tagline: "A white and silver runner that goes with everything.",
+    description: "A mesh and leather-look runner in white and silver with a chunky cushioned sole.",
+    priceKobo: 5500000,
+    currency: "NGN",
+    category: "Sneakers",
+    image: "/products/sneakers/3.jpg",
+    imageAlt: "A pair of white and silver retro running sneakers",
+    galleryImages: ["/products/sneakers/4.jpg", "/products/sneakers/2.jpg", "/products/sneakers/1.jpg", "/products/sneakers/5.jpg"],
+    isFeatured: true,
+    availability: "inStock",
     tone: "sky",
+    isNew: true,
   },
   {
-    id: "soft-living",
-    name: "The Soft Living Edit",
-    description: "A mix of soft home accents to bring warmth and texture to your space.",
-    priceKobo: 9200000,
+    id: "lug-sole-mules",
+    freeUnitEvery: 3,
+    giftMinUnits: 2,
+    name: "Lug Sole Leather Mules",
+    tagline: "The easy slip-on with a sole that makes the outfit.",
+    description: "A closed-toe slip-on mule with a glossy finish and a chunky lug sole, in tan or brown croc.",
+    priceKobo: 4200000,
     currency: "NGN",
-    category: "Home textiles",
-    image: "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Life_-_Fashion_Journal_ap2mps.jpg",
-    imageAlt: "A warm, softly styled living space",
-    galleryImages: [
-      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Life_-_Fashion_Journal_ap2mps.jpg",
-      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Life_-_Fashion_Journal_ap2mps.jpg",
-      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Life_-_Fashion_Journal_ap2mps.jpg",
-    ],
-    tone: "lilac",
-  },
-  {
-    id: "sunday-throw",
-    name: "The Sunday Throw",
-    description: "A cosy finishing layer for the sofa, the bed or a slow evening in.",
-    priceKobo: 5400000,
-    currency: "NGN",
-    category: "Throws & blankets",
-    image: "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Life_-_Fashion_Journal_ap2mps.jpg",
-    imageAlt: "A softly layered home textile detail",
-    galleryImages: [
-      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Life_-_Fashion_Journal_ap2mps.jpg",
-      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Life_-_Fashion_Journal_ap2mps.jpg",
-      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1796132807/Life_-_Fashion_Journal_ap2mps.jpg",
-    ],
+    category: "Mules",
+    image: "/products/mules/1.jpg",
+    imageAlt: "A pair of tan glossy mules with a black lug sole",
+    galleryImages: ["/products/mules/4.jpg", "/products/mules/5.jpg", "/products/mules/2.jpg", "/products/mules/3.jpg"],
+    isFeatured: true,
+    availability: "inStock",
     tone: "butter",
+    isNew: true,
+  },
+  {
+    id: "glow-table-lamp",
+    freeDeliveryMinUnits: 2,
+    giftMinUnits: 2,
+    name: "Glow Sculpted Table Lamp",
+    tagline: "A warm, soft light that makes a room feel finished.",
+    description: "A sculpted table lamp that gives off a warm, diffused glow, for bedside tables, shelves and desks.",
+    priceKobo: 2800000,
+    currency: "NGN",
+    category: "Lamps",
+    image: "/products/lamp/1.jpg",
+    imageAlt: "A cream sculpted table lamp glowing on a stack of books",
+    galleryImages: ["/products/lamp/2.jpg", "/products/lamp/3.jpg", "/products/lamp/4.jpg", "/products/lamp/5.jpg"],
+    isFeatured: true,
+    availability: "inStock",
+    tone: "lilac",
+    isNew: true,
   },
 ];
 

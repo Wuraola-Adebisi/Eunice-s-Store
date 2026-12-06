@@ -8,7 +8,7 @@ export default function NewsletterForm() {
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!/^\\S+@\\S+\\.\\S+$/.test(email.trim())) {
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
       setMessage("Enter a valid email address.");
       return;
     }

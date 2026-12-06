@@ -1,49 +1,28 @@
 # Eunice's Store
 
-An editorial ecommerce storefront with a distinctive royal-blue identity and a focus on considered home and lifestyle pieces.
+Next.js 15 storefront on Cloudflare (OpenNext). Each product has its own standalone landing page at `/shop/<slug>`.
 
-## Stack
-- Next.js App Router, React and TypeScript
-- Custom responsive CSS with reduced-motion support
-- Cloudinary-hosted editorial imagery
-- Browser-persisted cart
-- Supabase for private order records
-- Paystack hosted checkout, server-side verification and signed webhooks
+## What is in here
 
-## Design system
-- Palette: royal blue (#1749B8), deep navy, cream, lime (#E3F56B) accent, plus sky, butter, lilac and peach product tones
-- Typography: Bagel Fat One for display, Outfit for text
-- Zigzag product rows, solid colour buy panel, scalloped section edges and a single hero entrance animation
+- Four product landing pages with pack selector (buy 2 get 1 free, free delivery on 2+, free gift on 2+), reviews, FAQ, CAC certificate section and a sticky buy bar.
+- Checkout with park pickup or home delivery. Payment through Bachs, confirmed by webhook and by re-fetching the checkout session.
+- A 4-digit delivery code per paid order. Riders and park agents confirm at `/deliver` with order number and code. Five wrong tries lock the order.
+- Emails (confirmation, shipped, delivered) sent through Resend. Preview at `/admin/email-preview`.
+- Content (settings, parks, fees, product copy) stored in Cloudflare D1 and edited at `/admin`. Images upload to R2.
 
-## Current catalogue
-The storefront currently uses a local mock catalogue containing two products. Product names, descriptions, images and prices can be updated in `app/lib/products.ts`. Checkout recalculates prices from this catalogue on the server and ignores browser-supplied prices.
+## Setup
 
-## Checkout architecture
-- The cart is a browser-side convenience, not proof of an order.
-- Checkout validates customer and delivery details and rechecks product IDs, availability, quantities and prices on the server.
-- Orders are stored in the private Supabase `store_orders` table.
-- Paystack initializes a hosted transaction; the customer is redirected to Paystack.
-- The return page verifies the transaction server-to-server and compares amount and currency against the stored order.
-- The signed Paystack webhook independently verifies successful payments and updates order status.
-- Card details are handled by Paystack and are not stored by this application.
-- No discount is applied. The former FIRST10 preview is not a live promotion.
+1. `npm install`
+2. `npx wrangler d1 create eunices-store`, copy the `database_id` into `wrangler.jsonc`.
+3. `npm run db:migrate:remote` (and `db:migrate:local` for local work).
+4. `npx wrangler r2 bucket create eunices-store-media`.
+5. Set secrets (see `.env.example`): `npx wrangler secret put BACHS_API_KEY` and so on.
+6. Protect `/admin*` and `/api/admin*` with a Cloudflare Access application, then set `CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD`, `ADMIN_EMAILS`.
+7. In the Bachs dashboard, add a webhook pointing to `https://<your-domain>/api/payments/webhook` and copy its signing secret into `BACHS_WEBHOOK_SECRET`.
+8. `npm run cf:deploy`.
 
-## Environment configuration
-Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `PAYSTACK_SECRET_KEY` as server-only environment variables. Set `STORE_DELIVERY_FEE_KOBO` only after delivery rates are approved. Keep `STORE_CHECKOUT_ENABLED=false` until product prices, delivery fees, legal pages, test transactions and fulfilment have been checked.
+Keep `STORE_CHECKOUT_ENABLED=false` until prices, fees, parks, the CAC certificate and test payments are checked. Then set it to `true`.
 
-Never expose the Supabase service role key or Paystack secret key in client-side code or `NEXT_PUBLIC_*` variables.
+## Placeholders to replace
 
-## Local development
-```bash
-npm install
-npm run dev
-```
-
-## Before accepting live orders
-1. Confirm product data, prices, stock and variants.
-2. Confirm delivery zones, carriers, fees, delivery estimates and refund processes.
-3. Complete legal business details and review the privacy, terms, shipping and returns pages.
-4. Add Supabase and Paystack credentials to Vercel.
-5. Test successful, declined, abandoned and duplicate payment attempts using Paystack test credentials.
-6. Verify webhook delivery, amount mismatches, order confirmation and fulfilment workflows.
-7. Only then switch to live Paystack credentials and enable checkout.
+Product prices, delivery fees, park list, gifts, copy, FAQ answers, the CAC certificate image and RC number, and the sample product photos.

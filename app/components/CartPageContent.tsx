@@ -1,28 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import type { StoreProduct } from "../lib/products";
+import { lineKey } from "../lib/pricing";
 import { useCart } from "./useCart";
 import CartItemRow from "./CartItemRow";
 import CartSummary from "./CartSummary";
+import { usePricedCart } from "./StoreData";
+import OfferNudge, { nudgeText } from "./OfferNudge";
 
-export default function CartPageContent({ products }: { products: StoreProduct[] }) {
+const HOME = { type: "home" as const };
+
+export default function CartPageContent() {
   const { items, updateQuantity, removeItem } = useCart();
-  const lines = items.flatMap((line) => {
-    const product = products.find((item) => item.id === line.productId);
-    return product ? [{ ...line, product }] : [];
-  });
-  const count = lines.reduce((total, line) => total + line.quantity, 0);
-  const subtotal = lines.reduce((total, line) => total + line.product.priceKobo * line.quantity, 0);
+  
+  const priced = usePricedCart(items, HOME);
 
-  if (!lines.length) {
+  if (!priced.lines.length) {
     return (
       <section className="cart-layout">
         <div className="cart-empty">
-          <span className="eyebrow">Your next favourite might be here</span>
           <h2>Your bag is empty.</h2>
-          <p>You haven’t added anything just yet. Browse the collection and find something that feels right for your space.</p>
-          <Link className="button-primary" href="/shop">Explore the collection</Link>
+          <p>You have not added anything yet.</p>
+          <Link className="button-primary" href="/">Keep browsing</Link>
         </div>
       </section>
     );
@@ -32,23 +31,16 @@ export default function CartPageContent({ products }: { products: StoreProduct[]
     <section className="cart-layout">
       <div className="cart-lines">
         <div className="cart-lines-heading">
-          <div>
-            <span className="eyebrow">Your selection</span>
-            <h2>{count} {count === 1 ? "item" : "items"} in your bag</h2>
-          </div>
-          <Link className="cart-keep-shopping" href="/shop">Keep browsing <span aria-hidden="true">↗</span></Link>
+          <h2>{priced.units} {priced.units === 1 ? "item" : "items"} in your bag</h2>
+          <Link className="cart-keep-shopping" href="/">Keep browsing</Link>
         </div>
-        {lines.map(({ product, quantity }) => (
-          <CartItemRow
-            key={product.id}
-            product={product}
-            quantity={quantity}
-            onQuantityChange={(next) => updateQuantity(product.id, next)}
-            onRemove={() => removeItem(product.id)}
-          />
-        ))}
+        <OfferNudge text={nudgeText(priced.lines)} />
+        {priced.lines.map((line) => {
+          const key = lineKey(line.product.id, line.options);
+          return <CartItemRow key={key} line={line} onQuantityChange={(next) => updateQuantity(key, next)} onRemove={() => removeItem(key)} />;
+        })}
       </div>
-      <CartSummary count={count} subtotal={subtotal} />
+      <CartSummary priced={priced} />
     </section>
   );
 }

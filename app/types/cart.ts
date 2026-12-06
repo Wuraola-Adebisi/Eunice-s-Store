@@ -1,4 +1,4 @@
-export type CartLine = { productId: string; quantity: number };
+export type CartLine = { productId: string; quantity: number; options?: Record<string, string> };
 
 export type CartContextValue = {
   items: CartLine[];
@@ -8,8 +8,9 @@ export type CartContextValue = {
   drawerOpen: boolean;
   openDrawer: () => void;
   closeDrawer: () => void;
-  addItem: (productId: string, quantity?: number) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
-  removeItem: (productId: string) => void;
+  addItem: (productId: string, quantity?: number, options?: Record<string, string>) => void;
+  /** Lines are identified by lineKey(productId, options). */
+  updateQuantity: (key: string, quantity: number) => void;
+  removeItem: (key: string) => void;
   clearCart: () => void;
 };

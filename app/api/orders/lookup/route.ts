@@ -1,0 +1,18 @@
+import { NextResponse } from "next/server";
+import { getOrderByNumber } from "../../../lib/orders";
+
+/** Order status for the track page. The buyer must know both the order number and the email on the order. */
+export async function GET(request: Request) {
+  const params = new URL(request.url).searchParams;
+  const number = params.get("number") ?? "";
+  const email = (params.get("email") ?? "").trim().toLowerCase();
+  const order = number && email ? await getOrderByNumber(number) : null;
+  if (!order || order.email.toLowerCase() !== email || order.status === "pending") {
+    return NextResponse.json({ error: "We could not find an order with those details." }, { status: 404 });
+  }
+  return NextResponse.json({
+    number: order.number, status: order.status, createdAt: order.createdAt, shippedAt: order.shippedAt, deliveredAt: order.deliveredAt,
+    deliveryType: order.deliveryType, parkName: order.parkName, items: order.items.map((item) => ({ name: item.name, quantity: item.quantity, options: item.options })),
+    totalKobo: order.totalKobo, deliveryCode: order.status === "paid" || order.status === "shipped" ? order.deliveryCode : null,
+  });
+}

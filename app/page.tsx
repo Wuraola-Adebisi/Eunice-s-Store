@@ -1,12 +1,14 @@
-import "./homepage.css";
 import SiteShell from "./components/SiteShell";
 import HomeHero from "./components/HomeHero";
-import FeaturedProducts from "./components/FeaturedProducts";
-import StorePromises from "./components/StorePromises";
 import CategoryTiles from "./components/CategoryTiles";
+import ProductShelf from "./components/ProductShelf";
+import ImageStrip from "./components/ImageStrip";
+import TrustStrip from "./components/TrustStrip";
 import OfferBanner from "./components/OfferBanner";
 import BrandStatement from "./components/BrandStatement";
-import ReviewSection from "./components/ReviewSection";
+import SocialProof from "./components/SocialProof";
+import CertificateSection from "./components/CertificateSection";
+import NewsletterSection from "./components/NewsletterSection";
 import FaqPreview from "./components/FaqPreview";
 
 export default function HomePage() {
@@ -14,12 +16,17 @@ export default function HomePage() {
     <SiteShell>
       <main>
         <HomeHero />
-        <FeaturedProducts />
-        <OfferBanner />
-        <StorePromises />
+        <ProductShelf id="shop" title="Shop the store" note="Add to cart right here, or open a page for the full offer." filter="all" href="/shop" linkLabel="Shop all" />
         <CategoryTiles />
+        <OfferBanner />
+        <ProductShelf id="bestsellers" title="Bestsellers" filter="bestsellers" href="/shop?sort=popular" linkLabel="See all" />
+        <ImageStrip />
+        <ProductShelf id="new" title="New arrivals" filter="new" href="/shop?sort=newest" linkLabel="See all" />
         <BrandStatement />
-        <ReviewSection />
+        <SocialProof />
+        <TrustStrip />
+        <CertificateSection />
+        <NewsletterSection />
         <FaqPreview />
       </main>
     </SiteShell>
