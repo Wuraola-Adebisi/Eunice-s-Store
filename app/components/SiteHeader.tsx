@@ -15,13 +15,11 @@ const navigation = [
   { href: "/shop?sort=newest", label: "New arrivals" },
   { href: "/shop?sort=popular", label: "Bestsellers" },
 ];
-const ANNOUNCE_KEY = "eunices-store-announcement";
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [compact, setCompact] = useState(false);
-  const [announcementHidden, setAnnouncementHidden] = useState(false);
   const pathname = usePathname();
   const { count, bump, openDrawer } = useCart();
   const { count: savedCount } = useWishlist();
@@ -31,22 +29,19 @@ export default function SiteHeader() {
 
   useEffect(() => { setMenuOpen(false); setSearchOpen(false); }, [pathname]);
   useEffect(() => {
-    try { if (window.sessionStorage.getItem(ANNOUNCE_KEY) === "hidden") setAnnouncementHidden(true); } catch {}
-  }, []);
-  useEffect(() => { document.documentElement.style.setProperty("--announce-height", announcementHidden ? "0px" : "34px"); }, [announcementHidden]);
-  useEffect(() => {
     const onScroll = () => setCompact(window.scrollY > 24);
     onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  function hideAnnouncement() {
-    setAnnouncementHidden(true);
-    try { window.sessionStorage.setItem(ANNOUNCE_KEY, "hidden"); } catch {}
-  }
 
   return <>
     <div className="site-header-wrap">
-      {!announcementHidden && <div className="announcement"><span>Thoughtful pieces for everyday living</span><button type="button" className="announcement-close" aria-label="Dismiss announcement" onClick={hideAnnouncement}><X size={16} aria-hidden="true"/></button></div>}
+      <div className="announcement">
+        <span>10% off your first order</span>
+        <span className="announcement-separator" aria-hidden="true">·</span>
+        <span>Use code <strong>FIRST10</strong></span>
+        <Link href="/shop" className="announcement-link">Shop now <span aria-hidden="true">↗</span></Link>
+      </div>
       <header className={compact ? "header is-compact" : "header"}>
         <nav className="nav" aria-label="Main navigation">{navigation.map((item) => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</Link>)}</nav>
         <Link className="wordmark" href="/" aria-label="Eunice's Store home">Eunice&apos;s Store</Link>
