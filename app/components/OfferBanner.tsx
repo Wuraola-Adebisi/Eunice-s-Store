@@ -4,6 +4,7 @@ import { products } from "../lib/products";
 
 export default function OfferBanner() {
   const product = products[2];
+
   return (
     <section className="offer-banner home-offer" aria-labelledby="offer-heading">
       <div className="offer-panel">
@@ -11,12 +12,14 @@ export default function OfferBanner() {
           <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 700px) 100vw, 32vw" />
         </div>
         <div className="offer-copy">
-          <span className="eyebrow">A little something for home</span>
-          <h2 id="offer-heading">Make space for the softer things.</h2>
-          <p>Thoughtful textures and easy layers for the places you love spending time in.</p>
+          <span className="eyebrow">A little something for your first order</span>
+          <h2 id="offer-heading">A softer start, with 10% off.</h2>
+          <p>Take 10% off your first order and find something lovely for your space.</p>
         </div>
         <div className="offer-action">
-          <Link className="button-primary" href="/shop">Explore the collection</Link>
+          <span className="offer-discount" aria-label="10 percent off">10% OFF</span>
+          <span className="offer-code">FIRST10</span>
+          <Link className="button-primary" href="/shop">Shop the collection</Link>
         </div>
       </div>
     </section>
