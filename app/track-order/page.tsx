@@ -1,7 +1,7 @@
 import SiteShell from "../components/SiteShell";
 import TrackOrderForm from "../components/TrackOrderForm";
 
-export const metadata = { title: "Track your order", description: "Check the status of your Eunice's Store order." };
+export const metadata = { title: "Track your order", description: "Check the status of your Eunice's Store order.", robots: { index: false, follow: true } };
 
 export default function TrackOrderPage() {
   return (

@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+import JsonLd from "./components/JsonLd";
+import { getAllProducts } from "./lib/cms";
+import { itemListLd } from "./lib/seo";
+import { getSiteUrl } from "./lib/site";
 import SiteShell from "./components/SiteShell";
 import HomeHero from "./components/HomeHero";
 import ProductSpotlights from "./components/ProductSpotlights";
@@ -10,9 +15,17 @@ import CertificateSection from "./components/CertificateSection";
 import NewsletterSection from "./components/NewsletterSection";
 import FaqPreview from "./components/FaqPreview";
 
-export default function HomePage() {
+export const metadata: Metadata = {
+  title: { absolute: "Eunice's Store | Cushions, sneakers, mules and lamps in Nigeria" },
+  description: "Shop velvet cushions, New Balance style sneakers, lug sole mules and sculpted table lamps. Each has its own deal, delivery is free on more than one, and you can collect at a park or get it at home.",
+  alternates: { canonical: "/" },
+};
+
+export default async function HomePage() {
+  const products = await getAllProducts();
   return (
     <SiteShell>
+      <JsonLd data={itemListLd(getSiteUrl(), products)} />
       <main>
         <HomeHero />
         <ProductSpotlights />

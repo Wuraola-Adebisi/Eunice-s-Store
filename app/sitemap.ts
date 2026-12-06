@@ -1,23 +1,16 @@
 import type { MetadataRoute } from "next";
-import { products } from "./lib/products";
+import { getAllProducts } from "./lib/cms";
 import { getSiteUrl } from "./lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = getSiteUrl();
-  const catalogue = products;
-  const staticRoutes = ["", "/shop", "/contact", "/faq", "/shipping", "/returns", "/privacy", "/terms"];
+  const products = await getAllProducts();
+  const now = new Date();
+  const staticRoutes: [string, number, "weekly" | "monthly"][] = [["", 1, "weekly"], ["/shop", 0.9, "weekly"], ["/faq", 0.6, "monthly"], ["/shipping", 0.5, "monthly"], ["/returns", 0.5, "monthly"], ["/payments", 0.4, "monthly"], ["/contact", 0.5, "monthly"], ["/privacy", 0.3, "monthly"], ["/terms", 0.3, "monthly"]];
   return [
-    ...staticRoutes.map((route) => ({
-      url: new URL(route, base).toString(),
-      lastModified: new Date(),
-      changeFrequency: route === "" ? "weekly" as const : "monthly" as const,
-      priority: route === "" ? 1 : 0.6,
-    })),
-    ...catalogue.map((product) => ({
-      url: new URL("/shop/" + product.id, base).toString(),
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 0.7,
-    })),
+    ...staticRoutes.map(([route, priority, changeFrequency]) => ({ url: new URL(route.replace(/^\//, ""), base).toString(), lastModified: now, changeFrequency, priority })),
+    ...products.map((p) => ({ url: new URL(`shop/${p.id}`, base).toString(), lastModified: now, changeFrequency: "weekly" as const, priority: 0.9, images: [new URL(p.image.replace(/^\//, ""), base).toString()] })),
   ];
 }

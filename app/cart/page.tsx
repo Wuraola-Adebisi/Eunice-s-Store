@@ -1,7 +1,7 @@
 import SiteShell from "../components/SiteShell";
 import CartPageContent from "../components/CartPageContent";
 
-export const metadata = { title: "Your cart" };
+export const metadata = { title: "Your cart", robots: { index: false, follow: false } };
 
 export default function CartPage() {
   return (

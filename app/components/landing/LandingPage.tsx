@@ -8,6 +8,8 @@ import { offersOf } from "../../lib/offers";
 import type { StoreSettings } from "../../lib/settings";
 import { deliveryWindow } from "../../lib/dates";
 import { formatPrice } from "../../lib/products";
+import JsonLd from "../JsonLd";
+import { faqLd } from "../../lib/seo";
 import BuyBox from "./BuyBox";
 import StickyOffer from "./StickyOffer";
 import ProductCard from "../ProductCard";
@@ -215,6 +217,7 @@ export default function LandingPage({ product, settings, index, related = [] }: 
 
   return (
     <main className="lp" data-product={product.id}>
+      <JsonLd data={faqLd(faqs)} />
       <section id="buy" className="lp-section lp-hero" data-theme="white"><div className="lp-wrap"><BuyBox product={product} settings={settings} arrival={arrival} rating={rating} /></div></section>
       <div className="lp-ticker" aria-hidden="true">
         <div className="lp-ticker-track">{[...ticker, ...ticker].map((text, i) => <span key={i}>{text}<Sparkle size={16} /></span>)}</div>

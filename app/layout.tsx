@@ -4,7 +4,9 @@ import { WishlistProvider } from "./components/WishlistProvider";
 import { getAllProducts, getSettings, toClientProduct } from "./lib/cms";
 import RevealOnScroll from "./components/RevealOnScroll";
 import { StoreDataProvider, type ClientProduct } from "./components/StoreData";
+import JsonLd from "./components/JsonLd";
 import { getSiteUrl } from "./lib/site";
+import { organizationLd, websiteLd } from "./lib/seo";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import "./landing.css";
@@ -18,29 +20,24 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
+const description = "Velvet cushions, New Balance style sneakers, lug sole mules and sculpted lamps. Pay online, choose park pickup or home delivery across Nigeria, and return within 7 days.";
+
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: {
-    default: "Eunice's Store | Considered essentials",
-    template: "%s | Eunice's Store",
-  },
-  description: "Thoughtfully selected home and lifestyle pieces. Discover the first edit from Eunice's Store.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Eunice's Store",
-    description: "Considered essentials. Thoughtfully chosen.",
-    type: "website",
-    siteName: "Eunice's Store",
-    locale: "en_NG",
-    images: [{ url: "/products/cushion/2.jpg", width: 736, height: 1104, alt: "Velvet cushions" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Eunice's Store",
-    description: "Considered essentials. Thoughtfully chosen.",
-    images: ["/products/cushion/2.jpg"],
-  },
-  robots: { index: true, follow: true },
+  applicationName: "Eunice's Store",
+  title: { default: "Eunice's Store | Cushions, sneakers, mules and lamps in Nigeria", template: "%s | Eunice's Store" },
+  description,
+  keywords: ["velvet cushion Nigeria", "New Balance style sneakers", "lug sole mules", "table lamp Lagos", "home decor Nigeria", "buy online Nigeria", "park pickup delivery"],
+  authors: [{ name: "Eunice's Store" }],
+  creator: "Eunice's Store",
+  publisher: "Eunice's Store",
+  category: "shopping",
+  formatDetection: { telephone: false, email: false, address: false },
+  openGraph: { title: "Eunice's Store | Things worth having at home", description, type: "website", siteName: "Eunice's Store", locale: "en_NG" },
+  twitter: { card: "summary_large_image", title: "Eunice's Store | Things worth having at home", description },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined },
+  appleWebApp: { capable: true, title: "Eunice's Store", statusBarStyle: "default" },
 };
 
 // Content comes from the database, so pages are built per request.
@@ -52,6 +49,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="en-NG">
       <body>
+        <JsonLd data={[organizationLd(siteUrl, settings), websiteLd(siteUrl)]} />
         <StoreDataProvider value={{ products, settings }}>
           <CartProvider><WishlistProvider>{children}</WishlistProvider></CartProvider>
           <RevealOnScroll />
