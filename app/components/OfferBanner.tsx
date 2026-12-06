@@ -1,19 +1,22 @@
 import Link from "next/link";
+import Image from "next/image";
+import { products } from "../lib/products";
 
 export default function OfferBanner() {
+  const product = products[2];
   return (
-    <section className="offer-banner" aria-labelledby="offer-heading">
+    <section className="offer-banner home-offer" aria-labelledby="offer-heading">
       <div className="offer-panel">
-        <span className="offer-discount">10% off</span>
+        <div className="home-offer-image">
+          <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 700px) 100vw, 32vw" />
+        </div>
         <div className="offer-copy">
-          <h2 id="offer-heading">Your first order.</h2>
-          <p>Enter the code FIRST10 in your cart. Preview offer. Final dates and eligibility will be confirmed before launch.</p>
+          <span className="eyebrow">A little something for home</span>
+          <h2 id="offer-heading">Make space for the softer things.</h2>
+          <p>Thoughtful textures and easy layers for the places you love spending time in.</p>
         </div>
         <div className="offer-action">
-          <code className="offer-code">FIRST10</code>
-          <Link className="button-primary" href="/shop" aria-label="Shop the collection and use the welcome offer">
-            Shop the collection
-          </Link>
+          <Link className="button-primary" href="/shop">Explore the collection</Link>
         </div>
       </div>
     </section>
