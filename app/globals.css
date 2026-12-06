@@ -1132,3 +1132,15 @@ body.has-buy-bar { --float-lift: 78px; }
 .product-spec-list dt{color:var(--muted)}.product-spec-list dd{margin:0;color:var(--blue-deep);text-align:right}
 @media(max-width:900px){.home-offer .offer-panel{grid-template-columns:minmax(150px,.7fr) minmax(0,1fr)}.home-offer .offer-action{grid-column:2}.home-social{grid-template-columns:1fr}}
 @media(max-width:620px){.home-offer .offer-panel{grid-template-columns:1fr}.home-offer-image{min-height:220px}.home-offer .offer-action{grid-column:auto}.home-social-images{gap:8px}.home-social-image:nth-child(2){transform:translateY(14px)}.cookie-consent{inset:auto 10px calc(10px + env(safe-area-inset-bottom,0px));width:calc(100vw - 20px)}.cookie-banner{align-items:stretch;flex-direction:column;gap:14px;padding:18px}.cookie-actions{display:grid;grid-template-columns:1fr 1fr}.cookie-actions button:last-child{grid-column:1/-1}.cookie-panel{padding:18px}}
+
+
+/* Persistent first-order offer strip */
+.announcement { gap: 9px; min-height: 38px; padding: 7px 16px; background: var(--lime); color: var(--blue-deep); }
+.announcement strong { font-weight: 700; letter-spacing: .06em; }
+.announcement-link { margin-left: 5px; padding-bottom: 1px; border-bottom: 1px solid currentColor; font-weight: 600; white-space: nowrap; }
+.announcement-link span { display: inline-block; transition: transform .2s; }
+.announcement-link:hover span { transform: translate(2px,-2px); }
+@media (max-width: 480px) {
+  .announcement { gap: 6px; min-height: 38px; padding-inline: 8px; font-size: 11px; }
+  .announcement-link { margin-left: 2px; }
+}
