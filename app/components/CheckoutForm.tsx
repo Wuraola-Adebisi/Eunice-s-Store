@@ -88,7 +88,7 @@ export default function CheckoutForm() {
           </div>
         ))}
         <div className="checkout-order-total"><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div>
-        <p>Delivery is calculated for your destination before payment. If delivery pricing or payment setup is incomplete, checkout will remain safely closed.</p>
+        <p>Delivery is calculated for your destination before payment.</p>
         <Link className="text-link" href="/cart">Return to cart</Link>
       </aside>
     </section>

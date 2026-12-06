@@ -62,3 +62,32 @@
  .cookie-actions button:last-child { grid-column:1/-1; }
  .cookie-panel { padding:18px; }
 }
+
+/* Complete storefront additions */
+.home-offer .offer-panel{grid-template-columns:minmax(180px,.72fr) minmax(0,1fr) auto;gap:clamp(22px,4vw,56px);overflow:hidden;padding:clamp(18px,2.5vw,28px)}
+.home-offer-image{position:relative;min-height:190px;overflow:hidden;border-radius:16px;background:var(--sky)}.home-offer-image img{object-fit:cover}
+.home-offer .offer-copy{padding-block:18px}.home-offer .offer-copy .eyebrow{color:var(--blue-deep);font-size:14px}
+.home-offer .offer-copy h2{max-width:540px;margin:10px 0 12px;font:clamp(30px,4vw,54px)/1.02 var(--display)}
+.home-offer .offer-copy p{max-width:450px;font-size:16px;line-height:1.6}
+.home-social{display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.25fr);align-items:center;gap:clamp(36px,7vw,100px)}
+.home-social-copy h2{margin:10px 0 16px;color:var(--blue);font-size:clamp(38px,5vw,68px);line-height:1}
+.home-social-copy p{max-width:380px;margin:0;color:var(--body);font-size:17px;line-height:1.65}
+.home-social-links{display:flex;gap:22px;margin-top:24px}.home-social-links a{padding-bottom:5px;border-bottom:1px solid var(--blue);color:var(--blue);font-weight:600}
+.home-social-images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:12px}
+.home-social-image{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:var(--radius);background:var(--cream-deep)}
+.home-social-image:nth-child(2){transform:translateY(28px)}.home-social-image img{object-fit:cover;transition:transform .5s}.home-social-image:hover img{transform:scale(1.05)}
+.footer-cookie-button{display:inline-flex;align-items:center;gap:7px;width:max-content;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.footer-cookie-button:hover{text-decoration:underline}
+.cookie-consent{position:fixed;inset:auto 18px 18px auto;z-index:100;width:min(760px,calc(100vw - 36px));color:var(--blue-deep)}
+.cookie-banner,.cookie-panel{padding:22px;border:1px solid rgba(11,40,104,.14);border-radius:18px;background:var(--cream);box-shadow:0 18px 60px rgba(11,40,104,.2)}
+.cookie-banner{display:flex;align-items:center;justify-content:space-between;gap:24px}.cookie-copy{max-width:390px}.cookie-copy strong{display:block;font:24px/1.1 var(--display)}
+.cookie-copy p,.cookie-panel>p{margin:8px 0;color:var(--body);font-size:14px;line-height:1.55}.cookie-copy>a{color:var(--blue);font-size:13px;text-decoration:underline}
+.cookie-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cookie-actions button{min-height:42px;padding-inline:16px;font-size:13px}
+.cookie-panel{width:min(100%,520px);margin-left:auto}.cookie-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.cookie-panel-head h2{margin:5px 0 0;font:32px/1 var(--display)}
+.cookie-option{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid var(--line);cursor:pointer}.cookie-option div{display:grid;gap:3px}.cookie-option strong{color:var(--blue)}.cookie-option span{color:var(--body);font-size:13px}.cookie-option input{width:20px;height:20px;accent-color:var(--blue)}
+.cookie-panel .cookie-actions{justify-content:flex-end;margin-top:16px}
+.product-stock{display:flex;align-items:center;gap:8px;margin:14px 0 20px;color:var(--blue);font-size:14px;font-weight:600}
+.product-stock[data-availability="outOfStock"]{color:#9b302b}.product-stock[data-availability="comingSoon"]{color:#765a12}
+.product-spec-list{margin:0}.product-spec-list>div{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid var(--line)}
+.product-spec-list dt{color:var(--muted)}.product-spec-list dd{margin:0;color:var(--blue-deep);text-align:right}
+@media(max-width:900px){.home-offer .offer-panel{grid-template-columns:minmax(150px,.7fr) minmax(0,1fr)}.home-offer .offer-action{grid-column:2}.home-social{grid-template-columns:1fr}}
+@media(max-width:620px){.home-offer .offer-panel{grid-template-columns:1fr}.home-offer-image{min-height:220px}.home-offer .offer-action{grid-column:auto}.home-social-images{gap:8px}.home-social-image:nth-child(2){transform:translateY(14px)}.cookie-consent{inset:auto 10px calc(10px + env(safe-area-inset-bottom,0px));width:calc(100vw - 20px)}.cookie-banner{align-items:stretch;flex-direction:column;gap:14px;padding:18px}.cookie-actions{display:grid;grid-template-columns:1fr 1fr}.cookie-actions button:last-child{grid-column:1/-1}.cookie-panel{padding:18px}}

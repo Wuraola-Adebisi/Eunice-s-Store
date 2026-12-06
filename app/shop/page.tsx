@@ -13,7 +13,7 @@ export default function ShopPage() {
           <h1>The good<br />living edit.</h1>
           <p>Pieces for softer mornings, slower evenings and spaces that feel unmistakably yours. Explore the first edit.</p>
         </section>
-        <ShopCatalogue products={products.slice(0, 2)} />
+        <ShopCatalogue products={products} />
       </main>
     </SiteShell>
   );

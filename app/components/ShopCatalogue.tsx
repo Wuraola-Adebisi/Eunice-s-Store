@@ -134,7 +134,7 @@ export default function ShopCatalogue({ products }: { products: StoreProduct[] }
           {products.length > 0 && <button type="button" className="text-link" onClick={clearFilters}>Clear filters</button>}
         </div>
       )}
-      <p className="catalogue-note">Product details and prices are provided by the store and may change before an order is placed.</p>
+      
 
       {sheetOpen && (
         <div className="drawer-root sheet-root">
