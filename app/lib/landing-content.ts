@@ -37,7 +37,7 @@ export const landingContent: Record<string, LandingContent> = {
       { title: "A faster refresh", body: "A new cushion changes a sofa quicker than a new paint colour and costs a fraction of it.", icon: "layers" },
       { title: "Fits every corner", body: "Sofa, bed, reading chair or the window seat nobody uses.", icon: "sun" },
     ],
-    story: { title: "Cheaper than repainting. Quicker than rearranging.", body: "Most rooms do not need new furniture. They need one thing that gives the eye somewhere to land. A striped cushion does that. Buy two, get the third free, and build a stack that looks like you planned it for weeks.", image: "/products/cushion/1.jpg" },
+    story: { title: "Cheaper than repainting. Quicker than rearranging.", body: "Most rooms do not need new furniture. They need one thing that gives the eye somewhere to land. A striped cushion does that. Buy two and save, and build a stack that looks like you planned it for weeks.", image: "/products/cushion/1.jpg" },
     stepsTitle: "Build your stack",
     steps: [
       { title: "Start with an anchor", body: "Choose the colour you want the room to lean towards. Rust works on most sofas." },
@@ -46,7 +46,7 @@ export const landingContent: Record<string, LandingContent> = {
     ],
     reviews: [],
     faqs: [
-      ["Can I mix styles in one order?", "Yes. Choose a style for each cushion on the page. The free cushion in a buy 2 get 1 free order can be any style you like."],
+      ["Can I mix styles in one order?", "Yes. Choose a style for each cushion on the page and mix as many as you like. The saving on two or more applies whichever styles you pick."],
       ["Does the cover come off?", "Message us on WhatsApp before you order and we will confirm the cover type for the style you want."],
     ],
   },
@@ -65,7 +65,7 @@ export const landingContent: Record<string, LandingContent> = {
       { title: "Room to breathe", body: "Mesh panels let air through when the afternoon heats up.", icon: "sun" },
       { title: "A shape people notice", body: "The layered retro runner look catches the eye without shouting.", icon: "layers" },
     ],
-    story: { title: "One pair. Every outfit you have left.", body: "Plenty of shoes only suit one look. These go with an oversized tee, tailored trousers and slouchy socks. They look at home on the street and the treadmill. Buy two and delivery is free, so the second pair is for someone you like.", image: "/products/sneakers/2.jpg" },
+    story: { title: "One pair. Every outfit you have left.", body: "Plenty of shoes only suit one look. These go with an oversized tee, tailored trousers and slouchy socks. They look at home on the street and the treadmill. Delivery is free, and a pair of crew socks comes in the box.", image: "/products/sneakers/2.jpg" },
     stepsTitle: "Get your size right",
     steps: [
       { title: "Measure your foot", body: "Stand on a sheet of paper. Mark your longest toe and your heel." },
@@ -96,12 +96,12 @@ export const landingContent: Record<string, LandingContent> = {
       { title: "Two moods", body: "Tan is warm and bright. Brown croc is darker and sharper.", icon: "heart" },
       { title: "Dress up or down", body: "Wear them with tailored trousers on Monday and denim on Saturday.", icon: "sun" },
     ],
-    story: { title: "The shoe you reach for first", body: "On a busy morning you want something that goes on in one move and still looks put together. The glossy upper picks up light and the thick sole does the rest. Buy two and get a free shoe care cloth. Buy three and pay for two.", image: "/products/mules/4.jpg" },
+    story: { title: "The shoe you reach for first", body: "On a busy morning you want something that goes on in one move and still looks put together. The glossy upper picks up light and the thick sole does the rest. Delivery is free, and a shoe care cloth comes in the box to keep the finish glossy.", image: "/products/mules/4.jpg" },
     stepsTitle: "Choose your pair",
     steps: [
       { title: "Pick a colour", body: "Tan for warm outfits, brown croc for dark ones." },
       { title: "Pick a size", body: "The toe is closed, so if you are between sizes, go up." },
-      { title: "Add a second pair", body: "Two pairs earn a free gift. Three pairs, and one is on us." },
+      { title: "Add a second pair", body: "Every pair comes with a free shoe care cloth, so a second pair for a friend costs only the shoes." },
     ],
     reviews: [],
     faqs: [
@@ -124,7 +124,7 @@ export const landingContent: Record<string, LandingContent> = {
       { title: "Fits small spaces", body: "It sits on a bedside table, a shelf, a desk or a stack of books.", icon: "layers" },
       { title: "An easy gift", body: "Hard to dislike and simple to wrap.", icon: "heart" },
     ],
-    story: { title: "Bright overhead light flattens everything", body: "A lamp at eye level warms the walls, softens the shadows and makes a room look finished. Put one by the bed, turn off the main light and notice how fast the room slows down. Buy two and delivery is free, with a spare bulb in the box.", image: "/products/lamp/3.jpg" },
+    story: { title: "Bright overhead light flattens everything", body: "A lamp at eye level warms the walls, softens the shadows and makes a room look finished. Put one by the bed, turn off the main light and notice how fast the room slows down. Buy two, save, and put one in the room you read in and one by the bed.", image: "/products/lamp/3.jpg" },
     stepsTitle: "Set it up",
     steps: [
       { title: "Choose a spot", body: "A flat surface within reach of a socket." },

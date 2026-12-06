@@ -2,26 +2,26 @@
 
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useStoreData } from "./StoreData";
 import { offersOf } from "../lib/offers";
 
 export default function AnnouncementBar() {
   const { products } = useStoreData();
+  const pathname = usePathname();
   const messages = useMemo(() => {
-    const list: { text: string; href: string; cta: string }[] = [];
-    for (const product of products) {
-      const offer = offersOf(product, product.gift?.name)[0];
-      if (offer) list.push({ text: `${product.name}: ${offer.short}`, href: `/shop/${product.id}`, cta: "See it" });
-    }
-    if (!list.length) list.push({ text: "Park pickup or home delivery across Nigeria", href: "/shipping", cta: "Delivery details" });
+    const list: { text: string; href: string; cta: string }[] = [{ text: "Free delivery on every order", href: "/shipping", cta: "How it works" }];
+    // A product page also mentions that product's own extra deal.
+    const current = products.find((product) => pathname === `/shop/${product.id}`);
+    if (current) for (const offer of offersOf(current, current.gift?.name)) if (offer.kind !== "delivery") list.push({ text: `${current.name}: ${offer.short}`, href: "#buy", cta: "See it" });
     return list;
-  }, [products]);
+  }, [products, pathname]);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (paused || messages.length < 2) return;
     const timer = window.setInterval(() => setIndex((current) => (current + 1) % messages.length), 5000);
     return () => window.clearInterval(timer);
   }, [paused, messages.length]);
@@ -31,12 +31,12 @@ export default function AnnouncementBar() {
 
   return (
     <div className="announcement" role="region" aria-roledescription="carousel" aria-label="Store announcements" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-      <button type="button" className="announcement-step" aria-label="Previous announcement" onClick={() => step(-1)}><ChevronLeft size={16} aria-hidden="true" /></button>
+      {messages.length > 1 && <button type="button" className="announcement-step" aria-label="Previous announcement" onClick={() => step(-1)}><ChevronLeft size={16} aria-hidden="true" /></button>}
       <p aria-live="polite" key={index}>
         <span>{message.text}</span>
         <Link href={message.href}>{message.cta}</Link>
       </p>
-      <button type="button" className="announcement-step" aria-label="Next announcement" onClick={() => step(1)}><ChevronRight size={16} aria-hidden="true" /></button>
+      {messages.length > 1 && <button type="button" className="announcement-step" aria-label="Next announcement" onClick={() => step(1)}><ChevronRight size={16} aria-hidden="true" /></button>}
     </div>
   );
 }

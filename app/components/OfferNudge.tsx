@@ -1,4 +1,5 @@
 import type { PricedLine } from "../lib/pricing";
+import { formatPrice } from "../lib/products";
 
 /** One short line about the closest offer the buyer has not unlocked yet. */
 export function nudgeText(lines: PricedLine[]) {
@@ -11,12 +12,17 @@ export function nudgeText(lines: PricedLine[]) {
   let best: { gap: number; text: string } | null = null;
   const consider = (gap: number, text: string) => { if (gap > 0 && (!best || gap < best.gap)) best = { gap, text }; };
   for (const { name, product, quantity } of totals.values()) {
+    const set = product.bundleMinUnits ?? 0;
+    if (set > 1 && (product.bundleSaveKobo ?? 0) > 0) {
+      const gap = set - (quantity % set);
+      consider(gap, `Add ${gap} more ${name} and save ${formatPrice(product.bundleSaveKobo as number)}.`);
+    }
     const every = product.freeUnitEvery ?? 0;
     if (every > 1) consider(every - (quantity % every), `Add ${every - (quantity % every)} more ${name} and one is free.`);
     const del = product.freeDeliveryMinUnits ?? 0;
-    if (del > 0) consider(del - quantity, `Add ${del - quantity} more ${name} for free delivery.`);
+    if (del > 1) consider(del - quantity, `Add ${del - quantity} more ${name} for free delivery.`);
     const gift = product.giftMinUnits ?? 0;
-    if (gift > 0) consider(gift - quantity, `Add ${gift - quantity} more ${name} for a free gift.`);
+    if (gift > 1) consider(gift - quantity, `Add ${gift - quantity} more ${name} for a free gift.`);
   }
   return (best as { text: string } | null)?.text ?? "";
 }

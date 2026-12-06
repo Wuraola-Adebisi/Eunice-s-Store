@@ -17,7 +17,7 @@ import FaqPreview from "./components/FaqPreview";
 
 export const metadata: Metadata = {
   title: { absolute: "Eunice's Store | Cushions, sneakers, mules and lamps in Nigeria" },
-  description: "Shop velvet cushions, New Balance style sneakers, lug sole mules and sculpted table lamps. Each has its own deal, delivery is free on more than one, and you can collect at a park or get it at home.",
+  description: "Shop velvet cushions, New Balance style sneakers, lug sole mules and sculpted table lamps. Delivery is free on every order, and you can collect at a park or get it at home.",
   alternates: { canonical: "/" },
 };
 

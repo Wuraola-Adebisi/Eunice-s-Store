@@ -6,7 +6,7 @@ import { Check, ShieldCheck, Truck, Lock } from "lucide-react";
 import type { ProductRecord } from "../../lib/cms";
 import type { StoreSettings } from "../../lib/settings";
 import { formatPrice } from "../../lib/products";
-import { freeUnitsFor } from "../../lib/pricing";
+import { bundleSavingFor, freeUnitsFor } from "../../lib/pricing";
 import { packSizes } from "../../lib/offers";
 import { useCart } from "../useCart";
 import ProductGallery from "../ProductGallery";
@@ -44,7 +44,7 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
   }
 
   const free = freeUnitsFor(qty, product);
-  const pay = product.priceKobo * (qty - free);
+  const pay = product.priceKobo * (qty - free) - bundleSavingFor(qty, product);
   const unavailable = product.availability === "outOfStock" || product.availability === "comingSoon";
 
   function add() {
@@ -93,9 +93,11 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
           <legend>How many?</legend>
           {packs.map((count, index) => {
             const freeUnits = freeUnitsFor(count, product);
-            const price = product.priceKobo * (count - freeUnits);
+            const saving = bundleSavingFor(count, product);
+            const price = product.priceKobo * (count - freeUnits) - saving;
             const selected = qty === count;
             const perks: string[] = [];
+            if (saving > 0) perks.push(`Save ${formatPrice(saving)}`);
             if (minDelivery && count >= minDelivery) perks.push("Free delivery");
             if (minGift && count >= minGift && gift?.name) perks.push("Free gift");
             return (
@@ -105,8 +107,8 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
                   <span className="lp-pack-title">{freeUnits > 0 ? `Buy ${count - freeUnits}, get ${freeUnits} free` : count === 1 ? "Just 1" : `Buy ${count}`}</span>
                   {perks.length > 0 && <span className="lp-pack-perks">{perks.map((perk) => <em key={perk}>{perk}</em>)}</span>}
                 </span>
-                <span className="lp-pack-price">{formatPrice(price)}{freeUnits > 0 && <s>{formatPrice(product.priceKobo * count)}</s>}</span>
-                {index === packs.length - 1 && packs.length > 1 && <span className="lp-pack-flag">Best value</span>}
+                <span className="lp-pack-price">{formatPrice(price)}{(freeUnits > 0 || saving > 0) && <s>{formatPrice(product.priceKobo * count)}</s>}</span>
+                {index === packs.length - 1 && packs.length > 1 && saving > 0 && <span className="lp-pack-flag">Best value</span>}
               </label>
             );
           })}

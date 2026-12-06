@@ -13,7 +13,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   return (
     <SiteShell>
       <main>
-        <section className="page-hero"><h1>Shop</h1><p>Buy 2 and delivery is free. Buy 3 and pay for 2.</p></section>
+        <section className="page-hero"><h1>Shop</h1><p>Free delivery on every order.</p></section>
         <ShopCatalogue products={products} initialSort={(sorts as readonly string[]).includes(sort ?? "") ? (sort as (typeof sorts)[number]) : "featured"} initialCategory={category} />
       </main>
     </SiteShell>

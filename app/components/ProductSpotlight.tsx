@@ -16,7 +16,7 @@ const themes = ["white", "neon", "white", "blue"] as const;
 export default function ProductSpotlight({ product, settings, index }: { product: ProductRecord; settings: StoreSettings; index: number }) {
   const client = toClientProduct(product);
   const theme = themes[index % themes.length];
-  const offers = offersOf(product, product.landing.gift?.name);
+  const offers = offersOf(product, product.landing.gift?.name).filter((o) => o.kind === "delivery");
   const photos = [product.image, ...(product.galleryImages ?? [])].slice(0, 4);
   const rating = client.rating;
   const flip = index % 2 === 1;

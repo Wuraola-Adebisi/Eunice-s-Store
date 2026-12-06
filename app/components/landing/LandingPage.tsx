@@ -53,13 +53,13 @@ export default function LandingPage({ product, settings, index, related = [] }: 
     id: "offers",
     node: (
       <div className="lp-wrap">
-        <h2 className="lp-h2 lp-center">{offers.length === 1 ? "The deal on this one" : "What you unlock"}</h2>
+        <h2 className="lp-h2 lp-center">{offers.length === 1 ? "The deal on this one" : "What comes with it"}</h2>
         <ul className="lp-offers">
           {offers.map((offer) => (
             <li key={offer.kind}>
-              <OfferArt kind={offer.kind} units={offer.units} />
+              <OfferArt kind={offer.kind} units={offer.units} amount={offer.kind === "bundle" ? offer.title.replace(/^.*save /, "") : undefined} />
               <h3>{offer.title}</h3>
-              <p>{offer.kind === "free-unit" ? `Order ${offer.units} and pay for ${offer.units - 1}. The free one can be any style.` : offer.kind === "delivery" ? `Order ${offer.units} of the ${product.name} and we pay for delivery, to a park or to your door.` : `Order ${offer.units} and we add a free ${gift?.name.toLowerCase()} to your parcel.`}</p>
+              <p>{offer.kind === "free-unit" ? `Order ${offer.units} and pay for ${offer.units - 1}. The free one can be any style.` : offer.kind === "delivery" ? `We pay for delivery on every order, to a park or to your door.` : offer.kind === "bundle" ? `Order ${offer.units} of the ${product.name} together and ${offer.title.replace(/^.*save /, "")} comes off the total.` : `A free ${gift?.name.toLowerCase()} goes in your parcel${offer.units > 1 ? ` when you order ${offer.units}` : " with every order"}.`}</p>
             </li>
           ))}
         </ul>

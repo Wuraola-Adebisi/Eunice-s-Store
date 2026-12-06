@@ -49,7 +49,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .site-shell { min-height: 100vh; overflow-x: clip; display: flex; flex-direction: column; }
 .site-shell > main { flex: 1; }
-@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }
 
 [data-tone="sky"] { --tone: var(--tone-sky); }
 [data-tone="butter"] { --tone: var(--tone-butter); }

@@ -31,6 +31,13 @@ export type PricedCart = {
   park?: Park;
 };
 
+/** What the buyer saves on a product when they buy a full set (for example 2) or more of it. */
+export function bundleSavingFor(quantity: number, product: Pick<StoreProduct, "bundleMinUnits" | "bundleSaveKobo">) {
+  const set = product.bundleMinUnits ?? 0;
+  const save = product.bundleSaveKobo ?? 0;
+  return set > 1 && save > 0 ? Math.floor(quantity / set) * save : 0;
+}
+
 export function freeUnitsFor(quantity: number, product: Pick<StoreProduct, "freeUnitEvery">) {
   const every = product.freeUnitEvery ?? 0;
   return every > 1 ? Math.floor(quantity / every) : 0;
@@ -51,11 +58,17 @@ export function priceCart(
   }
   const freeLeft = new Map<string, number>();
   for (const [id, entry] of totals) freeLeft.set(id, freeUnitsFor(entry.quantity, entry.product));
+  // A bundle saving is shared out over a product's lines, so it is never taken off more than the lines cost.
+  const savingLeft = new Map<string, number>();
+  for (const [id, entry] of totals) savingLeft.set(id, bundleSavingFor(entry.quantity, entry.product));
   const lines: PricedLine[] = input.map(({ product, quantity, options }) => {
     const freeUnits = Math.min(quantity, freeLeft.get(product.id) ?? 0);
     freeLeft.set(product.id, (freeLeft.get(product.id) ?? 0) - freeUnits);
     const paidUnits = quantity - freeUnits;
-    return { product, quantity, options: options ?? {}, freeUnits, paidUnits, fullKobo: product.priceKobo * quantity, totalKobo: product.priceKobo * paidUnits };
+    const before = product.priceKobo * paidUnits;
+    const bundle = Math.min(before, savingLeft.get(product.id) ?? 0);
+    savingLeft.set(product.id, (savingLeft.get(product.id) ?? 0) - bundle);
+    return { product, quantity, options: options ?? {}, freeUnits, paidUnits, fullKobo: product.priceKobo * quantity, totalKobo: before - bundle };
   });
   const units = lines.reduce((sum, line) => sum + line.quantity, 0);
   const subtotalKobo = lines.reduce((sum, line) => sum + line.totalKobo, 0);

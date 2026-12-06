@@ -29,6 +29,9 @@ export type StoreProduct = {
   freeDeliveryMinUnits?: number;
   /** Units of this product that unlock its free gift. */
   giftMinUnits?: number;
+  /** Buying this many at once saves bundleSaveKobo, for every full set. Used on low and mid priced products. */
+  bundleMinUnits?: number;
+  bundleSaveKobo?: number;
 };
 
 export function isOnSale(product: StoreProduct) {
@@ -45,8 +48,9 @@ export function salePercent(product: StoreProduct) {
 export const products: StoreProduct[] = [
   {
     id: "velvet-cushion",
-    freeUnitEvery: 3,
-    freeDeliveryMinUnits: 3,
+    freeDeliveryMinUnits: 1,
+    bundleMinUnits: 2,
+    bundleSaveKobo: 500000,
     name: "Velvet Accent Cushion",
     tagline: "Colour for the sofa, the bed and the corner that needs it.",
     description: "A soft velvet cushion in bold stripes, colour blocks and checks to liven up a sofa, bed or reading chair.",
@@ -63,7 +67,8 @@ export const products: StoreProduct[] = [
   },
   {
     id: "retro-runner-sneakers",
-    freeDeliveryMinUnits: 2,
+    freeDeliveryMinUnits: 1,
+    giftMinUnits: 1,
     name: "Retro Runner Sneakers",
     tagline: "A white and silver runner that goes with everything.",
     description: "A mesh and leather-look runner in white and silver with a chunky cushioned sole.",
@@ -80,8 +85,8 @@ export const products: StoreProduct[] = [
   },
   {
     id: "lug-sole-mules",
-    freeUnitEvery: 3,
-    giftMinUnits: 2,
+    freeDeliveryMinUnits: 1,
+    giftMinUnits: 1,
     name: "Lug Sole Leather Mules",
     tagline: "The easy slip-on with a sole that makes the outfit.",
     description: "A closed-toe slip-on mule with a glossy finish and a chunky lug sole, in tan or brown croc.",
@@ -98,8 +103,9 @@ export const products: StoreProduct[] = [
   },
   {
     id: "glow-table-lamp",
-    freeDeliveryMinUnits: 2,
-    giftMinUnits: 2,
+    freeDeliveryMinUnits: 1,
+    bundleMinUnits: 2,
+    bundleSaveKobo: 1000000,
     name: "Glow Sculpted Table Lamp",
     tagline: "A warm, soft light that makes a room feel finished.",
     description: "A sculpted table lamp that gives off a warm, diffused glow, for bedside tables, shelves and desks.",

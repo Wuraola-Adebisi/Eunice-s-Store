@@ -13,7 +13,6 @@ const TARGETS = [
 export default function RevealOnScroll() {
   const pathname = usePathname();
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const nodes = Array.from(document.querySelectorAll<HTMLElement>(TARGETS));
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {

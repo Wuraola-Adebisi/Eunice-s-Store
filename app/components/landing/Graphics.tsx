@@ -138,7 +138,8 @@ export function ProductArt({ kind, className = "" }: { kind: "cushion" | "shoe" 
 }
 
 /** The right illustration for an offer. */
-export function OfferArt({ kind, units }: { kind: "free-unit" | "delivery" | "gift"; units: number }) {
+export function OfferArt({ kind, units, amount }: { kind: "free-unit" | "delivery" | "gift" | "bundle"; units: number; amount?: string }) {
+  if (kind === "bundle") return <Burst top={`BUY ${units}`} big="SAVE" bottom={amount} />;
   if (kind === "free-unit") return <Burst top={`BUY ${units - 1}`} big="GET 1" bottom="FREE" />;
   if (kind === "delivery") return <TruckArt />;
   return <GiftArt />;
