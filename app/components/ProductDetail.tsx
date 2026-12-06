@@ -4,7 +4,7 @@ import type { StoreProduct } from "../lib/products";
 import { formatPrice } from "../lib/products";
 import AddToBagButton from "./AddToBagButton";
 import ProductGallery from "./ProductGallery";
-import { ArrowDown, ArrowRight, Check, MessageCircle, PackageCheck, Truck } from "lucide-react";
+import { ArrowDown, ArrowRight, MessageCircle, PackageCheck, Truck } from "lucide-react";
 import ProductCard from "./ProductCard";
 import StickyBuyBar from "./StickyBuyBar";
 import WishlistButton from "./WishlistButton";
