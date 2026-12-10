@@ -68,7 +68,8 @@
 .lp-footer h2 { color: var(--neon); font-size: 22px; margin-bottom: 6px; }
 .lp-footer p { margin: 0 0 6px; font-size: 14px; }
 .lp-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin: 18px 0; font-size: 15px; }
-.lp-footer-links a { padding: 10px 0; }
+.lp-footer-links a { padding: 12px 0; }
+.lp-footer p a { display: inline-block; padding: 12px 2px; margin: -12px 0; }
 .lp-footer-links a:hover { color: var(--neon); }
 
 /* Hero */
@@ -104,7 +105,7 @@
 .lp-pack.is-selected .lp-pack-perks em { background: var(--ink); }
 .lp-pack-price { text-align: right; font-weight: 900; color: var(--ink); font-size: 19px; }
 .lp-pack-price s { display: block; font-weight: 500; font-size: 13px; color: var(--muted); }
-.lp-pack-flag { position: absolute; top: -12px; right: 14px; background: var(--brand); color: #fff; border: 1.5px solid var(--ink); font-size: 11px; font-weight: 900; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; }
+.lp-pack-flag { position: absolute; top: -12px; right: 14px; background: var(--brand); color: #fff; border: 1.5px solid var(--ink); font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; }
 .lp-options { display: grid; gap: 12px; }
 .lp-option-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; padding: 12px; background: var(--soft); border-radius: 16px; }
 .lp-option-row label { flex: 1 1 150px; display: grid; gap: 4px; font-size: 13px; font-weight: 800; color: var(--ink); }
@@ -296,7 +297,7 @@
 .spot-facts dd { margin: 0; }
 .spot-assure { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13px; color: var(--muted); }
 .spot-assure svg { color: var(--ink); }
-.spot-more { font-weight: 800; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; padding: 6px 0; }
+.spot-more { font-weight: 800; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; }
 .spot-art { position: absolute; width: 96px; right: var(--page-x); bottom: 14px; opacity: .9; pointer-events: none; }
 .quick-field { display: grid; gap: 4px; font-size: 13px; font-weight: 800; color: var(--ink); }
 .spot .quick-add { margin-top: 4px; }
@@ -705,7 +706,7 @@
 .checkout-secure { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--muted, #5b6786); margin-left: auto; }
 .checkout-title { font-size: clamp(28px, 4vw, 40px); margin: clamp(24px, 4vw, 40px) auto 0; padding: 0 var(--page-x); max-width: var(--max); }
 .checkout-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; padding: 32px 16px 48px; font-size: 14px; }
-.checkout-foot a { color: var(--muted, #5b6786); }
+.checkout-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted, #5b6786); }
 .discount-box > summary { cursor: pointer; font-weight: 600; color: var(--blue, #1749b8); padding: 4px 0 8px; }
 .discount-box:not([open]) { margin-bottom: 12px; }
 @media (max-width: 480px) { .checkout-secure { font-size: 13px; } .checkout-bar .wm { font-size: 26px; } }
