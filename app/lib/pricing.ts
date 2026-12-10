@@ -1,8 +1,8 @@
 import type { StoreProduct } from "./products";
-import type { Park, StoreSettings } from "./settings";
+import type { StoreSettings } from "./settings";
 
 export type PriceLineInput = { product: StoreProduct; quantity: number; options?: Record<string, string> };
-export type DeliveryChoice = { type: "home" | "park"; parkId?: string };
+export type DeliveryChoice = { type: "home" | "park" };
 
 export type PricedLine = {
   product: StoreProduct;
@@ -41,7 +41,6 @@ export type PricedCart = {
   freeDelivery: boolean;
   totalKobo: number;
   gifts: Gift[];
-  park?: Park;
 };
 
 /** What the buyer saves on a product when they buy a full set (for example 2) or more of it. */
@@ -87,8 +86,7 @@ export function priceCart(
   const units = lines.reduce((sum, line) => sum + line.quantity, 0);
   const subtotalKobo = lines.reduce((sum, line) => sum + line.totalKobo, 0);
   const savingsKobo = lines.reduce((sum, line) => sum + (line.fullKobo - line.totalKobo), 0);
-  const park = delivery.type === "park" ? settings.parks.find((item) => item.id === delivery.parkId) : undefined;
-  const deliveryWasKobo = delivery.type === "park" ? park?.feeKobo ?? 0 : settings.homeDeliveryFeeKobo;
+  const deliveryWasKobo = delivery.type === "park" ? settings.parkPickupFeeKobo : settings.homeDeliveryFeeKobo;
   const freeDelivery = settings.freeDelivery === true || Array.from(totals.values()).some(({ product, quantity }) => (product.freeDeliveryMinUnits ?? 0) > 0 && quantity >= (product.freeDeliveryMinUnits as number));
   const deliveryFeeKobo = freeDelivery ? 0 : deliveryWasKobo;
   const gifts: Gift[] = Array.from(totals.values()).flatMap(({ product, quantity }) => {
@@ -97,7 +95,7 @@ export function priceCart(
     return gift ? [{ productId: product.id, productName: product.name, ...gift }] : [];
   });
   const discountKobo = discountAmount(subtotalKobo, discount);
-  return { lines, units, subtotalKobo, savingsKobo, discountKobo, discountCode: discountKobo > 0 ? discount!.code : null, deliveryFeeKobo, deliveryWasKobo, freeDelivery, totalKobo: subtotalKobo - discountKobo + deliveryFeeKobo, gifts, park };
+  return { lines, units, subtotalKobo, savingsKobo, discountKobo, discountCode: discountKobo > 0 ? discount!.code : null, deliveryFeeKobo, deliveryWasKobo, freeDelivery, totalKobo: subtotalKobo - discountKobo + deliveryFeeKobo, gifts };
 }
 
 export function nairaString(kobo: number) {

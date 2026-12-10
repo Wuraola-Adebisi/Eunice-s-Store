@@ -1,10 +1,10 @@
 import { defaultCurrencies, type CurrencyOption } from "./currency";
-export type Park = { id: string; name: string; city: string; feeKobo: number };
 
 export type StoreSettings = {
   /** Home delivery fee in kobo. Waived when the order qualifies for free delivery. */
   homeDeliveryFeeKobo: number;
-  parks: Park[];
+  /** Park pickup fee in kobo. Waived when the order qualifies for free delivery. */
+  parkPickupFeeKobo: number;
   deliveryDaysMin: number;
   deliveryDaysMax: number;
   whatsappNumber: string;
@@ -22,11 +22,7 @@ export type StoreSettings = {
 
 export const defaultSettings: StoreSettings = {
   homeDeliveryFeeKobo: 450000,
-  parks: [
-    { id: "ibadan-iwo-road", name: "Iwo Road Motor Park", city: "Ibadan", feeKobo: 250000 },
-    { id: "lagos-ojota", name: "Ojota Motor Park", city: "Lagos", feeKobo: 250000 },
-    { id: "abuja-jabi", name: "Jabi Motor Park", city: "Abuja", feeKobo: 250000 },
-  ],
+  parkPickupFeeKobo: 250000,
   deliveryDaysMin: 2,
   deliveryDaysMax: 5,
   // Placeholder until the real number is added in Admin > Settings.

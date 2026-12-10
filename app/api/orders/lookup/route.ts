@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
+import { rateLimit } from "../../../lib/rate-limit";
 import { getOrderByNumber } from "../../../lib/orders";
 
 /** Order status for the track page. The buyer must know both the order number and the email on the order. */
 export async function GET(request: Request) {
+  const limited = await rateLimit(request, "lookup", 20, 600);
+  if (limited) return limited;
   const params = new URL(request.url).searchParams;
   const number = params.get("number") ?? "";
   const email = (params.get("email") ?? "").trim().toLowerCase();

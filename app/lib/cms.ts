@@ -53,6 +53,12 @@ export function ratingSummary(product: ProductRecord) {
   return { average: Math.round(average * 10) / 10, count: reviews.length };
 }
 
+/** One short, high-rated review to show on a product card. */
+export function topReview(product: ProductRecord) {
+  const best = [...product.landing.reviews].filter((r) => r.body.length <= 110).sort((a, b) => b.rating - a.rating || a.body.length - b.body.length)[0];
+  return best ? { body: best.body, name: best.name } : null;
+}
+
 export function giftOf(product: StoreProduct & { landing?: LandingContent }) {
   return product.landing?.gift?.name ? product.landing.gift : undefined;
 }
@@ -60,5 +66,5 @@ export function giftOf(product: StoreProduct & { landing?: LandingContent }) {
 /** The shape sent to the browser: product plus its options, gift and rating. */
 export function toClientProduct(record: ProductRecord) {
   const { landing, ...product } = record;
-  return { ...product, options: landing.options, gift: landing.gift?.name ? landing.gift : undefined, rating: ratingSummary(record) };
+  return { ...product, options: landing.options, gift: landing.gift?.name ? landing.gift : undefined, rating: ratingSummary(record), review: topReview(record) };
 }

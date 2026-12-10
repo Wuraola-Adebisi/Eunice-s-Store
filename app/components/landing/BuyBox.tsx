@@ -84,7 +84,7 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
       </div>
       </div>
       <div className="lp-buy-card">
-        {rating && <p className="lp-rating"><Stars rating={rating.average} /> <strong>{rating.average}</strong> <span>{rating.count} {rating.count === 1 ? "review" : "reviews"}</span></p>}
+        {rating && <a className="lp-rating" href="#reviews"><Stars rating={rating.average} /> <strong>{rating.average}</strong> <span>{rating.count} {rating.count === 1 ? "review" : "reviews"}</span></a>}
         <h1>{product.landing.headline}</h1>
         <p className="lp-product-name">{product.name} <span className={`lp-stock is-${product.availability}`}>{product.availability === "inStock" ? "In stock" : product.availability === "comingSoon" ? "Coming soon" : "Sold out"}</span></p>
         <p className="lp-sub">{product.landing.subheadline}</p>

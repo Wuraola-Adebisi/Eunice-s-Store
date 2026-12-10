@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
+import { rateLimit } from "../../../lib/rate-limit";
 import { settleOrder } from "../../../lib/order-service";
 
 export async function GET(request: Request) {
+  const limited = await rateLimit(request, "verify", 60, 600);
+  if (limited) return limited;
   const orderId = new URL(request.url).searchParams.get("order") ?? "";
   if (!/^[0-9a-f-]{36}$/.test(orderId)) return NextResponse.json({ error: "Missing order reference." }, { status: 400 });
   try {

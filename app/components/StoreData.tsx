@@ -5,7 +5,7 @@ import type { StoreProduct } from "../lib/products";
 import type { StoreSettings } from "../lib/settings";
 import { priceCart, type AppliedDiscount, type DeliveryChoice, type PriceLineInput } from "../lib/pricing";
 
-export type ClientProduct = StoreProduct & { options: { name: string; values: string[] }[]; gift?: { name: string; image?: string }; rating?: { average: number; count: number } | null };
+export type ClientProduct = StoreProduct & { options: { name: string; values: string[] }[]; gift?: { name: string; image?: string }; rating?: { average: number; count: number } | null; review?: { body: string; name: string } | null };
 type Value = { products: ClientProduct[]; settings: StoreSettings };
 
 const StoreDataContext = createContext<Value>({ products: [], settings: {} as StoreSettings });

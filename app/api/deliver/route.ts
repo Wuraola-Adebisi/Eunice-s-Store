@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { rateLimit } from "../../lib/rate-limit";
 import { confirmDelivery } from "../../lib/orders";
 import { getSettings } from "../../lib/cms";
 import { sendOrderEmail } from "../../lib/emails";
@@ -12,6 +13,8 @@ const messages = {
 } as const;
 
 export async function POST(request: Request) {
+  const limited = await rateLimit(request, "deliver", 15, 600);
+  if (limited) return limited;
   if (!(await getSettings()).riderCodeEntryEnabled) return NextResponse.json({ error: "Not available" }, { status: 404 });
   const body = (await request.json().catch(() => ({}))) as { number?: string; code?: string };
   const number = String(body.number ?? "").trim();

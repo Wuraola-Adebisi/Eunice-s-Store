@@ -19,7 +19,7 @@ async function call(url: string, method: string, body: unknown) {
 
 /** A message to paste into WhatsApp for the rider. The rider releases the parcel only to someone who says the code. */
 function copyRiderMessage(order: Order) {
-  const where = order.deliveryType === "park" ? `Park pickup: ${order.parkName}${order.city ? `, ${order.city}` : ""}` : `Deliver to: ${[order.address, order.city, order.state].filter(Boolean).join(", ")}`;
+  const where = order.deliveryType === "park" ? `Park pickup: ${[order.parkName, order.city, order.state].filter(Boolean).join(", ")}` : `Deliver to: ${[order.address, order.city, order.state].filter(Boolean).join(", ")}`;
   const items = order.items.map((item) => `${item.name} x ${item.quantity}${Object.values(item.options).length ? ` (${Object.values(item.options).join(", ")})` : ""}`).join("; ");
   const text = [`Order ${order.number}`, `Customer: ${order.name}, ${order.phone}`, where, `Items: ${items}`, order.notes ? `Notes: ${order.notes}` : "", `CODE: ${order.deliveryCode}`, "Hand the parcel over only to the person who tells you this code."].filter(Boolean).join("\n");
   void navigator.clipboard.writeText(text).then(() => alert("Copied. Paste it into WhatsApp."), () => prompt("Copy this message:", text));
@@ -35,7 +35,7 @@ function OrderCard({ order }: { order: Order }) {
     <article className="admin-card">
       <header><strong>{order.number}</strong> <span className={`admin-status is-${order.status}`}>{order.status}</span> <span>{formatPrice(order.totalKobo)}</span></header>
       <p>{order.name} · {order.phone} · {order.email}</p>
-      <p>{order.deliveryType === "park" ? `Park: ${order.parkName}` : `Home: ${[order.address, order.city, order.state].filter(Boolean).join(", ")}`}{order.notes ? ` · Note: ${order.notes}` : ""}</p>
+      <p>{order.deliveryType === "park" ? `Park: ${[order.parkName, order.city, order.state].filter(Boolean).join(", ")}` : `Home: ${[order.address, order.city, order.state].filter(Boolean).join(", ")}`}{order.notes ? ` · Note: ${order.notes}` : ""}</p>
       <ul>{order.items.map((item, i) => <li key={i}>{item.name} x {item.quantity}{item.freeUnits ? ` (${item.freeUnits} free)` : ""}{Object.values(item.options).length ? ` · ${Object.values(item.options).join(", ")}` : ""}</li>)}</ul>
       {order.gifts.length > 0 && <p>Gifts: {order.gifts.map((g) => g.name).join(", ")}</p>}
       {order.discountCode && <p>Discount: {order.discountCode} (-{formatPrice(order.discountKobo)})</p>}
@@ -161,6 +161,7 @@ function SettingsTab({ settings }: { settings: StoreSettings }) {
         <label>Delivery days, from<input type="number" min={1} value={s.deliveryDaysMin} onChange={(e) => setS({ ...s, deliveryDaysMin: Number(e.target.value) })} /></label>
         <label>Delivery days, to<input type="number" min={1} value={s.deliveryDaysMax} onChange={(e) => setS({ ...s, deliveryDaysMax: Number(e.target.value) })} /></label>
         <label>Return window (days)<input type="number" min={0} value={s.returnDays} onChange={(e) => setS({ ...s, returnDays: Number(e.target.value) })} /></label>
+        <label>Park pickup fee, naira (charged only when free delivery is off)<input type="number" min={0} value={s.parkPickupFeeKobo / 100} onChange={(e) => setS({ ...s, parkPickupFeeKobo: Math.round(Number(e.target.value) * 100) })} /></label>
         <label>Home delivery fee, naira (charged only when free delivery is off)<input type="number" min={0} value={s.homeDeliveryFeeKobo / 100} onChange={(e) => setS({ ...s, homeDeliveryFeeKobo: Math.round(Number(e.target.value) * 100) })} /></label>
       </div>
       <h3 className="ed-h3">Currencies shoppers can switch to</h3>
@@ -168,11 +169,6 @@ function SettingsTab({ settings }: { settings: StoreSettings }) {
       <div className="ed-grid">
         <List<{ code: string; name: string; nairaPerUnit: number }> label="Currencies" hint="Rate means how many naira one unit is worth, for example 1 USD = 1500" items={s.currencies.filter((c) => c.code !== "NGN")} onChange={(rest) => setS({ ...s, currencies: [{ code: "NGN", name: "Nigerian naira", nairaPerUnit: 1 }, ...rest] })} blank={() => ({ code: "", name: "", nairaPerUnit: 1000 })} addLabel="Add a currency" max={8}
           render={(c, set) => <><Text label="Code (3 letters)" value={c.code} onChange={(v) => set({ ...c, code: v.toUpperCase().slice(0, 3) })} placeholder="USD" /><Text label="Name" value={c.name} onChange={(v) => set({ ...c, name: v })} placeholder="US dollar" /><Naira label="1 unit is worth (naira)" kobo={Math.round(c.nairaPerUnit * 100)} onChange={(v) => set({ ...c, nairaPerUnit: (v ?? 0) / 100 })} /></>} />
-      </div>
-      <h3 className="ed-h3">Motor parks for pickup</h3>
-      <div className="ed-grid">
-        <List<{ id: string; name: string; city: string; feeKobo: number }> label="Parks" hint="Customers choose from these at checkout" items={s.parks} onChange={(parks) => setS({ ...s, parks })} blank={() => ({ id: `park-${Date.now()}`, name: "", city: "", feeKobo: 250000 })} addLabel="Add a park"
-          render={(park, set) => <><Text label="Park name" value={park.name} onChange={(v) => set({ ...park, name: v })} /><Text label="City" value={park.city} onChange={(v) => set({ ...park, city: v })} /><Naira label="Pickup fee (charged only when free delivery is off)" kobo={park.feeKobo} onChange={(v) => set({ ...park, feeKobo: v ?? 0 })} /></>} />
       </div>
       <h3 className="ed-h3">Business registration (shown on every product page)</h3>
       <div className="ed-grid">

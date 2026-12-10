@@ -2,6 +2,7 @@ import { getSiteUrl } from "./site";
 import { getAllProducts, getSettings, giftOf } from "./cms";
 import { createBachsCheckout, fetchCheckoutPaid } from "./bachs";
 import { sendOrderEmail } from "./emails";
+import { alertOwner } from "./owner-alert";
 import { attachCheckout, createOrder, getOrderById, markPaid, type OrderItem } from "./orders";
 import { priceCart, type DeliveryChoice } from "./pricing";
 import { checkDiscount, redeemDiscount } from "./discounts";
@@ -11,7 +12,7 @@ import { secret } from "./db";
 
 export type CheckoutInput = {
   customer: { name: string; email: string; phone: string };
-  delivery: { type: "home" | "park"; parkId?: string; address?: string; city?: string; state?: string; notes?: string };
+  delivery: { type: "home" | "park"; address?: string; city?: string; state?: string; notes?: string };
   items: { productId: string; quantity: number; options?: Record<string, string> }[];
   discountCode?: string;
 };
@@ -27,12 +28,11 @@ export async function startCheckout(input: CheckoutInput) {
   const phone = clean(input.customer?.phone, 40);
   if (!name || !/^\S+@\S+\.\S+$/.test(email) || phone.replace(/\D/g, "").length < 7) throw new HttpError(400, "Enter your name, a valid email and a phone number.");
 
-  const delivery: DeliveryChoice = { type: input.delivery?.type === "park" ? "park" : "home", parkId: input.delivery?.parkId };
-  if (delivery.type === "park" && !settings.parks.some((park) => park.id === delivery.parkId)) throw new HttpError(400, "Choose a pickup park.");
+  const delivery: DeliveryChoice = { type: input.delivery?.type === "park" ? "park" : "home" };
   const address = clean(input.delivery?.address, 500);
   const city = clean(input.delivery?.city, 120);
   const state = clean(input.delivery?.state, 120);
-  if (delivery.type === "home" && (!address || !city || !state)) throw new HttpError(400, "Enter your street address, city and state.");
+  if (address.length < 5 || !city || !state) throw new HttpError(400, delivery.type === "park" ? "Enter the park name and address, city and state." : "Enter your street address, city and state.");
 
   const lines = (input.items ?? []).slice(0, 40).map((line) => {
     const product = catalogue.find((item) => item.id === line.productId);
@@ -61,8 +61,8 @@ export async function startCheckout(input: CheckoutInput) {
   const id = crypto.randomUUID();
   const number = newOrderNumber();
   await createOrder({
-    id, number, email, name, phone, deliveryType: delivery.type, parkId: priced.park?.id ?? null, parkName: priced.park?.name ?? null,
-    address: delivery.type === "home" ? address : null, city: delivery.type === "home" ? city : priced.park?.city ?? null, state: delivery.type === "home" ? state : null,
+    id, number, email, name, phone, deliveryType: delivery.type, parkId: null, parkName: delivery.type === "park" ? address : null,
+    address: delivery.type === "home" ? address : null, city, state,
     notes: clean(input.delivery?.notes, 500) || null, items, gifts: priced.gifts,
     subtotalKobo: priced.subtotalKobo, savingsKobo: priced.savingsKobo, discountCode: priced.discountCode, discountKobo: priced.discountKobo, deliveryFeeKobo: priced.deliveryFeeKobo, totalKobo: priced.totalKobo,
   });
@@ -86,6 +86,7 @@ export async function settleOrder(orderId: string) {
       await markCartsRecovered(order.email).catch((e) => console.error("Could not close cart", e));
       const settings = await getSettings();
       await sendOrderEmail("confirmation", order, settings, getSiteUrl().toString());
+      await alertOwner(order, settings, getSiteUrl().toString()).catch((e) => console.error("Owner alert failed", e));
     } else {
       order = (await getOrderById(order.id))!;
     }

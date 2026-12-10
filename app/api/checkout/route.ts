@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
+import { rateLimit } from "../../lib/rate-limit";
 import { HttpError, startCheckout, type CheckoutInput } from "../../lib/order-service";
 
 export async function POST(request: Request) {
+  const limited = await rateLimit(request, "checkout", 10, 600);
+  if (limited) return limited;
   try {
     const body = (await request.json()) as CheckoutInput;
     const result = await startCheckout(body);

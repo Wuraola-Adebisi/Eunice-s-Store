@@ -8,7 +8,7 @@ Next.js 15 storefront on Cloudflare (OpenNext). Each product has its own standal
 - Checkout with park pickup or home delivery. Payment through Bachs, confirmed by webhook and by re-fetching the checkout session.
 - A 4-digit delivery code per paid order. Riders and park agents confirm at `/deliver` with order number and code. Five wrong tries lock the order.
 - Emails (confirmation, shipped, delivered) sent through Resend. Preview at `/admin/email-preview`.
-- Content (settings, parks, fees, product copy) stored in Cloudflare D1 and edited at `/admin`. Images upload to R2.
+- Content (settings, delivery fees, product copy) stored in Cloudflare D1 and edited at `/admin`. Images upload to R2.
 
 ## Setup
 
@@ -21,7 +21,7 @@ Next.js 15 storefront on Cloudflare (OpenNext). Each product has its own standal
 7. In the Bachs dashboard, add a webhook pointing to `https://<your-domain>/api/payments/webhook` and copy its signing secret into `BACHS_WEBHOOK_SECRET`.
 8. `npm run cf:deploy`.
 
-Keep `STORE_CHECKOUT_ENABLED=false` until prices, fees, parks, the CAC certificate and test payments are checked. Then set it to `true`.
+Keep `STORE_CHECKOUT_ENABLED=false` until prices, fees, the CAC certificate and test payments are checked. Then set it to `true`.
 
 ## Placeholders to replace
 

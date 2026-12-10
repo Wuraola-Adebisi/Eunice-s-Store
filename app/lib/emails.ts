@@ -67,7 +67,7 @@ export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreS
     ? `<div style="margin-top:18px;padding:14px 16px;border-radius:14px;background:${NEON};color:${INK};font-size:14px"><strong>Free gift${order.gifts.length > 1 ? "s" : ""} in your parcel:</strong> ${order.gifts.map((gift) => esc(gift.name)).join(", ")}</div>` : "";
 
   const deliveryLine = order.deliveryType === "park"
-    ? `<strong style="color:${INK}">Park pickup</strong><br>${esc(order.parkName ?? "")}${order.city ? `, ${esc(order.city)}` : ""}`
+    ? `<strong style="color:${INK}">Park pickup</strong><br>${esc(order.parkName ?? "")}<br>${esc([order.city, order.state].filter(Boolean).join(", "))}`
     : `<strong style="color:${INK}">Home delivery</strong><br>${esc(order.address ?? "")}<br>${esc([order.city, order.state].filter(Boolean).join(", "))}`;
 
   const code = order.deliveryCode && kind !== "delivered"

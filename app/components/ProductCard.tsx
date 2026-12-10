@@ -7,7 +7,7 @@ import PriceTag from "./PriceTag";
 import ProductBadge from "./ProductBadge";
 import QuickAdd from "./QuickAdd";
 import WishlistButton from "./WishlistButton";
-import { Stars } from "./landing/Graphics";
+import ProductRating from "./ProductRating";
 
 export default function ProductCard({ product }: { product: ClientProduct }) {
   const second = product.galleryImages?.[0];
@@ -26,7 +26,7 @@ export default function ProductCard({ product }: { product: ClientProduct }) {
       <div className="product-info">
         <span className="product-category">{product.category}</span>
         <h3><Link href={`/shop/${product.id}`}>{product.name}</Link></h3>
-        {product.rating && <span className="product-rating"><Stars rating={product.rating.average} /> <small>({product.rating.count})</small></span>}
+        <ProductRating rating={product.rating} review={product.review} />
         <PriceTag product={product} />
         {colours && <span className="product-variants">{colours.values.length} {colours.name.toLowerCase()}{colours.values.length > 1 && !/s$/i.test(colours.name) ? "s" : ""} available</span>}
         <span className={`product-stock is-${product.availability}`}>{stock}</span>
