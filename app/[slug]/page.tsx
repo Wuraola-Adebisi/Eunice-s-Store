@@ -12,7 +12,7 @@ type Props = { params: Promise<{ slug: string }> };
 async function values(): Promise<Fill> {
   const settings = await getSettings();
   const wa = settings.whatsappNumber.replace(/\D/g, "");
-  return { brand: settings.brand.name, supportEmail: settings.supportEmail, returnDays: String(settings.returnDays), whatsappLink: wa ? `https://wa.me/${wa}` : "" };
+  return { brand: settings.brand.name, supportEmail: settings.supportEmail, returnDays: String(settings.returnDays), minDays: String(settings.deliveryDaysMin), maxDays: String(settings.deliveryDaysMax), whatsappLink: wa ? `https://wa.me/${wa}` : "" };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

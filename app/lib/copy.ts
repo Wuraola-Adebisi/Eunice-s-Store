@@ -56,7 +56,7 @@ export type QA = { q: string; a: string; link?: string; linkLabel?: string };
 /** Questions on the FAQ page and the homepage. */
 export const DEFAULT_FAQS: QA[] = [
   { q: "How do I place an order?", a: "Choose the pieces you love, add them to your bag and follow the checkout steps. Your order details and total will be shown before payment." },
-  { q: "Where do you deliver?", a: "We deliver to locations covered by our delivery partners. Enter your destination or contact us to confirm availability and delivery charges." },
+  { q: "Where do you deliver?", a: "We deliver across Nigeria, to park pickup points and to home addresses. Choose which you want at checkout. If you are unsure about your area, message us before you order." },
   { q: "How long does delivery take?", a: "We aim to deliver within {minDays} to {maxDays} days, depending on your location. Orders to nearby locations usually arrive sooner." },
   { q: "How much is delivery?", a: "Delivery charges depend on your location and the size of your order. The applicable fee is confirmed before payment." },
   { q: "Which payment methods can I use?", a: "Available payment methods are shown during checkout. Payments are processed securely through the selected payment provider. Every order is paid online before it is sent out. We do not take payment on delivery." },
