@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { burst } from "../../lib/confetti";
-import { Check, ShieldCheck, Truck, Lock } from "lucide-react";
+import { Check, Truck, Lock } from "lucide-react";
 import type { ProductRecord } from "../../lib/cms";
 import type { StoreSettings } from "../../lib/settings";
 import { formatPrice } from "../../lib/products";
@@ -82,11 +82,6 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
         <div className="lp-gallery-frame"><ProductGallery name={product.name} image={product.image} imageAlt={product.imageAlt} images={product.galleryImages} /></div>
         <Sticker text={product.landing.sticker} className="lp-hero-sticker" />
       </div>
-        {product.landing.benefits.length > 0 && (
-          <ul className="lp-tiles" aria-label="Why people choose it">
-            {product.landing.benefits.slice(0, 4).map((benefit) => <li key={benefit.title}><h3>{benefit.title}</h3><p>{benefit.body}</p></li>)}
-          </ul>
-        )}
       </div>
       <div className="lp-buy-card">
         {rating && <p className="lp-rating"><Stars rating={rating.average} /> <strong>{rating.average}</strong> <span>{rating.count} {rating.count === 1 ? "review" : "reviews"}</span></p>}
@@ -94,7 +89,7 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
         <p className="lp-product-name">{product.name} <span className={`lp-stock is-${product.availability}`}>{product.availability === "inStock" ? "In stock" : product.availability === "comingSoon" ? "Coming soon" : "Sold out"}</span></p>
         <p className="lp-sub">{product.landing.subheadline}</p>
         {product.landing.highlights.length > 0 && (
-          <ul className="lp-chips">{product.landing.highlights.map((item) => <li key={item}><Check size={15} aria-hidden="true" /> {item}</li>)}</ul>
+          <ul className="lp-chips">{product.landing.highlights.slice(0, 3).map((item) => <li key={item}><Check size={15} aria-hidden="true" /> {item}</li>)}</ul>
         )}
 
         <fieldset className="lp-packs">
@@ -149,14 +144,8 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
 
         <ul className="lp-reassure">
           <li><Truck size={18} aria-hidden="true" /> <span>Get it by <strong>{arrival}</strong></span></li>
-          <li><ShieldCheck size={18} aria-hidden="true" /> <span>{settings.returnDays}-day returns on unused items</span></li>
-          <li><Lock size={18} aria-hidden="true" /> <span>Secure payment. A 4-digit code makes sure it reaches you.</span></li>
+          <li><Lock size={18} aria-hidden="true" /> <span>Pay securely online. Nothing to pay at the door.</span></li>
         </ul>
-        <div className="lp-guarantee">
-          <ShieldCheck size={30} aria-hidden="true" />
-          <div><h3>{settings.returnDays}-day return guarantee</h3><p>Changed your mind? Send it back unused within {settings.returnDays} days. <a href="/returns">How returns work</a></p></div>
-        </div>
-        {product.landing.problem && <a className="lp-why-link" href="#why">See why it works <span aria-hidden="true">↓</span></a>}
       </div>
     </div>
   );

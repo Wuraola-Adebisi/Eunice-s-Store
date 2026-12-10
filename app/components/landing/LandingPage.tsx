@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { Check, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import type { ProductRecord } from "../../lib/cms";
 import { ratingSummary, toClientProduct } from "../../lib/cms";
 import { commonFaqs } from "../../lib/landing-content";
@@ -14,8 +14,8 @@ import BuyBox from "./BuyBox";
 import StickyOffer from "./StickyOffer";
 import GalleryStrip from "./GalleryStrip";
 import ProductCard from "../ProductCard";
-import { ArrowDoodle, HomeArt, OfferArt, ParkArt, PinCard, ProductArt, Sparkle, Squiggle, Stars } from "./Graphics";
-import { Price, PriceText } from "../Price";
+import { ProductArt, Stars } from "./Graphics";
+import { PriceText } from "../Price";
 
 type Block = { id: string; node: ReactNode };
 type Theme = "white" | "neon" | "blue";
@@ -34,18 +34,6 @@ export default function LandingPage({ product, settings, related = [] }: { produ
   const wa = settings.whatsappNumber.replace(/\D/g, "");
   const offers = offersOf(product, gift?.name, settings.freeDelivery);
   const faqs = [...landing.faqs, ...commonFaqs(settings, offers.map((o) => o.short))];
-  const ticker = [...offers.map((o) => o.short), `${settings.returnDays}-day returns`, "Park pickup or home delivery", "4-digit delivery code", "Registered business"];
-
-  const intro: Block | null = landing.intro ? {
-    id: "intro",
-    node: (
-      <div className="lp-wrap lp-narrow lp-intro">
-        <h2 className="lp-h2 lp-center">{landing.intro.title}</h2>
-        {landing.intro.lines.map((line) => <p key={line}>{line}</p>)}
-        <p className="lp-mark"><mark>{landing.intro.highlight}</mark></p>
-      </div>
-    ),
-  } : null;
 
   const problem: Block | null = landing.problem ? {
     id: "why",
@@ -55,36 +43,6 @@ export default function LandingPage({ product, settings, related = [] }: { produ
         <div className="lp-copy">
           <h2 className="lp-h2">{landing.problem.title}</h2>
           <ol className="lp-numbered">{landing.problem.points.map((point, i) => <li key={point.title}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><div><h3>{point.title}</h3><p>{point.body}</p></div></li>)}</ol>
-        </div>
-      </div>
-    ),
-  } : null;
-
-  const different: Block | null = landing.different ? {
-    id: "different",
-    node: (
-      <div className="lp-wrap lp-split lp-different">
-        <div className="lp-copy">
-          <h2 className="lp-h2">{landing.different.title}</h2>
-          <p className="lp-lede">{landing.different.intro}</p>
-          <ul className="lp-checks">{landing.different.points.map((point) => <li key={point.title}><Check size={22} aria-hidden="true" /><div><h3>{point.title}</h3><p>{point.body}</p></div></li>)}</ul>
-          <a className="lp-cta lp-cta-inline" href="#buy">Choose yours</a>
-        </div>
-        <div className="lp-photo"><Image src={pic(2)} alt={product.imageAlt} fill sizes="(max-width: 860px) 100vw, 45vw" /></div>
-      </div>
-    ),
-  } : null;
-
-  const callouts: Block | null = landing.callouts ? {
-    id: "details-close",
-    node: (
-      <div className="lp-wrap lp-callouts">
-        <h2 className="lp-h2 lp-center">{landing.callouts.title}</h2>
-        <p className="lp-lede lp-center">{landing.callouts.subtitle}</p>
-        <div className="lp-callout-grid">
-          <ul className="is-left">{landing.callouts.items.slice(0, 2).map((item) => <li key={item.title}><h3>{item.title}</h3><p>{item.body}</p></li>)}</ul>
-          <div className="lp-callout-photo"><Image src={pic(0)} alt={product.imageAlt} fill sizes="(max-width: 860px) 80vw, 360px" /></div>
-          <ul className="is-right">{landing.callouts.items.slice(2).map((item) => <li key={item.title}><h3>{item.title}</h3><p>{item.body}</p></li>)}</ul>
         </div>
       </div>
     ),
@@ -100,25 +58,6 @@ export default function LandingPage({ product, settings, related = [] }: { produ
     ),
   } : null;
 
-  const offerBlock: Block | null = offers.length ? {
-    id: "offers",
-    node: (
-      <div className="lp-wrap">
-        <h2 className="lp-h2 lp-center">{offers.length === 1 ? "The deal on this one" : "What comes with it"}</h2>
-        <ul className="lp-offers">
-          {offers.map((offer) => (
-            <li key={offer.kind}>
-              <OfferArt kind={offer.kind} units={offer.units} amount={offer.kind === "bundle" ? offer.title.replace(/^.*save /, "") : undefined} />
-              <h3><PriceText text={offer.title}/></h3>
-              <p><PriceText text={offer.kind === "free-unit" ? `Order ${offer.units} and pay for ${offer.units - 1}. The free one can be any style.` : offer.kind === "delivery" ? `We pay for delivery on every order, to a park or to your door.` : offer.kind === "bundle" ? `Order ${offer.units} of the ${product.name} together and ${offer.title.replace(/^.*save /, "")} comes off the total.` : `A free ${gift?.name.toLowerCase()} goes in your parcel${offer.units > 1 ? ` when you order ${offer.units}` : " with every order"}.`}/></p>
-            </li>
-          ))}
-        </ul>
-        <p className="lp-center"><a className="lp-cta lp-cta-inline" href="#buy">Pick your pack</a></p>
-      </div>
-    ),
-  } : null;
-
   const story: Block = {
     id: "story",
     node: (
@@ -130,19 +69,6 @@ export default function LandingPage({ product, settings, related = [] }: { produ
           <a className="lp-link" href="#buy">Get yours</a>
         </div>
         <div className="lp-photo"><Image src={landing.story.image ?? pic(0)} alt={product.imageAlt} fill sizes="(max-width: 860px) 100vw, 50vw" /></div>
-      </div>
-    ),
-  };
-
-  const steps: Block = {
-    id: "how",
-    node: (
-      <div className="lp-wrap lp-split lp-split-flip">
-        <div className="lp-photo"><Image src={gallery[2] ?? product.image} alt={product.imageAlt} fill sizes="(max-width: 860px) 100vw, 50vw" /></div>
-        <div className="lp-copy">
-          <h2 className="lp-h2">{landing.stepsTitle}</h2>
-          <ol className="lp-steps">{landing.steps.map((step, i) => <li key={step.title}><span className="lp-step-num">{i + 1}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></li>)}</ol>
-        </div>
       </div>
     ),
   };
@@ -198,41 +124,6 @@ export default function LandingPage({ product, settings, related = [] }: { produ
     ),
   };
 
-  const delivery: Block = {
-    id: "delivery",
-    node: (
-      <div className="lp-wrap">
-        <h2 className="lp-h2 lp-center">Get it your way</h2>
-        <p className="lp-lede lp-center">Pick park pickup or home delivery at checkout. Either way, your order is protected by a 4-digit code that only you have.</p>
-        <div className="lp-delivery">
-          <div className="lp-delivery-card"><ParkArt /><h3>Park pickup</h3><p>Collect at the motor park you choose. Lower fee.</p></div>
-          <div className="lp-delivery-card"><HomeArt /><h3>Home delivery</h3><p>A rider brings it to your address. Keep your phone close.</p></div>
-          <div className="lp-delivery-card"><PinCard /><h3>Your 4-digit code</h3><p>We email it after you pay. Say it to the rider or agent when they arrive, so the parcel only goes to you.</p></div>
-        </div>
-      </div>
-    ),
-  };
-
-  const trust: Block = {
-    id: "trust",
-    node: (
-      <div className="lp-wrap lp-split lp-trust">
-        <div className="lp-copy">
-          <h2 className="lp-h2">Shop with confidence</h2>
-          <p>We are a registered Nigerian business. Our certificate is on this page so you can check who you are paying.</p>
-          <dl className="lp-facts">
-            <div><dt>Registered name</dt><dd>{settings.cac.businessName}</dd></div>
-            <div><dt>RC number</dt><dd>{settings.cac.rcNumber}</dd></div>
-            <div><dt>Returns</dt><dd>{settings.returnDays} days, unused and in original packaging</dd></div>
-            <div><dt>Payment</dt><dd>Secure Bachs checkout. We never see your card details.</dd></div>
-            <div><dt>Help</dt><dd>{settings.supportEmail}{settings.whatsappNumber ? ` or WhatsApp ${settings.whatsappNumber}` : ""}</dd></div>
-          </dl>
-        </div>
-        <div className="lp-cert"><Image src={settings.cac.image} alt="Corporate Affairs Commission certificate of incorporation" width={600} height={780} unoptimized={settings.cac.image.endsWith(".svg")} /></div>
-      </div>
-    ),
-  };
-
   const more: Block | null = related.length ? {
     id: "related",
     node: (
@@ -243,24 +134,10 @@ export default function LandingPage({ product, settings, related = [] }: { produ
     ),
   } : null;
 
-  const final: Block = {
-    id: "final",
-    node: (
-      <div className="lp-wrap lp-final">
-        <div>
-          <h2 className="lp-h2">{landing.headline}</h2>
-          <p className="lp-lede">{offers[0] ? offers[0].short + ". " : ""}From <Price kobo={product.priceKobo}/>.</p>
-          <a className="lp-cta lp-cta-inline" href="#buy">Get yours</a>
-        </div>
-        <ProductArt kind={landing.art} className="lp-art lp-art-big" />
-      </div>
-    ),
-  };
-
+  // One clear path: see it, why it works, the story, what buyers say, then answers. Delivery, offers and
+  // the how-to-order steps already live in the buy box and the "Good to know" list, so they are not repeated.
   const sequence: [Block | null, Theme][] = [
-    [intro, "white"], [problem, "blue"], [different, "white"], [callouts, "neon"], [strip, "white"],
-    [offerBlock, "blue"], [story, "white"], [steps, "neon"], [reviews, "white"], [delivery, "white"],
-    [trust, "blue"], [know, "white"], [final, "neon"],
+    [strip, "white"], [problem, "blue"], [story, "white"], [reviews, "neon"], [know, "white"],
   ];
   const ordered: { block: Block; theme: Theme }[] = sequence.flatMap(([block, theme]) => (block ? [{ block, theme }] : []));
   // "You may also like" comes after everything about this product.
@@ -270,12 +147,8 @@ export default function LandingPage({ product, settings, related = [] }: { produ
     <main className="lp" data-product={product.id}>
       <JsonLd data={faqLd(faqs)} />
       <section id="buy" className="lp-section lp-hero" data-theme="white"><div className="lp-wrap"><BuyBox product={product} settings={settings} arrival={arrival} rating={rating} /></div></section>
-      <div className="lp-ticker" aria-hidden="true">
-        <div className="lp-ticker-track">{[...ticker, ...ticker].map((text, i) => <span key={i}><PriceText text={text}/><Sparkle size={16} /></span>)}</div>
-      </div>
       {ordered.map(({ block, theme }, i) => (
         <section key={block.id} id={block.id} className="lp-section" data-theme={theme} data-last={i === ordered.length - 1 ? "" : undefined}>
-          {block.id === "offers" && <><Squiggle className="lp-squiggle" /><ArrowDoodle className="lp-arrow" /></>}
           {block.node}
         </section>
       ))}

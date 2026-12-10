@@ -70,7 +70,6 @@ export default function CartDrawer() {
               <div className="drawer-subtotal"><span>Subtotal</span><strong><Price kobo={priced.subtotalKobo}/></strong></div>
               <p>{priced.freeDelivery ? "Delivery is free on this order." : "Delivery is added at checkout, based on park pickup or home delivery."}</p>
               <Link className="button-primary" href="/checkout" onClick={closeDrawer}>Checkout</Link>
-              <Link className="button-secondary" href="/cart" onClick={closeDrawer}>View cart</Link>
             </div>
           </>
         )}

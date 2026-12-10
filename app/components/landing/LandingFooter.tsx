@@ -10,7 +10,7 @@ export default function LandingFooter() {
   return (
     <footer className="lp-footer">
       <h2>Eunice&apos;s Store</h2>
-      <p>{settings.cac.businessName} · {settings.cac.rcNumber}</p>
+      {!settings.cac.isPlaceholder && <p>{settings.cac.businessName} · {settings.cac.rcNumber}</p>}
       <p>Questions? <a href={`mailto:${settings.supportEmail}`}>{settings.supportEmail}</a>{whatsapp && <> or <a href={`https://wa.me/${whatsapp}`}>WhatsApp us</a></>}</p>
       <div className="lp-footer-links">
         <Link href="/shipping">Delivery</Link>

@@ -29,7 +29,8 @@ export const defaultSettings: StoreSettings = {
   ],
   deliveryDaysMin: 2,
   deliveryDaysMax: 5,
-  whatsappNumber: "",
+  // Placeholder until the real number is added in Admin > Settings.
+  whatsappNumber: "2348012345678",
   supportEmail: "hello@eunicestore.com",
   returnDays: 7,
   freeDelivery: true,

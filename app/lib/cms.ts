@@ -28,7 +28,7 @@ function seedRecord(product: StoreProduct): ProductRecord {
 
 export const getSettings = cache(async (): Promise<StoreSettings> => {
   const saved = await readKey<Partial<StoreSettings>>("settings");
-  return { ...defaultSettings, ...saved, cac: { ...defaultSettings.cac, ...(saved?.cac ?? {}) }, abandonedCarts: { ...defaultSettings.abandonedCarts, ...(saved?.abandonedCarts ?? {}) } };
+  return { ...defaultSettings, ...saved, whatsappNumber: saved?.whatsappNumber?.trim() || defaultSettings.whatsappNumber, cac: { ...defaultSettings.cac, ...(saved?.cac ?? {}) }, abandonedCarts: { ...defaultSettings.abandonedCarts, ...(saved?.abandonedCarts ?? {}) } };
 });
 
 export const getAllProducts = cache(async (): Promise<ProductRecord[]> => {
