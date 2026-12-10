@@ -1,0 +1,177 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { ExternalLink } from "lucide-react";
+import type { ProductRecord } from "../../lib/cms";
+import { Area, Check, Csv, Field, List, Naira, Num, Photo, Section, Text } from "./fields";
+
+type Landing = ProductRecord["landing"];
+
+/** Removes empty rows and empty optional fields before saving. */
+function cleaned(draft: ProductRecord): ProductRecord {
+  const d = structuredClone(draft);
+  const l = d.landing;
+  const keep = (s: string | undefined) => !!s?.trim();
+  d.name = d.name.trim();
+  d.galleryImages = (d.galleryImages ?? []).filter(keep);
+  if (!d.compareAtPriceKobo) delete d.compareAtPriceKobo;
+  if (!d.badge?.trim()) delete d.badge;
+  if (!d.bundleMinUnits || !d.bundleSaveKobo) { delete d.bundleMinUnits; delete d.bundleSaveKobo; }
+  if (!d.giftMinUnits) delete d.giftMinUnits;
+  if (!d.freeUnitEvery) delete d.freeUnitEvery;
+  l.highlights = l.highlights.filter(keep);
+  l.options = l.options.filter((o) => keep(o.name) && o.values.length);
+  if (!l.gift?.name?.trim()) delete l.gift; else if (!l.gift.image) delete l.gift.image;
+  l.benefits = l.benefits.filter((b) => keep(b.title));
+  l.steps = l.steps.filter((s) => keep(s.title));
+  l.reviews = l.reviews.filter((r) => keep(r.name) && keep(r.body));
+  l.faqs = l.faqs.filter(([q, a]) => keep(q) && keep(a));
+  if (l.specs) l.specs = l.specs.filter(([k, v]) => keep(k) && keep(v));
+  if (!l.story.image) delete l.story.image;
+  if (l.intro) { l.intro.lines = l.intro.lines.filter(keep); if (!keep(l.intro.title)) delete l.intro; }
+  if (l.problem) { l.problem.points = l.problem.points.filter((p) => keep(p.title)); if (!keep(l.problem.title) || !l.problem.points.length) delete l.problem; }
+  if (l.different) { l.different.points = l.different.points.filter((p) => keep(p.title)); if (!keep(l.different.title) || !l.different.points.length) delete l.different; }
+  if (l.callouts) { l.callouts.items = l.callouts.items.filter((p) => keep(p.title)); if (!keep(l.callouts.title) || !l.callouts.items.length) delete l.callouts; }
+  return d;
+}
+
+export default function ProductEditor({ product }: { product: ProductRecord }) {
+  const [saved, setSaved] = useState(() => JSON.stringify(product));
+  const [draft, setDraft] = useState<ProductRecord>(() => structuredClone(product));
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  const dirty = useMemo(() => JSON.stringify(draft) !== saved, [draft, saved]);
+
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
+
+  const edit = (fn: (d: ProductRecord) => void) => { setMsg(""); setDraft((current) => { const next = structuredClone(current); fn(next); return next; }); };
+  const L = (fn: (l: Landing) => void) => edit((d) => fn(d.landing));
+
+  async function save() {
+    if (!draft.name.trim()) return setMsg("Give the product a name first.");
+    if (!(draft.priceKobo > 0)) return setMsg("Enter a price above zero.");
+    setBusy(true);
+    try {
+      const value = cleaned(draft);
+      const response = await fetch("/api/admin/content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: `product:${draft.id}`, value }) });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Could not save.");
+      setDraft(value); setSaved(JSON.stringify(value)); setMsg("Saved. The live page is updated.");
+    } catch (e) { setMsg((e as Error).message); }
+    setBusy(false);
+  }
+
+  const l = draft.landing;
+  const intro = l.intro ?? { title: "", lines: [], highlight: "" };
+  const problem = l.problem ?? { title: "", points: [] };
+  const different = l.different ?? { title: "", intro: "", points: [] };
+  const callouts = l.callouts ?? { title: "", subtitle: "", items: [] };
+
+  return (
+    <details className="admin-card ed-product">
+      <summary><strong>{draft.name || "New product"}</strong>{dirty && <em className="ed-dirty">Unsaved changes</em>}</summary>
+      <div className="ed-bar">
+        <a className="ed-btn" href={`/shop/${draft.id}`} target="_blank" rel="noopener"><ExternalLink size={16} aria-hidden="true" /> Open live page</a>
+        <button type="button" className="ed-btn ed-primary" onClick={save} disabled={busy || !dirty}>{busy ? "Saving..." : "Save changes"}</button>
+        {msg && <span role="status" className="ed-msg">{msg}</span>}
+      </div>
+
+      <Section title="The basics" hint="Name, price and what shows on cards" open>
+        <Text label="Product name" value={draft.name} onChange={(v) => edit((d) => { d.name = v; })} />
+        <Text label="Category" value={draft.category} onChange={(v) => edit((d) => { d.category = v; })} hint="For example Cushions or Lamps" />
+        <Text label="Tagline" value={draft.tagline} onChange={(v) => edit((d) => { d.tagline = v; })} hint="One short line shown on product cards" wide />
+        <Area label="Short description" value={draft.description} onChange={(v) => edit((d) => { d.description = v; })} rows={3} hint="Used for search results and sharing" />
+        <Naira label="Price" kobo={draft.priceKobo} onChange={(v) => edit((d) => { d.priceKobo = v ?? 0; })} />
+        <Naira label="Old price (optional)" kobo={draft.compareAtPriceKobo} optional onChange={(v) => edit((d) => { d.compareAtPriceKobo = v; })} hint="Shows as a crossed-out price when higher than the price" />
+        <Field label="Availability"><select value={draft.availability ?? "inStock"} onChange={(e) => edit((d) => { d.availability = e.target.value as ProductRecord["availability"]; })}><option value="inStock">In stock</option><option value="outOfStock">Sold out</option><option value="comingSoon">Coming soon</option></select></Field>
+        <Text label="Card badge (optional)" value={draft.badge} onChange={(v) => edit((d) => { d.badge = v; })} hint="For example New or Limited" max={20} />
+        <div className="ed-checks ed-wide"><Check label="Featured on the homepage" checked={draft.isFeatured} onChange={(v) => edit((d) => { d.isFeatured = v; })} /><Check label="Mark as new" checked={draft.isNew} onChange={(v) => edit((d) => { d.isNew = v; })} /><Check label="Mark as bestseller" checked={draft.isBestseller} onChange={(v) => edit((d) => { d.isBestseller = v; })} /></div>
+      </Section>
+
+      <Section title="Photos" hint="The first photo is the main one. Upload, replace, reorder">
+        <Photo label="Main photo" value={draft.image} onChange={(url) => edit((d) => { d.image = url; })} />
+        <Text label="Describe the main photo" value={draft.imageAlt} onChange={(v) => edit((d) => { d.imageAlt = v; })} hint="Read aloud for people who cannot see it, and used by Google" wide />
+        <List<string> label="More photos" items={draft.galleryImages ?? []} onChange={(items) => edit((d) => { d.galleryImages = items; })} blank={() => ""} addLabel="Add a photo slot" max={10}
+          render={(url, set) => <Photo label="Photo" value={url} onChange={set} onRemove={() => set("")} />} />
+      </Section>
+
+      <Section title="Top of the page" hint="Headline, short line, choices like size or colour">
+        <Text label="Headline" value={l.headline} onChange={(v) => L((x) => { x.headline = v; })} wide />
+        <Area label="Line under the headline" value={l.subheadline} onChange={(v) => L((x) => { x.subheadline = v; })} rows={2} />
+        <Text label="Round sticker words" value={l.sticker} onChange={(v) => L((x) => { x.sticker = v; })} hint="Two short words, for example Soft landing" max={24} />
+        <List<string> label="Quick selling points" hint="Short ticks under the headline" items={l.highlights} onChange={(items) => L((x) => { x.highlights = items; })} blank={() => ""} addLabel="Add a point" max={6}
+          render={(s, set) => <input className="ed-input" value={s} onChange={(e) => set(e.target.value)} placeholder="Soft velvet" />} />
+        <List<{ name: string; values: string[] }> label="Choices the buyer must make" hint="Size, colour, style" items={l.options} onChange={(items) => L((x) => { x.options = items; })} blank={() => ({ name: "", values: [] })} addLabel="Add a choice"
+          render={(o, set) => <><Text label="Name of the choice" value={o.name} onChange={(v) => set({ ...o, name: v })} placeholder="Size (EU)" /><Csv label="The options, separated by commas" values={o.values} onChange={(values) => set({ ...o, values })} hint="Cream, Amber" /></>} />
+        <List<{ title: string; body: string }> label="Four small benefit cards" hint="Shown under the photos" items={l.benefits} onChange={(items) => L((x) => { x.benefits = items.map((b) => ({ icon: "sparkle" as const, ...b })); })} blank={() => ({ title: "", body: "" })} addLabel="Add a card" max={6}
+          render={(b, set) => <><Text label="Title" value={b.title} onChange={(v) => set({ ...b, title: v })} /><Area label="Sentence" rows={2} value={b.body} onChange={(v) => set({ ...b, body: v })} /></>} />
+      </Section>
+
+      <Section title="Offers and gift" hint="Buy more save, free gift">
+        <Num label="Buy this many to save" value={draft.bundleMinUnits} onChange={(v) => edit((d) => { d.bundleMinUnits = v; })} hint="For example 2. Leave empty for no saving" />
+        <Naira label="Amount saved" kobo={draft.bundleSaveKobo} optional onChange={(v) => edit((d) => { d.bundleSaveKobo = v; })} hint="Taken off for every full set" />
+        <Text label="Free gift (optional)" value={l.gift?.name} onChange={(v) => L((x) => { x.gift = { ...(x.gift ?? {}), name: v }; })} hint="For example Spare bulb. Leave empty for no gift" />
+        <Num label="Buy this many to get the gift" value={draft.giftMinUnits} onChange={(v) => edit((d) => { d.giftMinUnits = v; })} hint="1 means every order gets it" />
+        {l.gift?.name && <Photo label="Gift photo (optional)" value={l.gift.image} onChange={(url) => L((x) => { x.gift = { ...(x.gift ?? { name: "" }), image: url }; })} onRemove={() => L((x) => { if (x.gift) delete x.gift.image; })} />}
+      </Section>
+
+      <Section title="Opening question" hint="The short section right after the top of the page">
+        <Text label="Question" wide value={intro.title} onChange={(v) => L((x) => { x.intro = { ...intro, title: v }; })} />
+        <List<string> label="Two short lines" items={intro.lines} onChange={(lines) => L((x) => { x.intro = { ...intro, lines }; })} blank={() => ""} addLabel="Add a line" max={4}
+          render={(s, set) => <textarea className="ed-input" rows={2} value={s} onChange={(e) => set(e.target.value)} />} />
+        <Text label="Highlighted sentence" wide value={intro.highlight} onChange={(v) => L((x) => { x.intro = { ...intro, highlight: v }; })} />
+      </Section>
+
+      <Section title="The problem" hint="Dark blue section with numbered points">
+        <Text label="Heading" wide value={problem.title} onChange={(v) => L((x) => { x.problem = { ...problem, title: v }; })} />
+        <List<{ title: string; body: string }> label="Numbered points" items={problem.points} onChange={(points) => L((x) => { x.problem = { ...problem, points }; })} blank={() => ({ title: "", body: "" })} addLabel="Add a point" max={5}
+          render={(p, set) => <><Text label="Title" value={p.title} onChange={(v) => set({ ...p, title: v })} /><Area label="Explain it" rows={2} value={p.body} onChange={(v) => set({ ...p, body: v })} /></>} />
+      </Section>
+
+      <Section title="Why it is different" hint="Checklist next to a photo">
+        <Text label="Heading" wide value={different.title} onChange={(v) => L((x) => { x.different = { ...different, title: v }; })} />
+        <Area label="Short intro" rows={2} value={different.intro} onChange={(v) => L((x) => { x.different = { ...different, intro: v }; })} />
+        <List<{ title: string; body: string }> label="Checklist" items={different.points} onChange={(points) => L((x) => { x.different = { ...different, points }; })} blank={() => ({ title: "", body: "" })} addLabel="Add an item" max={6}
+          render={(p, set) => <><Text label="Title" value={p.title} onChange={(v) => set({ ...p, title: v })} /><Area label="Explain it" rows={2} value={p.body} onChange={(v) => set({ ...p, body: v })} /></>} />
+      </Section>
+
+      <Section title="Close-up details" hint="Four details around a photo">
+        <Text label="Heading" wide value={callouts.title} onChange={(v) => L((x) => { x.callouts = { ...callouts, title: v }; })} />
+        <Text label="Line under the heading" wide value={callouts.subtitle} onChange={(v) => L((x) => { x.callouts = { ...callouts, subtitle: v }; })} />
+        <List<{ title: string; body: string }> label="Details" items={callouts.items} onChange={(items) => L((x) => { x.callouts = { ...callouts, items }; })} blank={() => ({ title: "", body: "" })} addLabel="Add a detail" max={4}
+          render={(p, set) => <><Text label="Title" value={p.title} onChange={(v) => set({ ...p, title: v })} /><Text label="Short line" value={p.body} onChange={(v) => set({ ...p, body: v })} /></>} />
+      </Section>
+
+      <Section title="The story and how to use it" hint="Also shown under Description and How to use">
+        <Text label="Story heading" wide value={l.story.title} onChange={(v) => L((x) => { x.story = { ...x.story, title: v }; })} />
+        <Area label="Story text" rows={5} value={l.story.body} onChange={(v) => L((x) => { x.story = { ...x.story, body: v }; })} />
+        <Photo label="Story photo (optional)" value={l.story.image} onChange={(url) => L((x) => { x.story = { ...x.story, image: url }; })} onRemove={() => L((x) => { delete x.story.image; })} hint="If empty, the main photo is used" />
+        <Text label="Steps heading" wide value={l.stepsTitle} onChange={(v) => L((x) => { x.stepsTitle = v; })} />
+        <List<{ title: string; body: string }> label="Steps" items={l.steps} onChange={(items) => L((x) => { x.steps = items; })} blank={() => ({ title: "", body: "" })} addLabel="Add a step" max={8}
+          render={(p, set) => <><Text label="Step" value={p.title} onChange={(v) => set({ ...p, title: v })} /><Area label="Explain it" rows={2} value={p.body} onChange={(v) => set({ ...p, body: v })} /></>} />
+      </Section>
+
+      <Section title="Customer reviews" hint="Only add real reviews. The section stays hidden until you do">
+        <List<{ name: string; location?: string; rating: number; body: string }> label="Reviews" items={l.reviews} onChange={(items) => L((x) => { x.reviews = items; })} blank={() => ({ name: "", location: "", rating: 5, body: "" })} addLabel="Add a review"
+          render={(r, set) => <><Text label="Name" value={r.name} onChange={(v) => set({ ...r, name: v })} /><Text label="City (optional)" value={r.location} onChange={(v) => set({ ...r, location: v })} /><Field label="Stars"><select value={r.rating} onChange={(e) => set({ ...r, rating: Number(e.target.value) })}>{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n}</option>)}</select></Field><Area label="What they said" rows={3} value={r.body} onChange={(v) => set({ ...r, body: v })} /></>} />
+      </Section>
+
+      <Section title="Questions and answers" hint="Product specific questions. Shared ones are added automatically">
+        <List<[string, string]> label="FAQs" items={l.faqs} onChange={(items) => L((x) => { x.faqs = items; })} blank={() => ["", ""]} addLabel="Add a question"
+          render={(f, set) => <><Text label="Question" wide value={f[0]} onChange={(v) => set([v, f[1]])} /><Area label="Answer" rows={3} value={f[1]} onChange={(v) => set([f[0], v])} /></>} />
+        <List<[string, string]> label="Extra rows in the Details table" hint="For example Material: Velvet" items={l.specs ?? []} onChange={(items) => L((x) => { x.specs = items; })} blank={() => ["", ""]} addLabel="Add a row"
+          render={(f, set) => <><Text label="Label" value={f[0]} onChange={(v) => set([v, f[1]])} /><Text label="Value" value={f[1]} onChange={(v) => set([f[0], v])} /></>} />
+      </Section>
+
+      <div className="ed-bar ed-bar-bottom">
+        <button type="button" className="ed-btn ed-primary" onClick={save} disabled={busy || !dirty}>{busy ? "Saving..." : "Save changes"}</button>
+        {msg && <span role="status" className="ed-msg">{msg}</span>}
+      </div>
+    </details>
+  );
+}
