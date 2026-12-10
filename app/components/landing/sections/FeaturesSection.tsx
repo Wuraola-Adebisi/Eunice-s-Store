@@ -2,11 +2,11 @@ import type { ProductRecord } from "../../../lib/cms";
 import FeatureIcon from "./FeatureIcon";
 
 /** A row of icon circles, one per benefit. */
-export default function FeaturesSection({ product }: { product: ProductRecord }) {
+export default function FeaturesSection({ product, title }: { product: ProductRecord; title: string }) {
   const { benefits } = product.landing;
   return (
     <div className="lp-wrap">
-      <h2 className="lp-h2 lp-center">What you get</h2>
+      <h2 className="lp-h2 lp-center">{title}</h2>
       <ul className="lp-circles">
         {benefits.slice(0, 4).map((item) => (
           <li key={item.title}>

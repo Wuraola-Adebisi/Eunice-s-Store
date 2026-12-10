@@ -1,15 +1,15 @@
 import Link from "next/link";
 
 /** A full-width promise before the questions. The wording follows the returns policy page. */
-export default function GuaranteeBanner({ days }: { days: number }) {
+export default function GuaranteeBanner({ days, title, body, badge, link }: { days: number; title: string; body: string; badge: string; link: string }) {
   return (
     <div className="lp-wrap lp-guarantee">
-      <span className="lp-guarantee-badge" aria-hidden="true"><b>{days}</b><i>day promise</i></span>
+      <span className="lp-guarantee-badge" aria-hidden="true"><b>{days}</b><i>{badge}</i></span>
       <div>
-        <h2>Our {days}-day promise.</h2>
-        <p>Damaged, faulty or not what you ordered? We replace it or refund you. Changed your mind? Send it back unused within {days} days and we refund the item.</p>
+        <h2>{title}</h2>
+        <p>{body}</p>
       </div>
-      <Link className="lp-cta lp-cta-inline" href="/returns">How returns work</Link>
+      <Link className="lp-cta lp-cta-inline" href="/returns">{link}</Link>
     </div>
   );
 }

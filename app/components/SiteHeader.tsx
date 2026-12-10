@@ -18,7 +18,7 @@ export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const pathname = usePathname();
-  const { products, pages } = useStoreData();
+  const { products, pages, settings } = useStoreData();
   const mainNavigation = buildNavigation(products, pages);
   const { count, bump, openDrawer } = useCart();
   const { count: savedCount } = useWishlist();
@@ -33,7 +33,7 @@ export default function SiteHeader() {
       <AnnouncementBar />
       <header className="header">
         <button className="mobile-menu" type="button" aria-label="Open menu" aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(true)}><Menu size={24} strokeWidth={1.8} aria-hidden="true" /></button>
-        <Link className="wordmark" href="/" aria-label="Eunice's Store home"><Wordmark /></Link>
+        <Link className="wordmark" href="/" aria-label={`${settings.brand.name} home`}><Wordmark /></Link>
         <nav className="nav" aria-label="Main navigation">
           {mainNavigation.map((item) => item.children ? (
             <div className="nav-item has-menu" key={item.label}>
@@ -53,7 +53,7 @@ export default function SiteHeader() {
       </header>
     </div>
     {menuOpen && <div ref={menuRef} id="mobile-menu" className="menu-overlay" role="dialog" aria-modal="true" aria-label="Menu" tabIndex={-1}>
-      <div className="menu-top"><Link className="wordmark" href="/" onClick={closeMenu} aria-label="Eunice's Store home"><Wordmark /></Link><button type="button" className="icon-button" aria-label="Close menu" onClick={closeMenu}><X size={24} aria-hidden="true"/></button></div>
+      <div className="menu-top"><Link className="wordmark" href="/" onClick={closeMenu} aria-label={`${settings.brand.name} home`}><Wordmark /></Link><button type="button" className="icon-button" aria-label="Close menu" onClick={closeMenu}><X size={24} aria-hidden="true"/></button></div>
       <button type="button" className="menu-search" onClick={() => { closeMenu(); setSearchOpen(true); }}><Search size={20} aria-hidden="true"/> Search the shop</button>
       <div className="menu-currency"><CurrencySwitch variant="list" /></div>
       <nav className="menu-links" aria-label="Mobile navigation">

@@ -1,12 +1,13 @@
 import { Lock, MessageCircle, Truck } from "lucide-react";
+import { getText } from "../lib/site-copy";
 
-const items = [
-  { title: "Park or home delivery", text: "Collect nearby or have it brought to you.", Icon: Truck },
-  { title: "Secure checkout", text: "Pay securely online through Bachs.", Icon: Lock },
-  { title: "Real people to talk to", text: "Message us before or after you order.", Icon: MessageCircle },
-];
-
-export default function TrustStrip() {
+export default async function TrustStrip() {
+  const text = await getText();
+  const items = [
+    { title: text("home.trust1Title"), text: text("home.trust1Text"), Icon: Truck },
+    { title: text("home.trust2Title"), text: text("home.trust2Text"), Icon: Lock },
+    { title: text("home.trust3Title"), text: text("home.trust3Text"), Icon: MessageCircle },
+  ];
   return (
     <section className="trust-strip" aria-label="Shopping with us">
       <ul>

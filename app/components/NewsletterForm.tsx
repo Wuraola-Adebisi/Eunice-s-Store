@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 
+import { useStoreData } from "./StoreData";
+
 export default function NewsletterForm() {
+  const { settings } = useStoreData();
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
@@ -13,7 +16,7 @@ export default function NewsletterForm() {
       return;
     }
     const subject = encodeURIComponent("Keep me updated");
-    const body = encodeURIComponent(`Please add ${email.trim()} to the Eunice's Store mailing list.`);
+    const body = encodeURIComponent(`Please add ${email.trim()} to the ${settings.brand.name} mailing list.`);
     window.location.href = `mailto:hello@eunicestore.com?subject=${subject}&body=${body}`;
     setMessage("Your email app is opening so you can send your request.");
   }

@@ -5,14 +5,16 @@ import PaymentMethods from "./PaymentMethods";
 import Wordmark from "./Wordmark";
 import CookiePreferencesButton from "./CookiePreferencesButton";
 import { getPageLinks } from "../lib/pages";
+import { getSettings } from "../lib/cms";
+import { getText } from "../lib/site-copy";
 
 export default async function SiteFooter() {
-  const links = await getPageLinks();
+  const [links, settings, text] = await Promise.all([getPageLinks(), getSettings(), getText()]);
   const help = links.filter((page) => page.menu === "help");
   const policies = links.filter((page) => page.menu === "policy");
   return <footer className="footer">
     <div className="footer-top">
-      <div className="footer-signup"><Link href="/" className="footer-brand" aria-label="Eunice's Store home"><Wordmark /></Link><h2>Join the list</h2><p>New pieces, thoughtful finds and little updates from the store.</p><NewsletterForm/></div>
+      <div className="footer-signup"><Link href="/" className="footer-brand" aria-label={`${settings.brand.name} home`}><Wordmark /></Link><h2>{text("foot.joinTitle")}</h2><p>{text("foot.joinText")}</p><NewsletterForm/></div>
       <div className="footer-links">
         <div><strong>Explore</strong><Link href="/shop">Shop all</Link><Link href="/saved">Saved items</Link></div>
         <div><strong>Customer care</strong><Link href="/faq">FAQs</Link><Link href="/track-order">Order tracking</Link>{help.map((page) => <Link key={page.slug} href={`/${page.slug}`}>{page.title}</Link>)}</div>
@@ -23,7 +25,7 @@ export default async function SiteFooter() {
     <div className="footer-bottom">
       <div className="footer-cur"><CurrencySwitch variant="list" /><small>Prices in other currencies are a guide. You pay in naira.</small></div>
       <PaymentMethods />
-      <span>© {new Date().getFullYear()} Eunice&apos;s Store</span>
+      <span>© {new Date().getFullYear()} {settings.brand.name}</span>
     </div>
   </footer>;
 }

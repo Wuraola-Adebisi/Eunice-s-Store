@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Lock } from "lucide-react";
 import Wordmark from "./Wordmark";
+import { useStoreData } from "./StoreData";
 import CurrencySwitch from "./CurrencySwitch";
 import CartDrawer from "./CartDrawer";
 import FloatingActions from "./FloatingActions";
@@ -10,10 +11,11 @@ import CookieConsent from "./CookieConsent";
 
 /** Checkout has one job, so it drops the shop menu and the big footer. */
 export default function CheckoutShell({ children }: { children: React.ReactNode }) {
+  const { settings } = useStoreData();
   return (
     <div className="site-shell checkout-shell">
       <header className="checkout-bar">
-        <Link className="wordmark" href="/" aria-label="Eunice's Store home"><Wordmark /></Link>
+        <Link className="wordmark" href="/" aria-label={`${settings.brand.name} home`}><Wordmark /></Link>
         <span className="checkout-secure"><Lock size={16} aria-hidden="true" /> Secure checkout</span>
         <CurrencySwitch />
       </header>

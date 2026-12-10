@@ -16,16 +16,16 @@ type PageProps = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = await getStorefrontProduct(slug);
+  const [product, settings] = await Promise.all([getStorefrontProduct(slug), getSettings()]);
   if (!product) return { title: "Product not found", robots: { index: false } };
   const description = `${product.landing.subheadline} From ${formatPrice(product.priceKobo)}. Park pickup or home delivery across Nigeria.`.slice(0, 300);
   const images = [product.image, ...(product.galleryImages ?? [])].slice(0, 3).map((url) => ({ url, alt: product.imageAlt }));
   const title = `${product.name} | ${product.landing.headline}`;
   return {
-    title: { absolute: `${product.name} | Eunice's Store` },
+    title: { absolute: `${product.name} | ${settings.brand.name}` },
     description,
     alternates: { canonical: `/shop/${product.id}` },
-    openGraph: { title, description, type: "website", url: `/shop/${product.id}`, siteName: "Eunice's Store", locale: "en_NG", images },
+    openGraph: { title, description, type: "website", url: `/shop/${product.id}`, siteName: settings.brand.name, locale: "en_NG", images },
     twitter: { card: "summary_large_image", title, description, images: images.map((i) => i.url) },
   };
 }

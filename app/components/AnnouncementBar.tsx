@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { useStoreData } from "./StoreData";
+import { useStoreData, useText } from "./StoreData";
 import { offersOf } from "../lib/offers";
 import { PriceText } from "./Price";
 
@@ -12,13 +12,14 @@ export default function AnnouncementBar() {
   const { products } = useStoreData();
   const pathname = usePathname();
   const { settings } = useStoreData();
+  const text = useText();
   const messages = useMemo(() => {
-    const list: { text: string; href: string; cta: string }[] = [settings.freeDelivery ? { text: "Free delivery on every order", href: "/shipping", cta: "How it works" } : { text: "Pay online. Park pickup or home delivery across Nigeria", href: "/shipping", cta: "How it works" }];
+    const list: { text: string; href: string; cta: string }[] = [{ text: text(settings.freeDelivery ? "bar.free" : "bar.paid"), href: "/shipping", cta: text("bar.link") }];
     // A product page also mentions that product's own extra deal.
     const current = products.find((product) => pathname === `/shop/${product.id}`);
     if (current) for (const offer of offersOf(current, current.gift?.name, settings.freeDelivery)) if (offer.kind !== "delivery") list.push({ text: `${current.name}: ${offer.short}`, href: "#buy", cta: "See it" });
     return list;
-  }, [products, pathname, settings.freeDelivery]);
+  }, [products, pathname, settings.freeDelivery, text]);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 

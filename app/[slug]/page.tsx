@@ -4,7 +4,6 @@ import SiteShell from "../components/SiteShell";
 import { getSettings } from "../lib/cms";
 import { renderMarkdown, fillText, type Fill } from "../lib/markdown";
 import { getPage } from "../lib/pages";
-import { brandName } from "../lib/brand";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
@@ -13,7 +12,7 @@ type Props = { params: Promise<{ slug: string }> };
 async function values(): Promise<Fill> {
   const settings = await getSettings();
   const wa = settings.whatsappNumber.replace(/\D/g, "");
-  return { brand: brandName(), supportEmail: settings.supportEmail, returnDays: String(settings.returnDays), whatsappLink: wa ? `https://wa.me/${wa}` : "" };
+  return { brand: settings.brand.name, supportEmail: settings.supportEmail, returnDays: String(settings.returnDays), whatsappLink: wa ? `https://wa.me/${wa}` : "" };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

@@ -1,15 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getAllProducts, getSettings } from "../lib/cms";
+import { getAllProducts } from "../lib/cms";
+import { getText } from "../lib/site-copy";
 import { Sparkle } from "./landing/Graphics";
 
 const PLACES = ["hp-a", "hp-b", "hp-c", "hp-d"];
 
 /** A short, airy hero: one line, one button, one offer, and the products around it. A moving band closes it off. */
 export default async function HomeHero() {
-  const [all, settings] = await Promise.all([getAllProducts(), getSettings()]);
+  const [all, text] = await Promise.all([getAllProducts(), getText()]);
   const products = all.slice(0, 4);
-  const BAND = ["Pay securely online", "Park pickup or home delivery", `Delivered in ${settings.deliveryDaysMin} to ${settings.deliveryDaysMax} working days`, "Clear prices before you pay", "Real people to talk to"];
+  const BAND = text("home.band").split("\n").map((line) => line.trim()).filter(Boolean);
+  const line1 = text("home.heroLine1");
+  const mark = text("home.heroHighlight");
+  const at = mark ? line1.indexOf(mark) : -1;
   return (
     <>
       <section className="hero hero-simple" aria-labelledby="home-hero-heading">
@@ -27,8 +31,8 @@ export default async function HomeHero() {
         </div>
 
         <div className="hero-simple-inner">
-          <h1 id="home-hero-heading"><span className="hero-line">Things <mark>worth</mark></span><span className="hero-line">having at home.</span></h1>
-          <Link className="button-primary hero-button" href="#shop">Shop now</Link>
+          <h1 id="home-hero-heading"><span className="hero-line">{at < 0 ? line1 : <>{line1.slice(0, at)}<mark>{mark}</mark>{line1.slice(at + mark.length)}</>}</span><span className="hero-line">{text("home.heroLine2")}</span></h1>
+          <Link className="button-primary hero-button" href="#shop">{text("home.heroButton")}</Link>
           <ul className="hero-jump" aria-label="Jump to a product">{all.map((product) => <li key={product.id}><a href={`#p-${product.id}`}>{product.category}</a></li>)}</ul>
         </div>
       </section>

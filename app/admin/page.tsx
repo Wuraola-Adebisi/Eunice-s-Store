@@ -6,6 +6,7 @@ import { listDiscounts } from "../lib/discounts";
 import { listCarts } from "../lib/carts";
 import { listReviews } from "../lib/reviews";
 import { getAdminPages } from "../lib/pages";
+import { getSiteContent } from "../lib/site-copy";
 import AdminPanel from "../components/AdminPanel";
 
 export const dynamic = "force-dynamic";
@@ -15,5 +16,6 @@ export default async function AdminPage() {
     return <main className="admin-denied"><h1>Not allowed</h1><p>Sign in through Cloudflare Access with an approved email.</p></main>;
   }
   const [orders, products, settings, discounts, carts, reviews, pages] = await Promise.all([listOrders(), getAdminProducts(), getSettings(), listDiscounts().catch(() => []), listCarts().catch(() => []), listReviews().catch(() => []), getAdminPages()]);
-  return <AdminPanel orders={orders} products={products} settings={settings} discounts={discounts} carts={carts} reviews={reviews} pages={pages} />;
+  const site = await getSiteContent();;
+  return <AdminPanel orders={orders} products={products} settings={settings} discounts={discounts} carts={carts} reviews={reviews} pages={pages} site={site} />;
 }

@@ -1,0 +1,102 @@
+// Every fixed sentence the storefront shows that is not part of a product or a page. Safe to import from browser code.
+// Anything left empty in the admin falls back to the text here.
+
+export type CopyField = { key: string; group: string; label: string; value: string; long?: boolean; hint?: string };
+
+export const COPY_FIELDS: CopyField[] = [
+  { key: "home.heroLine1", group: "Homepage top", label: "Headline, first line", value: "Things worth" },
+  { key: "home.heroLine2", group: "Homepage top", label: "Headline, second line", value: "having at home." },
+  { key: "home.heroHighlight", group: "Homepage top", label: "Word to highlight in the first line", value: "worth", hint: "Leave empty for no highlight" },
+  { key: "home.heroButton", group: "Homepage top", label: "Button", value: "Shop now" },
+  { key: "home.band", group: "Homepage top", label: "Moving band under the headline", value: "Pay securely online\nPark pickup or home delivery\nDelivered in {minDays} to {maxDays} working days\nClear prices before you pay\nReal people to talk to", long: true, hint: "One phrase per line" },
+  { key: "home.brandTitle", group: "Homepage story", label: "Heading", value: "Small shop. Clear promises." },
+  { key: "home.brandText", group: "Homepage story", label: "Text", value: "{brand} sells a few things we would buy ourselves. Every order has a clear price and a delivery window you can see before you pay.", long: true },
+  { key: "home.trust1Title", group: "Homepage three promises", label: "First, title", value: "Park or home delivery" },
+  { key: "home.trust1Text", group: "Homepage three promises", label: "First, sentence", value: "Collect nearby or have it brought to you." },
+  { key: "home.trust2Title", group: "Homepage three promises", label: "Second, title", value: "Secure checkout" },
+  { key: "home.trust2Text", group: "Homepage three promises", label: "Second, sentence", value: "Pay securely online through Bachs." },
+  { key: "home.trust3Title", group: "Homepage three promises", label: "Third, title", value: "Real people to talk to" },
+  { key: "home.trust3Text", group: "Homepage three promises", label: "Third, sentence", value: "Message us before or after you order." },
+  { key: "home.faqTitle", group: "Homepage questions", label: "Heading", value: "Questions, answered" },
+  { key: "home.faqIntro", group: "Homepage questions", label: "Sentence", value: "Short answers about orders, delivery and returns." },
+  { key: "home.faqLink", group: "Homepage questions", label: "Link to all questions", value: "Read all FAQs" },
+  { key: "faq.eyebrow", group: "FAQ page", label: "Small line above the heading", value: "Help, without the runaround" },
+  { key: "faq.heading", group: "FAQ page", label: "Heading", value: "Good to know." },
+  { key: "faq.intro", group: "FAQ page", label: "Intro", value: "Useful answers about the collection and how shopping with us will work.", long: true },
+  { key: "bar.free", group: "Top bar", label: "Message when delivery is free", value: "Free delivery on every order" },
+  { key: "bar.paid", group: "Top bar", label: "Message when delivery is charged", value: "Pay online. Park pickup or home delivery across Nigeria" },
+  { key: "bar.link", group: "Top bar", label: "Link text", value: "How it works" },
+  { key: "foot.joinTitle", group: "Footer", label: "Mailing list heading", value: "Join the list" },
+  { key: "foot.joinText", group: "Footer", label: "Mailing list sentence", value: "New pieces, thoughtful finds and little updates from the store.", long: true },
+  { key: "foot.whatsapp", group: "Footer", label: "Message the WhatsApp button starts", value: "Hi {brand}, I have a question." },
+  { key: "lp.featuresTitle", group: "Product page headings", label: "Benefit icons section", value: "What you get" },
+  { key: "lp.offersTitle", group: "Product page headings", label: "Packs section heading", value: "Buy more, get more" },
+  { key: "lp.offersLead", group: "Product page headings", label: "Packs section sentence", value: "Pick a pack and we set the quantity for you. The saving comes off at checkout.", long: true },
+  { key: "lp.knowTitle", group: "Product page headings", label: "Details section heading", value: "Good to know" },
+  { key: "lp.knowDetails", group: "Product page headings", label: "Details card heading", value: "Details and sizes" },
+  { key: "lp.knowOrder", group: "Product page headings", label: "How to order card heading", value: "How to order" },
+  { key: "lp.howToOrder", group: "Product page headings", label: "How to order steps", value: "Choose and add to cart | Pick your options on this page and add it to your cart.\nPay securely online | Choose park pickup or home delivery at checkout. We do not take payment at the door.\nGet your delivery code | We email your receipt and a 4-digit code. Keep it for delivery.\nSay the code on arrival | The rider or park agent hands your order over once it matches.", long: true, hint: "One step per line: title | sentence" },
+  { key: "lp.promiseTitle", group: "Return promise banner", label: "Heading", value: "Our {days}-day promise." },
+  { key: "lp.promiseText", group: "Return promise banner", label: "Text", value: "Damaged, faulty or not what you ordered? We replace it or refund you. Changed your mind? Send it back unused within {days} days and we refund the item.", long: true },
+  { key: "lp.promiseBadge", group: "Return promise banner", label: "Words under the number in the badge", value: "day promise" },
+  { key: "lp.promiseLink", group: "Return promise banner", label: "Button", value: "How returns work" },
+  { key: "lp.chatTitle", group: "Still deciding panel", label: "Heading", value: "Still deciding?" },
+  { key: "lp.chatText", group: "Still deciding panel", label: "Sentence", value: "Prefer to chat? We usually reply within a few hours." },
+  { key: "lp.chatButton", group: "Still deciding panel", label: "Button with WhatsApp", value: "Chat on WhatsApp" },
+  { key: "lp.chatEmail", group: "Still deciding panel", label: "Button without WhatsApp", value: "Email us" },
+  { key: "lp.chatMessage", group: "Still deciding panel", label: "Message the button starts", value: "Hi, I have a question about the {product}" },
+  { key: "seo.siteTitle", group: "Google and sharing", label: "Homepage title", value: "{brand} | Cushions, sneakers, mules and lamps in Nigeria" },
+  { key: "seo.siteDescription", group: "Google and sharing", label: "Homepage description", value: "Shop velvet cushions, New Balance style sneakers, lug sole mules and sculpted table lamps. Pay online, choose park pickup or home delivery across Nigeria, and return within {days} days.", long: true },
+  { key: "seo.shareTitle", group: "Google and sharing", label: "Title when a link is shared", value: "{brand} | Things worth having at home" },
+];
+
+/** A question and answer. `link` and `linkLabel` add an optional button under the answer. */
+export type QA = { q: string; a: string; link?: string; linkLabel?: string };
+
+/** Questions on the FAQ page and the homepage. */
+export const DEFAULT_FAQS: QA[] = [
+  { q: "How do I place an order?", a: "Choose the pieces you love, add them to your bag and follow the checkout steps. Your order details and total will be shown before payment." },
+  { q: "Where do you deliver?", a: "We deliver to locations covered by our delivery partners. Enter your destination or contact us to confirm availability and delivery charges." },
+  { q: "How much is delivery?", a: "Delivery charges depend on your location and the size of your order. The applicable fee is confirmed before payment." },
+  { q: "Which payment methods can I use?", a: "Available payment methods are shown during checkout. Payments are processed securely through the selected payment provider. Every order is paid online before it is sent out. We do not take payment on delivery." },
+  { q: "Can I return or exchange an item?", a: "If an item is faulty, incorrect or not as described, contact us so we can put it right. For change-of-mind requests, see our Returns & Refunds policy.", link: "/returns", linkLabel: "Read the returns policy" },
+  { q: "How can I track my order?", a: "Use the order reference in your dispatch confirmation or contact our support team with your order number for an update." },
+];
+
+/** Questions on every product page, after the product's own first question. `{registered}` becomes the registered business sentence once the CAC details are filled in. */
+export const DEFAULT_PRODUCT_FAQS: QA[] = [
+  { q: "Why don't you offer payment on delivery?", a: "We understand that paying before you receive an order can feel risky, with so many fraudulent sellers around. Here is what protects you: you pay on a secure checkout page, we email your receipt and a 4-digit delivery code straight away, and the rider or park agent only hands the parcel over when you say that code.{registered} We ask for payment before dispatch to avoid the cost of unclaimed orders, which keeps our prices low." },
+  { q: "What is your return policy?", a: "Unused items in their original packaging can be returned within {days} days of delivery. Faulty or wrong items are covered too.", link: "/returns", linkLabel: "Read the full policy" },
+  { q: "How does delivery work?", a: "Delivery takes {minDays} to {maxDays} working days. You can follow your order on the track order page." },
+  { q: "Can I change or cancel my order?", a: "Message us as soon as you can after paying. If your order has not been dispatched, we can change the details or cancel it." },
+];
+
+export type SiteText = { text?: Record<string, string>; faqs?: QA[]; productFaqs?: QA[] };
+
+export const copyDefaults: Record<string, string> = Object.fromEntries(COPY_FIELDS.map((field) => [field.key, field.value]));
+
+/** The saved text laid over the defaults. Blank entries keep the default. */
+export function mergeCopy(saved?: Record<string, string>) {
+  const merged = { ...copyDefaults };
+  for (const key of Object.keys(copyDefaults)) {
+    const value = saved?.[key];
+    if (typeof value === "string" && value.trim()) merged[key] = value.slice(0, 1200);
+  }
+  return merged;
+}
+
+export function mergeQa(saved: unknown, fallback: QA[]): QA[] {
+  if (!Array.isArray(saved)) return fallback;
+  const clean = (value: unknown, max: number) => (typeof value === "string" ? value.slice(0, max) : "");
+  return saved.flatMap((item) => {
+    const q = clean(item?.q, 300).trim(); const a = clean(item?.a, 3000).trim();
+    if (!q || !a) return [];
+    const link = clean(item?.link, 200).trim();
+    return [{ q, a, ...(link && /^(\/|https?:\/\/)/.test(link) ? { link, linkLabel: clean(item?.linkLabel, 60).trim() || "Read more" } : {}) }];
+  });
+}
+
+/** Swaps {name} markers for values. Unknown markers stay as written. */
+export function fmt(text: string, vars: Record<string, string | number>) {
+  return text.replace(/\{(\w+)\}/g, (match, key: string) => (key in vars ? String(vars[key]) : match));
+}

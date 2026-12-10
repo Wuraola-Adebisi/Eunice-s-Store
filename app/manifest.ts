@@ -1,9 +1,13 @@
 import type { MetadataRoute } from "next";
+import { getSettings } from "./lib/cms";
 
-export default function manifest(): MetadataRoute.Manifest {
+export const dynamic = "force-dynamic";
+
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const { brand } = await getSettings();
   return {
-    name: "Eunice's Store",
-    short_name: "Eunice's",
+    name: brand.name,
+    short_name: brand.short,
     description: "Cushions, sneakers, mules and lamps with delivery across Nigeria.",
     start_url: "/",
     display: "standalone",

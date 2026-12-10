@@ -9,6 +9,8 @@ import type { SavedCart } from "../lib/carts";
 import ProductEditor from "./admin/ProductEditor";
 import ReviewsTab from "./admin/ReviewsTab";
 import ProductsTab from "./admin/ProductsTab";
+import SiteTextTab from "./admin/SiteTextTab";
+import type { SiteContent } from "../lib/site-copy";
 import PagesTab from "./admin/PagesTab";
 import type { PageRecord } from "../lib/page-types";
 import type { StoredReview } from "../lib/reviews";
@@ -31,16 +33,16 @@ function copyRiderMessage(order: Order) {
 }
 
 /** Copies a ready-to-send WhatsApp message with this buyer's private review link. */
-async function reviewAsk(order: Order, setMsg: (m: string) => void) {
+async function reviewAsk(order: Order, setMsg: (m: string) => void, brand: string) {
   try {
     const { url } = await call("/api/admin/reviews", "POST", { id: order.id, action: "link" });
-    const text = `Hi ${order.name.split(" ")[0]}, it is Eunice's Store. We hope you are enjoying your order. Would you leave a quick review? It takes a minute and photos are welcome: ${url}`;
+    const text = `Hi ${order.name.split(" ")[0]}, it is ${brand}. We hope you are enjoying your order. Would you leave a quick review? It takes a minute and photos are welcome: ${url}`;
     await navigator.clipboard.writeText(text);
     setMsg("Copied. Paste it into WhatsApp.");
   } catch (e) { setMsg((e as Error).message); }
 }
 
-function OrderCard({ order }: { order: Order }) {
+function OrderCard({ order, brand }: { order: Order; brand: string }) {
   const [msg, setMsg] = useState("");
   const [note, setNote] = useState(order.adminNote ?? "");
   const act = async (action: string) => {
@@ -59,7 +61,7 @@ function OrderCard({ order }: { order: Order }) {
         {order.status === "paid" && <button onClick={() => act("shipped")}>Mark shipped</button>}
         {(order.status === "paid" || order.status === "shipped") && <button onClick={() => act("delivered")}>Mark delivered</button>}
         {order.status !== "delivered" && order.status !== "cancelled" && <button onClick={() => confirm("Cancel this order?") && act("cancelled")}>Cancel</button>}
-        {order.status === "delivered" && <button onClick={() => reviewAsk(order, setMsg)}>Ask for a review on WhatsApp</button>}
+        {order.status === "delivered" && <button onClick={() => reviewAsk(order, setMsg, brand)}>Ask for a review on WhatsApp</button>}
         {order.status === "delivered" && <button onClick={async () => { try { const r = await call("/api/admin/reviews", "POST", { id: order.id, action: "request" }); setMsg(r.ok ? "Review email sent." : "Email not sent. Check that Resend is set up."); } catch (e) { setMsg((e as Error).message); } }}>Email a review request</button>}
         {order.codeAttempts >= 5 && <button onClick={() => act("unlock")}>Unlock code</button>}
       </div>
@@ -167,6 +169,9 @@ function SettingsTab({ settings }: { settings: StoreSettings }) {
     <article className="admin-card">
       <h2>Store settings</h2>
       <div className="admin-form">
+        <label>Store name, used in text, titles and emails<input value={s.brand.name} maxLength={60} onChange={(e) => setS({ ...s, brand: { ...s.brand, name: e.target.value } })} /></label>
+        <label>Logo word<input value={s.brand.short} maxLength={30} onChange={(e) => setS({ ...s, brand: { ...s.brand, short: e.target.value } })} /></label>
+        <label>Logo tag, the small word on the lime highlight (empty for none)<input value={s.brand.tag} maxLength={20} onChange={(e) => setS({ ...s, brand: { ...s.brand, tag: e.target.value } })} /></label>
         <label className="admin-check"><input type="checkbox" checked={s.freeDelivery} onChange={(e) => setS({ ...s, freeDelivery: e.target.checked })} /> Free delivery on every order and every product page</label>
         <label className="admin-check"><input type="checkbox" checked={s.riderCodeEntryEnabled} onChange={(e) => setS({ ...s, riderCodeEntryEnabled: e.target.checked })} /> Let riders confirm deliveries on the website at /deliver (optional, off by default)</label>
         <label className="admin-check"><input type="checkbox" checked={ac.enabled} onChange={(e) => setS({ ...s, abandonedCarts: { ...ac, enabled: e.target.checked } })} /> Send abandoned cart reminders</label>
@@ -236,9 +241,9 @@ function EmailsTab() {
   );
 }
 
-type View = "orders" | "discounts" | "carts" | "reviews" | "settings" | "advanced" | "emails" | "products" | "pages" | `product:${string}`;
+type View = "orders" | "discounts" | "carts" | "reviews" | "settings" | "advanced" | "emails" | "products" | "pages" | "text" | `product:${string}`;
 
-export default function AdminPanel({ orders, products, settings, discounts, carts, reviews, pages }: { orders: Order[]; products: ProductRecord[]; settings: StoreSettings; discounts: DiscountCode[]; carts: SavedCart[]; reviews: StoredReview[]; pages: PageRecord[] }) {
+export default function AdminPanel({ orders, products, settings, discounts, carts, reviews, pages, site }: { orders: Order[]; products: ProductRecord[]; settings: StoreSettings; discounts: DiscountCode[]; carts: SavedCart[]; reviews: StoredReview[]; pages: PageRecord[]; site: SiteContent }) {
   const [view, setViewState] = useState<View>("orders");
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -251,7 +256,7 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
 
   const go = (next: View) => { setViewState(next); setMenuOpen(false); window.history.replaceState(null, "", `#${next}`); window.scrollTo({ top: 0 }); };
   const openCarts = carts.filter((c) => c.status === "open").length;
-  const label = view.startsWith("product:") ? products.find((p) => `product:${p.id}` === view)?.name ?? "Product" : { orders: "Orders", discounts: "Discounts", carts: "Abandoned carts", reviews: "Reviews", settings: "Settings", advanced: "Advanced", emails: "Emails", products: "All products", pages: "Pages" }[view as string] ?? "Admin";
+  const label = view.startsWith("product:") ? products.find((p) => `product:${p.id}` === view)?.name ?? "Product" : { orders: "Orders", discounts: "Discounts", carts: "Abandoned carts", reviews: "Reviews", settings: "Settings", advanced: "Advanced", emails: "Emails", products: "All products", pages: "Pages", text: "Site text" }[view as string] ?? "Admin";
   const item = (v: View, text: string, count?: number) => (
     <button type="button" key={v} className="side-item" aria-current={view === v ? "page" : undefined} onClick={() => go(v)}><span>{text}</span>{count !== undefined && count > 0 && <em>{count}</em>}</button>
   );
@@ -260,7 +265,7 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
     <div className="admin-shell">
       <aside className="admin-side">
         <div className="side-top">
-          <strong className="side-brand">Eunice&apos;s Store</strong>
+          <strong className="side-brand">{settings.brand.name}</strong>
           <button type="button" className="side-toggle" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}>{menuOpen ? "Close" : `Menu: ${label}`}</button>
         </div>
         <nav className={menuOpen ? "side-nav is-open" : "side-nav"} aria-label="Admin">
@@ -273,6 +278,7 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
           {item("products", "All products")}
           {products.map((p) => item(`product:${p.id}`, p.published === false ? `${p.name} (hidden)` : p.name))}
           {item("pages", "Pages")}
+          {item("text", "Site text")}
           <p className="side-group">Store</p>
           {item("settings", "Settings")}
           {item("emails", "Emails")}
@@ -282,12 +288,13 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
       </aside>
       <main className="admin-content">
         <h1 className="admin-h1">{label}</h1>
-        <div hidden={view !== "orders"}>{orders.length ? orders.map((order) => <OrderCard key={order.id} order={order} />) : <p>No orders yet. They show here as soon as someone checks out.</p>}</div>
+        <div hidden={view !== "orders"}>{orders.length ? orders.map((order) => <OrderCard key={order.id} order={order} brand={settings.brand.name} />) : <p>No orders yet. They show here as soon as someone checks out.</p>}</div>
         <div hidden={view !== "discounts"}><DiscountsTab discounts={discounts} /></div>
         <div hidden={view !== "carts"}><CartsTab carts={carts} /></div>
         <div hidden={view !== "reviews"}><ReviewsTab reviews={reviews} /></div>
         <div hidden={view !== "products"}><ProductsTab products={products} /></div>
         <div hidden={view !== "pages"}><PagesTab pages={pages} /></div>
+        <div hidden={view !== "text"}><SiteTextTab saved={site.saved} faqs={site.faqs} productFaqs={site.productFaqs} /></div>
         <div hidden={view !== "settings"}><SettingsTab settings={settings} /></div>
         {products.map((product) => (
           <div key={product.id} hidden={view !== `product:${product.id}`}>

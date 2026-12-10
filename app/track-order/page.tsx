@@ -1,8 +1,12 @@
+import type { Metadata } from "next";
 import SiteShell from "../components/SiteShell";
 import TrackOrderForm from "../components/TrackOrderForm";
 import { getSettings } from "../lib/cms";
 
-export const metadata = { title: "Track your order", description: "Check the status of your Eunice's Store order.", robots: { index: false, follow: true } };
+export async function generateMetadata(): Promise<Metadata> {
+  const { brand } = await getSettings();
+  return { title: "Track your order", description: `Check the status of your ${brand.name} order.`, robots: { index: false, follow: true } };
+}
 
 export default async function TrackOrderPage({ searchParams }: { searchParams: Promise<{ number?: string }> }) {
   const { number } = await searchParams;

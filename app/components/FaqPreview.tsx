@@ -1,19 +1,23 @@
 import Link from "next/link";
-import { faqs } from "../lib/faq";
+import { getSiteContent, getText } from "../lib/site-copy";
+import { fmt } from "../lib/copy";
+import { getSettings } from "../lib/cms";
 
-export default function FaqPreview() {
+export default async function FaqPreview() {
+  const [{ faqs }, text, settings] = await Promise.all([getSiteContent(), getText(), getSettings()]);
+  const fill = (value: string) => fmt(value, { brand: settings.brand.name, days: settings.returnDays, minDays: settings.deliveryDaysMin, maxDays: settings.deliveryDaysMax });
   return (
     <section className="section faq-preview" aria-labelledby="faq-heading">
       <div className="faq-preview-intro">
-        <h2 id="faq-heading">Questions, answered</h2>
-        <p>Short answers about orders, delivery and returns.</p>
-        <Link className="text-link" href="/faq">Read all FAQs</Link>
+        <h2 id="faq-heading">{text("home.faqTitle")}</h2>
+        <p>{text("home.faqIntro")}</p>
+        <Link className="text-link" href="/faq">{text("home.faqLink")}</Link>
       </div>
       <div className="faq-list">
-        {faqs.slice(0, 5).map(([question, answer]) => (
-          <details key={question}>
-            <summary>{question}</summary>
-            <p>{answer}</p>
+        {faqs.slice(0, 5).map(({ q, a }) => (
+          <details key={q}>
+            <summary>{fill(q)}</summary>
+            <p>{fill(a)}</p>
           </details>
         ))}
       </div>

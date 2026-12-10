@@ -2,7 +2,6 @@ import type { ProductRecord } from "./cms";
 import { ratingSummary } from "./cms";
 import type { StoreSettings } from "./settings";
 
-export const SITE_NAME = "Eunice's Store";
 export const SOCIAL_LINKS = ["https://www.instagram.com/_inmyfiles/", "https://www.tiktok.com/@_inmyfiles"];
 
 const absolute = (base: URL, path: string) => (path.startsWith("http") ? path : new URL(path.replace(/^\//, ""), base).toString());
@@ -13,7 +12,7 @@ export function organizationLd(base: URL, settings: StoreSettings) {
     "@context": "https://schema.org",
     "@type": "Store",
     "@id": absolute(base, "/#store"),
-    name: SITE_NAME,
+    name: settings.brand.name,
     legalName: settings.cac.isPlaceholder ? undefined : settings.cac.businessName,
     url: base.toString(),
     logo: absolute(base, "/icons/icon-512.png"),
@@ -26,8 +25,8 @@ export function organizationLd(base: URL, settings: StoreSettings) {
   };
 }
 
-export function websiteLd(base: URL) {
-  return { "@context": "https://schema.org", "@type": "WebSite", "@id": absolute(base, "/#website"), name: SITE_NAME, url: base.toString(), inLanguage: "en-NG", publisher: { "@id": absolute(base, "/#store") } };
+export function websiteLd(base: URL, settings: StoreSettings) {
+  return { "@context": "https://schema.org", "@type": "WebSite", "@id": absolute(base, "/#website"), name: settings.brand.name, url: base.toString(), inLanguage: "en-NG", publisher: { "@id": absolute(base, "/#store") } };
 }
 
 export function productLd(base: URL, product: ProductRecord, settings: StoreSettings) {
@@ -41,7 +40,7 @@ export function productLd(base: URL, product: ProductRecord, settings: StoreSett
     image: images,
     sku: product.id,
     category: product.category,
-    brand: { "@type": "Brand", name: SITE_NAME },
+    brand: { "@type": "Brand", name: settings.brand.name },
     url: absolute(base, `/shop/${product.id}`),
     ...(rating ? { aggregateRating: { "@type": "AggregateRating", ratingValue: rating.average, reviewCount: rating.count } } : {}),
     offers: {

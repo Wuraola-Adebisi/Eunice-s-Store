@@ -16,9 +16,15 @@ function seedRecord(product: StoreProduct): ProductRecord {
   return { ...product, landing: landingContent[product.id] ?? defaultLanding() };
 }
 
+function cleanBrand(saved: Partial<StoreSettings["brand"]> | undefined): StoreSettings["brand"] {
+  const pick = (value: unknown, fallback: string, max: number) => (typeof value === "string" && value.trim() ? value.trim().slice(0, max) : fallback);
+  const base = defaultSettings.brand;
+  return { name: pick(saved?.name, base.name, 60), short: pick(saved?.short, base.short, 30), tag: typeof saved?.tag === "string" ? saved.tag.trim().slice(0, 20) : base.tag };
+}
+
 export const getSettings = cache(async (): Promise<StoreSettings> => {
   const [saved, rates] = await Promise.all([readKey<Partial<StoreSettings>>("settings"), liveRates()]);
-  return { ...defaultSettings, ...saved, currencies: withLiveRates(cleanCurrencies(saved?.currencies), rates), whatsappNumber: saved?.whatsappNumber?.trim() || defaultSettings.whatsappNumber, cac: { ...defaultSettings.cac, ...(saved?.cac ?? {}) }, abandonedCarts: { ...defaultSettings.abandonedCarts, ...(saved?.abandonedCarts ?? {}) }, reviewRequests: { ...defaultSettings.reviewRequests, ...(saved?.reviewRequests ?? {}) } };
+  return { ...defaultSettings, ...saved, currencies: withLiveRates(cleanCurrencies(saved?.currencies), rates), whatsappNumber: saved?.whatsappNumber?.trim() || defaultSettings.whatsappNumber, cac: { ...defaultSettings.cac, ...(saved?.cac ?? {}) }, brand: cleanBrand(saved?.brand), abandonedCarts: { ...defaultSettings.abandonedCarts, ...(saved?.abandonedCarts ?? {}) }, reviewRequests: { ...defaultSettings.reviewRequests, ...(saved?.reviewRequests ?? {}) } };
 });
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

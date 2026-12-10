@@ -1,9 +1,13 @@
+import type { Metadata } from "next";
 import SiteShell from "../components/SiteShell";
 import ShopCatalogue from "../components/ShopCatalogue";
 import { getStorefrontProducts, getSettings, toClientProduct } from "../lib/cms";
 import type { ClientProduct } from "../components/StoreData";
 
-export const metadata = { title: "Shop all products", description: "Browse velvet cushions, sneakers, mules and lamps from Eunice's Store. Filter by price and availability, then pay online with park pickup or home delivery.", alternates: { canonical: "/shop" } };
+export async function generateMetadata(): Promise<Metadata> {
+  const { brand } = await getSettings();
+  return { title: "Shop all products", description: `Browse everything from ${brand.name}. Filter by price and availability, then pay online with park pickup or home delivery.`, alternates: { canonical: "/shop" } };
+}
 const sorts = ["featured", "newest", "popular", "price-asc", "price-desc"] as const;
 
 export default async function ShopPage({ searchParams }: { searchParams: Promise<{ sort?: string; category?: string }> }) {

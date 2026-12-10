@@ -28,8 +28,8 @@ export function Text({ label, value, onChange, hint, wide, placeholder, max }: {
   return <Field label={label} hint={hint} wide={wide}><input value={value ?? ""} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} maxLength={max} /></Field>;
 }
 
-export function Area({ label, value, onChange, hint, rows = 4 }: { label: string; value: string | undefined; onChange: (v: string) => void; hint?: string; rows?: number }) {
-  return <Field label={label} hint={hint} wide><textarea rows={rows} value={value ?? ""} onChange={(e) => onChange(e.target.value)} /></Field>;
+export function Area({ label, value, onChange, hint, rows = 4, placeholder }: { label: string; value: string | undefined; onChange: (v: string) => void; hint?: string; rows?: number; placeholder?: string }) {
+  return <Field label={label} hint={hint} wide><textarea rows={rows} value={value ?? ""} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} /></Field>;
 }
 
 /** The person types naira. It is stored as kobo (1 naira = 100 kobo). */

@@ -13,6 +13,8 @@ export type StoreSettings = {
   /** Show placeholder reviews on products that have none yet. Turn off before launch. */
   sampleReviews: boolean;
   reviewRequests: { enabled: boolean; afterDays: number; /** Thank-you code shown after any review, whatever the rating. Optional. */ thanksCode: string };
+  /** The store name. `name` is used in text and titles, `short` and `tag` make the logo: a heavy word followed by a small lime tag. */
+  brand: { name: string; short: string; tag: string };
   supportEmail: string;
   returnDays: number;
   /** One switch for free delivery on every order and every product page. */
@@ -41,5 +43,6 @@ export const defaultSettings: StoreSettings = {
   riderCodeEntryEnabled: false,
   abandonedCarts: { enabled: true, firstAfterHours: 1, secondAfterHours: 24, recoveryCode: "" },
   currencies: defaultCurrencies,
+  brand: { name: "Eunice's Store", short: "Eunice's", tag: "Store" },
   cac: { businessName: "Your registered business name", rcNumber: "RC 0000000", image: "/cac-placeholder.svg", isPlaceholder: true },
 };

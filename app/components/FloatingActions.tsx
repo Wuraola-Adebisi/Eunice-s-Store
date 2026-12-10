@@ -3,12 +3,13 @@
 import { ArrowUp } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { useEffect, useState } from "react";
-import { useStoreData } from "./StoreData";
+import { useStoreData, useText } from "./StoreData";
 
 
 export default function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
   const { settings } = useStoreData();
+  const text = useText();
   const WHATSAPP_NUMBER = (settings.whatsappNumber || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
 
   useEffect(() => {
@@ -30,7 +31,7 @@ export default function FloatingActions() {
         </button>
       )}
       {WHATSAPP_NUMBER && (
-        <a className="fab fab-whatsapp" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Eunice's Store, I have a question.")}`} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+        <a className="fab fab-whatsapp" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text("foot.whatsapp"))}`} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
           <WhatsAppIcon size={28} />
         </a>
       )}

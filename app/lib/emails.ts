@@ -28,7 +28,7 @@ const copy: Record<EmailKind, { subject: (n: string) => string; kicker: string; 
 
 /** Three steps with numbered circles. Done steps are blue, the current one is blue with a lime ring, the rest are white. */
 /** The wordmark in plain HTML, so it shows even when images are blocked. */
-const logo = () => `<span style="font-size:26px;font-weight:900;letter-spacing:-.055em;color:${DEEP}">Eunice's</span> <span style="display:inline-block;padding:2px 6px;border-radius:5px;background:${NEON};color:${DEEP};font-size:12px;font-weight:800;vertical-align:middle;position:relative;top:-2px">Store</span>`;
+const logo = (brand: StoreSettings["brand"]) => `<span style="font-size:26px;font-weight:900;letter-spacing:-.055em;color:${DEEP}">${esc(brand.short)}</span> ${brand.tag ? `<span style="display:inline-block;padding:2px 6px;border-radius:5px;background:${NEON};color:${DEEP};font-size:12px;font-weight:800;vertical-align:middle;position:relative;top:-2px">${esc(brand.tag)}</span>` : ""}`;
 
 function tracker(step: number) {
   const labels = ["Paid", "On the way", "Delivered"];
@@ -92,7 +92,7 @@ export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreS
   <div style="display:none;max-height:0;overflow:hidden">${esc(c.lead)}</div>
   <table role="presentation" width="100%" style="background:#eef2fb"><tr><td align="center" style="padding:24px 12px">
     <table role="presentation" width="100%" style="max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden">
-      <tr><td style="padding:22px 28px"><table role="presentation" width="100%"><tr><td>${logo()}</td><td align="right" style="font-size:13px;font-weight:700;color:${MUTED}">Order ${esc(order.number)}</td></tr></table></td></tr>
+      <tr><td style="padding:22px 28px"><table role="presentation" width="100%"><tr><td>${logo(settings.brand)}</td><td align="right" style="font-size:13px;font-weight:700;color:${MUTED}">Order ${esc(order.number)}</td></tr></table></td></tr>
       <tr><td style="background:${NEON};padding:34px 28px 30px;color:${INK}">
         <span style="display:inline-block;padding:5px 14px;border-radius:999px;background:${BLUE};color:#fff;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase">${c.kicker}</span>
         <div style="margin-top:14px;font-size:34px;line-height:1.08;font-weight:900;letter-spacing:-.03em;color:${INK}">${esc(c.title(firstName))}</div>
@@ -118,7 +118,7 @@ export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreS
         <div style="margin-top:10px;font-size:13px;color:${MUTED}">Use order ${esc(order.number)} and this email address.</div></div>
       </td></tr>
       <tr><td style="background:${DEEP};padding:24px 28px;font-size:13px;line-height:1.7;color:#c9d6f5">
-        <strong style="color:${NEON};font-size:15px">Eunice's Store</strong><br>
+        <strong style="color:${NEON};font-size:15px">${esc(settings.brand.name)}</strong><br>
         ${settings.cac.isPlaceholder ? "" : `${esc(settings.cac.businessName)} &middot; ${esc(settings.cac.rcNumber)}<br>`}
         ${helpLine(settings, `Hi, I have a question about order ${order.number}`)}<br>
         <a href="${site}/returns" style="color:#fff">Returns</a> &middot; <a href="${site}/shipping" style="color:#fff">Delivery</a> &middot; <a href="${site}/faq" style="color:#fff">FAQs</a> &middot; <a href="${site}/privacy" style="color:#fff">Privacy</a>
@@ -141,7 +141,7 @@ function helpLine(settings: StoreSettings, message: string) {
 /** Sends through Resend. Without a key it logs and skips, so checkout still works. */
 export async function sendEmail(to: string, subject: string, html: string, text?: string, headers?: Record<string, string>) {
   const key = secret("RESEND_API_KEY");
-  const from = secret("EMAIL_FROM") || "Eunice's Store <orders@example.com>";
+  const from = secret("EMAIL_FROM") || "Store <orders@example.com>";
   if (!key) {
     console.warn("RESEND_API_KEY is not set. Email not sent:", subject, to);
     return false;
@@ -184,7 +184,7 @@ export function renderCartEmail({ cart, priced, settings, siteUrl, number, code 
   <div style="display:none;max-height:0;overflow:hidden">${esc(lead)}</div>
   <table role="presentation" width="100%" style="background:#eef2fb"><tr><td align="center" style="padding:24px 12px">
     <table role="presentation" width="100%" style="max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden">
-      <tr><td style="padding:22px 28px">${logo()}</td></tr>
+      <tr><td style="padding:22px 28px">${logo(settings.brand)}</td></tr>
       <tr><td style="background:${NEON};padding:32px 28px;color:${INK}"><div style="font-size:32px;line-height:1.1;font-weight:900;letter-spacing:-.03em">${esc(title)}</div><div style="margin-top:12px;font-size:16px;line-height:1.55">${esc(lead)}</div></td></tr>
       <tr><td style="padding:8px 28px 28px">
         <table role="presentation" width="100%" style="margin-top:12px">${lines}</table>
@@ -195,7 +195,7 @@ export function renderCartEmail({ cart, priced, settings, siteUrl, number, code 
         
       </td></tr>
       <tr><td style="background:${DEEP};padding:22px 28px;font-size:13px;line-height:1.7;color:#c9d6f5">
-        <strong style="color:${NEON}">Eunice's Store</strong><br>
+        <strong style="color:${NEON}">${esc(settings.brand.name)}</strong><br>
         ${helpLine(settings, "Hi, I have a question about my cart")}<br>
         You got this because you started an order with this email address. <a href="${esc(unsubscribe)}" style="color:#fff">Stop these reminders</a> &middot; <a href="${site}/privacy" style="color:#fff">Privacy</a>
       </td></tr>
@@ -221,7 +221,7 @@ export function renderReviewEmail(order: Order, settings: StoreSettings, siteUrl
   <div style="display:none;max-height:0;overflow:hidden">${esc(lead)}</div>
   <table role="presentation" width="100%" style="background:#eef2fb"><tr><td align="center" style="padding:24px 12px">
     <table role="presentation" width="100%" style="max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden">
-      <tr><td style="padding:22px 28px">${logo()}</td></tr>
+      <tr><td style="padding:22px 28px">${logo(settings.brand)}</td></tr>
       <tr><td style="background:${NEON};padding:32px 28px;color:${INK}"><div style="font-size:32px;line-height:1.1;font-weight:900;letter-spacing:-.03em">${esc(`How is it, ${firstName}?`)}</div><div style="margin-top:12px;font-size:16px;line-height:1.55">${esc(lead)}</div></td></tr>
       <tr><td style="padding:24px 28px 28px;text-align:center">
         <table role="presentation" align="center"><tr>${items}</tr></table>
@@ -232,7 +232,7 @@ export function renderReviewEmail(order: Order, settings: StoreSettings, siteUrl
         <div style="margin-top:14px;font-size:13px;color:${MUTED}">Something wrong with your order? Tell us first and we will put it right.</div>
       </td></tr>
       <tr><td style="background:${DEEP};padding:22px 28px;font-size:13px;line-height:1.7;color:#c9d6f5">
-        <strong style="color:${NEON}">Eunice's Store</strong><br>
+        <strong style="color:${NEON}">${esc(settings.brand.name)}</strong><br>
         ${helpLine(settings, `Hi, I have a question about order ${order.number}`)}<br>
         <a href="${site}/privacy" style="color:#fff">Privacy</a>
       </td></tr>
