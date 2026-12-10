@@ -73,8 +73,8 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
   const callouts = l.callouts ?? { title: "", subtitle: "", items: [] };
 
   return (
-    <details className="admin-card ed-product">
-      <summary><strong>{draft.name || "New product"}</strong>{dirty && <em className="ed-dirty">Unsaved changes</em>}</summary>
+    <article className="ed-product">
+      {dirty && <header className="ed-title"><em className="ed-dirty">Unsaved changes</em></header>}
       <div className="ed-bar">
         <a className="ed-btn" href={`/shop/${draft.id}`} target="_blank" rel="noopener"><ExternalLink size={16} aria-hidden="true" /> Open live page</a>
         <button type="button" className="ed-btn ed-primary" onClick={save} disabled={busy || !dirty}>{busy ? "Saving..." : "Save changes"}</button>
@@ -172,6 +172,6 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
         <button type="button" className="ed-btn ed-primary" onClick={save} disabled={busy || !dirty}>{busy ? "Saving..." : "Save changes"}</button>
         {msg && <span role="status" className="ed-msg">{msg}</span>}
       </div>
-    </details>
+    </article>
   );
 }

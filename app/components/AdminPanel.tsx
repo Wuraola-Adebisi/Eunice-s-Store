@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Order } from "../lib/orders";
 import type { ProductRecord } from "../lib/cms";
 import type { StoreSettings } from "../lib/settings";
@@ -187,23 +187,65 @@ function SettingsTab({ settings }: { settings: StoreSettings }) {
   );
 }
 
+type View = "orders" | "discounts" | "carts" | "settings" | "advanced" | `product:${string}`;
+
 export default function AdminPanel({ orders, products, settings, discounts, carts }: { orders: Order[]; products: ProductRecord[]; settings: StoreSettings; discounts: DiscountCode[]; carts: SavedCart[] }) {
-  const [tab, setTab] = useState<"orders" | "discounts" | "carts" | "settings" | "content">("orders");
+  const [view, setViewState] = useState<View>("orders");
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const fromHash = () => { const h = decodeURIComponent(window.location.hash.slice(1)); if (h) setViewState(h as View); };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, []);
+
+  const go = (next: View) => { setViewState(next); setMenuOpen(false); window.history.replaceState(null, "", `#${next}`); window.scrollTo({ top: 0 }); };
+  const openCarts = carts.filter((c) => c.status === "open").length;
+  const label = view.startsWith("product:") ? products.find((p) => `product:${p.id}` === view)?.name ?? "Product" : { orders: "Orders", discounts: "Discounts", carts: "Abandoned carts", settings: "Settings", advanced: "Advanced" }[view as string] ?? "Admin";
+  const item = (v: View, text: string, count?: number) => (
+    <button type="button" key={v} className="side-item" aria-current={view === v ? "page" : undefined} onClick={() => go(v)}><span>{text}</span>{count !== undefined && count > 0 && <em>{count}</em>}</button>
+  );
+
   return (
-    <main className="admin-main">
-      <h1>Eunice&apos;s Store admin</h1>
-      <nav className="admin-tabs"><button onClick={() => setTab("orders")} aria-pressed={tab === "orders"}>Orders ({orders.length})</button><button onClick={() => setTab("discounts")} aria-pressed={tab === "discounts"}>Discounts ({discounts.length})</button><button onClick={() => setTab("carts")} aria-pressed={tab === "carts"}>Abandoned carts ({carts.filter((c) => c.status === "open").length})</button><button onClick={() => setTab("settings")} aria-pressed={tab === "settings"}>Settings</button><button onClick={() => setTab("content")} aria-pressed={tab === "content"}>Products</button><a href="/admin/email-preview">Email previews</a></nav>
-      {tab === "orders" ? (orders.length ? orders.map((order) => <OrderCard key={order.id} order={order} />) : <p>No orders yet.</p>) : tab === "discounts" ? <DiscountsTab discounts={discounts} /> : tab === "carts" ? <CartsTab carts={carts} /> : tab === "settings" ? <SettingsTab settings={settings} /> : (
-        <>
-          <p>Open a product to edit its words, prices and photos. Press <strong>Save changes</strong> and the live page updates straight away. Prices are in naira.</p>
-          {products.map((product) => <ProductEditor key={product.id} product={product} />)}
-          <details className="admin-card">
-            <summary>Advanced: edit the raw text (for developers)</summary>
-            <JsonEditor label="All store settings" storeKey="settings" initial={settings} />
-            {products.map((product) => <JsonEditor key={product.id} label={`Product: ${product.name}`} storeKey={`product:${product.id}`} initial={product} />)}
-          </details>
-        </>
-      )}
-    </main>
+    <div className="admin-shell">
+      <aside className="admin-side">
+        <div className="side-top">
+          <strong className="side-brand">Eunice&apos;s Store</strong>
+          <button type="button" className="side-toggle" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}>{menuOpen ? "Close" : `Menu: ${label}`}</button>
+        </div>
+        <nav className={menuOpen ? "side-nav is-open" : "side-nav"} aria-label="Admin">
+          <p className="side-group">Sales</p>
+          {item("orders", "Orders", orders.length)}
+          {item("discounts", "Discounts", discounts.length)}
+          {item("carts", "Abandoned carts", openCarts)}
+          <p className="side-group">Products and pages</p>
+          {products.map((p) => item(`product:${p.id}`, p.name))}
+          <p className="side-group">Store</p>
+          {item("settings", "Settings")}
+          <a className="side-item" href="/admin/email-preview"><span>Email previews</span></a>
+          {item("advanced", "Advanced")}
+          <a className="side-item side-out" href="/" target="_blank" rel="noopener"><span>View the live site</span></a>
+        </nav>
+      </aside>
+      <main className="admin-content">
+        <h1 className="admin-h1">{label}</h1>
+        <div hidden={view !== "orders"}>{orders.length ? orders.map((order) => <OrderCard key={order.id} order={order} />) : <p>No orders yet. They show here as soon as someone checks out.</p>}</div>
+        <div hidden={view !== "discounts"}><DiscountsTab discounts={discounts} /></div>
+        <div hidden={view !== "carts"}><CartsTab carts={carts} /></div>
+        <div hidden={view !== "settings"}><SettingsTab settings={settings} /></div>
+        {products.map((product) => (
+          <div key={product.id} hidden={view !== `product:${product.id}`}>
+            <p className="ed-intro">Change the words, prices and photos, then press <strong>Save changes</strong>. The live page updates straight away. Prices are in naira.</p>
+            <ProductEditor product={product} />
+          </div>
+        ))}
+        <div hidden={view !== "advanced"}>
+          <p className="admin-note">The raw text behind the store, for developers. Most things are easier in the Products pages and Settings.</p>
+          <JsonEditor label="All store settings" storeKey="settings" initial={settings} />
+          {products.map((product) => <JsonEditor key={product.id} label={`Product: ${product.name}`} storeKey={`product:${product.id}`} initial={product} />)}
+        </div>
+      </main>
+    </div>
   );
 }
