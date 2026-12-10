@@ -1,9 +1,13 @@
-/** The store's logo: a heavy name followed by "Store" on a tilted lime tag, the same highlight used in the headlines. */
-export default function Wordmark({ size = "md" }: { size?: "md" | "xl" }) {
+import { wordmarkPaths } from "../lib/brand-paths";
+
+/** The store's logo. "inline" suits headers, "stacked" suits large spaces. The name follows the text colour; the accent follows --wm-accent. */
+export default function Wordmark({ variant = "inline" }: { variant?: "inline" | "stacked" }) {
+  const p = wordmarkPaths[variant];
   return (
-    <span className={`wm wm-${size}`} aria-hidden="true">
-      <span className="wm-name">Eunice&apos;s</span>
-      <span className="wm-tag">Store</span>
-    </span>
+    <svg className={`wm wm-${variant}`} viewBox={`0 0 ${p.w} ${p.h}`} aria-hidden="true" focusable="false">
+      <path fill="currentColor" d={p.name} />
+      <path fill="var(--wm-accent, #1749b8)" d={p.apostrophe} />
+      <path fill="var(--wm-accent, #1749b8)" d={p.store} />
+    </svg>
   );
 }

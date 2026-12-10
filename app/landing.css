@@ -673,13 +673,13 @@
 @media (max-width: 600px) { .mail-frame { height: 1300px; } }
 
 /* ---- Wordmark ---- */
-.wm { display: inline-flex; align-items: center; gap: .14em; font-size: 44px; line-height: 1; color: #0b2868; white-space: nowrap; }
-.wm-name { font-weight: 900; letter-spacing: -.055em; }
-.wm-tag { display: inline-block; padding: .1em .26em .14em; border-radius: .24em; background: #e3f56b; color: #0b2868; font-weight: 900; letter-spacing: -.04em; font-size: .84em; transform: rotate(-4deg); }
-.header .wordmark, .lp-header .wordmark { display: inline-flex; font-size: inherit; }
-.footer .wm { color: #fff; font-size: 40px; }
+.wm { display: block; width: auto; color: #0b2868; }
+.wm-inline { height: 46px; }
+.wm-stacked { height: 120px; }
+.header .wordmark, .lp-header .wordmark { display: inline-flex; align-items: center; }
+.footer .wm { color: #fff; --wm-accent: #e3f56b; height: 56px; }
 .footer-brand { display: inline-block; margin-bottom: 20px; }
-.menu-top .wm { font-size: 34px; }
+.menu-top .wm { height: 40px; }
 .header, .lp-header { min-height: 84px; }
 :root { --header-h: 84px; }
 @media (max-width: 860px) { .wm { font-size: 34px; } .header, .lp-header { min-height: 70px; } :root { --header-h: 70px; } }

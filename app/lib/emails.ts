@@ -27,6 +27,9 @@ const copy: Record<EmailKind, { subject: (n: string) => string; kicker: string; 
 };
 
 /** Three steps with numbered circles. Done steps are blue, the current one is blue with a lime ring, the rest are white. */
+/** The wordmark as an image. Falls back to the store name in text when images are blocked. */
+const logo = (site: string) => `<img src="${site}/brand/wordmark-email.png" alt="Eunice's Store" width="150" height="41" style="display:block;border:0;font-size:22px;font-weight:900;color:${BLUE}">`;
+
 function tracker(step: number) {
   const labels = ["Paid", "On the way", "Delivered"];
   const cells = labels.map((label, index) => {
@@ -89,7 +92,7 @@ export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreS
   <div style="display:none;max-height:0;overflow:hidden">${esc(c.lead)}</div>
   <table role="presentation" width="100%" style="background:#eef2fb"><tr><td align="center" style="padding:24px 12px">
     <table role="presentation" width="100%" style="max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden">
-      <tr><td style="padding:22px 28px"><table role="presentation" width="100%"><tr><td style="font-size:22px;font-weight:900;letter-spacing:-.03em;color:${BLUE}">Eunice's Store</td><td align="right" style="font-size:13px;font-weight:700;color:${MUTED}">Order ${esc(order.number)}</td></tr></table></td></tr>
+      <tr><td style="padding:22px 28px"><table role="presentation" width="100%"><tr><td>${logo(site)}</td><td align="right" style="font-size:13px;font-weight:700;color:${MUTED}">Order ${esc(order.number)}</td></tr></table></td></tr>
       <tr><td style="background:${NEON};padding:34px 28px 30px;color:${INK}">
         <span style="display:inline-block;padding:5px 14px;border-radius:999px;background:${BLUE};color:#fff;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase">${c.kicker}</span>
         <div style="margin-top:14px;font-size:34px;line-height:1.08;font-weight:900;letter-spacing:-.03em;color:${INK}">${esc(c.title(firstName))}</div>
@@ -181,7 +184,7 @@ export function renderCartEmail({ cart, priced, settings, siteUrl, number, code 
   <div style="display:none;max-height:0;overflow:hidden">${esc(lead)}</div>
   <table role="presentation" width="100%" style="background:#eef2fb"><tr><td align="center" style="padding:24px 12px">
     <table role="presentation" width="100%" style="max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden">
-      <tr><td style="padding:22px 28px;font-size:22px;font-weight:900;letter-spacing:-.03em;color:${BLUE}">Eunice's Store</td></tr>
+      <tr><td style="padding:22px 28px">${logo(site)}</td></tr>
       <tr><td style="background:${NEON};padding:32px 28px;color:${INK}"><div style="font-size:32px;line-height:1.1;font-weight:900;letter-spacing:-.03em">${esc(title)}</div><div style="margin-top:12px;font-size:16px;line-height:1.55">${esc(lead)}</div></td></tr>
       <tr><td style="padding:8px 28px 28px">
         <table role="presentation" width="100%" style="margin-top:12px">${lines}</table>
