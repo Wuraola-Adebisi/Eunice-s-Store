@@ -473,3 +473,86 @@
 .admin-form .admin-wide { grid-column: 1 / -1; }
 .admin-form .admin-check { display: flex; grid-column: 1 / -1; align-items: center; gap: 10px; font-weight: 600; }
 .admin-form .admin-check input { min-height: 0; width: 20px; height: 20px; }
+
+/* ---- Landing v3: Beso-style sections ---- */
+.lp-center { text-align: center; }
+.lp-lede.lp-center { max-width: 620px; margin-inline: auto; }
+
+/* Hero tiles under the gallery */
+.lp-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.lp-tiles li { padding: 16px; border-radius: 18px; background: var(--soft); border: 1px solid var(--line); }
+.lp-tiles h3 { margin: 0 0 4px; font-size: 16px; line-height: 1.2; }
+.lp-tiles p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--body); }
+.lp-guarantee { display: flex; gap: 14px; align-items: flex-start; margin-top: 16px; padding: 16px; border-radius: 18px; background: var(--soft); border: 1px solid var(--line); color: var(--brand); }
+.lp-guarantee h3 { margin: 0 0 2px; font-size: 16px; color: var(--ink); }
+.lp-guarantee p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--body); }
+.lp-guarantee a, .lp-why-link { color: var(--brand); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.lp-why-link { display: inline-flex; margin-top: 14px; min-height: 44px; align-items: center; }
+
+/* Intro */
+.lp-intro p { text-align: center; font-size: clamp(17px, 2.6vw, 20px); line-height: 1.6; margin: 0 0 12px; }
+.lp-intro .lp-mark { margin-top: 20px; }
+.lp-intro mark { padding: 4px 10px; background: var(--neon); color: var(--ink); font-weight: 800; border-radius: 8px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Problem: numbered list on blue */
+.lp-numbered { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 22px; }
+.lp-numbered li { display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: start; }
+.lp-numbered li > span { font-size: 34px; font-weight: 800; line-height: 1; color: var(--neon); letter-spacing: -.02em; }
+.lp-numbered h3 { margin: 0 0 4px; font-size: clamp(19px, 3vw, 22px); }
+.lp-numbered p { margin: 0; }
+
+/* Different: checklist */
+.lp-checks { list-style: none; margin: 22px 0 26px; padding: 0; display: grid; gap: 18px; }
+.lp-checks li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; }
+.lp-checks li > svg { margin-top: 2px; color: var(--brand); }
+.lp-checks h3 { margin: 0 0 2px; font-size: 18px; }
+.lp-checks p { margin: 0; }
+
+/* Callouts around a photo */
+.lp-callout-grid { display: grid; grid-template-columns: 1fr minmax(260px, 360px) 1fr; gap: clamp(20px, 4vw, 48px); align-items: center; margin-top: 34px; }
+.lp-callout-photo { position: relative; grid-column: 2; aspect-ratio: 4 / 5; border-radius: 32px; overflow: hidden; border: 4px solid #fff; background: var(--soft-2); }
+.lp-callout-photo img { object-fit: cover; }
+.lp-callout-grid ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; justify-content: space-around; gap: 16px; align-self: stretch; }
+.lp-callout-grid .is-left { grid-column: 1; grid-row: 1; }
+.lp-callout-grid .is-right { grid-column: 3; grid-row: 1; }
+.lp-callout-photo { grid-row: 1; }
+.lp-callout-grid li { padding: 20px 22px; border-radius: 20px; background: var(--sec-panel); }
+.lp-callout-grid h3 { margin: 0 0 4px; font-size: 19px; }
+.lp-callout-grid p { margin: 0; font-size: 15px; }
+
+/* Photo strip */
+.lp-strip { position: relative; margin-top: 28px; }
+.lp-strip-track { display: flex; gap: 16px; margin: 0; padding: 4px 2px 12px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.lp-strip-track::-webkit-scrollbar { display: none; }
+.lp-strip-track li { flex: 0 0 min(78vw, 340px); scroll-snap-align: start; border-radius: 24px; overflow: hidden; background: var(--soft-2); aspect-ratio: 4 / 5; }
+.lp-strip-track img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lp-strip-btn { position: absolute; top: 50%; transform: translateY(-60%); width: 46px; height: 46px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); display: grid; place-items: center; box-shadow: 0 6px 20px rgba(11, 40, 104, .18); cursor: pointer; }
+.lp-strip-btn.is-prev { left: -8px; } .lp-strip-btn.is-next { right: -8px; }
+.lp-strip-btn:hover { background: var(--neon); }
+
+/* Good to know */
+.lp-know { align-items: start; }
+.lp-ask { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; margin-top: 22px; padding: 20px; border-radius: 22px; background: var(--brand); color: #fff; }
+.lp-ask h3 { margin: 0; color: #fff; font-size: 18px; }
+.lp-ask p { margin: 0; color: #dbe6ff; font-size: 15px; }
+.lp-ask .lp-cta { grid-column: 1 / -1; margin-top: 10px; width: 100%; justify-content: center; background: var(--neon); color: var(--ink); }
+.lp-know-steps { margin: 0; padding: 0 20px 18px 40px; display: grid; gap: 8px; }
+.lp-know details .lp-specs { padding: 0 20px 18px; }
+
+@media (max-width: 860px) {
+  .lp-tiles { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -16px; padding: 2px 16px 6px; }
+  .lp-tiles::-webkit-scrollbar { display: none; }
+  .lp-tiles li { flex: 0 0 72%; scroll-snap-align: start; }
+  .lp-problem .lp-photo, .lp-different .lp-photo { aspect-ratio: 4 / 3; }
+  .lp-callout-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .lp-callout-photo { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 1 / 1; max-width: 420px; margin-inline: auto; width: 100%; }
+  .lp-callout-grid .is-left { grid-column: 1; grid-row: 2; }
+  .lp-callout-grid .is-right { grid-column: 2; grid-row: 2; }
+  .lp-callout-grid li { padding: 14px; }
+  .lp-strip-btn { display: none; }
+  .lp-strip-track { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
+  .lp-know .lp-ask { margin-bottom: 8px; }
+  .lp-numbered li { grid-template-columns: 44px 1fr; }
+  .lp-numbered li > span { font-size: 28px; }
+}
+.lp-left { min-width: 0; }

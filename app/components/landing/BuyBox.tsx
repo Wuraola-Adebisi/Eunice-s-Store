@@ -73,12 +73,19 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
 
   return (
     <div className="lp-buy">
+      <div className="lp-left">
       <div className="lp-gallery">
         <Swoosh className="lp-hero-swoosh" />
         <Sparkle className="lp-hero-sparkle lp-hero-sparkle-a" size={34} />
         <Sparkle className="lp-hero-sparkle lp-hero-sparkle-b" size={22} />
         <div className="lp-gallery-frame"><ProductGallery name={product.name} image={product.image} imageAlt={product.imageAlt} images={product.galleryImages} /></div>
         <Sticker text={product.landing.sticker} className="lp-hero-sticker" />
+      </div>
+        {product.landing.benefits.length > 0 && (
+          <ul className="lp-tiles" aria-label="Why people choose it">
+            {product.landing.benefits.slice(0, 4).map((benefit) => <li key={benefit.title}><h3>{benefit.title}</h3><p>{benefit.body}</p></li>)}
+          </ul>
+        )}
       </div>
       <div className="lp-buy-card">
         {rating && <p className="lp-rating"><Stars rating={rating.average} /> <strong>{rating.average}</strong> <span>{rating.count} {rating.count === 1 ? "review" : "reviews"}</span></p>}
@@ -144,6 +151,11 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
           <li><ShieldCheck size={18} aria-hidden="true" /> <span>{settings.returnDays}-day returns on unused items</span></li>
           <li><Lock size={18} aria-hidden="true" /> <span>Secure payment. A 4-digit code makes sure it reaches you.</span></li>
         </ul>
+        <div className="lp-guarantee">
+          <ShieldCheck size={30} aria-hidden="true" />
+          <div><h3>{settings.returnDays}-day return guarantee</h3><p>Changed your mind? Send it back unused within {settings.returnDays} days. <a href="/returns">How returns work</a></p></div>
+        </div>
+        {product.landing.problem && <a className="lp-why-link" href="#why">See why it works <span aria-hidden="true">↓</span></a>}
       </div>
     </div>
   );

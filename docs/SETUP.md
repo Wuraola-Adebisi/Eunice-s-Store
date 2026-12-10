@@ -9,7 +9,7 @@ Do these in order. Each step says what you should see when it worked.
 3. Create the database: `npx wrangler d1 create eunices-store`. Copy the `database_id` it prints into `wrangler.jsonc` (replace `REPLACE_WITH_YOUR_D1_DATABASE_ID`).
 4. Create the image bucket: `npx wrangler r2 bucket create eunices-store-media`.
 5. Create the tables: `npm run db:migrate:remote`. You should see 0001 and 0002 marked with a tick.
-6. In `wrangler.jsonc`, set `NEXT_PUBLIC_SITE_URL` to your real address (for example `https://eunicesstore.com`). Leave `STORE_CHECKOUT_ENABLED` as `"false"` until step 4.
+6. In `wrangler.jsonc`, set `NEXT_PUBLIC_SITE_URL`. For a first test, deploy once with any value, note the `https://eunices-store.YOURNAME.workers.dev` address Cloudflare prints, put that address here and deploy again. Later, swap in your real domain. Leave `STORE_CHECKOUT_ENABLED` as `"false"` until step 4.
 7. Deploy: `npm run cf:deploy`.
 
 ## 2. Secrets

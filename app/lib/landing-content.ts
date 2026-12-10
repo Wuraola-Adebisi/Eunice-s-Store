@@ -10,6 +10,14 @@ export type LandingContent = {
   highlights: string[];
   options: { name: string; values: string[] }[];
   gift?: { name: string; image?: string };
+  /** Short opening section: a question, two plain lines and one highlighted sentence. */
+  intro?: { title: string; lines: string[]; highlight: string };
+  /** The everyday problem, as three numbered points. */
+  problem?: { title: string; points: { title: string; body: string }[] };
+  /** What makes this product different, as a short checklist. */
+  different?: { title: string; intro: string; points: { title: string; body: string }[] };
+  /** Four close-up details shown around a product photo. */
+  callouts?: { title: string; subtitle: string; items: { title: string; body: string }[] };
   benefitsTitle: string;
   benefits: { title: string; body: string; icon: "sparkle" | "heart" | "truck" | "shield" | "sun" | "layers" }[];
   story: { title: string; body: string; image?: string };
@@ -30,6 +38,24 @@ export const landingContent: Record<string, LandingContent> = {
     highlights: ["Soft velvet", "Stripes and colour blocks", "Four styles"],
     options: [{ name: "Style", values: ["Rust and blush stripe", "Rust and sky stripe", "Teal colour block", "Olive colour block"] }],
     gift: { name: "Mini accent cushion" },
+    intro: { title: "Why does a good sofa still look unfinished?", lines: ["The sofa is fine. The room just has nothing for the eye to land on.", "A few velvet cushions in the right colours fix that in one afternoon."], highlight: "No new furniture. No paint. Just cushions." },
+    problem: { title: "Why your sofa looks flat", points: [
+      { title: "Everything is one colour", body: "A sofa and a wall in similar shades blend into one big block. Nothing stands out, so the room feels plain." },
+      { title: "Cushions that match nothing", body: "Odd cushions bought one at a time rarely go together. The sofa ends up looking messy instead of styled." },
+      { title: "Redecorating costs a lot", body: "New paint or new furniture can cost many times more than a stack of cushions, and it is hard to undo." },
+    ] },
+    different: { title: "Why these cushions are different", intro: "Velvet cushions in colours chosen to sit well together, so any mix you pick looks planned.", points: [
+      { title: "Velvet you want to touch", body: "The pile catches the light, so the colours look rich and deep instead of flat." },
+      { title: "Colours that already agree", body: "Rust, blush, sky, teal and olive work as a set. You cannot pick a bad pair." },
+      { title: "Stripes and blocks together", body: "A stripe next to a colour block gives you pattern without the chaos." },
+      { title: "Buy more, pay less", body: "Order two or more together and the saving comes off at checkout automatically." },
+    ] },
+    callouts: { title: "Small details. Big difference.", subtitle: "What you will notice when it arrives.", items: [
+      { title: "Velvet finish", body: "Soft to touch and rich in colour." },
+      { title: "Two designs", body: "Bold stripes or clean colour blocks." },
+      { title: "Four styles", body: "Rust, blush, sky, teal and olive tones." },
+      { title: "Fits anywhere", body: "Sofa, bed, reading chair or window seat." },
+    ] },
     benefitsTitle: "What you get",
     benefits: [
       { title: "Velvet you want to touch", body: "The pile catches the light and feels soft the second you pick one up.", icon: "heart" },
@@ -58,6 +84,24 @@ export const landingContent: Record<string, LandingContent> = {
     highlights: ["Chunky cushioned sole", "Mesh panels", "Unisex sizing"],
     options: [{ name: "Size (EU)", values: sizes }],
     gift: { name: "Pair of crew socks" },
+    intro: { title: "Why do good-looking sneakers end up in the cupboard?", lines: ["Many pairs look great in the photo, then feel hard on the foot or clash with half your clothes.", "These combine a thick, cushioned sole with breathable mesh, in a colour that goes with most things."], highlight: "One pair that works with most of your wardrobe." },
+    problem: { title: "Why your current pair stays at home", points: [
+      { title: "They only suit one outfit", body: "A loud colour or a very narrow style means you leave them behind half the time." },
+      { title: "Thin soles, tired feet", body: "A flat sole gives little cushioning on a long day of walking and standing." },
+      { title: "Hot by the afternoon", body: "Solid, closed uppers hold in heat, and you feel it as the day warms up." },
+    ] },
+    different: { title: "Why these are different", intro: "A retro runner shape with the comfort and the colours you actually wear.", points: [
+      { title: "White and silver", body: "A quiet colour pairing that sits next to almost everything you own." },
+      { title: "A thick, cushioned sole", body: "Extra padding under your foot takes the edge off long days." },
+      { title: "Mesh that lets air through", body: "Breathable panels keep your feet from feeling shut in." },
+      { title: "Sizes 36 to 45", body: "Unisex sizing across ten EU sizes, so most feet are covered." },
+    ] },
+    callouts: { title: "Small details. Big difference.", subtitle: "What you will notice when you open the box.", items: [
+      { title: "Chunky sole", body: "Cushioned and layered for the retro look." },
+      { title: "Mesh panels", body: "Let air in and add texture." },
+      { title: "White and silver", body: "Clean, bright and easy to match." },
+      { title: "Ten sizes", body: "EU 36 to 45 in one style." },
+    ] },
     benefitsTitle: "Why they work",
     benefits: [
       { title: "Goes with your wardrobe", body: "White and silver sits quietly next to almost every colour you own.", icon: "sparkle" },
@@ -89,6 +133,24 @@ export const landingContent: Record<string, LandingContent> = {
       { name: "Size (EU)", values: ["36", "37", "38", "39", "40", "41", "42", "43"] },
     ],
     gift: { name: "Shoe care cloth" },
+    intro: { title: "Why is it so hard to find a shoe that is quick and still looks good?", lines: ["Laces and buckles slow down a busy morning.", "These slip on in one move and still look put together."], highlight: "Easy to put on. Easy to dress up." },
+    problem: { title: "The shoe problems on busy mornings", points: [
+      { title: "Too many steps", body: "Laces, straps and buckles all take time you do not have before you leave the house." },
+      { title: "Flat shoes with no presence", body: "A thin flat sole can make a good outfit look unfinished." },
+      { title: "Slippery soles", body: "Smooth soles slide on tiles and wet floors. A lug sole gives your step more grip." },
+    ] },
+    different: { title: "Why these are different", intro: "A mule that is as quick as a slipper and sharper than a sneaker.", points: [
+      { title: "One step on", body: "Slip your foot in and go. There is nothing to tie or fasten." },
+      { title: "A chunky lug sole", body: "It adds height, grip and a bit of weight to a plain outfit." },
+      { title: "A glossy finish", body: "It catches the light and looks neat with jeans or tailored trousers." },
+      { title: "Two colours", body: "Tan for warm outfits, brown croc for darker ones." },
+    ] },
+    callouts: { title: "Small details. Big difference.", subtitle: "What you will notice when you try them on.", items: [
+      { title: "Lug sole", body: "Chunky tread for height and grip." },
+      { title: "Glossy finish", body: "A polished look that wipes clean." },
+      { title: "Closed toe", body: "Covered at the front for a fuller look." },
+      { title: "Two colours", body: "Tan or brown croc." },
+    ] },
     benefitsTitle: "Why they win mornings",
     benefits: [
       { title: "One step on", body: "No laces and no buckles. Your foot goes in and you are out of the door.", icon: "sparkle" },
@@ -117,6 +179,24 @@ export const landingContent: Record<string, LandingContent> = {
     highlights: ["Warm, soft light", "Sculpted shape", "Small footprint"],
     options: [{ name: "Style", values: ["Cream", "Amber"] }],
     gift: { name: "Spare bulb" },
+    intro: { title: "Why does your room feel harsh at night?", lines: ["A bright ceiling bulb lights everything evenly and can make a living room feel like an office.", "A lamp at eye level gives a warm, soft glow you actually want to sit in."], highlight: "Turn off the big light. Feel the difference." },
+    problem: { title: "What a bright ceiling bulb does", points: [
+      { title: "It flattens the room", body: "Light from straight above removes the shadows that make a room feel cosy and finished." },
+      { title: "It feels sharp in the evening", body: "Strong overhead light can feel too bright when you want to wind down." },
+      { title: "Most lamps look like an afterthought", body: "Plain lamps get hidden in corners. A good one is decor you want on show." },
+    ] },
+    different: { title: "Why this lamp is different", intro: "A sculpted lamp that looks good switched off and feels good switched on.", points: [
+      { title: "A warm, soft glow", body: "Gentle light at eye level warms the walls and softens the shadows." },
+      { title: "A sculpted shape", body: "It works as a piece of decor in daylight, not just at night." },
+      { title: "A small footprint", body: "It fits a bedside table, shelf, desk or a stack of books." },
+      { title: "Two styles", body: "Cream for a calm, light look. Amber for a warmer one." },
+    ] },
+    callouts: { title: "Small details. Big difference.", subtitle: "What you will notice when you switch it on.", items: [
+      { title: "Sculpted body", body: "A shape worth looking at." },
+      { title: "Warm glow", body: "Soft light that is easy to sit in." },
+      { title: "Two styles", body: "Cream or amber." },
+      { title: "Small base", body: "Fits where bigger lamps cannot." },
+    ] },
     benefitsTitle: "What it does for a room",
     benefits: [
       { title: "A glow that is kind to eyes", body: "Soft light at eye level is easier to sit in than a bright ceiling bulb.", icon: "sun" },
