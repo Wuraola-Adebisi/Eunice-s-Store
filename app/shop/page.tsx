@@ -1,6 +1,6 @@
 import SiteShell from "../components/SiteShell";
 import ShopCatalogue from "../components/ShopCatalogue";
-import { getAllProducts, getSettings, toClientProduct } from "../lib/cms";
+import { getStorefrontProducts, getSettings, toClientProduct } from "../lib/cms";
 import type { ClientProduct } from "../components/StoreData";
 
 export const metadata = { title: "Shop all products", description: "Browse velvet cushions, sneakers, mules and lamps from Eunice's Store. Filter by price and availability, then pay online with park pickup or home delivery.", alternates: { canonical: "/shop" } };
@@ -8,7 +8,7 @@ const sorts = ["featured", "newest", "popular", "price-asc", "price-desc"] as co
 
 export default async function ShopPage({ searchParams }: { searchParams: Promise<{ sort?: string; category?: string }> }) {
   const { sort, category } = await searchParams;
-  const [records, settings] = await Promise.all([getAllProducts(), getSettings()]);
+  const [records, settings] = await Promise.all([getStorefrontProducts(), getSettings()]);
   const products: ClientProduct[] = records.map(toClientProduct);
   return (
     <SiteShell>

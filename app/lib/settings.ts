@@ -10,6 +10,8 @@ export type StoreSettings = {
   whatsappNumber: string;
   /** Meta Pixel ID from Events Manager. Leave empty until the ad account is ready. */
   metaPixelId: string;
+  /** Show placeholder reviews on products that have none yet. Turn off before launch. */
+  sampleReviews: boolean;
   supportEmail: string;
   returnDays: number;
   /** One switch for free delivery on every order and every product page. */
@@ -30,6 +32,7 @@ export const defaultSettings: StoreSettings = {
   // Placeholder until the real number is added in Admin > Settings.
   whatsappNumber: "2348012345678",
   metaPixelId: "",
+  sampleReviews: true,
   supportEmail: "hello@eunicestore.com",
   returnDays: 7,
   freeDelivery: true,

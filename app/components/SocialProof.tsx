@@ -1,9 +1,9 @@
-import { getAllProducts } from "../lib/cms";
+import { getStorefrontProducts } from "../lib/cms";
 import { Stars } from "./landing/Graphics";
 
 /** Shows real reviews from the CMS. With none yet, it shows how buyers are protected instead of inventing quotes. */
 export default async function SocialProof() {
-  const products = await getAllProducts();
+  const products = await getStorefrontProducts();
   const reviews = products.flatMap((p) => p.landing.reviews.map((r) => ({ ...r, product: p.name })));
   return (
     <section className="section social-proof" aria-labelledby="proof-heading">

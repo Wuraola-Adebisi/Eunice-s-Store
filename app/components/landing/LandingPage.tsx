@@ -44,7 +44,7 @@ export default function LandingPage({ product, settings, related = [] }: Props) 
     gallery.length > 1 && { id: "gallery", theme: "white", node: <GallerySection images={gallery} alt={product.imageAlt} /> },
     !!landing.problem && { id: "why", theme: "soft", node: <WhySection problem={landing.problem!} image={gallery[1 % gallery.length]} /> },
     { id: "story", theme: "white", node: <StorySection product={product} fallbackImage={gallery[0]} /> },
-    landing.reviews.length > 0 && { id: "reviews", theme: "white", node: <ReviewsSection reviews={landing.reviews} rating={rating} /> },
+    landing.reviews.length > 0 && { id: "reviews", theme: "white", node: <ReviewsSection reviews={landing.reviews} rating={rating} alt={product.imageAlt} /> },
     { id: "trust", theme: "white", node: <TrustSection cac={settings.cac} /> },
     { id: "promise", theme: "blue", node: <GuaranteeBanner days={settings.returnDays} /> },
     { id: "know", theme: "white", node: <KnowSection product={product} settings={settings} /> },

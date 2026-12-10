@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { getAllProducts, toClientProduct } from "../lib/cms";
+import { getStorefrontProducts, toClientProduct } from "../lib/cms";
 import ProductCard from "./ProductCard";
 
 type Props = { id: string; title: string; note?: string; filter: "all" | "bestsellers" | "new"; href: string; linkLabel: string };
 
 export default async function ProductShelf({ id, title, note, filter, href, linkLabel }: Props) {
-  const products = (await getAllProducts()).filter((p) => (filter === "bestsellers" ? p.isBestseller : filter === "new" ? p.isNew : true)).map(toClientProduct);
+  const products = (await getStorefrontProducts()).filter((p) => (filter === "bestsellers" ? p.isBestseller : filter === "new" ? p.isNew : true)).map(toClientProduct);
   if (!products.length) return null;
   return (
     <section className="section" id={id} aria-labelledby={`${id}-h`}>

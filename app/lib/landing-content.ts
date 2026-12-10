@@ -1,3 +1,16 @@
+export type Review = {
+  name: string; location?: string; rating: number; body: string;
+  title?: string;
+  /** ISO date, for example 2026-11-14. */
+  date?: string;
+  /** True for a buyer whose order is on record. Set by the review form, never by hand. */
+  verified?: boolean;
+  /** The option they bought, for example "Size (EU): 42". */
+  variant?: string;
+  /** Photo paths, for example /uploads/review-1.jpg. */
+  photos?: string[];
+};
+
 export type LandingContent = {
   /** Optional extra rows for the Details table, for example ["Material", "Velvet"]. */
   specs?: [string, string][];
@@ -25,7 +38,7 @@ export type LandingContent = {
   story: { title: string; body: string; image?: string };
   stepsTitle: string;
   steps: { title: string; body: string }[];
-  reviews: { name: string; location?: string; rating: number; body: string }[];
+  reviews: Review[];
   faqs: [string, string][];
 };
 

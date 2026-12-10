@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { CartProvider } from "./components/CartProvider";
 import { WishlistProvider } from "./components/WishlistProvider";
-import { getAllProducts, getSettings, toClientProduct } from "./lib/cms";
+import { getStorefrontProducts, getSettings, toClientProduct } from "./lib/cms";
 import RevealOnScroll from "./components/RevealOnScroll";
 import { CurrencyProvider } from "./components/CurrencyProvider";
 import MetaPixel from "./components/pixel/MetaPixel";
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const [records, settings] = await Promise.all([getAllProducts(), getSettings()]);
+  const [records, settings] = await Promise.all([getStorefrontProducts(), getSettings()]);
   const products: ClientProduct[] = records.map(toClientProduct);
   return (
     <html lang="en-NG">

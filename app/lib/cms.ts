@@ -5,6 +5,7 @@ import { defaultSettings, type StoreSettings } from "./settings";
 import { readKey, writeKey } from "./content-store";
 import { cleanCurrencies, withLiveRates } from "./currency";
 import { liveRates } from "./rates";
+import { sampleReviews } from "./sample-reviews";
 
 export { writeKey };
 
@@ -30,6 +31,17 @@ export const getAllProducts = cache(async (): Promise<ProductRecord[]> => {
   return records;
 });
 
+/** Products as shoppers see them: placeholder reviews fill in only where a product has no real ones and the setting is on. */
+export const getStorefrontProducts = cache(async (): Promise<ProductRecord[]> => {
+  const [records, settings] = await Promise.all([getAllProducts(), getSettings()]);
+  if (!settings.sampleReviews) return records;
+  return records.map((record) => (record.landing.reviews.length || !sampleReviews[record.id] ? record : { ...record, landing: { ...record.landing, reviews: sampleReviews[record.id] } }));
+});
+
+export async function getStorefrontProduct(slug: string) {
+  return (await getStorefrontProducts()).find((product) => product.id === slug);
+}
+
 export async function getProduct(slug: string) {
   return (await getAllProducts()).find((product) => product.id === slug);
 }
@@ -38,7 +50,8 @@ export function ratingSummary(product: ProductRecord) {
   const reviews = product.landing.reviews;
   if (!reviews.length) return null;
   const average = reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
-  return { average: Math.round(average * 10) / 10, count: reviews.length };
+  const stars = [5, 4, 3, 2, 1].map((star) => reviews.filter((review) => Math.round(review.rating) === star).length);
+  return { average: Math.round(average * 10) / 10, count: reviews.length, stars };
 }
 
 /** One short, high-rated review to show on a product card. */

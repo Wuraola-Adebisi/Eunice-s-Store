@@ -5,14 +5,15 @@ import { burst } from "../../lib/confetti";
 import { Check, Truck, Lock } from "lucide-react";
 import type { ProductRecord } from "../../lib/cms";
 import type { StoreSettings } from "../../lib/settings";
-import { formatPrice } from "../../lib/products";
 import { bundleSavingFor, freeUnitsFor } from "../../lib/pricing";
 import { packSizes } from "../../lib/offers";
+import PackPicker from "./pack/PackPicker";
+import OptionPicker from "./pack/OptionPicker";
 import { useCart } from "../useCart";
 import { pixelEvent, pixelValue } from "../../lib/pixel";
 import ProductGallery from "../ProductGallery";
 import { Sticker, Stars, Swoosh, Sparkle } from "./Graphics";
-import { Price, PriceText } from "../Price";
+import { Price } from "../Price";
 import FeaturedReview from "./FeaturedReview";
 
 type Props = { product: ProductRecord; settings: StoreSettings; arrival: string; rating: { average: number; count: number } | null; review: React.ComponentProps<typeof FeaturedReview>["review"] };
@@ -30,8 +31,6 @@ export default function BuyBox({ product, settings, arrival, rating, review }: P
   const [error, setError] = useState("");
   const cta = useRef<HTMLButtonElement>(null);
   const [added, setAdded] = useState(false);
-  const minDelivery = settings.freeDelivery ? 1 : product.freeDeliveryMinUnits ?? 0;
-  const minGift = product.giftMinUnits ?? 0;
 
   const units = useMemo(() => Array.from({ length: qty }, (_, index) => choices[index] ?? initial()), [qty, choices]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -95,30 +94,7 @@ export default function BuyBox({ product, settings, arrival, rating, review }: P
           <ul className="lp-chips">{product.landing.highlights.slice(0, 3).map((item) => <li key={item}><Check size={15} aria-hidden="true" /> {item}</li>)}</ul>
         )}
 
-        <fieldset className="lp-packs">
-          <legend>How many?</legend>
-          {packs.map((count, index) => {
-            const freeUnits = freeUnitsFor(count, product);
-            const saving = bundleSavingFor(count, product);
-            const price = product.priceKobo * (count - freeUnits) - saving;
-            const selected = qty === count;
-            const perks: string[] = [];
-            if (saving > 0) perks.push(`Save ${formatPrice(saving)}`);
-            if (minDelivery && count >= minDelivery) perks.push("Free delivery");
-            if (minGift && count >= minGift && gift?.name) perks.push("Free gift");
-            return (
-              <label key={count} className={selected ? "lp-pack is-selected" : "lp-pack"}>
-                <input type="radio" name="pack" checked={selected} onChange={() => pickPack(count)} />
-                <span className="lp-pack-main">
-                  <span className="lp-pack-title">{freeUnits > 0 ? `Buy ${count - freeUnits}, get ${freeUnits} free` : count === 1 ? "Just 1" : `Buy ${count}`}</span>
-                  {perks.length > 0 && <span className="lp-pack-perks">{perks.map((perk) => <em key={perk}><PriceText text={perk}/></em>)}</span>}
-                </span>
-                <span className="lp-pack-price"><Price kobo={price}/>{(freeUnits > 0 || saving > 0) && <s><Price kobo={product.priceKobo * count}/></s>}</span>
-                {index === packs.length - 1 && packs.length > 1 && saving > 0 && <span className="lp-pack-flag">Best value</span>}
-              </label>
-            );
-          })}
-        </fieldset>
+        <PackPicker product={product} packs={packs} qty={qty} onPick={pickPack} freeDelivery={settings.freeDelivery} />
 
         {options.length > 0 && (
           <div className="lp-options" id="options">
@@ -126,20 +102,13 @@ export default function BuyBox({ product, settings, arrival, rating, review }: P
               <div className="lp-option-row" key={index}>
                 {qty > 1 && <span className="lp-option-label">Item {index + 1}</span>}
                 {options.map((option) => (
-                  <label key={option.name}>
-                    <span>{option.name}</span>
-                    <select value={unit[option.name] ?? ""} onChange={(event) => setChoice(index, option.name, event.target.value)}>
-                      {!unit[option.name] && <option value="">Select</option>}
-                      {option.values.map((value) => <option key={value} value={value}>{value}</option>)}
-                    </select>
-                  </label>
+                  <OptionPicker key={option.name} group={`opt-${index}-${option.name}`} name={option.name} values={option.values} value={unit[option.name] ?? ""} onChange={(value) => setChoice(index, option.name, value)} />
                 ))}
               </div>
             ))}
           </div>
         )}
         {error && <p className="lp-error" role="alert">{error}</p>}
-        {gift?.name && minGift > 0 && qty >= minGift && <p className="lp-gift">Free with this order: <strong>{gift.name}</strong></p>}
 
         <button type="button" ref={cta} className={`lp-cta ${added ? "is-added" : ""}`} onClick={add} disabled={unavailable} data-purchase-anchor>
           {unavailable ? "Not available right now" : added ? "Added to cart \u2713" : <>Add to cart <span aria-hidden="true">·</span> <span key={pay} className="price-pop"><Price kobo={pay}/></span></>}

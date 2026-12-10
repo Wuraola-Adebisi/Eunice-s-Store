@@ -48,7 +48,7 @@ Tick each box as you go. The order matters: the domain comes first because sever
 ## 5. Content you must replace (everything marked as a stand-in)
 
 - [ ] Real prices and old prices for the four products
-- [ ] Real delivery fee, park list and park fees (Admin > Settings)
+- [ ] Real delivery fee, park pickup fee (Admin > Settings)
 - [ ] Delivery days and return window you can actually keep
 - [ ] Free delivery switch set the way you want to run it
 - [ ] Offers: buy-more savings, free gifts, free-unit rules, all of which cost you money, so check each one
@@ -101,3 +101,7 @@ Tick each box as you go. The order matters: the domain comes first because sever
 - Back-in-stock alerts
 - An alert to you when a new order arrives
 - Homepage wording editable from the admin (it is written in the code)
+
+- [ ] Admin > Settings: untick "Show placeholder reviews". They are written by us, not by buyers, and must not be live. They also switch off for any product that has a real review.
+- [ ] Admin > Settings: enter the real business name, RC number and certificate photo (the page shows sample details until you do).
+- [ ] Admin > Settings: add the Meta Pixel ID once the ad account is ready.
