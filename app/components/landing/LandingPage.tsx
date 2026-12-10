@@ -51,7 +51,7 @@ export default async function LandingPage({ product, settings, related = [] }: P
     gallery.length > 1 && { id: "gallery", theme: "white", node: <GallerySection images={gallery} alt={product.imageAlt} /> },
     !!landing.problem && { id: "why", theme: "soft", node: <WhySection problem={landing.problem!} image={gallery[1 % gallery.length]} /> },
     { id: "story", theme: "white", node: <StorySection product={product} fallbackImage={gallery[0]} /> },
-    landing.reviews.length > 0 && { id: "reviews", theme: "white", node: <ReviewsSection reviews={landing.reviews} rating={rating} alt={product.imageAlt} /> },
+    landing.reviews.length > 0 && { id: "reviews", theme: "white", node: <ReviewsSection reviews={landing.reviews} rating={rating} alt={product.imageAlt} image={product.image} /> },
     { id: "trust", theme: "white", node: <TrustSection cac={settings.cac} /> },
     { id: "promise", theme: "blue", node: <GuaranteeBanner days={settings.returnDays} title={text("lp.promiseTitle")} body={text("lp.promiseText")} badge={text("lp.promiseBadge")} link={text("lp.promiseLink")} /> },
     { id: "know", theme: "white", node: <KnowSection product={product} title={text("lp.knowTitle")} details={text("lp.knowDetails")} order={text("lp.knowOrder")} steps={text("lp.howToOrder")} /> },

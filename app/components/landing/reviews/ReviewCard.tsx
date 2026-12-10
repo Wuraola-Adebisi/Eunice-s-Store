@@ -6,11 +6,12 @@ import Avatar from "./Avatar";
 
 const when = (iso?: string) => (iso ? new Date(iso).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" }) : "");
 
-export default function ReviewCard({ review, alt }: { review: Review; alt: string }) {
+/** `image` is the picture beside the name: the buyer's own photo when they sent one, otherwise the product they bought. */
+export default function ReviewCard({ review, alt, image }: { review: Review; alt: string; image?: string }) {
   return (
     <li className="rv-card">
       <header>
-        <Avatar name={review.name} />
+        <Avatar name={review.name} src={review.photos?.[0] ?? image} />
         <div>
           <strong>{review.name}</strong>
           <span>{review.location}{review.location && review.date ? " · " : ""}{when(review.date)}</span>
