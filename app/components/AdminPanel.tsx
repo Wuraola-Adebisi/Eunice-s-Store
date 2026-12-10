@@ -187,7 +187,38 @@ function SettingsTab({ settings }: { settings: StoreSettings }) {
   );
 }
 
-type View = "orders" | "discounts" | "carts" | "settings" | "advanced" | `product:${string}`;
+const emailTypes = [
+  { kind: "confirmation", name: "Order confirmed", when: "Sent to the customer as soon as payment goes through. Includes their delivery code." },
+  { kind: "shipped", name: "On its way", when: "Sent when you press Mark shipped on an order." },
+  { kind: "delivered", name: "Delivered", when: "Sent when you press Mark delivered, or when the rider code is confirmed on the site." },
+  { kind: "reminder1", name: "Cart reminder 1", when: "Sent to someone who left their email at checkout and did not pay (first reminder)." },
+  { kind: "reminder2", name: "Cart reminder 2", when: "The second reminder. It includes your recovery discount code if you set one in Settings." },
+];
+
+function EmailsTab() {
+  const [kind, setKind] = useState("confirmation");
+  const [mail, setMail] = useState<{ subject: string; html: string } | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let live = true;
+    setMail(null); setError("");
+    fetch(`/api/admin/email-preview?kind=${kind}`).then((r) => r.ok ? r.json() : Promise.reject(new Error("Could not load the preview."))).then((m) => live && setMail(m)).catch((e) => live && setError(e.message));
+    return () => { live = false; };
+  }, [kind]);
+  const current = emailTypes.find((e) => e.kind === kind)!;
+  return (
+    <>
+      <p className="ed-intro">Your store sends five emails. This is how each one looks, filled with sample details. Emails only send once Resend is set up.</p>
+      <div className="mail-tabs" role="tablist">{emailTypes.map((e) => <button key={e.kind} type="button" role="tab" aria-selected={kind === e.kind} onClick={() => setKind(e.kind)}>{e.name}</button>)}</div>
+      <p className="mail-when"><strong>When it sends:</strong> {current.when}</p>
+      {error && <p role="alert">{error}</p>}
+      {mail && <><p className="mail-subject"><strong>Subject:</strong> {mail.subject}</p><iframe className="mail-frame" title={`${current.name} email preview`} srcDoc={mail.html} /></>}
+      {!mail && !error && <p>Loading...</p>}
+    </>
+  );
+}
+
+type View = "orders" | "discounts" | "carts" | "settings" | "advanced" | "emails" | `product:${string}`;
 
 export default function AdminPanel({ orders, products, settings, discounts, carts }: { orders: Order[]; products: ProductRecord[]; settings: StoreSettings; discounts: DiscountCode[]; carts: SavedCart[] }) {
   const [view, setViewState] = useState<View>("orders");
@@ -202,7 +233,7 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
 
   const go = (next: View) => { setViewState(next); setMenuOpen(false); window.history.replaceState(null, "", `#${next}`); window.scrollTo({ top: 0 }); };
   const openCarts = carts.filter((c) => c.status === "open").length;
-  const label = view.startsWith("product:") ? products.find((p) => `product:${p.id}` === view)?.name ?? "Product" : { orders: "Orders", discounts: "Discounts", carts: "Abandoned carts", settings: "Settings", advanced: "Advanced" }[view as string] ?? "Admin";
+  const label = view.startsWith("product:") ? products.find((p) => `product:${p.id}` === view)?.name ?? "Product" : { orders: "Orders", discounts: "Discounts", carts: "Abandoned carts", settings: "Settings", advanced: "Advanced", emails: "Emails" }[view as string] ?? "Admin";
   const item = (v: View, text: string, count?: number) => (
     <button type="button" key={v} className="side-item" aria-current={view === v ? "page" : undefined} onClick={() => go(v)}><span>{text}</span>{count !== undefined && count > 0 && <em>{count}</em>}</button>
   );
@@ -223,7 +254,7 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
           {products.map((p) => item(`product:${p.id}`, p.name))}
           <p className="side-group">Store</p>
           {item("settings", "Settings")}
-          <a className="side-item" href="/admin/email-preview"><span>Email previews</span></a>
+          {item("emails", "Emails")}
           {item("advanced", "Advanced")}
           <a className="side-item side-out" href="/" target="_blank" rel="noopener"><span>View the live site</span></a>
         </nav>
@@ -240,6 +271,7 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
             <ProductEditor product={product} />
           </div>
         ))}
+        <div hidden={view !== "emails"}>{view === "emails" && <EmailsTab />}</div>
         <div hidden={view !== "advanced"}>
           <p className="admin-note">The raw text behind the store, for developers. Most things are easier in the Products pages and Settings.</p>
           <JsonEditor label="All store settings" storeKey="settings" initial={settings} />

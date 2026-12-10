@@ -664,3 +664,9 @@
   .side-nav.is-open { display: grid; }
 }
 .ed-intro { margin: 0 0 14px; color: #3b4a6b; line-height: 1.5; }
+.mail-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.mail-tabs button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #0b2868; background: #fff; color: #0b2868; font: inherit; font-weight: 700; cursor: pointer; }
+.mail-tabs button[aria-selected="true"] { background: #0b2868; color: #fff; }
+.mail-when, .mail-subject { margin: 6px 0; line-height: 1.5; }
+.mail-frame { width: 100%; height: 1100px; border: 1px solid var(--line, #dfe5f3); border-radius: 12px; background: #fff; margin-top: 8px; }
+@media (max-width: 600px) { .mail-frame { height: 1300px; } }
