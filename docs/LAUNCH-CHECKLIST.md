@@ -105,3 +105,5 @@ Tick each box as you go. The order matters: the domain comes first because sever
 - [ ] Admin > Settings: untick "Show placeholder reviews". They are written by us, not by buyers, and must not be live. They also switch off for any product that has a real review.
 - [ ] Admin > Settings: enter the real business name, RC number and certificate photo (the page shows sample details until you do).
 - [ ] Admin > Settings: add the Meta Pixel ID once the ad account is ready.
+- [ ] Run `npm run db:migrate:remote` once (adds the reviews table), then deploy.
+- [ ] Reviews: set the days after delivery in Admin > Settings, and print the packaging card (see docs/REVIEWS.md).

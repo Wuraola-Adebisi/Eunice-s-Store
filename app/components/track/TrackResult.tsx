@@ -3,7 +3,7 @@ import { formatPrice } from "../../lib/products";
 
 export type TrackData = {
   number: string; status: string; deliveryType: string; parkName: string | null; paidAt: string | null; shippedAt: string | null; deliveredAt: string | null;
-  items: { name: string; quantity: number; options: Record<string, string> }[]; deliveryCode: string | null; totalKobo: number;
+  items: { name: string; quantity: number; options: Record<string, string> }[]; deliveryCode: string | null; totalKobo: number; reviewToken?: string | null;
 };
 
 const titles: Record<string, string> = { pending: "Waiting for payment", paid: "Paid, being prepared", shipped: "On the way", delivered: "Delivered", cancelled: "Cancelled", refunded: "Refunded" };
@@ -25,6 +25,7 @@ export default function TrackResult({ data, whatsapp }: { data: TrackData; whats
         <ul>{data.items.map((item, i) => <li key={i}>{item.name} x {item.quantity}{Object.values(item.options).length ? ` (${Object.values(item.options).join(", ")})` : ""}</li>)}</ul>
       )}
       {live && <p><strong>Total paid {formatPrice(data.totalKobo)}</strong></p>}
+      {data.reviewToken && <p className="track-review"><a className="button-primary" href={`/review?token=${data.reviewToken}`}>Review your order</a></p>}
       {data.deliveryCode && <div className="code-card"><span>Your delivery code</span><strong>{data.deliveryCode}</strong><p>Say it to the rider or park agent when your order arrives.</p></div>}
       {whatsapp && <p className="track-help">Something not right? <a href={`https://wa.me/${whatsapp}`}>Message us on WhatsApp</a>. We usually reply within a few hours.</p>}
     </div>

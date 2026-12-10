@@ -3,6 +3,7 @@ import type { ProductRecord } from "../../lib/cms";
 import { ratingSummary } from "../../lib/cms";
 import { topReview } from "../../lib/cms";
 import { pageFaqs } from "../../lib/page-faqs";
+import { packSizes } from "../../lib/offers";
 import { perksOf } from "../../lib/perks";
 import type { StoreSettings } from "../../lib/settings";
 import { deliveryWindow } from "../../lib/dates";
@@ -16,6 +17,8 @@ import GallerySection from "./sections/GallerySection";
 import WhySection from "./sections/WhySection";
 import StorySection from "./sections/StorySection";
 import ReviewsSection from "./sections/ReviewsSection";
+import OffersSection from "./sections/OffersSection";
+import ChatSection from "./sections/ChatSection";
 import KnowSection from "./sections/KnowSection";
 import FaqSection from "./sections/FaqSection";
 import GuaranteeBanner from "./sections/GuaranteeBanner";
@@ -37,9 +40,11 @@ export default function LandingPage({ product, settings, related = [] }: Props) 
   const gallery = [product.image, ...(product.galleryImages ?? [])];
   const arrival = deliveryWindow(settings.deliveryDaysMin, settings.deliveryDaysMax);
   const faqs = pageFaqs(product, settings);
+  const packs = packSizes(product, landing.gift?.name, settings.freeDelivery);
 
   const blocks: (Block | false)[] = [
     landing.benefits.length > 0 && { id: "features", theme: "white", node: <FeaturesSection product={product} /> },
+    packs.length > 1 && { id: "offers", theme: "soft", node: <OffersSection product={product} packs={packs} freeDelivery={settings.freeDelivery} /> },
     landing.steps.length > 0 && { id: "how", theme: "white", node: <HowItWorksSection product={product} /> },
     gallery.length > 1 && { id: "gallery", theme: "white", node: <GallerySection images={gallery} alt={product.imageAlt} /> },
     !!landing.problem && { id: "why", theme: "soft", node: <WhySection problem={landing.problem!} image={gallery[1 % gallery.length]} /> },
@@ -49,6 +54,7 @@ export default function LandingPage({ product, settings, related = [] }: Props) 
     { id: "promise", theme: "blue", node: <GuaranteeBanner days={settings.returnDays} /> },
     { id: "know", theme: "white", node: <KnowSection product={product} settings={settings} /> },
     { id: "faq", theme: "white", node: <FaqSection faqs={faqs} /> },
+    { id: "chat", theme: "soft", node: <ChatSection product={product} settings={settings} /> },
     related.length > 0 && { id: "related", theme: "white", node: <RelatedSection related={related} /> },
   ];
   const sections = blocks.filter((block): block is Block => Boolean(block));

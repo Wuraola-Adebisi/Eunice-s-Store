@@ -16,3 +16,7 @@ export async function writeKey(key: string, value: unknown) {
     .bind(key, JSON.stringify(value), nowIso())
     .run();
 }
+
+export async function deleteKey(key: string) {
+  await getDb().prepare("DELETE FROM content WHERE key = ?").bind(key).run();
+}

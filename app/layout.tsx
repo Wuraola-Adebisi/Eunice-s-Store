@@ -7,6 +7,7 @@ import { CurrencyProvider } from "./components/CurrencyProvider";
 import MetaPixel from "./components/pixel/MetaPixel";
 import { StoreDataProvider, type ClientProduct } from "./components/StoreData";
 import JsonLd from "./components/JsonLd";
+import { getPageLinks } from "./lib/pages";
 import { getSiteUrl } from "./lib/site";
 import { organizationLd, websiteLd } from "./lib/seo";
 import "@fontsource-variable/inter";
@@ -46,13 +47,13 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const [records, settings] = await Promise.all([getStorefrontProducts(), getSettings()]);
+  const [records, settings, pages] = await Promise.all([getStorefrontProducts(), getSettings(), getPageLinks()]);
   const products: ClientProduct[] = records.map(toClientProduct);
   return (
     <html lang="en-NG">
       <body>
         <JsonLd data={[organizationLd(siteUrl, settings), websiteLd(siteUrl)]} />
-        <StoreDataProvider value={{ products, settings }}>
+        <StoreDataProvider value={{ products, settings, pages }}>
           <CurrencyProvider><CartProvider><WishlistProvider>{children}</WishlistProvider></CartProvider></CurrencyProvider>
           <RevealOnScroll />
           <MetaPixel />

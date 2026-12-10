@@ -11,6 +11,10 @@ export type StoreProduct = {
   imageAlt: string;
   galleryImages?: string[];
   isFeatured?: boolean;
+  /** Hidden from the shop, the homepage, search engines and direct links when false. Missing means published. */
+  published?: boolean;
+  /** Units on hand. Missing means stock is not counted. At zero the product shows as sold out. */
+  stock?: number;
   availability?: "inStock" | "outOfStock" | "comingSoon";
   /** Solid background colour used behind this product's image and buy panel. */
   tone?: ProductTone;

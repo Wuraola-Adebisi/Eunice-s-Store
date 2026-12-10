@@ -15,7 +15,7 @@ export function pageFaqs(product: ProductRecord, settings: StoreSettings): Faq[]
       a: `We understand that paying before you receive an order can feel risky, with so many fraudulent sellers around. Here is what protects you: you pay on a secure checkout page, we email your receipt and a 4-digit delivery code straight away, and the rider or park agent only hands the parcel over when you say that code.${registered} We ask for payment before dispatch to avoid the cost of unclaimed orders, which keeps our prices low.`,
     },
     { q: "What is your return policy?", a: `Unused items in their original packaging can be returned within ${settings.returnDays} days of delivery. Faulty or wrong items are covered too.`, href: { url: "/returns", label: "Read the full policy" } },
-    { q: "How does delivery work?", a: `At checkout you enter the motor park or home address you want it sent to. Delivery takes ${settings.deliveryDaysMin} to ${settings.deliveryDaysMax} working days. You can follow your order on the track order page.` },
+    { q: "How does delivery work?", a: `Delivery takes ${settings.deliveryDaysMin} to ${settings.deliveryDaysMax} working days. You can follow your order on the track order page.` },
     { q: "Can I change or cancel my order?", a: "Message us as soon as you can after paying. If your order has not been dispatched, we can change the details or cancel it." },
   ];
 }

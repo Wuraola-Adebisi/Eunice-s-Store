@@ -3,12 +3,13 @@
 import { createContext, useContext, useMemo } from "react";
 import type { StoreProduct } from "../lib/products";
 import type { StoreSettings } from "../lib/settings";
+import type { PageLink } from "../lib/page-types";
 import { priceCart, type AppliedDiscount, type DeliveryChoice, type PriceLineInput } from "../lib/pricing";
 
 export type ClientProduct = StoreProduct & { options: { name: string; values: string[] }[]; gift?: { name: string; image?: string }; rating?: { average: number; count: number } | null; review?: { body: string; name: string } | null };
-type Value = { products: ClientProduct[]; settings: StoreSettings };
+type Value = { products: ClientProduct[]; settings: StoreSettings; pages: PageLink[] };
 
-const StoreDataContext = createContext<Value>({ products: [], settings: {} as StoreSettings });
+const StoreDataContext = createContext<Value>({ products: [], settings: {} as StoreSettings, pages: [] });
 
 export function StoreDataProvider({ value, children }: { value: Value; children: React.ReactNode }) {
   const memo = useMemo(() => value, [value]);

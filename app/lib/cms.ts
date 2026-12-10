@@ -2,10 +2,11 @@ import { cache } from "react";
 import { defaultLanding, landingContent, type LandingContent } from "./landing-content";
 import { products as seedProducts, type StoreProduct } from "./products";
 import { defaultSettings, type StoreSettings } from "./settings";
-import { readKey, writeKey } from "./content-store";
+import { deleteKey, readKey, writeKey } from "./content-store";
 import { cleanCurrencies, withLiveRates } from "./currency";
 import { liveRates } from "./rates";
 import { sampleReviews } from "./sample-reviews";
+import { approvedReviews } from "./reviews";
 
 export { writeKey };
 
@@ -17,25 +18,70 @@ function seedRecord(product: StoreProduct): ProductRecord {
 
 export const getSettings = cache(async (): Promise<StoreSettings> => {
   const [saved, rates] = await Promise.all([readKey<Partial<StoreSettings>>("settings"), liveRates()]);
-  return { ...defaultSettings, ...saved, currencies: withLiveRates(cleanCurrencies(saved?.currencies), rates), whatsappNumber: saved?.whatsappNumber?.trim() || defaultSettings.whatsappNumber, cac: { ...defaultSettings.cac, ...(saved?.cac ?? {}) }, abandonedCarts: { ...defaultSettings.abandonedCarts, ...(saved?.abandonedCarts ?? {}) } };
+  return { ...defaultSettings, ...saved, currencies: withLiveRates(cleanCurrencies(saved?.currencies), rates), whatsappNumber: saved?.whatsappNumber?.trim() || defaultSettings.whatsappNumber, cac: { ...defaultSettings.cac, ...(saved?.cac ?? {}) }, abandonedCarts: { ...defaultSettings.abandonedCarts, ...(saved?.abandonedCarts ?? {}) }, reviewRequests: { ...defaultSettings.reviewRequests, ...(saved?.reviewRequests ?? {}) } };
 });
 
-export const getAllProducts = cache(async (): Promise<ProductRecord[]> => {
-  const records = await Promise.all(
-    seedProducts.map(async (seed) => {
-      const saved = await readKey<Partial<ProductRecord>>(`product:${seed.id}`);
-      const base = seedRecord(seed);
-      return saved ? { ...base, ...saved, landing: { ...base.landing, ...(saved.landing ?? {}) } } : base;
-    }),
-  );
-  return records;
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const isSlug = (value: string) => value.length <= 60 && SLUG.test(value);
+
+/** The ordered list of product ids. Before anything is saved it is the four starting products. */
+async function catalogueIds(): Promise<string[]> {
+  const saved = await readKey<{ ids?: unknown }>("catalogue");
+  const ids = Array.isArray(saved?.ids) ? saved.ids.filter((id): id is string => typeof id === "string" && isSlug(id)) : null;
+  return ids ?? seedProducts.map((seed) => seed.id);
+}
+
+/** Stock at zero or below always reads as sold out, so the shop never offers what is gone. */
+function withStock(record: ProductRecord): ProductRecord {
+  return typeof record.stock === "number" && record.stock <= 0 && record.availability === "inStock" ? { ...record, availability: "outOfStock" } : record;
+}
+
+/** Every product, published or not. Only the admin should use this. */
+export const getAdminProducts = cache(async (): Promise<ProductRecord[]> => {
+  const ids = await catalogueIds();
+  const records = await Promise.all(ids.map(async (id) => {
+    const saved = await readKey<Partial<ProductRecord>>(`product:${id}`);
+    const seed = seedProducts.find((item) => item.id === id);
+    if (!seed && !saved) return null;
+    const base = seed ? seedRecord(seed) : seedRecord({ ...blankProduct(id), ...saved } as StoreProduct);
+    return saved ? { ...base, ...saved, id, landing: { ...base.landing, ...(saved.landing ?? {}) } } : base;
+  }));
+  return records.filter((record): record is ProductRecord => !!record);
 });
+
+/** Products shoppers can buy. Unpublished ones are left out everywhere that uses this. */
+export const getAllProducts = cache(async (): Promise<ProductRecord[]> => (await getAdminProducts()).filter((record) => record.published !== false).map(withStock));
+
+function blankProduct(id: string): StoreProduct {
+  return { id, name: "New product", description: "", priceKobo: 0, currency: "NGN", category: "Home", image: "", imageAlt: "", isFeatured: false, availability: "inStock", tone: "sky", tagline: "", published: false } as StoreProduct;
+}
+
+/** Adds a product with the given address and starts it hidden, so it can be filled in before anyone sees it. */
+export async function createProduct(slug: string, name: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (!isSlug(slug)) return { ok: false, error: "The address can only use lowercase letters, numbers and single dashes." };
+  const ids = await catalogueIds();
+  if (ids.includes(slug)) return { ok: false, error: "A product with that address already exists." };
+  const record: ProductRecord = { ...blankProduct(slug), name: name.trim().slice(0, 80) || "New product", landing: defaultLanding() };
+  await writeKey(`product:${slug}`, record);
+  await writeKey("catalogue", { ids: [...ids, slug] });
+  return { ok: true };
+}
+
+/** Removes a product from the shop. Past orders keep their own copy of what was bought. */
+export async function deleteProduct(slug: string) {
+  const ids = await catalogueIds();
+  await writeKey("catalogue", { ids: ids.filter((id) => id !== slug) });
+  await deleteKey(`product:${slug}`);
+}
 
 /** Products as shoppers see them: placeholder reviews fill in only where a product has no real ones and the setting is on. */
 export const getStorefrontProducts = cache(async (): Promise<ProductRecord[]> => {
-  const [records, settings] = await Promise.all([getAllProducts(), getSettings()]);
-  if (!settings.sampleReviews) return records;
-  return records.map((record) => (record.landing.reviews.length || !sampleReviews[record.id] ? record : { ...record, landing: { ...record.landing, reviews: sampleReviews[record.id] } }));
+  const [records, settings, approved] = await Promise.all([getAllProducts(), getSettings(), approvedReviews()]);
+  return records.map((record) => {
+    const real = [...(approved[record.id] ?? []), ...record.landing.reviews];
+    const reviews = real.length ? real : settings.sampleReviews ? sampleReviews[record.id] ?? [] : [];
+    return reviews === record.landing.reviews ? record : { ...record, landing: { ...record.landing, reviews } };
+  });
 });
 
 export async function getStorefrontProduct(slug: string) {

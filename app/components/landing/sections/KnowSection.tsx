@@ -1,4 +1,3 @@
-import WhatsAppIcon from "../../WhatsAppIcon";
 import type { ProductRecord } from "../../../lib/cms";
 import type { StoreSettings } from "../../../lib/settings";
 import { formatPrice } from "../../../lib/products";
@@ -18,22 +17,19 @@ function specsOf(product: ProductRecord): [string, string][] {
   ];
 }
 
-export default function KnowSection({ product, settings }: Props) {
-  const wa = settings.whatsappNumber.replace(/\D/g, "");
+export default function KnowSection({ product }: Props) {
   return (
-    <div className="lp-wrap lp-split lp-know">
-      <div className="lp-copy">
-        <h2 className="lp-h2">Good to know</h2>
-        <div className="lp-ask">
-          <WhatsAppIcon size={30} />
-          <div><h3>Still deciding?</h3><p>Prefer to chat? We usually reply within a few hours.</p></div>
-          <a className="lp-cta lp-cta-inline" href={wa ? `https://wa.me/${wa}?text=${encodeURIComponent(`Hi, I have a question about the ${product.name}`)}` : `mailto:${settings.supportEmail}`} rel="noopener">{wa ? "Chat on WhatsApp" : "Email us"}</a>
-        </div>
-      </div>
-      <div className="lp-faq-list">
-        <details><summary>How to order</summary><HowToOrder /></details>
-        <details><summary>Details and sizes</summary><dl className="lp-specs">{specsOf(product).map(([k, v]) => <div key={k}><dt>{k}</dt><dd><PriceText text={v} /></dd></div>)}</dl></details>
-        <details><summary>Delivery</summary><p>{`Delivery takes ${settings.deliveryDaysMin} to ${settings.deliveryDaysMax} working days, to the motor park or home address you enter at checkout.`}</p></details>
+    <div className="lp-wrap">
+      <h2 className="lp-h2 lp-center">Good to know</h2>
+      <div className="lp-know">
+        <article className="lp-know-card">
+          <h3>Details and sizes</h3>
+          <dl className="lp-specs">{specsOf(product).map(([k, v]) => <div key={k}><dt>{k}</dt><dd><PriceText text={v} /></dd></div>)}</dl>
+        </article>
+        <article className="lp-know-card">
+          <h3>How to order</h3>
+          <HowToOrder />
+        </article>
       </div>
     </div>
   );

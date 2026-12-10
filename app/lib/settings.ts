@@ -12,6 +12,7 @@ export type StoreSettings = {
   metaPixelId: string;
   /** Show placeholder reviews on products that have none yet. Turn off before launch. */
   sampleReviews: boolean;
+  reviewRequests: { enabled: boolean; afterDays: number; /** Thank-you code shown after any review, whatever the rating. Optional. */ thanksCode: string };
   supportEmail: string;
   returnDays: number;
   /** One switch for free delivery on every order and every product page. */
@@ -33,6 +34,7 @@ export const defaultSettings: StoreSettings = {
   whatsappNumber: "2348012345678",
   metaPixelId: "",
   sampleReviews: true,
+  reviewRequests: { enabled: true, afterDays: 3, thanksCode: "" },
   supportEmail: "hello@eunicestore.com",
   returnDays: 7,
   freeDelivery: true,

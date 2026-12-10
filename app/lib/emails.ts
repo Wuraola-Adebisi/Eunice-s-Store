@@ -27,8 +27,8 @@ const copy: Record<EmailKind, { subject: (n: string) => string; kicker: string; 
 };
 
 /** Three steps with numbered circles. Done steps are blue, the current one is blue with a lime ring, the rest are white. */
-/** The wordmark as an image. Falls back to the store name in text when images are blocked. */
-const logo = (site: string) => `<img src="${site}/brand/wordmark-email.png" alt="Eunice's Store" width="150" height="47" style="display:block;border:0;font-size:22px;font-weight:900;color:${BLUE}">`;
+/** The wordmark in plain HTML, so it shows even when images are blocked. */
+const logo = () => `<span style="font-size:26px;font-weight:900;letter-spacing:-.055em;color:${DEEP}">Eunice's</span> <span style="display:inline-block;padding:2px 6px;border-radius:5px;background:${NEON};color:${DEEP};font-size:12px;font-weight:800;vertical-align:middle;position:relative;top:-2px">Store</span>`;
 
 function tracker(step: number) {
   const labels = ["Paid", "On the way", "Delivered"];
@@ -92,7 +92,7 @@ export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreS
   <div style="display:none;max-height:0;overflow:hidden">${esc(c.lead)}</div>
   <table role="presentation" width="100%" style="background:#eef2fb"><tr><td align="center" style="padding:24px 12px">
     <table role="presentation" width="100%" style="max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden">
-      <tr><td style="padding:22px 28px"><table role="presentation" width="100%"><tr><td>${logo(site)}</td><td align="right" style="font-size:13px;font-weight:700;color:${MUTED}">Order ${esc(order.number)}</td></tr></table></td></tr>
+      <tr><td style="padding:22px 28px"><table role="presentation" width="100%"><tr><td>${logo()}</td><td align="right" style="font-size:13px;font-weight:700;color:${MUTED}">Order ${esc(order.number)}</td></tr></table></td></tr>
       <tr><td style="background:${NEON};padding:34px 28px 30px;color:${INK}">
         <span style="display:inline-block;padding:5px 14px;border-radius:999px;background:${BLUE};color:#fff;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase">${c.kicker}</span>
         <div style="margin-top:14px;font-size:34px;line-height:1.08;font-weight:900;letter-spacing:-.03em;color:${INK}">${esc(c.title(firstName))}</div>
@@ -184,7 +184,7 @@ export function renderCartEmail({ cart, priced, settings, siteUrl, number, code 
   <div style="display:none;max-height:0;overflow:hidden">${esc(lead)}</div>
   <table role="presentation" width="100%" style="background:#eef2fb"><tr><td align="center" style="padding:24px 12px">
     <table role="presentation" width="100%" style="max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden">
-      <tr><td style="padding:22px 28px">${logo(site)}</td></tr>
+      <tr><td style="padding:22px 28px">${logo()}</td></tr>
       <tr><td style="background:${NEON};padding:32px 28px;color:${INK}"><div style="font-size:32px;line-height:1.1;font-weight:900;letter-spacing:-.03em">${esc(title)}</div><div style="margin-top:12px;font-size:16px;line-height:1.55">${esc(lead)}</div></td></tr>
       <tr><td style="padding:8px 28px 28px">
         <table role="presentation" width="100%" style="margin-top:12px">${lines}</table>
@@ -203,4 +203,41 @@ export function renderCartEmail({ cart, priced, settings, siteUrl, number, code 
   </td></tr></table></body></html>`;
   const text = [title, lead, "", ...priced.lines.map((l) => `- ${l.product.name} x ${l.quantity}: ${formatPrice(l.totalKobo)}`), `Total: ${formatPrice(priced.subtotalKobo)}`, code ? `Discount code: ${code}` : "", `Complete your order: ${link}`, `Stop these reminders: ${unsubscribe}`].filter(Boolean).join("\n");
   return { subject: number === 1 ? "You left something in your cart" : code ? `A little something for your cart (${code})` : "Your cart is still waiting", html, text };
+}
+
+
+/** The review request sent a few days after delivery. Any rating is welcome, and the thank-you code does not depend on it. */
+export function renderReviewEmail(order: Order, settings: StoreSettings, siteUrl: string, token: string) {
+  const site = siteUrl.replace(/\/$/, "");
+  const firstName = order.name.split(" ")[0] || "there";
+  const link = `${site}/review?token=${token}`;
+  const first = order.items[0];
+  const code = settings.reviewRequests.thanksCode;
+  const subject = `How is your ${first ? first.name.toLowerCase() : "order"}, ${firstName}?`;
+  const lead = "It takes a minute, and your honest words help the next person decide. Photos are welcome.";
+  const items = order.items.slice(0, 3).map((item) => `<td align="center" style="padding:0 6px"><img src="${esc(abs(siteUrl, item.image))}" width="84" height="84" alt="" style="display:block;width:84px;height:84px;object-fit:cover;border-radius:16px;background:${SOFT}"><div style="margin-top:6px;font-size:12px;color:${MUTED};max-width:96px">${esc(item.name)}</div></td>`).join("");
+  const stars = [1, 2, 3, 4, 5].map((n) => `<a href="${esc(link)}&rating=${n}" style="text-decoration:none;font-size:34px;color:#f0a500;padding:0 3px">&#9733;</a>`).join("");
+  const html = `<!doctype html><html><body style="margin:0;background:#eef2fb;font-family:${FONT};color:${BODY}">
+  <div style="display:none;max-height:0;overflow:hidden">${esc(lead)}</div>
+  <table role="presentation" width="100%" style="background:#eef2fb"><tr><td align="center" style="padding:24px 12px">
+    <table role="presentation" width="100%" style="max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden">
+      <tr><td style="padding:22px 28px">${logo()}</td></tr>
+      <tr><td style="background:${NEON};padding:32px 28px;color:${INK}"><div style="font-size:32px;line-height:1.1;font-weight:900;letter-spacing:-.03em">${esc(`How is it, ${firstName}?`)}</div><div style="margin-top:12px;font-size:16px;line-height:1.55">${esc(lead)}</div></td></tr>
+      <tr><td style="padding:24px 28px 28px;text-align:center">
+        <table role="presentation" align="center"><tr>${items}</tr></table>
+        <div style="margin-top:22px;font-size:15px;color:${INK};font-weight:800">Tap a star to rate it</div>
+        <div style="margin-top:6px">${stars}</div>
+        ${code ? `<div style="margin-top:18px;font-size:14px;color:${BODY}">Leave a review of any rating and we will give you <strong style="color:${INK}">${esc(code)}</strong> for your next order.</div>` : ""}
+        <div style="margin-top:24px"><a href="${esc(link)}" style="display:inline-block;padding:16px 36px;border-radius:999px;background:${BLUE};color:#ffffff;font-weight:800;font-size:16px;text-decoration:none">Write my review</a></div>
+        <div style="margin-top:14px;font-size:13px;color:${MUTED}">Something wrong with your order? Tell us first and we will put it right.</div>
+      </td></tr>
+      <tr><td style="background:${DEEP};padding:22px 28px;font-size:13px;line-height:1.7;color:#c9d6f5">
+        <strong style="color:${NEON}">Eunice's Store</strong><br>
+        ${helpLine(settings, `Hi, I have a question about order ${order.number}`)}<br>
+        <a href="${site}/privacy" style="color:#fff">Privacy</a>
+      </td></tr>
+    </table>
+  </td></tr></table></body></html>`;
+  const text = [`How is it, ${firstName}?`, lead, "", `Write your review: ${link}`, code ? `Leave a review of any rating and get ${code} for your next order.` : ""].filter(Boolean).join("\n");
+  return { subject, html, text };
 }

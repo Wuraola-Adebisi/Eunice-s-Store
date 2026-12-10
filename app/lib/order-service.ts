@@ -3,6 +3,7 @@ import { getAllProducts, getSettings, giftOf } from "./cms";
 import { createBachsCheckout, fetchCheckoutPaid } from "./bachs";
 import { sendOrderEmail } from "./emails";
 import { alertOwner } from "./owner-alert";
+import { stockLimit, takeFromStock } from "./stock";
 import { attachCheckout, createOrder, getOrderById, markPaid, type OrderItem } from "./orders";
 import { priceCart, type DeliveryChoice } from "./pricing";
 import { checkDiscount, redeemDiscount } from "./discounts";
@@ -38,6 +39,7 @@ export async function startCheckout(input: CheckoutInput) {
     const product = catalogue.find((item) => item.id === line.productId);
     if (!product || product.availability === "outOfStock" || product.availability === "comingSoon") throw new HttpError(400, "An item in your cart is not available.");
     const quantity = Math.min(Math.max(Math.floor(Number(line.quantity)), 1), 99);
+    if (quantity > stockLimit(product)) throw new HttpError(400, `Only ${stockLimit(product)} of ${product.name} left. Lower the quantity and try again.`);
     const options: Record<string, string> = {};
     for (const option of product.landing.options) {
       const chosen = line.options?.[option.name];
@@ -82,6 +84,7 @@ export async function settleOrder(orderId: string) {
     const result = await fetchCheckoutPaid(order.bachsCheckoutId, order.totalKobo);
     if (result.paid && (await markPaid(order.id))) {
       order = (await getOrderById(order.id))!;
+      await takeFromStock(order.items).catch((e) => console.error("Could not update stock", e));
       if (order.discountCode) await redeemDiscount(order.discountCode).catch((e) => console.error("Could not count discount use", e));
       await markCartsRecovered(order.email).catch((e) => console.error("Could not close cart", e));
       const settings = await getSettings();

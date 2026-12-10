@@ -1,5 +1,0 @@
-import SiteShell from "../components/SiteShell";
-export const metadata = { title: "Contact us", description: "Get in touch with Eunice’s Store." };
-export default function ContactPage() {
- return <SiteShell><main><section className="page-hero"><span className="eyebrow">We are listening</span><h1>Let’s talk.</h1><p>Questions about a product, an order or anything else? We are happy to help.</p></section><section className="content-page contact-content"><div><h2>Customer support</h2><p>Email us at <a href="mailto:hello@eunicestore.com">hello@eunicestore.com</a>. Include your order number if your question is about an existing order.</p><p>You can also find us on Instagram and TikTok for store updates and inspiration.</p></div><div className="contact-socials" aria-label="Follow Eunice’s Store"><a href="https://www.instagram.com/_inmyfiles/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span aria-hidden="true">↗</span></a><a href="https://www.tiktok.com/@_inmyfiles" target="_blank" rel="noopener noreferrer"><span>TikTok</span><span aria-hidden="true">↗</span></a></div></section></main></SiteShell>;
-}

@@ -6,6 +6,9 @@ import type { ProductRecord } from "../../lib/cms";
 import { Area, Check, Csv, Field, List, Naira, Num, Photo, Section, Text } from "./fields";
 
 type Landing = ProductRecord["landing"];
+type Icon = Landing["benefits"][number]["icon"];
+const ICONS: [Icon, string][] = [["sparkle", "Sparkle"], ["heart", "Heart"], ["truck", "Delivery truck"], ["shield", "Shield"], ["sun", "Sun"], ["layers", "Layers"]];
+const ARTS: [Landing["art"], string][] = [["cushion", "Cushion"], ["shoe", "Sneaker"], ["mule", "Mule"], ["lamp", "Lamp"]];
 
 /** Removes empty rows and empty optional fields before saving. */
 function cleaned(draft: ProductRecord): ProductRecord {
@@ -19,6 +22,7 @@ function cleaned(draft: ProductRecord): ProductRecord {
   if (!d.bundleMinUnits || !d.bundleSaveKobo) { delete d.bundleMinUnits; delete d.bundleSaveKobo; }
   if (!d.giftMinUnits) delete d.giftMinUnits;
   if (!d.soldCount) delete d.soldCount;
+  if (d.stock === undefined) delete d.stock;
   if (!d.freeUnitEvery) delete d.freeUnitEvery;
   l.highlights = l.highlights.filter(keep);
   l.strip = (l.strip ?? []).filter(keep);
@@ -57,6 +61,7 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
   async function save() {
     if (!draft.name.trim()) return setMsg("Give the product a name first.");
     if (!(draft.priceKobo > 0)) return setMsg("Enter a price above zero.");
+    if (draft.published !== false && !draft.image) return setMsg("Add a main photo before publishing, or untick Published.");
     setBusy(true);
     try {
       const value = cleaned(draft);
@@ -78,7 +83,7 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
     <article className="ed-product">
       {dirty && <header className="ed-title"><em className="ed-dirty">Unsaved changes</em></header>}
       <div className="ed-bar">
-        <a className="ed-btn" href={`/shop/${draft.id}`} target="_blank" rel="noopener"><ExternalLink size={16} aria-hidden="true" /> Open live page</a>
+        {draft.published === false ? <em className="ed-hint">Hidden: not visible to shoppers until published</em> : <a className="ed-btn" href={`/shop/${draft.id}`} target="_blank" rel="noopener"><ExternalLink size={16} aria-hidden="true" /> Open live page</a>}
         <button type="button" className="ed-btn ed-primary" onClick={save} disabled={busy || !dirty}>{busy ? "Saving..." : "Save changes"}</button>
         {msg && <span role="status" className="ed-msg">{msg}</span>}
       </div>
@@ -91,8 +96,10 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
         <Naira label="Price" kobo={draft.priceKobo} onChange={(v) => edit((d) => { d.priceKobo = v ?? 0; })} />
         <Naira label="Old price (optional)" kobo={draft.compareAtPriceKobo} optional onChange={(v) => edit((d) => { d.compareAtPriceKobo = v; })} hint="Shows as a crossed-out price when higher than the price" />
         <Field label="Availability"><select value={draft.availability ?? "inStock"} onChange={(e) => edit((d) => { d.availability = e.target.value as ProductRecord["availability"]; })}><option value="inStock">In stock</option><option value="outOfStock">Sold out</option><option value="comingSoon">Coming soon</option></select></Field>
+        <Num label="Units in stock (optional)" value={draft.stock} onChange={(v) => edit((d) => { d.stock = v; })} hint="Leave empty to not count stock. Each paid order takes units off, and at 0 the product shows as sold out" />
+        <Field label="Little drawing on cards"><select value={l.art} onChange={(e) => L((x) => { x.art = e.target.value as Landing["art"]; })}>{ARTS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field>
         <Text label="Card badge (optional)" value={draft.badge} onChange={(v) => edit((d) => { d.badge = v; })} hint="For example New or Limited" max={20} />
-        <div className="ed-checks ed-wide"><Check label="Featured on the homepage" checked={draft.isFeatured} onChange={(v) => edit((d) => { d.isFeatured = v; })} /><Check label="Mark as new" checked={draft.isNew} onChange={(v) => edit((d) => { d.isNew = v; })} /><Check label="Mark as bestseller" checked={draft.isBestseller} onChange={(v) => edit((d) => { d.isBestseller = v; })} /></div>
+        <div className="ed-checks ed-wide"><Check label="Published (visible and buyable)" checked={draft.published !== false} onChange={(v) => edit((d) => { d.published = v; })} /><Check label="Featured on the homepage" checked={draft.isFeatured} onChange={(v) => edit((d) => { d.isFeatured = v; })} /><Check label="Mark as new" checked={draft.isNew} onChange={(v) => edit((d) => { d.isNew = v; })} /><Check label="Mark as bestseller" checked={draft.isBestseller} onChange={(v) => edit((d) => { d.isBestseller = v; })} /></div>
       </Section>
 
       <Section title="Photos" hint="The first photo is the main one. Upload, replace, reorder">
@@ -112,8 +119,8 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
           render={(s, set) => <input className="ed-input" value={s} onChange={(e) => set(e.target.value)} placeholder="Easy to clean" />} />
         <List<{ name: string; values: string[] }> label="Choices the buyer must make" hint="Size, colour, style" items={l.options} onChange={(items) => L((x) => { x.options = items; })} blank={() => ({ name: "", values: [] })} addLabel="Add a choice"
           render={(o, set) => <><Text label="Name of the choice" value={o.name} onChange={(v) => set({ ...o, name: v })} placeholder="Size (EU)" /><Csv label="The options, separated by commas" values={o.values} onChange={(values) => set({ ...o, values })} hint="Cream, Amber" /></>} />
-        <List<{ title: string; body: string }> label="Four small benefit cards" hint="Shown under the photos" items={l.benefits} onChange={(items) => L((x) => { x.benefits = items.map((b) => ({ icon: "sparkle" as const, ...b })); })} blank={() => ({ title: "", body: "" })} addLabel="Add a card" max={6}
-          render={(b, set) => <><Text label="Title" value={b.title} onChange={(v) => set({ ...b, title: v })} /><Area label="Sentence" rows={2} value={b.body} onChange={(v) => set({ ...b, body: v })} /></>} />
+        <List<{ title: string; body: string; icon: Icon }> label="Small benefit cards" hint="Shown under the photos, each with an icon" items={l.benefits} onChange={(items) => L((x) => { x.benefits = items.map((b) => ({ ...b, icon: b.icon ?? "sparkle" })); })} blank={() => ({ title: "", body: "", icon: "sparkle" as Icon })} addLabel="Add a card" max={6}
+          render={(b, set) => <><Field label="Icon"><select value={b.icon ?? "sparkle"} onChange={(e) => set({ ...b, icon: e.target.value as Icon })}>{ICONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field><Text label="Title" value={b.title} onChange={(v) => set({ ...b, title: v })} /><Area label="Sentence" rows={2} value={b.body} onChange={(v) => set({ ...b, body: v })} /></>} />
       </Section>
 
       <Section title="Offers and gift" hint="Buy more save, free gift">

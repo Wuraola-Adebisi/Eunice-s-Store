@@ -1,13 +1,14 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { LOW_STOCK, stockLimit } from "../../lib/stock-limits";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { burst } from "../../lib/confetti";
 import { Check, Truck, Lock } from "lucide-react";
 import type { ProductRecord } from "../../lib/cms";
 import type { StoreSettings } from "../../lib/settings";
 import { bundleSavingFor, freeUnitsFor } from "../../lib/pricing";
-import { packSizes } from "../../lib/offers";
-import PackPicker from "./pack/PackPicker";
+import QtyStepper from "./pack/QtyStepper";
+import OfferNote from "./pack/OfferNote";
 import OptionPicker from "./pack/OptionPicker";
 import { useCart } from "../useCart";
 import { pixelEvent, pixelValue } from "../../lib/pixel";
@@ -23,8 +24,6 @@ const needsChoice = (name: string) => /size/i.test(name);
 export default function BuyBox({ product, settings, arrival, rating, review }: Props) {
   const { addItem, openDrawer } = useCart();
   const options = product.landing.options;
-  const gift = product.landing.gift;
-  const packs = packSizes(product, gift?.name, settings.freeDelivery);
   const [qty, setQty] = useState(1);
   const initial = () => Object.fromEntries(options.map((option) => [option.name, needsChoice(option.name) ? "" : option.values[0]]));
   const [choices, setChoices] = useState<Record<string, string>[]>(() => [initial()]);
@@ -34,11 +33,18 @@ export default function BuyBox({ product, settings, arrival, rating, review }: P
 
   const units = useMemo(() => Array.from({ length: qty }, (_, index) => choices[index] ?? initial()), [qty, choices]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  function pickPack(next: number) {
+  function pickPack(requested: number) {
+    const next = Math.min(10, Math.max(1, requested));
     setQty(next);
     setChoices((current) => Array.from({ length: next }, (_, index) => current[index] ?? { ...(current[0] ?? initial()) }));
     setError("");
   }
+
+  useEffect(() => {
+    const onPick = (event: Event) => pickPack(Number((event as CustomEvent).detail) || 1);
+    window.addEventListener("pick-pack", onPick);
+    return () => window.removeEventListener("pick-pack", onPick);
+  });
 
   function setChoice(index: number, name: string, value: string) {
     setError("");
@@ -88,13 +94,14 @@ export default function BuyBox({ product, settings, arrival, rating, review }: P
       <div className="lp-buy-card">
         {rating && <a className="lp-rating" href="#reviews"><Stars rating={rating.average} /> <strong>{rating.average}</strong> <span>{rating.count} {rating.count === 1 ? "review" : "reviews"}</span></a>}
         <h1>{product.landing.headline}</h1>
-        <p className="lp-product-name">{product.name} <span className={`lp-stock is-${product.availability}`}>{product.availability === "inStock" ? "In stock" : product.availability === "comingSoon" ? "Coming soon" : "Sold out"}</span></p>
+        <p className="lp-product-name">{product.name} <span className={`lp-stock is-${product.availability}`}>{product.availability === "inStock" ? (typeof product.stock === "number" && product.stock <= LOW_STOCK ? `Only ${product.stock} left` : "In stock") : product.availability === "comingSoon" ? "Coming soon" : "Sold out"}</span></p>
         <p className="lp-sub">{product.landing.subheadline}</p>
         {product.landing.highlights.length > 0 && (
           <ul className="lp-chips">{product.landing.highlights.slice(0, 3).map((item) => <li key={item}><Check size={15} aria-hidden="true" /> {item}</li>)}</ul>
         )}
 
-        <PackPicker product={product} packs={packs} qty={qty} onPick={pickPack} freeDelivery={settings.freeDelivery} />
+        <QtyStepper qty={qty} onChange={pickPack} max={stockLimit(product)} />
+        <OfferNote product={product} qty={qty} freeDelivery={settings.freeDelivery} />
 
         {options.length > 0 && (
           <div className="lp-options" id="options">

@@ -1,0 +1,6 @@
+# Editing the store from the admin
+
+- **All products**: add a product, hide or show it, delete it, change the order. New products start hidden. The web address is fixed when the product is added, because orders and reviews point to it.
+- **Product page**: every word, price and photo. Set **Units in stock** to count stock. Each paid order takes units off, the page says "Only N left" at 5 or fewer, and at 0 the product shows as sold out and cannot be ordered.
+- **Pages**: returns, delivery, payments, privacy, terms and contact are ordinary pages you can edit. Add new ones, hide them or delete them. Page text understands `## heading`, `- list`, `1. list`, `[link](/shop)` and `**bold**`. `{brand}`, `{supportEmail}`, `{returnDays}` and `{whatsappLink}` fill themselves in.
+- The checkout footer links to `/returns`, `/shipping`, `/privacy` and `/terms`. If you delete one of those pages, hide the link or add a page at the same address.

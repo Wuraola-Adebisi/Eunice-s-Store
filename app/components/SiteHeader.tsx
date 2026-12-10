@@ -18,8 +18,8 @@ export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const pathname = usePathname();
-  const { products } = useStoreData();
-  const mainNavigation = buildNavigation(products);
+  const { products, pages } = useStoreData();
+  const mainNavigation = buildNavigation(products, pages);
   const { count, bump, openDrawer } = useCart();
   const { count: savedCount } = useWishlist();
   const closeMenu = useCallback(() => setMenuOpen(false), []);

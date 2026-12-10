@@ -7,6 +7,11 @@ import type { StoreSettings } from "../lib/settings";
 import type { DiscountCode } from "../lib/discounts";
 import type { SavedCart } from "../lib/carts";
 import ProductEditor from "./admin/ProductEditor";
+import ReviewsTab from "./admin/ReviewsTab";
+import ProductsTab from "./admin/ProductsTab";
+import PagesTab from "./admin/PagesTab";
+import type { PageRecord } from "../lib/page-types";
+import type { StoredReview } from "../lib/reviews";
 import { List, Naira, Photo, Text, Check as CheckField } from "./admin/fields";
 import { formatPrice } from "../lib/products";
 
@@ -23,6 +28,16 @@ function copyRiderMessage(order: Order) {
   const items = order.items.map((item) => `${item.name} x ${item.quantity}${Object.values(item.options).length ? ` (${Object.values(item.options).join(", ")})` : ""}`).join("; ");
   const text = [`Order ${order.number}`, `Customer: ${order.name}, ${order.phone}`, where, `Items: ${items}`, order.notes ? `Notes: ${order.notes}` : "", `CODE: ${order.deliveryCode}`, "Hand the parcel over only to the person who tells you this code."].filter(Boolean).join("\n");
   void navigator.clipboard.writeText(text).then(() => alert("Copied. Paste it into WhatsApp."), () => prompt("Copy this message:", text));
+}
+
+/** Copies a ready-to-send WhatsApp message with this buyer's private review link. */
+async function reviewAsk(order: Order, setMsg: (m: string) => void) {
+  try {
+    const { url } = await call("/api/admin/reviews", "POST", { id: order.id, action: "link" });
+    const text = `Hi ${order.name.split(" ")[0]}, it is Eunice's Store. We hope you are enjoying your order. Would you leave a quick review? It takes a minute and photos are welcome: ${url}`;
+    await navigator.clipboard.writeText(text);
+    setMsg("Copied. Paste it into WhatsApp.");
+  } catch (e) { setMsg((e as Error).message); }
 }
 
 function OrderCard({ order }: { order: Order }) {
@@ -44,6 +59,8 @@ function OrderCard({ order }: { order: Order }) {
         {order.status === "paid" && <button onClick={() => act("shipped")}>Mark shipped</button>}
         {(order.status === "paid" || order.status === "shipped") && <button onClick={() => act("delivered")}>Mark delivered</button>}
         {order.status !== "delivered" && order.status !== "cancelled" && <button onClick={() => confirm("Cancel this order?") && act("cancelled")}>Cancel</button>}
+        {order.status === "delivered" && <button onClick={() => reviewAsk(order, setMsg)}>Ask for a review on WhatsApp</button>}
+        {order.status === "delivered" && <button onClick={async () => { try { const r = await call("/api/admin/reviews", "POST", { id: order.id, action: "request" }); setMsg(r.ok ? "Review email sent." : "Email not sent. Check that Resend is set up."); } catch (e) { setMsg((e as Error).message); } }}>Email a review request</button>}
         {order.codeAttempts >= 5 && <button onClick={() => act("unlock")}>Unlock code</button>}
       </div>
       <div className="admin-note"><input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Internal note" /><button onClick={() => act("note")}>Save note</button></div>
@@ -157,6 +174,9 @@ function SettingsTab({ settings }: { settings: StoreSettings }) {
         <label>Second reminder after (hours)<input type="number" min={2} value={ac.secondAfterHours} onChange={(e) => setS({ ...s, abandonedCarts: { ...ac, secondAfterHours: Math.max(2, Number(e.target.value)) } })} /></label>
         <label className="admin-wide">Discount code added to the second reminder (optional, make it in Discounts first)<input value={ac.recoveryCode} onChange={(e) => setS({ ...s, abandonedCarts: { ...ac, recoveryCode: e.target.value.toUpperCase() } })} placeholder="COMEBACK5" /></label>
         <label className="admin-check"><input type="checkbox" checked={s.sampleReviews ?? true} onChange={(e) => setS({ ...s, sampleReviews: e.target.checked })} /> Show placeholder reviews on products with no real reviews yet (turn this off before launch)</label>
+        <label className="admin-check"><input type="checkbox" checked={s.reviewRequests.enabled} onChange={(e) => setS({ ...s, reviewRequests: { ...s.reviewRequests, enabled: e.target.checked } })} /> Email buyers a review request after delivery</label>
+        <label>Send it this many days after delivery<input type="number" min={1} max={30} value={s.reviewRequests.afterDays} onChange={(e) => setS({ ...s, reviewRequests: { ...s.reviewRequests, afterDays: Math.max(1, Number(e.target.value)) } })} /></label>
+        <label className="admin-wide">Thank-you code shown after any review, whatever the rating (optional, make it in Discounts first)<input value={s.reviewRequests.thanksCode} onChange={(e) => setS({ ...s, reviewRequests: { ...s.reviewRequests, thanksCode: e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, "") } })} /></label>
         <label>Support email<input type="email" value={s.supportEmail} onChange={(e) => setS({ ...s, supportEmail: e.target.value })} /></label>
         <label>Meta Pixel ID<input value={s.metaPixelId ?? ""} onChange={(e) => setS({ ...s, metaPixelId: e.target.value.replace(/\D/g, "") })} placeholder="Add when the ad account is ready" inputMode="numeric" /></label>
         <label>WhatsApp number<input value={s.whatsappNumber} onChange={(e) => setS({ ...s, whatsappNumber: e.target.value })} placeholder="2348012345678" /></label>
@@ -216,9 +236,9 @@ function EmailsTab() {
   );
 }
 
-type View = "orders" | "discounts" | "carts" | "settings" | "advanced" | "emails" | `product:${string}`;
+type View = "orders" | "discounts" | "carts" | "reviews" | "settings" | "advanced" | "emails" | "products" | "pages" | `product:${string}`;
 
-export default function AdminPanel({ orders, products, settings, discounts, carts }: { orders: Order[]; products: ProductRecord[]; settings: StoreSettings; discounts: DiscountCode[]; carts: SavedCart[] }) {
+export default function AdminPanel({ orders, products, settings, discounts, carts, reviews, pages }: { orders: Order[]; products: ProductRecord[]; settings: StoreSettings; discounts: DiscountCode[]; carts: SavedCart[]; reviews: StoredReview[]; pages: PageRecord[] }) {
   const [view, setViewState] = useState<View>("orders");
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -231,7 +251,7 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
 
   const go = (next: View) => { setViewState(next); setMenuOpen(false); window.history.replaceState(null, "", `#${next}`); window.scrollTo({ top: 0 }); };
   const openCarts = carts.filter((c) => c.status === "open").length;
-  const label = view.startsWith("product:") ? products.find((p) => `product:${p.id}` === view)?.name ?? "Product" : { orders: "Orders", discounts: "Discounts", carts: "Abandoned carts", settings: "Settings", advanced: "Advanced", emails: "Emails" }[view as string] ?? "Admin";
+  const label = view.startsWith("product:") ? products.find((p) => `product:${p.id}` === view)?.name ?? "Product" : { orders: "Orders", discounts: "Discounts", carts: "Abandoned carts", reviews: "Reviews", settings: "Settings", advanced: "Advanced", emails: "Emails", products: "All products", pages: "Pages" }[view as string] ?? "Admin";
   const item = (v: View, text: string, count?: number) => (
     <button type="button" key={v} className="side-item" aria-current={view === v ? "page" : undefined} onClick={() => go(v)}><span>{text}</span>{count !== undefined && count > 0 && <em>{count}</em>}</button>
   );
@@ -248,8 +268,11 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
           {item("orders", "Orders", orders.length)}
           {item("discounts", "Discounts", discounts.length)}
           {item("carts", "Abandoned carts", openCarts)}
+          {item("reviews", "Reviews", reviews.filter((r) => r.status === "pending").length)}
           <p className="side-group">Products and pages</p>
-          {products.map((p) => item(`product:${p.id}`, p.name))}
+          {item("products", "All products")}
+          {products.map((p) => item(`product:${p.id}`, p.published === false ? `${p.name} (hidden)` : p.name))}
+          {item("pages", "Pages")}
           <p className="side-group">Store</p>
           {item("settings", "Settings")}
           {item("emails", "Emails")}
@@ -262,6 +285,9 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
         <div hidden={view !== "orders"}>{orders.length ? orders.map((order) => <OrderCard key={order.id} order={order} />) : <p>No orders yet. They show here as soon as someone checks out.</p>}</div>
         <div hidden={view !== "discounts"}><DiscountsTab discounts={discounts} /></div>
         <div hidden={view !== "carts"}><CartsTab carts={carts} /></div>
+        <div hidden={view !== "reviews"}><ReviewsTab reviews={reviews} /></div>
+        <div hidden={view !== "products"}><ProductsTab products={products} /></div>
+        <div hidden={view !== "pages"}><PagesTab pages={pages} /></div>
         <div hidden={view !== "settings"}><SettingsTab settings={settings} /></div>
         {products.map((product) => (
           <div key={product.id} hidden={view !== `product:${product.id}`}>
