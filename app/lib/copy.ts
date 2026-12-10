@@ -57,6 +57,7 @@ export type QA = { q: string; a: string; link?: string; linkLabel?: string };
 export const DEFAULT_FAQS: QA[] = [
   { q: "How do I place an order?", a: "Choose the pieces you love, add them to your bag and follow the checkout steps. Your order details and total will be shown before payment." },
   { q: "Where do you deliver?", a: "We deliver to locations covered by our delivery partners. Enter your destination or contact us to confirm availability and delivery charges." },
+  { q: "How long does delivery take?", a: "We aim to deliver within {minDays} to {maxDays} days, depending on your location. Orders to nearby locations usually arrive sooner." },
   { q: "How much is delivery?", a: "Delivery charges depend on your location and the size of your order. The applicable fee is confirmed before payment." },
   { q: "Which payment methods can I use?", a: "Available payment methods are shown during checkout. Payments are processed securely through the selected payment provider. Every order is paid online before it is sent out. We do not take payment on delivery." },
   { q: "Can I return or exchange an item?", a: "If an item is faulty, incorrect or not as described, contact us so we can put it right. For change-of-mind requests, see our Returns & Refunds policy.", link: "/returns", linkLabel: "Read the returns policy" },
@@ -67,7 +68,7 @@ export const DEFAULT_FAQS: QA[] = [
 export const DEFAULT_PRODUCT_FAQS: QA[] = [
   { q: "Why don't you offer payment on delivery?", a: "We understand that paying before you receive an order can feel risky, with so many fraudulent sellers around. Here is what protects you: you pay on a secure checkout page, we email your receipt and a 4-digit delivery code straight away, and the rider or park agent only hands the parcel over when you say that code.{registered} We ask for payment before dispatch to avoid the cost of unclaimed orders, which keeps our prices low." },
   { q: "What is your return policy?", a: "Unused items in their original packaging can be returned within {days} days of delivery. Faulty or wrong items are covered too.", link: "/returns", linkLabel: "Read the full policy" },
-  { q: "How does delivery work?", a: "Delivery takes {minDays} to {maxDays} working days. You can follow your order on the track order page." },
+  { q: "How does delivery work?", a: "We aim to deliver within {minDays} to {maxDays} days, depending on your location. You can follow your order on the track order page." },
   { q: "Can I change or cancel my order?", a: "Message us as soon as you can after paying. If your order has not been dispatched, we can change the details or cancel it." },
 ];
 

@@ -31,7 +31,7 @@ export const defaultSettings: StoreSettings = {
   homeDeliveryFeeKobo: 450000,
   parkPickupFeeKobo: 250000,
   deliveryDaysMin: 2,
-  deliveryDaysMax: 5,
+  deliveryDaysMax: 7,
   // Placeholder until the real number is added in Admin > Settings.
   whatsappNumber: "2348012345678",
   metaPixelId: "",
