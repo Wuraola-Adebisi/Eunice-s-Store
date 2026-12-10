@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { paletteVars } from "../../lib/palettes";
 import LandingPage from "../../components/landing/LandingPage";
 import LandingHeader from "../../components/landing/LandingHeader";
 import LandingFooter from "../../components/landing/LandingFooter";
@@ -36,7 +37,7 @@ export default async function ProductPage({ params }: PageProps) {
   if (!product) notFound();
   const index = all.findIndex((item) => item.id === product.id);
   return (
-    <div className="site-shell">
+    <div className="site-shell" data-palette={product.palette} style={paletteVars(product.palette)}>
       <JsonLd data={[productLd(getSiteUrl(), product, settings), breadcrumbLd(getSiteUrl(), [["Home", "/"], ["Shop", "/shop"], [product.name, `/shop/${product.id}`]])]} />
       <LandingHeader />
       <LandingPage product={product} settings={settings} index={index} related={all.filter((item) => item.id !== product.id).slice(0, 3)} />

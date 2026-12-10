@@ -18,6 +18,8 @@ export type StoreProduct = {
   availability?: "inStock" | "outOfStock" | "comingSoon";
   /** Solid background colour used behind this product's image and buy panel. */
   tone?: ProductTone;
+  /** Colour preset for this product's page, by id from lib/palettes.ts. Missing means the standard blue and lime. */
+  palette?: string;
   /** Short line shown under the name on cards and landing pages. */
   tagline?: string;
   /** Original price in kobo. When higher than priceKobo the product is shown as on sale. */

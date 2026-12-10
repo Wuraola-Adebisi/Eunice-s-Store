@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import type { ProductRecord } from "../../lib/cms";
+import PalettePicker from "./PalettePicker";
 import { Area, Check, Csv, Field, List, Naira, Num, Photo, Section, Text } from "./fields";
 
 type Landing = ProductRecord["landing"];
@@ -109,6 +110,9 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
           render={(url, set) => <Photo label="Photo" value={url} onChange={set} onRemove={() => set("")} />} />
       </Section>
 
+      <Section title="Page colours" hint="Pick the colours this product's page uses. The rest of the shop stays as it is">
+        <PalettePicker value={draft.palette} onChange={(id) => edit((d) => { d.palette = id === "default" ? undefined : id; })} />
+      </Section>
       <Section title="Top of the page" hint="Headline, short line, choices like size or colour">
         <Text label="Headline" value={l.headline} onChange={(v) => L((x) => { x.headline = v; })} wide />
         <Area label="Line under the headline" value={l.subheadline} onChange={(v) => L((x) => { x.subheadline = v; })} rows={2} />
