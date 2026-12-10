@@ -84,7 +84,7 @@ export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreS
   const nextBlock = `<div style="margin-top:28px"><div style="font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${MUTED}">What happens next</div>
     <table role="presentation" width="100%" style="margin-top:10px">${next.map((line, i) => `<tr><td style="width:36px;padding:6px 0;vertical-align:top"><div style="width:26px;height:26px;line-height:26px;border-radius:13px;background:${NEON};color:${INK};font-weight:900;font-size:13px;text-align:center">${i + 1}</div></td><td style="padding:6px 0;font-size:15px;line-height:1.5;color:${BODY}">${esc(line)}</td></tr>`).join("")}</table></div>`;
 
-  const trackUrl = `${site}/track-order`;
+  const trackUrl = `${site}/track-order?number=${encodeURIComponent(order.number)}`;
   const html = `<!doctype html><html><body style="margin:0;background:#eef2fb;font-family:${FONT};color:${BODY}">
   <div style="display:none;max-height:0;overflow:hidden">${esc(c.lead)}</div>
   <table role="presentation" width="100%" style="background:#eef2fb"><tr><td align="center" style="padding:24px 12px">

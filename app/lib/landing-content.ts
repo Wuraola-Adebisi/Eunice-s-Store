@@ -8,6 +8,8 @@ export type LandingContent = {
   art: "cushion" | "shoe" | "mule" | "lamp";
   subheadline: string;
   highlights: string[];
+  /** Two or three word product strengths for the moving strip under the buy box. */
+  strip?: string[];
   options: { name: string; values: string[] }[];
   gift?: { name: string; image?: string };
   /** Short opening section: a question, two plain lines and one highlighted sentence. */
@@ -36,6 +38,7 @@ export const landingContent: Record<string, LandingContent> = {
     art: "cushion",
     subheadline: "Velvet cushions in bold stripes and colour blocks. Pick one for a pop of colour or stack three for a statement.",
     highlights: ["Soft velvet", "Stripes and colour blocks", "Four styles"],
+    strip: ["Soft velvet", "Four styles", "Colours that agree", "Fits any sofa", "Stripes and blocks", "Looks styled"],
     options: [{ name: "Style", values: ["Rust and blush stripe", "Rust and sky stripe", "Teal colour block", "Olive colour block"] }],
     gift: { name: "Mini accent cushion" },
     intro: { title: "Why does a good sofa still look unfinished?", lines: ["The sofa is fine. The room just has nothing for the eye to land on.", "A few velvet cushions in the right colours fix that in one afternoon."], highlight: "No new furniture. No paint. Just cushions." },
@@ -82,6 +85,7 @@ export const landingContent: Record<string, LandingContent> = {
     art: "shoe",
     subheadline: "White and silver with a thick, cushioned sole. Wear them with jeans, a skirt or whatever you were going to wear anyway.",
     highlights: ["Chunky cushioned sole", "Mesh panels", "Unisex sizing"],
+    strip: ["Cushioned sole", "Breathable mesh", "Goes with everything", "Sizes 36 to 45", "Retro runner look", "Easy to style"],
     options: [{ name: "Size (EU)", values: sizes }],
     gift: { name: "Pair of crew socks" },
     intro: { title: "Why do good-looking sneakers end up in the cupboard?", lines: ["Many pairs look great in the photo, then feel hard on the foot or clash with half your clothes.", "These combine a thick, cushioned sole with breathable mesh, in a colour that goes with most things."], highlight: "One pair that works with most of your wardrobe." },
@@ -128,6 +132,7 @@ export const landingContent: Record<string, LandingContent> = {
     art: "mule",
     subheadline: "A closed-toe mule with a glossy finish and a chunky lug sole. One step to put on, no laces to deal with.",
     highlights: ["Glossy finish", "Chunky lug sole", "Slip-on"],
+    strip: ["Slip-on ease", "Lug sole grip", "Glossy finish", "Two colours", "Dress up or down", "Looks great"],
     options: [
       { name: "Colour", values: ["Tan", "Brown croc"] },
       { name: "Size (EU)", values: ["36", "37", "38", "39", "40", "41", "42", "43"] },
@@ -177,6 +182,7 @@ export const landingContent: Record<string, LandingContent> = {
     art: "lamp",
     subheadline: "A sculpted table lamp with a warm, soft glow for bedside tables, shelves and desks.",
     highlights: ["Warm, soft light", "Sculpted shape", "Small footprint"],
+    strip: ["Warm soft light", "Sculpted shape", "Space saving", "Looks great by day", "Easy gift", "Two styles"],
     options: [{ name: "Style", values: ["Cream", "Amber"] }],
     gift: { name: "Spare bulb" },
     intro: { title: "Why does your room feel harsh at night?", lines: ["A bright ceiling bulb lights everything evenly and can make a living room feel like an office.", "A lamp at eye level gives a warm, soft glow you actually want to sit in."], highlight: "Turn off the big light. Feel the difference." },

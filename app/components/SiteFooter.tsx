@@ -1,6 +1,7 @@
 import Link from "next/link";
 import NewsletterForm from "./NewsletterForm";
 import CurrencySwitch from "./CurrencySwitch";
+import PaymentMethods from "./PaymentMethods";
 import Wordmark from "./Wordmark";
 import CookiePreferencesButton from "./CookiePreferencesButton";
 
@@ -16,6 +17,10 @@ export default function SiteFooter() {
       </div>
     </div>
         <Link href="/" className="footer-mark" aria-label="Eunice's Store home"><Wordmark size="xl" /></Link>
-    <div className="footer-bottom"><span>© {new Date().getFullYear()} Eunice&apos;s Store</span><span className="footer-cur">Currency <CurrencySwitch variant="list" /><small>You pay in naira</small></span></div>
+    <div className="footer-bottom">
+      <div className="footer-cur"><CurrencySwitch variant="list" /><small>Prices in other currencies are a guide. You pay in naira.</small></div>
+      <PaymentMethods />
+      <span>© {new Date().getFullYear()} Eunice&apos;s Store</span>
+    </div>
   </footer>;
 }

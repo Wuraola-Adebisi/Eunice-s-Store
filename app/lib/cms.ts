@@ -2,33 +2,21 @@ import { cache } from "react";
 import { defaultLanding, landingContent, type LandingContent } from "./landing-content";
 import { products as seedProducts, type StoreProduct } from "./products";
 import { defaultSettings, type StoreSettings } from "./settings";
-import { getDb, nowIso } from "./db";
+import { readKey, writeKey } from "./content-store";
+import { cleanCurrencies, withLiveRates } from "./currency";
+import { liveRates } from "./rates";
+
+export { writeKey };
 
 export type ProductRecord = StoreProduct & { landing: LandingContent };
-
-async function readKey<T>(key: string): Promise<T | null> {
-  try {
-    const row = await getDb().prepare("SELECT value FROM content WHERE key = ?").bind(key).first<{ value: string }>();
-    return row ? (JSON.parse(row.value) as T) : null;
-  } catch {
-    return null;
-  }
-}
-
-export async function writeKey(key: string, value: unknown) {
-  await getDb()
-    .prepare("INSERT INTO content (key, value, updated_at) VALUES (?1, ?2, ?3) ON CONFLICT(key) DO UPDATE SET value = ?2, updated_at = ?3")
-    .bind(key, JSON.stringify(value), nowIso())
-    .run();
-}
 
 function seedRecord(product: StoreProduct): ProductRecord {
   return { ...product, landing: landingContent[product.id] ?? defaultLanding() };
 }
 
 export const getSettings = cache(async (): Promise<StoreSettings> => {
-  const saved = await readKey<Partial<StoreSettings>>("settings");
-  return { ...defaultSettings, ...saved, whatsappNumber: saved?.whatsappNumber?.trim() || defaultSettings.whatsappNumber, cac: { ...defaultSettings.cac, ...(saved?.cac ?? {}) }, abandonedCarts: { ...defaultSettings.abandonedCarts, ...(saved?.abandonedCarts ?? {}) } };
+  const [saved, rates] = await Promise.all([readKey<Partial<StoreSettings>>("settings"), liveRates()]);
+  return { ...defaultSettings, ...saved, currencies: withLiveRates(cleanCurrencies(saved?.currencies), rates), whatsappNumber: saved?.whatsappNumber?.trim() || defaultSettings.whatsappNumber, cac: { ...defaultSettings.cac, ...(saved?.cac ?? {}) }, abandonedCarts: { ...defaultSettings.abandonedCarts, ...(saved?.abandonedCarts ?? {}) } };
 });
 
 export const getAllProducts = cache(async (): Promise<ProductRecord[]> => {

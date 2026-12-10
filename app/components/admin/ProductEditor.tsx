@@ -21,6 +21,7 @@ function cleaned(draft: ProductRecord): ProductRecord {
   if (!d.soldCount) delete d.soldCount;
   if (!d.freeUnitEvery) delete d.freeUnitEvery;
   l.highlights = l.highlights.filter(keep);
+  l.strip = (l.strip ?? []).filter(keep);
   l.options = l.options.filter((o) => keep(o.name) && o.values.length);
   if (!l.gift?.name?.trim()) delete l.gift; else if (!l.gift.image) delete l.gift.image;
   l.benefits = l.benefits.filter((b) => keep(b.title));
@@ -107,6 +108,8 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
         <Text label="Round sticker words" value={l.sticker} onChange={(v) => L((x) => { x.sticker = v; })} hint="Two short words, for example Soft landing" max={24} />
         <List<string> label="Quick selling points" hint="Short ticks under the headline" items={l.highlights} onChange={(items) => L((x) => { x.highlights = items; })} blank={() => ""} addLabel="Add a point" max={6}
           render={(s, set) => <input className="ed-input" value={s} onChange={(e) => set(e.target.value)} placeholder="Soft velvet" />} />
+        <List<string> label="Strip under the buy box" hint="Two or three words each, about the product itself" items={l.strip ?? []} onChange={(items) => L((x) => { x.strip = items; })} blank={() => ""} addLabel="Add a word" max={10}
+          render={(s, set) => <input className="ed-input" value={s} onChange={(e) => set(e.target.value)} placeholder="Easy to clean" />} />
         <List<{ name: string; values: string[] }> label="Choices the buyer must make" hint="Size, colour, style" items={l.options} onChange={(items) => L((x) => { x.options = items; })} blank={() => ({ name: "", values: [] })} addLabel="Add a choice"
           render={(o, set) => <><Text label="Name of the choice" value={o.name} onChange={(v) => set({ ...o, name: v })} placeholder="Size (EU)" /><Csv label="The options, separated by commas" values={o.values} onChange={(values) => set({ ...o, values })} hint="Cream, Amber" /></>} />
         <List<{ title: string; body: string }> label="Four small benefit cards" hint="Shown under the photos" items={l.benefits} onChange={(items) => L((x) => { x.benefits = items.map((b) => ({ icon: "sparkle" as const, ...b })); })} blank={() => ({ title: "", body: "" })} addLabel="Add a card" max={6}

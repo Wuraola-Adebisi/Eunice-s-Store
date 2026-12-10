@@ -55,7 +55,7 @@ export default function SiteHeader() {
     {menuOpen && <div ref={menuRef} id="mobile-menu" className="menu-overlay" role="dialog" aria-modal="true" aria-label="Menu" tabIndex={-1}>
       <div className="menu-top"><Link className="wordmark" href="/" onClick={closeMenu} aria-label="Eunice's Store home"><Wordmark /></Link><button type="button" className="icon-button" aria-label="Close menu" onClick={closeMenu}><X size={24} aria-hidden="true"/></button></div>
       <button type="button" className="menu-search" onClick={() => { closeMenu(); setSearchOpen(true); }}><Search size={20} aria-hidden="true"/> Search the shop</button>
-      <div className="menu-currency"><span>Currency</span><CurrencySwitch variant="list" /></div>
+      <div className="menu-currency"><CurrencySwitch variant="list" /></div>
       <nav className="menu-links" aria-label="Mobile navigation">
         {mainNavigation.map((item) => item.children ? (
           <details key={item.label} open={item.label === "Shop"}>

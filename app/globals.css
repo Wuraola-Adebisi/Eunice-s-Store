@@ -568,6 +568,14 @@ body.has-buy-bar .floating-actions { bottom: calc(90px + env(safe-area-inset-bot
 .deliver-ok { color: var(--good); font-weight: 700; }
 .track-result { margin-top: 28px; padding: 24px; border-radius: 20px; background: var(--soft); }
 .track-result ul { margin: 12px 0; display: grid; gap: 4px; }
+.track-result > p { margin: 8px 0; }
+.track-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 20px 0; padding: 0; list-style: none; }
+.track-steps li { position: relative; display: grid; gap: 2px; padding-top: 22px; color: #5b6b8c; }
+.track-steps li::before { content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 4px; border-radius: 2px; background: #cfd9f0; }
+.track-steps li.is-done { color: var(--ink, #0b2868); }
+.track-steps li.is-done::before { background: var(--brand, #1749b8); }
+.track-steps small { font-size: 13px; }
+.track-help { font-size: 14px; }
 
 /* Admin */
 .admin-main, .admin-denied, .admin-email { max-width: 960px; margin: 0 auto; padding: 32px var(--page-x) 80px; }

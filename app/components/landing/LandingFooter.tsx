@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useStoreData } from "../StoreData";
+import PaymentMethods from "../PaymentMethods";
 
 /** A complete footer for pages people reach from an ad: who we are, how to reach us, and the policies. */
 export default function LandingFooter() {
@@ -22,6 +23,7 @@ export default function LandingFooter() {
         <Link href="/terms">Terms</Link>
         <Link href="/">More from the store</Link>
       </div>
+      <PaymentMethods />
       <p>&copy; {new Date().getFullYear()} Eunice&apos;s Store. You pay in naira.</p>
     </footer>
   );

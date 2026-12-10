@@ -165,7 +165,7 @@ function SettingsTab({ settings }: { settings: StoreSettings }) {
         <label>Home delivery fee, naira (charged only when free delivery is off)<input type="number" min={0} value={s.homeDeliveryFeeKobo / 100} onChange={(e) => setS({ ...s, homeDeliveryFeeKobo: Math.round(Number(e.target.value) * 100) })} /></label>
       </div>
       <h3 className="ed-h3">Currencies shoppers can switch to</h3>
-      <p className="admin-note">Customers always pay in naira. Other currencies are a guide, converted with the rate you set here. Update the rate when it moves a lot. Naira is always first.</p>
+      <p className="admin-note">Customers always pay in naira. Other currencies are a guide. Rates refresh once a day on their own. The rate you set here is only the backup if that feed is down. Naira is always first.</p>
       <div className="ed-grid">
         <List<{ code: string; name: string; nairaPerUnit: number }> label="Currencies" hint="Rate means how many naira one unit is worth, for example 1 USD = 1500" items={s.currencies.filter((c) => c.code !== "NGN")} onChange={(rest) => setS({ ...s, currencies: [{ code: "NGN", name: "Nigerian naira", nairaPerUnit: 1 }, ...rest] })} blank={() => ({ code: "", name: "", nairaPerUnit: 1000 })} addLabel="Add a currency" max={8}
           render={(c, set) => <><Text label="Code (3 letters)" value={c.code} onChange={(v) => set({ ...c, code: v.toUpperCase().slice(0, 3) })} placeholder="USD" /><Text label="Name" value={c.name} onChange={(v) => set({ ...c, name: v })} placeholder="US dollar" /><Naira label="1 unit is worth (naira)" kobo={Math.round(c.nairaPerUnit * 100)} onChange={(v) => set({ ...c, nairaPerUnit: (v ?? 0) / 100 })} /></>} />
