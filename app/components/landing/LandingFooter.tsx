@@ -22,7 +22,7 @@ export default function LandingFooter() {
         <Link href="/terms">Terms</Link>
         <Link href="/">More from the store</Link>
       </div>
-      <p>&copy; {new Date().getFullYear()} Eunice&apos;s Store. Prices in Nigerian naira.</p>
+      <p>&copy; {new Date().getFullYear()} Eunice&apos;s Store. You pay in naira.</p>
     </footer>
   );
 }

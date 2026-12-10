@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import type { ClientProduct } from "./StoreData";
 import ProductCard from "./ProductCard";
-import { formatPrice } from "../lib/products";
+
+import { Price } from "./Price";
 
 type Sort = "featured" | "newest" | "popular" | "price-asc" | "price-desc";
 const PAGE = 8;
@@ -31,7 +32,7 @@ export default function ShopCatalogue({ products, initialSort = "featured", init
           {categories.map((name) => <button key={name} type="button" className={name === category ? "chip is-on" : "chip"} onClick={() => { setCategory(name); setShown(PAGE); }}>{name}</button>)}
         </div>
         <div className="catalogue-controls">
-          <label>Max price <strong>{formatPrice(price)}</strong>
+          <label>Max price <strong><Price kobo={price}/></strong>
             <input type="range" min={Math.min(...products.map((p) => p.priceKobo))} max={max} step={100000} value={price} onChange={(e) => setPrice(Number(e.target.value))} />
           </label>
           <label className="check"><input type="checkbox" checked={inStock} onChange={(e) => setInStock(e.target.checked)} /> In stock only</label>

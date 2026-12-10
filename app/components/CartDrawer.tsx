@@ -3,12 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, X } from "lucide-react";
-import { formatPrice } from "../lib/products";
+
 import { lineKey } from "../lib/pricing";
 import { useCart } from "./useCart";
 import { useDialog } from "./useDialog";
 import { usePricedCart } from "./StoreData";
 import OfferNudge, { nudgeText } from "./OfferNudge";
+import { Price } from "./Price";
 
 const HOME = { type: "home" as const };
 
@@ -50,7 +51,7 @@ export default function CartDrawer() {
                     <div className="drawer-line-info">
                       <strong>{line.product.name}</strong>
                       {optionText && <span className="drawer-line-options">{optionText}</span>}
-                      <span>{formatPrice(line.totalKobo)}{line.freeUnits > 0 && <em className="free-tag">{line.freeUnits} free</em>}</span>
+                      <span><Price kobo={line.totalKobo}/>{line.freeUnits > 0 && <em className="free-tag">{line.freeUnits} free</em>}</span>
                       <div className="drawer-line-controls">
                         <div className="quantity-stepper is-small">
                           <button type="button" aria-label={`Decrease quantity of ${line.product.name}`} onClick={() => updateQuantity(key, line.quantity - 1)}><Minus size={16} aria-hidden="true" /></button>
@@ -65,8 +66,8 @@ export default function CartDrawer() {
               })}
             </ul>
             <div className="drawer-foot">
-              {priced.savingsKobo > 0 && <div className="drawer-saved"><span>You saved</span><strong>{formatPrice(priced.savingsKobo)}</strong></div>}
-              <div className="drawer-subtotal"><span>Subtotal</span><strong>{formatPrice(priced.subtotalKobo)}</strong></div>
+              {priced.savingsKobo > 0 && <div className="drawer-saved"><span>You saved</span><strong><Price kobo={priced.savingsKobo}/></strong></div>}
+              <div className="drawer-subtotal"><span>Subtotal</span><strong><Price kobo={priced.subtotalKobo}/></strong></div>
               <p>{priced.freeDelivery ? "Delivery is free on this order." : "Delivery is added at checkout, based on park pickup or home delivery."}</p>
               <Link className="button-primary" href="/checkout" onClick={closeDrawer}>Checkout</Link>
               <Link className="button-secondary" href="/cart" onClick={closeDrawer}>View cart</Link>

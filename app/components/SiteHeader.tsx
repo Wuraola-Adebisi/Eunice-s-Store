@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 import { buildNavigation } from "../lib/navigation";
 import { useStoreData } from "./StoreData";
 import AnnouncementBar from "./AnnouncementBar";
+import CurrencySwitch from "./CurrencySwitch";
 import SearchOverlay from "./SearchOverlay";
 import { useCart } from "./useCart";
 import { useDialog } from "./useDialog";
@@ -43,6 +44,7 @@ export default function SiteHeader() {
           ))}
         </nav>
         <div className="header-actions">
+          <CurrencySwitch />
           <button type="button" className="icon-button" aria-label="Search the shop" onClick={() => setSearchOpen(true)}><Search size={22} strokeWidth={1.8} aria-hidden="true"/></button>
           <Link className="icon-button saved-link" href="/saved" aria-label={`Saved items, ${savedCount}`}><Heart size={22} strokeWidth={1.8} aria-hidden="true"/>{savedCount > 0 && <span className="icon-badge">{savedCount}</span>}</Link>
           <button type="button" className="icon-button bag-button" aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`} onClick={openDrawer}><ShoppingBag size={22} strokeWidth={1.8} aria-hidden="true"/>{count > 0 && <span key={bump} className="icon-badge is-bump">{count}</span>}</button>
@@ -52,6 +54,7 @@ export default function SiteHeader() {
     {menuOpen && <div ref={menuRef} id="mobile-menu" className="menu-overlay" role="dialog" aria-modal="true" aria-label="Menu" tabIndex={-1}>
       <div className="menu-top"><Link className="wordmark" href="/" onClick={closeMenu}>Eunice&apos;s Store</Link><button type="button" className="icon-button" aria-label="Close menu" onClick={closeMenu}><X size={24} aria-hidden="true"/></button></div>
       <button type="button" className="menu-search" onClick={() => { closeMenu(); setSearchOpen(true); }}><Search size={20} aria-hidden="true"/> Search the shop</button>
+      <div className="menu-currency"><span>Currency</span><CurrencySwitch variant="list" /></div>
       <nav className="menu-links" aria-label="Mobile navigation">
         {mainNavigation.map((item) => item.children ? (
           <details key={item.label} open={item.label === "Shop"}>

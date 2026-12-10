@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
 import AnnouncementBar from "../AnnouncementBar";
+import CurrencySwitch from "../CurrencySwitch";
 import ScrollProgress from "../ScrollProgress";
 import { useCart } from "../useCart";
 
@@ -15,10 +16,13 @@ export default function LandingHeader() {
       <AnnouncementBar />
       <header className="header lp-header">
         <Link className="wordmark" href="/" aria-label="Eunice's Store home">Eunice&apos;s Store</Link>
+        <div className="header-actions">
+        <CurrencySwitch />
         <button type="button" className="icon-button bag-button" aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`} onClick={openDrawer}>
           <ShoppingBag size={22} strokeWidth={1.8} aria-hidden="true" />
           {count > 0 && <span key={bump} className="icon-badge is-bump">{count}</span>}
         </button>
+        </div>
       </header>
     </div>
   );

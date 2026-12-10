@@ -1,3 +1,4 @@
+import { defaultCurrencies, type CurrencyOption } from "./currency";
 export type Park = { id: string; name: string; city: string; feeKobo: number };
 
 export type StoreSettings = {
@@ -14,6 +15,8 @@ export type StoreSettings = {
   /** Lets riders confirm a delivery on the website with the order number and code. Off by default: the rider just checks the code with the buyer. */
   riderCodeEntryEnabled: boolean;
   abandonedCarts: { enabled: boolean; firstAfterHours: number; secondAfterHours: number; recoveryCode: string };
+  /** Currencies shoppers can switch to. Prices are always charged in naira. */
+  currencies: CurrencyOption[];
   cac: { businessName: string; rcNumber: string; image: string; isPlaceholder: boolean };
 };
 
@@ -32,5 +35,6 @@ export const defaultSettings: StoreSettings = {
   freeDelivery: true,
   riderCodeEntryEnabled: false,
   abandonedCarts: { enabled: true, firstAfterHours: 1, secondAfterHours: 24, recoveryCode: "" },
+  currencies: defaultCurrencies,
   cac: { businessName: "Your registered business name", rcNumber: "RC 0000000", image: "/cac-placeholder.svg", isPlaceholder: true },
 };

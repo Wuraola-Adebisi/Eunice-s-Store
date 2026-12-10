@@ -3,12 +3,13 @@ import { Check, ShieldCheck, Truck } from "lucide-react";
 import type { ProductRecord } from "../lib/cms";
 import { toClientProduct } from "../lib/cms";
 import { offersOf } from "../lib/offers";
-import { formatPrice, isOnSale } from "../lib/products";
+import { isOnSale } from "../lib/products";
 import type { StoreSettings } from "../lib/settings";
 import QuickAdd from "./QuickAdd";
 import SpotlightGallery from "./SpotlightGallery";
 import WishlistButton from "./WishlistButton";
 import { ProductArt, Sticker, Sparkle, Stars } from "./landing/Graphics";
+import { Price, PriceText } from "./Price";
 
 const themes = ["white", "neon", "white", "blue"] as const;
 
@@ -40,9 +41,9 @@ export default function ProductSpotlight({ product, settings, index }: { product
           <p className="spot-tag">{product.landing.headline}</p>
           <p className="spot-desc">{product.description}</p>
 
-          <p className="spot-price"><strong>{formatPrice(product.priceKobo)}</strong>{isOnSale(product) && <s>{formatPrice(product.compareAtPriceKobo as number)}</s>}<span className={`spot-stock is-${product.availability}`}>{product.availability === "inStock" ? "In stock" : product.availability === "comingSoon" ? "Coming soon" : "Sold out"}</span></p>
+          <p className="spot-price"><strong><Price kobo={product.priceKobo}/></strong>{isOnSale(product) && <s><Price kobo={product.compareAtPriceKobo as number}/></s>}<span className={`spot-stock is-${product.availability}`}>{product.availability === "inStock" ? "In stock" : product.availability === "comingSoon" ? "Coming soon" : "Sold out"}</span></p>
 
-          {offers.length > 0 && <ul className="spot-offers">{offers.map((o) => <li key={o.kind}>{o.short}</li>)}</ul>}
+          {offers.length > 0 && <ul className="spot-offers">{offers.map((o) => <li key={o.kind}><PriceText text={o.short}/></li>)}</ul>}
 
           <ul className="spot-points">{product.landing.highlights.map((h) => <li key={h}><Check size={16} aria-hidden="true" /> {h}</li>)}</ul>
 

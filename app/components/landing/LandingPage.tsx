@@ -15,6 +15,7 @@ import StickyOffer from "./StickyOffer";
 import GalleryStrip from "./GalleryStrip";
 import ProductCard from "../ProductCard";
 import { ArrowDoodle, HomeArt, OfferArt, ParkArt, PinCard, ProductArt, Sparkle, Squiggle, Stars } from "./Graphics";
+import { Price, PriceText } from "../Price";
 
 type Block = { id: string; node: ReactNode };
 type Theme = "white" | "neon" | "blue";
@@ -108,8 +109,8 @@ export default function LandingPage({ product, settings, related = [] }: { produ
           {offers.map((offer) => (
             <li key={offer.kind}>
               <OfferArt kind={offer.kind} units={offer.units} amount={offer.kind === "bundle" ? offer.title.replace(/^.*save /, "") : undefined} />
-              <h3>{offer.title}</h3>
-              <p>{offer.kind === "free-unit" ? `Order ${offer.units} and pay for ${offer.units - 1}. The free one can be any style.` : offer.kind === "delivery" ? `We pay for delivery on every order, to a park or to your door.` : offer.kind === "bundle" ? `Order ${offer.units} of the ${product.name} together and ${offer.title.replace(/^.*save /, "")} comes off the total.` : `A free ${gift?.name.toLowerCase()} goes in your parcel${offer.units > 1 ? ` when you order ${offer.units}` : " with every order"}.`}</p>
+              <h3><PriceText text={offer.title}/></h3>
+              <p><PriceText text={offer.kind === "free-unit" ? `Order ${offer.units} and pay for ${offer.units - 1}. The free one can be any style.` : offer.kind === "delivery" ? `We pay for delivery on every order, to a park or to your door.` : offer.kind === "bundle" ? `Order ${offer.units} of the ${product.name} together and ${offer.title.replace(/^.*save /, "")} comes off the total.` : `A free ${gift?.name.toLowerCase()} goes in your parcel${offer.units > 1 ? ` when you order ${offer.units}` : " with every order"}.`}/></p>
             </li>
           ))}
         </ul>
@@ -183,9 +184,9 @@ export default function LandingPage({ product, settings, related = [] }: { produ
         <div className="lp-faq-list">
           <details><summary>Description</summary><p>{landing.story.body}</p></details>
           <details><summary>How to use</summary><ol className="lp-know-steps">{landing.steps.map((step) => <li key={step.title}><strong>{step.title}.</strong> {step.body}</li>)}</ol></details>
-          <details><summary>Details and sizes</summary><dl className="lp-specs">{specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></details>
+          <details><summary>Details and sizes</summary><dl className="lp-specs">{specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd><PriceText text={v}/></dd></div>)}</dl></details>
           <details><summary>Delivery and returns</summary><p>{`Pick park pickup or home delivery at checkout. Delivery takes ${settings.deliveryDaysMin} to ${settings.deliveryDaysMax} working days. You can return unused items in their original packaging within ${settings.returnDays} days of delivery.`}</p></details>
-          {faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+          {faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p><PriceText text={a}/></p></details>)}
         </div>
       </div>
     ),
@@ -242,7 +243,7 @@ export default function LandingPage({ product, settings, related = [] }: { produ
       <div className="lp-wrap lp-final">
         <div>
           <h2 className="lp-h2">{landing.headline}</h2>
-          <p className="lp-lede">{offers[0] ? offers[0].short + ". " : ""}From {formatPrice(product.priceKobo)}.</p>
+          <p className="lp-lede">{offers[0] ? offers[0].short + ". " : ""}From <Price kobo={product.priceKobo}/>.</p>
           <a className="lp-cta lp-cta-inline" href="#buy">Get yours</a>
         </div>
         <ProductArt kind={landing.art} className="lp-art lp-art-big" />
@@ -264,7 +265,7 @@ export default function LandingPage({ product, settings, related = [] }: { produ
       <JsonLd data={faqLd(faqs)} />
       <section id="buy" className="lp-section lp-hero" data-theme="white"><div className="lp-wrap"><BuyBox product={product} settings={settings} arrival={arrival} rating={rating} /></div></section>
       <div className="lp-ticker" aria-hidden="true">
-        <div className="lp-ticker-track">{[...ticker, ...ticker].map((text, i) => <span key={i}>{text}<Sparkle size={16} /></span>)}</div>
+        <div className="lp-ticker-track">{[...ticker, ...ticker].map((text, i) => <span key={i}><PriceText text={text}/><Sparkle size={16} /></span>)}</div>
       </div>
       {ordered.map(({ block, theme }, i) => (
         <section key={block.id} id={block.id} className="lp-section" data-theme={theme} data-last={i === ordered.length - 1 ? "" : undefined}>

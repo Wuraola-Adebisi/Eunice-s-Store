@@ -6,6 +6,8 @@ import type { ProductRecord } from "../lib/cms";
 import type { StoreSettings } from "../lib/settings";
 import type { DiscountCode } from "../lib/discounts";
 import type { SavedCart } from "../lib/carts";
+import ProductEditor from "./admin/ProductEditor";
+import { List, Naira, Photo, Text, Check as CheckField } from "./admin/fields";
 import { formatPrice } from "../lib/products";
 
 async function call(url: string, method: string, body: unknown) {
@@ -161,9 +163,26 @@ function SettingsTab({ settings }: { settings: StoreSettings }) {
         <label>Return window (days)<input type="number" min={0} value={s.returnDays} onChange={(e) => setS({ ...s, returnDays: Number(e.target.value) })} /></label>
         <label>Home delivery fee, naira (charged only when free delivery is off)<input type="number" min={0} value={s.homeDeliveryFeeKobo / 100} onChange={(e) => setS({ ...s, homeDeliveryFeeKobo: Math.round(Number(e.target.value) * 100) })} /></label>
       </div>
+      <h3 className="ed-h3">Currencies shoppers can switch to</h3>
+      <p className="admin-note">Customers always pay in naira. Other currencies are a guide, converted with the rate you set here. Update the rate when it moves a lot. Naira is always first.</p>
+      <div className="ed-grid">
+        <List<{ code: string; name: string; nairaPerUnit: number }> label="Currencies" hint="Rate means how many naira one unit is worth, for example 1 USD = 1500" items={s.currencies.filter((c) => c.code !== "NGN")} onChange={(rest) => setS({ ...s, currencies: [{ code: "NGN", name: "Nigerian naira", nairaPerUnit: 1 }, ...rest] })} blank={() => ({ code: "", name: "", nairaPerUnit: 1000 })} addLabel="Add a currency" max={8}
+          render={(c, set) => <><Text label="Code (3 letters)" value={c.code} onChange={(v) => set({ ...c, code: v.toUpperCase().slice(0, 3) })} placeholder="USD" /><Text label="Name" value={c.name} onChange={(v) => set({ ...c, name: v })} placeholder="US dollar" /><Naira label="1 unit is worth (naira)" kobo={Math.round(c.nairaPerUnit * 100)} onChange={(v) => set({ ...c, nairaPerUnit: (v ?? 0) / 100 })} /></>} />
+      </div>
+      <h3 className="ed-h3">Motor parks for pickup</h3>
+      <div className="ed-grid">
+        <List<{ id: string; name: string; city: string; feeKobo: number }> label="Parks" hint="Customers choose from these at checkout" items={s.parks} onChange={(parks) => setS({ ...s, parks })} blank={() => ({ id: `park-${Date.now()}`, name: "", city: "", feeKobo: 250000 })} addLabel="Add a park"
+          render={(park, set) => <><Text label="Park name" value={park.name} onChange={(v) => set({ ...park, name: v })} /><Text label="City" value={park.city} onChange={(v) => set({ ...park, city: v })} /><Naira label="Pickup fee (charged only when free delivery is off)" kobo={park.feeKobo} onChange={(v) => set({ ...park, feeKobo: v ?? 0 })} /></>} />
+      </div>
+      <h3 className="ed-h3">Business registration (shown on every product page)</h3>
+      <div className="ed-grid">
+        <Text label="Registered business name" value={s.cac.businessName} onChange={(v) => setS({ ...s, cac: { ...s.cac, businessName: v, isPlaceholder: false } })} />
+        <Text label="RC number" value={s.cac.rcNumber} onChange={(v) => setS({ ...s, cac: { ...s.cac, rcNumber: v, isPlaceholder: false } })} />
+        <Photo label="Certificate photo" value={s.cac.image} onChange={(url) => setS({ ...s, cac: { ...s.cac, image: url, isPlaceholder: false } })} hint="Upload a clear photo or scan of your CAC certificate" />
+        <CheckField label="This is still a placeholder (tick if you have not added the real certificate)" checked={s.cac.isPlaceholder} onChange={(v) => setS({ ...s, cac: { ...s.cac, isPlaceholder: v } })} />
+      </div>
       <div className="admin-actions"><button onClick={save}>Save settings</button></div>
       {msg && <p role="status">{msg}</p>}
-      <p>Parks, the CAC certificate and everything else are in the Content tab.</p>
     </article>
   );
 }
@@ -173,12 +192,16 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
   return (
     <main className="admin-main">
       <h1>Eunice&apos;s Store admin</h1>
-      <nav className="admin-tabs"><button onClick={() => setTab("orders")} aria-pressed={tab === "orders"}>Orders ({orders.length})</button><button onClick={() => setTab("discounts")} aria-pressed={tab === "discounts"}>Discounts ({discounts.length})</button><button onClick={() => setTab("carts")} aria-pressed={tab === "carts"}>Abandoned carts ({carts.filter((c) => c.status === "open").length})</button><button onClick={() => setTab("settings")} aria-pressed={tab === "settings"}>Settings</button><button onClick={() => setTab("content")} aria-pressed={tab === "content"}>Content</button><a href="/admin/email-preview">Email previews</a></nav>
+      <nav className="admin-tabs"><button onClick={() => setTab("orders")} aria-pressed={tab === "orders"}>Orders ({orders.length})</button><button onClick={() => setTab("discounts")} aria-pressed={tab === "discounts"}>Discounts ({discounts.length})</button><button onClick={() => setTab("carts")} aria-pressed={tab === "carts"}>Abandoned carts ({carts.filter((c) => c.status === "open").length})</button><button onClick={() => setTab("settings")} aria-pressed={tab === "settings"}>Settings</button><button onClick={() => setTab("content")} aria-pressed={tab === "content"}>Products</button><a href="/admin/email-preview">Email previews</a></nav>
       {tab === "orders" ? (orders.length ? orders.map((order) => <OrderCard key={order.id} order={order} />) : <p>No orders yet.</p>) : tab === "discounts" ? <DiscountsTab discounts={discounts} /> : tab === "carts" ? <CartsTab carts={carts} /> : tab === "settings" ? <SettingsTab settings={settings} /> : (
         <>
-          <p>Edit the JSON and save. Prices are in kobo (100 kobo = 1 naira). Upload an image, then paste its URL into a product&apos;s image fields.</p>
-          <JsonEditor label="All store settings (parks, CAC certificate, everything)" storeKey="settings" initial={settings} />
-          {products.map((product) => <JsonEditor key={product.id} label={`Product: ${product.name}`} storeKey={`product:${product.id}`} initial={product} />)}
+          <p>Open a product to edit its words, prices and photos. Press <strong>Save changes</strong> and the live page updates straight away. Prices are in naira.</p>
+          {products.map((product) => <ProductEditor key={product.id} product={product} />)}
+          <details className="admin-card">
+            <summary>Advanced: edit the raw text (for developers)</summary>
+            <JsonEditor label="All store settings" storeKey="settings" initial={settings} />
+            {products.map((product) => <JsonEditor key={product.id} label={`Product: ${product.name}`} storeKey={`product:${product.id}`} initial={product} />)}
+          </details>
         </>
       )}
     </main>

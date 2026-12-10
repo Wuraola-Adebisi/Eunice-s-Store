@@ -1,5 +1,6 @@
 import type { PricedLine } from "../lib/pricing";
 import { formatPrice } from "../lib/products";
+import { PriceText } from "./Price";
 
 /** One short line about the closest offer the buyer has not unlocked yet. */
 export function nudgeText(lines: PricedLine[]) {
@@ -29,5 +30,5 @@ export function nudgeText(lines: PricedLine[]) {
 
 export default function OfferNudge({ text }: { text: string }) {
   if (!text) return null;
-  return <p className="offer-nudge" role="status">{text}</p>;
+  return <p className="offer-nudge" role="status"><PriceText text={text}/></p>;
 }

@@ -11,6 +11,7 @@ import { packSizes } from "../../lib/offers";
 import { useCart } from "../useCart";
 import ProductGallery from "../ProductGallery";
 import { Sticker, Stars, Swoosh, Sparkle } from "./Graphics";
+import { Price, PriceText } from "../Price";
 
 type Props = { product: ProductRecord; settings: StoreSettings; arrival: string; rating: { average: number; count: number } | null };
 
@@ -112,9 +113,9 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
                 <input type="radio" name="pack" checked={selected} onChange={() => pickPack(count)} />
                 <span className="lp-pack-main">
                   <span className="lp-pack-title">{freeUnits > 0 ? `Buy ${count - freeUnits}, get ${freeUnits} free` : count === 1 ? "Just 1" : `Buy ${count}`}</span>
-                  {perks.length > 0 && <span className="lp-pack-perks">{perks.map((perk) => <em key={perk}>{perk}</em>)}</span>}
+                  {perks.length > 0 && <span className="lp-pack-perks">{perks.map((perk) => <em key={perk}><PriceText text={perk}/></em>)}</span>}
                 </span>
-                <span className="lp-pack-price">{formatPrice(price)}{(freeUnits > 0 || saving > 0) && <s>{formatPrice(product.priceKobo * count)}</s>}</span>
+                <span className="lp-pack-price"><Price kobo={price}/>{(freeUnits > 0 || saving > 0) && <s><Price kobo={product.priceKobo * count}/></s>}</span>
                 {index === packs.length - 1 && packs.length > 1 && saving > 0 && <span className="lp-pack-flag">Best value</span>}
               </label>
             );
@@ -143,7 +144,7 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
         {gift?.name && minGift > 0 && qty >= minGift && <p className="lp-gift">Free with this order: <strong>{gift.name}</strong></p>}
 
         <button type="button" ref={cta} className={`lp-cta ${added ? "is-added" : ""}`} onClick={add} disabled={unavailable} data-purchase-anchor>
-          {unavailable ? "Not available right now" : added ? "Added to cart \u2713" : <>Add to cart <span aria-hidden="true">·</span> <span key={pay} className="price-pop">{formatPrice(pay)}</span></>}
+          {unavailable ? "Not available right now" : added ? "Added to cart \u2713" : <>Add to cart <span aria-hidden="true">·</span> <span key={pay} className="price-pop"><Price kobo={pay}/></span></>}
         </button>
 
         <ul className="lp-reassure">

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { FormEvent } from "react";
 import Link from "next/link";
+import { useCurrency } from "./CurrencyProvider";
 import { formatPrice } from "../lib/products";
 import { useCart } from "./useCart";
 import { usePricedCart, useStoreData } from "./StoreData";
@@ -12,6 +13,7 @@ import type { AppliedDiscount, DeliveryChoice } from "../lib/pricing";
 export default function CheckoutForm() {
   const { items } = useCart();
   const { settings } = useStoreData();
+  const currency = useCurrency();
   const [type, setType] = useState<"park" | "home">("park");
   const [parkId, setParkId] = useState(settings.parks[0]?.id ?? "");
   const [busy, setBusy] = useState(false);
@@ -162,6 +164,7 @@ export default function CheckoutForm() {
         {priced.discountKobo > 0 && <div className="checkout-order-line summary-saved"><span>Discount ({priced.discountCode}) <button type="button" className="text-link" onClick={() => { setApplied(null); setCodeText(""); }}>Remove</button></span><strong>-{formatPrice(priced.discountKobo)}</strong></div>}
         <div className="checkout-order-line"><span>Delivery</span><strong>{feeText}</strong></div>
         <div className="checkout-order-total"><span>Total</span><strong>{formatPrice(priced.totalKobo)}</strong></div>
+        {currency.current.code !== "NGN" && <p className="checkout-cur-note">You pay in naira. That is about {currency.format(priced.totalKobo)}. Your bank sets the final rate.</p>}
         <Link className="text-link" href="/cart">Return to cart</Link>
       </aside>
     </section>

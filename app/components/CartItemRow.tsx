@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { PricedLine } from "../lib/pricing";
-import { formatPrice } from "../lib/products";
+
+import { Price } from "./Price";
 
 type Props = { line: PricedLine; onQuantityChange: (quantity: number) => void; onRemove: () => void };
 
@@ -26,7 +27,7 @@ export default function CartItemRow({ line, onQuantityChange, onRemove }: Props)
         </div>
         {line.freeUnits > 0 && <p className="free-note">{line.freeUnits} free with this order</p>}
       </div>
-      <strong className="cart-line-price">{formatPrice(line.totalKobo)}</strong>
+      <strong className="cart-line-price"><Price kobo={line.totalKobo}/></strong>
     </article>
   );
 }

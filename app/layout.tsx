@@ -3,6 +3,7 @@ import { CartProvider } from "./components/CartProvider";
 import { WishlistProvider } from "./components/WishlistProvider";
 import { getAllProducts, getSettings, toClientProduct } from "./lib/cms";
 import RevealOnScroll from "./components/RevealOnScroll";
+import { CurrencyProvider } from "./components/CurrencyProvider";
 import { StoreDataProvider, type ClientProduct } from "./components/StoreData";
 import JsonLd from "./components/JsonLd";
 import { getSiteUrl } from "./lib/site";
@@ -51,7 +52,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body>
         <JsonLd data={[organizationLd(siteUrl, settings), websiteLd(siteUrl)]} />
         <StoreDataProvider value={{ products, settings }}>
-          <CartProvider><WishlistProvider>{children}</WishlistProvider></CartProvider>
+          <CurrencyProvider><CartProvider><WishlistProvider>{children}</WishlistProvider></CartProvider></CurrencyProvider>
           <RevealOnScroll />
         </StoreDataProvider>
       </body>

@@ -1,4 +1,5 @@
 /** Small illustrations for the offer and delivery sections. They use the page colours through CSS variables. */
+import { PriceText } from "../Price";
 
 export function Burst({ top, big, bottom }: { top: string; big: string; bottom?: string }) {
   const points = Array.from({ length: 24 }, (_, i) => {
@@ -12,7 +13,7 @@ export function Burst({ top, big, bottom }: { top: string; big: string; bottom?:
       <circle cx="100" cy="100" r="66" fill="none" stroke="var(--gfx-ink)" strokeWidth="2" strokeDasharray="4 5" />
       <text x="100" y="78" textAnchor="middle" fontSize="20" fontWeight="800" fill="var(--gfx-ink)" letterSpacing="2">{top}</text>
       <text x="100" y="116" textAnchor="middle" fontSize="40" fontWeight="900" fill="var(--gfx-ink)" letterSpacing="-1">{big}</text>
-      {bottom && <text x="100" y="142" textAnchor="middle" fontSize="18" fontWeight="800" fill="var(--gfx-ink)" letterSpacing="1">{bottom}</text>}
+      {bottom && <text x="100" y="142" textAnchor="middle" fontSize="18" fontWeight="800" fill="var(--gfx-ink)" letterSpacing="1"><PriceText text={bottom} /></text>}
     </svg>
   );
 }

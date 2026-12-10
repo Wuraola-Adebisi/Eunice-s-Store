@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useStoreData } from "./StoreData";
 import { offersOf } from "../lib/offers";
+import { PriceText } from "./Price";
 
 export default function AnnouncementBar() {
   const { products } = useStoreData();
@@ -34,7 +35,7 @@ export default function AnnouncementBar() {
     <div className="announcement" role="region" aria-roledescription="carousel" aria-label="Store announcements" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       {messages.length > 1 && <button type="button" className="announcement-step" aria-label="Previous announcement" onClick={() => step(-1)}><ChevronLeft size={16} aria-hidden="true" /></button>}
       <p aria-live="polite" key={index}>
-        <span>{message.text}</span>
+        <span><PriceText text={message.text}/></span>
         <Link href={message.href}>{message.cta}</Link>
       </p>
       {messages.length > 1 && <button type="button" className="announcement-step" aria-label="Next announcement" onClick={() => step(1)}><ChevronRight size={16} aria-hidden="true" /></button>}

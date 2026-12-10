@@ -5,9 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { useMemo, useState } from "react";
-import { formatPrice } from "../lib/products";
+
 import { useStoreData } from "./StoreData";
 import { useDialog } from "./useDialog";
+import { Price } from "./Price";
 
 export default function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
   const ref = useDialog(open, onClose);
@@ -47,7 +48,7 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
               <Link href={`/shop/${product.id}`} onClick={onClose}>
                 <span className="search-thumb" data-tone={product.tone ?? "sky"}><Image src={product.image} alt="" fill sizes="72px" /></span>
                 <span className="search-info"><strong>{product.name}</strong><span>{product.category}</span></span>
-                <span className="search-price">{formatPrice(product.priceKobo)}</span>
+                <span className="search-price"><Price kobo={product.priceKobo}/></span>
               </Link>
             </li>
           ))}
