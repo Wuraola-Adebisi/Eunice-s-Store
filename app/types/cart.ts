@@ -13,4 +13,6 @@ export type CartContextValue = {
   updateQuantity: (key: string, quantity: number) => void;
   removeItem: (key: string) => void;
   clearCart: () => void;
+  /** Replaces the whole cart, used when a reminder email link restores a saved cart. */
+  replaceItems: (lines: CartLine[]) => void;
 };

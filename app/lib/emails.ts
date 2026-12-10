@@ -1,5 +1,7 @@
 import type { Order } from "./orders";
 import type { StoreSettings } from "./settings";
+import type { PricedCart } from "./pricing";
+import type { SavedCart } from "./carts";
 import { formatPrice } from "./products";
 import { secret } from "./db";
 
@@ -19,9 +21,9 @@ const abs = (siteUrl: string, path: string) => (path.startsWith("http") ? path :
 export type EmailKind = "confirmation" | "shipped" | "delivered";
 
 const copy: Record<EmailKind, { subject: (n: string) => string; kicker: string; title: (name: string) => string; lead: string; step: number }> = {
-  confirmation: { subject: (n) => `Order ${n} is confirmed. Your delivery code is inside`, kicker: "Order confirmed", title: (name) => `Thank you, ${name}.`, lead: "Payment received. We are getting your order ready. Keep the code below safe, you will need it when your order arrives.", step: 0 },
-  shipped: { subject: (n) => `Order ${n} is on its way`, kicker: "On its way", title: (name) => `${name}, it has left us.`, lead: "Your order is on the road. Keep your delivery code ready and give it to the rider or park agent only when the order is in your hands.", step: 1 },
-  delivered: { subject: (n) => `Order ${n} was delivered`, kicker: "Delivered", title: (name) => `Enjoy it, ${name}.`, lead: "Your code was confirmed and the order is marked as delivered. If anything is not right, reply to this email and we will sort it out.", step: 2 },
+  confirmation: { subject: (n) => `Order ${n} is confirmed. Your delivery code is inside`, kicker: "Order confirmed", title: (name) => `Thank you, ${name}.`, lead: "Payment received. We are getting your order ready. Your 4-digit delivery code is below. You will say it to the rider when your order arrives.", step: 0 },
+  shipped: { subject: (n) => `Order ${n} is on its way`, kicker: "On its way", title: (name) => `${name}, it has left us.`, lead: "Your order is on the road. Keep your delivery code ready and say it to the rider or park agent when they arrive.", step: 1 },
+  delivered: { subject: (n) => `Order ${n} was delivered`, kicker: "Delivered", title: (name) => `Enjoy it, ${name}.`, lead: "Your order was handed over and is marked as delivered. If anything is not right, reply to this email and we will sort it out.", step: 2 },
 };
 
 /** Three steps with numbered circles. Done steps are blue, the current one is blue with a lime ring, the rest are white. */
@@ -72,12 +74,12 @@ export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreS
     ? `<tr><td style="padding:0 28px"><div style="margin-top:28px;padding:26px 20px;border-radius:20px;background:${BLUE};text-align:center;color:#fff">
         <div style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:${NEON}">Your delivery code</div>
         ${codeBoxes(order.deliveryCode)}
-        <div style="margin-top:16px;font-size:14px;line-height:1.55;color:#dbe6ff">Give this code to the ${who} <strong style="color:#fff">only when your order is in your hands</strong>. Never share it before that.</div></div></td></tr>` : "";
+        <div style="margin-top:16px;font-size:14px;line-height:1.55;color:#dbe6ff">Say this code to the ${who} <strong style="color:#fff">when your order arrives</strong>. We gave the same code to them, and they only hand over the parcel if it matches.</div></div></td></tr>` : "";
 
   const next = kind === "confirmation"
-    ? ["We pack your order and send you a message when it leaves.", `Choose a time to be reachable. Your ${who} may call you.`, `When it arrives, check it, then give the ${who} your 4-digit code.`]
+    ? ["We pack your order and send you a message when it leaves.", `Keep your phone close. Your ${who} may call you.`, `When it arrives, say your 4-digit code to the ${who}.`]
     : kind === "shipped"
-      ? [`Keep your phone close. Your ${who} may call you.`, "Check your order when it arrives.", `Give the ${who} your 4-digit code once you are happy.`]
+      ? [`Keep your phone close. Your ${who} may call you.`, "Check your order when it arrives.", `Say your 4-digit code to the ${who} so they know the parcel is yours.`]
       : ["Keep the box until you are sure you love it.", `Not right? You have ${settings.returnDays} days to return it unused.`, "Tell us how it went by replying to this email."];
   const nextBlock = `<div style="margin-top:28px"><div style="font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${MUTED}">What happens next</div>
     <table role="presentation" width="100%" style="margin-top:10px">${next.map((line, i) => `<tr><td style="width:36px;padding:6px 0;vertical-align:top"><div style="width:26px;height:26px;line-height:26px;border-radius:13px;background:${NEON};color:${INK};font-weight:900;font-size:13px;text-align:center">${i + 1}</div></td><td style="padding:6px 0;font-size:15px;line-height:1.5;color:${BODY}">${esc(line)}</td></tr>`).join("")}</table></div>`;
@@ -103,6 +105,7 @@ export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreS
         <table role="presentation" width="100%" style="margin-top:16px;font-size:15px;color:${BODY}">
           <tr><td style="padding:4px 0">Subtotal</td><td style="text-align:right">${formatPrice(order.subtotalKobo)}</td></tr>
           ${order.savingsKobo > 0 ? `<tr><td style="padding:4px 0;color:${BLUE};font-weight:800">You saved</td><td style="text-align:right;color:${BLUE};font-weight:800">${formatPrice(order.savingsKobo)}</td></tr>` : ""}
+          ${order.discountKobo > 0 ? `<tr><td style="padding:4px 0;color:${BLUE};font-weight:800">Discount${order.discountCode ? ` (${esc(order.discountCode)})` : ""}</td><td style="text-align:right;color:${BLUE};font-weight:800">-${formatPrice(order.discountKobo)}</td></tr>` : ""}
           <tr><td style="padding:4px 0">Delivery</td><td style="text-align:right">${order.deliveryFeeKobo === 0 ? "Free" : formatPrice(order.deliveryFeeKobo)}</td></tr>
           <tr><td style="padding:12px 0 0;font-size:19px;font-weight:900;color:${INK};border-top:2px solid ${INK}">Total paid</td><td style="padding:12px 0 0;text-align:right;font-size:19px;font-weight:900;color:${INK};border-top:2px solid ${INK}">${formatPrice(order.totalKobo)}</td></tr>
         </table>
@@ -119,12 +122,12 @@ export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreS
       </td></tr>
     </table>
   </td></tr></table></body></html>`;
-  const text = [c.title(firstName), c.lead, "", `Order ${order.number}`, ...order.items.map((i) => `- ${i.name} x ${i.quantity}: ${formatPrice(i.totalKobo)}`), `Total paid: ${formatPrice(order.totalKobo)}`, order.deliveryCode && kind !== "delivered" ? `Delivery code: ${order.deliveryCode} (give it to the ${who} only when your order is in your hands)` : "", `Track: ${trackUrl}`].filter(Boolean).join("\n");
+  const text = [c.title(firstName), c.lead, "", `Order ${order.number}`, ...order.items.map((i) => `- ${i.name} x ${i.quantity}: ${formatPrice(i.totalKobo)}`), `Total paid: ${formatPrice(order.totalKobo)}`, order.deliveryCode && kind !== "delivered" ? `Delivery code: ${order.deliveryCode} (say it to the ${who} when your order arrives)` : "", `Track: ${trackUrl}`].filter(Boolean).join("\n");
   return { subject: c.subject(order.number), html, text };
 }
 
 /** Sends through Resend. Without a key it logs and skips, so checkout still works. */
-export async function sendEmail(to: string, subject: string, html: string, text?: string) {
+export async function sendEmail(to: string, subject: string, html: string, text?: string, headers?: Record<string, string>) {
   const key = secret("RESEND_API_KEY");
   const from = secret("EMAIL_FROM") || "Eunice's Store <orders@example.com>";
   if (!key) {
@@ -134,7 +137,7 @@ export async function sendEmail(to: string, subject: string, html: string, text?
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to, subject, html, text }),
+    body: JSON.stringify({ from, to, subject, html, text, ...(headers ? { headers } : {}) }),
   });
   if (!response.ok) console.error("Email failed", response.status, await response.text());
   return response.ok;
@@ -143,4 +146,48 @@ export async function sendEmail(to: string, subject: string, html: string, text?
 export async function sendOrderEmail(kind: EmailKind, order: Order, settings: StoreSettings, siteUrl: string) {
   const { subject, html, text } = renderOrderEmail(kind, order, settings, siteUrl);
   return sendEmail(order.email, subject, html, text);
+}
+
+type CartEmailInput = { cart: SavedCart; priced: PricedCart; settings: StoreSettings; siteUrl: string; number: 1 | 2; code?: string };
+
+/** The reminder sent when someone left without paying. The second one can carry a discount code. */
+export function renderCartEmail({ cart, priced, settings, siteUrl, number, code }: CartEmailInput) {
+  const site = siteUrl.replace(/\/$/, "");
+  const firstName = (cart.name || "").split(" ")[0] || "there";
+  const link = `${site}/cart/recover?token=${cart.token}${code ? `&code=${encodeURIComponent(code)}` : ""}`;
+  const unsubscribe = `${site}/unsubscribe?token=${cart.token}`;
+  const title = number === 1 ? `${firstName}, you left something behind.` : `Still thinking it over, ${firstName}?`;
+  const lead = number === 1
+    ? "Your cart is saved and ready. Finish in a minute, and delivery is on us."
+    : code ? "Here is a little something to help you decide. Your cart is still saved." : "Your cart is still saved, and your items are still in stock.";
+  const lines = priced.lines.map((line) => {
+    const options = Object.values(line.options).join(" · ");
+    return `<tr><td style="padding:14px 0;border-bottom:1px solid ${LINE};width:84px"><img src="${esc(abs(siteUrl, line.product.image))}" width="72" height="72" alt="" style="display:block;width:72px;height:72px;object-fit:cover;border-radius:14px;background:${SOFT}"></td>
+      <td style="padding:14px 12px;border-bottom:1px solid ${LINE};font-size:15px;color:${INK}"><strong>${esc(line.product.name)}</strong><div style="font-size:13px;color:${MUTED};margin-top:2px">${esc(options)}${options ? " · " : ""}Qty ${line.quantity}</div></td>
+      <td style="padding:14px 0;border-bottom:1px solid ${LINE};font-size:15px;font-weight:700;color:${INK};text-align:right;white-space:nowrap">${formatPrice(line.totalKobo)}</td></tr>`;
+  }).join("");
+  const offer = priced.freeDelivery ? "Free delivery on every order" : `Delivery ${settings.deliveryDaysMin} to ${settings.deliveryDaysMax} working days`;
+  const codeBlock = code ? `<div style="margin-top:22px;padding:20px;border-radius:18px;background:${BLUE};text-align:center;color:#fff"><div style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:${NEON}">Your discount code</div><div style="margin-top:8px;font-size:30px;font-weight:900;letter-spacing:.08em;color:${NEON}">${esc(code)}</div><div style="margin-top:6px;font-size:14px;color:#dbe6ff">It is added for you when you open your cart.</div></div>` : "";
+  const html = `<!doctype html><html><body style="margin:0;background:#eef2fb;font-family:${FONT};color:${BODY}">
+  <div style="display:none;max-height:0;overflow:hidden">${esc(lead)}</div>
+  <table role="presentation" width="100%" style="background:#eef2fb"><tr><td align="center" style="padding:24px 12px">
+    <table role="presentation" width="100%" style="max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden">
+      <tr><td style="padding:22px 28px;font-size:22px;font-weight:900;letter-spacing:-.03em;color:${BLUE}">Eunice's Store</td></tr>
+      <tr><td style="background:${NEON};padding:32px 28px;color:${INK}"><div style="font-size:32px;line-height:1.1;font-weight:900;letter-spacing:-.03em">${esc(title)}</div><div style="margin-top:12px;font-size:16px;line-height:1.55">${esc(lead)}</div></td></tr>
+      <tr><td style="padding:8px 28px 28px">
+        <table role="presentation" width="100%" style="margin-top:12px">${lines}</table>
+        <table role="presentation" width="100%" style="margin-top:14px;font-size:17px;font-weight:900;color:${INK}"><tr><td>Total</td><td style="text-align:right">${formatPrice(priced.subtotalKobo)}</td></tr></table>
+        <div style="margin-top:6px;font-size:13px;color:${MUTED}">${esc(offer)}</div>
+        ${codeBlock}
+        <div style="margin-top:28px;text-align:center"><a href="${esc(link)}" style="display:inline-block;padding:16px 36px;border-radius:999px;background:${BLUE};color:#ffffff;font-weight:800;font-size:16px;text-decoration:none">Complete my order</a></div>
+        <div style="margin-top:22px;font-size:13px;line-height:1.6;color:${MUTED};text-align:center">You pay online on a secure page, and you can return unused items within ${settings.returnDays} days.</div>
+      </td></tr>
+      <tr><td style="background:${DEEP};padding:22px 28px;font-size:13px;line-height:1.7;color:#c9d6f5">
+        <strong style="color:${NEON}">Eunice's Store</strong> &middot; ${esc(settings.cac.businessName)}<br>
+        You got this because you started an order with this email address. <a href="${esc(unsubscribe)}" style="color:#fff">Stop these reminders</a> &middot; <a href="${site}/privacy" style="color:#fff">Privacy</a>
+      </td></tr>
+    </table>
+  </td></tr></table></body></html>`;
+  const text = [title, lead, "", ...priced.lines.map((l) => `- ${l.product.name} x ${l.quantity}: ${formatPrice(l.totalKobo)}`), `Total: ${formatPrice(priced.subtotalKobo)}`, code ? `Discount code: ${code}` : "", `Complete your order: ${link}`, `Stop these reminders: ${unsubscribe}`].filter(Boolean).join("\n");
+  return { subject: number === 1 ? "You left something in your cart" : code ? `A little something for your cart (${code})` : "Your cart is still waiting", html, text };
 }

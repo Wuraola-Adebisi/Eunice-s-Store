@@ -16,6 +16,17 @@ export type PricedLine = {
   totalKobo: number;
 };
 
+export type DiscountKind = "percent" | "fixed";
+/** A discount code the buyer entered, after it has been checked. Percent is 1 to 100, fixed is kobo. */
+export type AppliedDiscount = { code: string; kind: DiscountKind; value: number; minSubtotalKobo: number };
+
+/** How much a code takes off a subtotal. Zero when the order is below the code's minimum. */
+export function discountAmount(subtotalKobo: number, discount?: AppliedDiscount | null) {
+  if (!discount || subtotalKobo <= 0 || subtotalKobo < discount.minSubtotalKobo) return 0;
+  const raw = discount.kind === "percent" ? Math.round((subtotalKobo * Math.min(Math.max(discount.value, 0), 100)) / 100) : discount.value;
+  return Math.min(Math.max(raw, 0), subtotalKobo);
+}
+
 export type Gift = { productId: string; productName: string; name: string; image?: string };
 
 export type PricedCart = {
@@ -23,6 +34,8 @@ export type PricedCart = {
   units: number;
   subtotalKobo: number;
   savingsKobo: number;
+  discountKobo: number;
+  discountCode: string | null;
   deliveryFeeKobo: number;
   deliveryWasKobo: number;
   freeDelivery: boolean;
@@ -48,6 +61,7 @@ export function priceCart(
   settings: StoreSettings,
   delivery: DeliveryChoice,
   giftFor: (product: StoreProduct) => { name: string; image?: string } | undefined = () => undefined,
+  discount?: AppliedDiscount | null,
 ): PricedCart {
   // Each product's offers are worked out across all of its lines, so mixed sizes still count together.
   const totals = new Map<string, { product: StoreProduct; quantity: number }>();
@@ -75,14 +89,15 @@ export function priceCart(
   const savingsKobo = lines.reduce((sum, line) => sum + (line.fullKobo - line.totalKobo), 0);
   const park = delivery.type === "park" ? settings.parks.find((item) => item.id === delivery.parkId) : undefined;
   const deliveryWasKobo = delivery.type === "park" ? park?.feeKobo ?? 0 : settings.homeDeliveryFeeKobo;
-  const freeDelivery = Array.from(totals.values()).some(({ product, quantity }) => (product.freeDeliveryMinUnits ?? 0) > 0 && quantity >= (product.freeDeliveryMinUnits as number));
+  const freeDelivery = settings.freeDelivery === true || Array.from(totals.values()).some(({ product, quantity }) => (product.freeDeliveryMinUnits ?? 0) > 0 && quantity >= (product.freeDeliveryMinUnits as number));
   const deliveryFeeKobo = freeDelivery ? 0 : deliveryWasKobo;
   const gifts: Gift[] = Array.from(totals.values()).flatMap(({ product, quantity }) => {
     if (!product.giftMinUnits || quantity < product.giftMinUnits) return [];
     const gift = giftFor(product);
     return gift ? [{ productId: product.id, productName: product.name, ...gift }] : [];
   });
-  return { lines, units, subtotalKobo, savingsKobo, deliveryFeeKobo, deliveryWasKobo, freeDelivery, totalKobo: subtotalKobo + deliveryFeeKobo, gifts, park };
+  const discountKobo = discountAmount(subtotalKobo, discount);
+  return { lines, units, subtotalKobo, savingsKobo, discountKobo, discountCode: discountKobo > 0 ? discount!.code : null, deliveryFeeKobo, deliveryWasKobo, freeDelivery, totalKobo: subtotalKobo - discountKobo + deliveryFeeKobo, gifts, park };
 }
 
 export function nairaString(kobo: number) {

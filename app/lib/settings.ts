@@ -9,6 +9,11 @@ export type StoreSettings = {
   whatsappNumber: string;
   supportEmail: string;
   returnDays: number;
+  /** One switch for free delivery on every order and every product page. */
+  freeDelivery: boolean;
+  /** Lets riders confirm a delivery on the website with the order number and code. Off by default: the rider just checks the code with the buyer. */
+  riderCodeEntryEnabled: boolean;
+  abandonedCarts: { enabled: boolean; firstAfterHours: number; secondAfterHours: number; recoveryCode: string };
   cac: { businessName: string; rcNumber: string; image: string; isPlaceholder: boolean };
 };
 
@@ -24,5 +29,8 @@ export const defaultSettings: StoreSettings = {
   whatsappNumber: "",
   supportEmail: "hello@eunicestore.com",
   returnDays: 7,
+  freeDelivery: true,
+  riderCodeEntryEnabled: false,
+  abandonedCarts: { enabled: true, firstAfterHours: 1, secondAfterHours: 24, recoveryCode: "" },
   cac: { businessName: "Your registered business name", rcNumber: "RC 0000000", image: "/cac-placeholder.svg", isPlaceholder: true },
 };

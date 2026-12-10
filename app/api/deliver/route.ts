@@ -12,6 +12,7 @@ const messages = {
 } as const;
 
 export async function POST(request: Request) {
+  if (!(await getSettings()).riderCodeEntryEnabled) return NextResponse.json({ error: "Not available" }, { status: 404 });
   const body = (await request.json().catch(() => ({}))) as { number?: string; code?: string };
   const number = String(body.number ?? "").trim();
   const code = String(body.code ?? "").trim();

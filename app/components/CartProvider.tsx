@@ -82,6 +82,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     ),
     removeItem: (key) => setItems((current) => current.filter((item) => lineKey(item.productId, item.options) !== key)),
     clearCart: () => setItems([]),
+    replaceItems: (lines) => setItems(lines.slice(0, 40).map((line) => ({ productId: line.productId, options: line.options ?? {}, quantity: Math.min(Math.max(1, Math.floor(line.quantity)), MAX_ITEM_QUANTITY) }))),
   }), [items, bump, drawerOpen]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

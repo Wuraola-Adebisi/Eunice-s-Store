@@ -20,14 +20,14 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
   const { addItem, openDrawer } = useCart();
   const options = product.landing.options;
   const gift = product.landing.gift;
-  const packs = packSizes(product, gift?.name);
+  const packs = packSizes(product, gift?.name, settings.freeDelivery);
   const [qty, setQty] = useState(1);
   const initial = () => Object.fromEntries(options.map((option) => [option.name, needsChoice(option.name) ? "" : option.values[0]]));
   const [choices, setChoices] = useState<Record<string, string>[]>(() => [initial()]);
   const [error, setError] = useState("");
   const cta = useRef<HTMLButtonElement>(null);
   const [added, setAdded] = useState(false);
-  const minDelivery = product.freeDeliveryMinUnits ?? 0;
+  const minDelivery = settings.freeDelivery ? 1 : product.freeDeliveryMinUnits ?? 0;
   const minGift = product.giftMinUnits ?? 0;
 
   const units = useMemo(() => Array.from({ length: qty }, (_, index) => choices[index] ?? initial()), [qty, choices]); // eslint-disable-line react-hooks/exhaustive-deps

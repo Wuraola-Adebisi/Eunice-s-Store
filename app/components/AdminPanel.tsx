@@ -4,6 +4,8 @@ import { useState } from "react";
 import type { Order } from "../lib/orders";
 import type { ProductRecord } from "../lib/cms";
 import type { StoreSettings } from "../lib/settings";
+import type { DiscountCode } from "../lib/discounts";
+import type { SavedCart } from "../lib/carts";
 import { formatPrice } from "../lib/products";
 
 async function call(url: string, method: string, body: unknown) {
@@ -11,6 +13,14 @@ async function call(url: string, method: string, body: unknown) {
   const result = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(result.error || "Request failed");
   return result;
+}
+
+/** A message to paste into WhatsApp for the rider. The rider releases the parcel only to someone who says the code. */
+function copyRiderMessage(order: Order) {
+  const where = order.deliveryType === "park" ? `Park pickup: ${order.parkName}${order.city ? `, ${order.city}` : ""}` : `Deliver to: ${[order.address, order.city, order.state].filter(Boolean).join(", ")}`;
+  const items = order.items.map((item) => `${item.name} x ${item.quantity}${Object.values(item.options).length ? ` (${Object.values(item.options).join(", ")})` : ""}`).join("; ");
+  const text = [`Order ${order.number}`, `Customer: ${order.name}, ${order.phone}`, where, `Items: ${items}`, order.notes ? `Notes: ${order.notes}` : "", `CODE: ${order.deliveryCode}`, "Hand the parcel over only to the person who tells you this code."].filter(Boolean).join("\n");
+  void navigator.clipboard.writeText(text).then(() => alert("Copied. Paste it into WhatsApp."), () => prompt("Copy this message:", text));
 }
 
 function OrderCard({ order }: { order: Order }) {
@@ -26,7 +36,8 @@ function OrderCard({ order }: { order: Order }) {
       <p>{order.deliveryType === "park" ? `Park: ${order.parkName}` : `Home: ${[order.address, order.city, order.state].filter(Boolean).join(", ")}`}{order.notes ? ` · Note: ${order.notes}` : ""}</p>
       <ul>{order.items.map((item, i) => <li key={i}>{item.name} x {item.quantity}{item.freeUnits ? ` (${item.freeUnits} free)` : ""}{Object.values(item.options).length ? ` · ${Object.values(item.options).join(", ")}` : ""}</li>)}</ul>
       {order.gifts.length > 0 && <p>Gifts: {order.gifts.map((g) => g.name).join(", ")}</p>}
-      {order.deliveryCode && <p>Code: <strong>{order.deliveryCode}</strong> · wrong tries: {order.codeAttempts}</p>}
+      {order.discountCode && <p>Discount: {order.discountCode} (-{formatPrice(order.discountKobo)})</p>}
+      {order.deliveryCode && <p>Rider code: <strong>{order.deliveryCode}</strong>{order.codeAttempts > 0 ? ` · wrong tries on the site: ${order.codeAttempts}` : ""} <button type="button" onClick={() => copyRiderMessage(order)}>Copy rider message</button></p>}
       <div className="admin-actions">
         {order.status === "paid" && <button onClick={() => act("shipped")}>Mark shipped</button>}
         {(order.status === "paid" || order.status === "shipped") && <button onClick={() => act("delivered")}>Mark delivered</button>}
@@ -61,16 +72,112 @@ function JsonEditor({ label, storeKey, initial }: { label: string; storeKey: str
   );
 }
 
-export default function AdminPanel({ orders, products, settings }: { orders: Order[]; products: ProductRecord[]; settings: StoreSettings }) {
-  const [tab, setTab] = useState<"orders" | "content">("orders");
+
+const naira = (kobo: number) => `₦${(kobo / 100).toLocaleString("en-NG")}`;
+
+function DiscountsTab({ discounts }: { discounts: DiscountCode[] }) {
+  const [msg, setMsg] = useState("");
+  const [form, setForm] = useState({ code: "", kind: "percent", value: "10", minSpend: "", maxUses: "", endsAt: "", note: "" });
+  const set = (key: string, value: string) => setForm((current) => ({ ...current, [key]: value }));
+  async function run(body: Record<string, unknown>, done: string) {
+    try { await call("/api/admin/discounts", "POST", body); setMsg(done + " Reload to see the list."); } catch (e) { setMsg((e as Error).message); }
+  }
+  const save = () => run({ action: "save", code: form.code, kind: form.kind, value: form.kind === "fixed" ? Math.round(Number(form.value) * 100) : Number(form.value), minSubtotalKobo: Math.round(Number(form.minSpend || 0) * 100), maxUses: form.maxUses ? Number(form.maxUses) : null, endsAt: form.endsAt || null, note: form.note }, "Saved.");
+  return (
+    <>
+      <article className="admin-card">
+        <h2>New discount code</h2>
+        <div className="admin-form">
+          <label>Code<input value={form.code} onChange={(e) => set("code", e.target.value.toUpperCase())} placeholder="WELCOME10" maxLength={32} /></label>
+          <label>Type<select value={form.kind} onChange={(e) => set("kind", e.target.value)}><option value="percent">Percent off</option><option value="fixed">Naira off</option></select></label>
+          <label>{form.kind === "percent" ? "Percent" : "Amount in naira"}<input type="number" min={1} value={form.value} onChange={(e) => set("value", e.target.value)} /></label>
+          <label>Minimum order, naira (optional)<input type="number" min={0} value={form.minSpend} onChange={(e) => set("minSpend", e.target.value)} /></label>
+          <label>Total uses allowed (optional)<input type="number" min={1} value={form.maxUses} onChange={(e) => set("maxUses", e.target.value)} /></label>
+          <label>Ends on (optional)<input type="date" value={form.endsAt} onChange={(e) => set("endsAt", e.target.value)} /></label>
+          <label className="admin-wide">Note to yourself<input value={form.note} onChange={(e) => set("note", e.target.value)} placeholder="Instagram giveaway" maxLength={200} /></label>
+        </div>
+        <div className="admin-actions"><button onClick={save}>Save code</button></div>
+        {msg && <p role="status">{msg}</p>}
+      </article>
+      {discounts.length === 0 ? <p>No discount codes yet.</p> : discounts.map((d) => (
+        <article className="admin-card" key={d.code}>
+          <header><strong>{d.code}</strong> <span className={`admin-status ${d.active ? "is-paid" : "is-cancelled"}`}>{d.active ? "active" : "off"}</span> <span>{d.kind === "percent" ? `${d.value}% off` : `${naira(d.value)} off`}</span></header>
+          <p>Used {d.usedCount}{d.maxUses ? ` of ${d.maxUses}` : ""} times{d.minSubtotalKobo ? ` · minimum order ${naira(d.minSubtotalKobo)}` : ""}{d.endsAt ? ` · ends ${new Date(d.endsAt).toLocaleDateString("en-NG")}` : ""}{d.note ? ` · ${d.note}` : ""}</p>
+          <div className="admin-actions">
+            <button onClick={() => run({ action: "toggle", code: d.code, active: !d.active }, d.active ? "Switched off." : "Switched on.")}>{d.active ? "Switch off" : "Switch on"}</button>
+            <button onClick={() => { if (confirm(`Delete ${d.code}?`)) void run({ action: "delete", code: d.code }, "Deleted."); }}>Delete</button>
+          </div>
+        </article>
+      ))}
+    </>
+  );
+}
+
+function CartsTab({ carts }: { carts: SavedCart[] }) {
+  const [msg, setMsg] = useState("");
+  async function run(body: Record<string, unknown>, done: string) {
+    try { const result = await call("/api/admin/carts", "POST", body); setMsg(`${done}${result.sent !== undefined ? ` Sent ${result.sent} of ${result.checked} waiting.` : ""} Reload to see the list.`); } catch (e) { setMsg((e as Error).message); }
+  }
+  return (
+    <>
+      <p>Carts of people who typed their email at checkout and did not pay. Reminders go out on their own, as set in Settings. Orders that get paid close their cart automatically.</p>
+      <div className="admin-actions"><button onClick={() => run({ action: "run" }, "Checked.")}>Send due reminders now</button></div>
+      {msg && <p role="status">{msg}</p>}
+      {carts.length === 0 ? <p>No saved carts yet.</p> : carts.map((c) => (
+        <article className="admin-card" key={c.id}>
+          <header><strong>{c.email}</strong> <span className={`admin-status ${c.status === "open" ? "is-pending" : c.status === "recovered" ? "is-paid" : "is-cancelled"}`}>{c.status}</span> <span>{naira(c.totalKobo)}</span></header>
+          <p>{c.items.length} item line{c.items.length === 1 ? "" : "s"} · last active {new Date(c.updatedAt).toLocaleString("en-NG")} · reminders sent: {c.remindersSent}</p>
+          <div className="admin-actions">
+            {c.status === "open" && <button onClick={() => run({ action: "remind", id: c.id }, "Reminder sent.")}>Send reminder now</button>}
+            <button onClick={() => { if (confirm("Delete this saved cart?")) void run({ action: "delete", id: c.id }, "Deleted."); }}>Delete</button>
+          </div>
+        </article>
+      ))}
+    </>
+  );
+}
+
+function SettingsTab({ settings }: { settings: StoreSettings }) {
+  const [s, setS] = useState(settings);
+  const [msg, setMsg] = useState("");
+  async function save() {
+    try { await call("/api/admin/content", "PUT", { key: "settings", value: s }); setMsg("Saved. The live site updates right away."); } catch (e) { setMsg((e as Error).message); }
+  }
+  const ac = s.abandonedCarts;
+  return (
+    <article className="admin-card">
+      <h2>Store settings</h2>
+      <div className="admin-form">
+        <label className="admin-check"><input type="checkbox" checked={s.freeDelivery} onChange={(e) => setS({ ...s, freeDelivery: e.target.checked })} /> Free delivery on every order and every product page</label>
+        <label className="admin-check"><input type="checkbox" checked={s.riderCodeEntryEnabled} onChange={(e) => setS({ ...s, riderCodeEntryEnabled: e.target.checked })} /> Let riders confirm deliveries on the website at /deliver (optional, off by default)</label>
+        <label className="admin-check"><input type="checkbox" checked={ac.enabled} onChange={(e) => setS({ ...s, abandonedCarts: { ...ac, enabled: e.target.checked } })} /> Send abandoned cart reminders</label>
+        <label>First reminder after (hours)<input type="number" min={1} value={ac.firstAfterHours} onChange={(e) => setS({ ...s, abandonedCarts: { ...ac, firstAfterHours: Math.max(1, Number(e.target.value)) } })} /></label>
+        <label>Second reminder after (hours)<input type="number" min={2} value={ac.secondAfterHours} onChange={(e) => setS({ ...s, abandonedCarts: { ...ac, secondAfterHours: Math.max(2, Number(e.target.value)) } })} /></label>
+        <label className="admin-wide">Discount code added to the second reminder (optional, make it in Discounts first)<input value={ac.recoveryCode} onChange={(e) => setS({ ...s, abandonedCarts: { ...ac, recoveryCode: e.target.value.toUpperCase() } })} placeholder="COMEBACK5" /></label>
+        <label>Support email<input type="email" value={s.supportEmail} onChange={(e) => setS({ ...s, supportEmail: e.target.value })} /></label>
+        <label>WhatsApp number<input value={s.whatsappNumber} onChange={(e) => setS({ ...s, whatsappNumber: e.target.value })} placeholder="2348012345678" /></label>
+        <label>Delivery days, from<input type="number" min={1} value={s.deliveryDaysMin} onChange={(e) => setS({ ...s, deliveryDaysMin: Number(e.target.value) })} /></label>
+        <label>Delivery days, to<input type="number" min={1} value={s.deliveryDaysMax} onChange={(e) => setS({ ...s, deliveryDaysMax: Number(e.target.value) })} /></label>
+        <label>Return window (days)<input type="number" min={0} value={s.returnDays} onChange={(e) => setS({ ...s, returnDays: Number(e.target.value) })} /></label>
+        <label>Home delivery fee, naira (charged only when free delivery is off)<input type="number" min={0} value={s.homeDeliveryFeeKobo / 100} onChange={(e) => setS({ ...s, homeDeliveryFeeKobo: Math.round(Number(e.target.value) * 100) })} /></label>
+      </div>
+      <div className="admin-actions"><button onClick={save}>Save settings</button></div>
+      {msg && <p role="status">{msg}</p>}
+      <p>Parks, the CAC certificate and everything else are in the Content tab.</p>
+    </article>
+  );
+}
+
+export default function AdminPanel({ orders, products, settings, discounts, carts }: { orders: Order[]; products: ProductRecord[]; settings: StoreSettings; discounts: DiscountCode[]; carts: SavedCart[] }) {
+  const [tab, setTab] = useState<"orders" | "discounts" | "carts" | "settings" | "content">("orders");
   return (
     <main className="admin-main">
       <h1>Eunice&apos;s Store admin</h1>
-      <nav className="admin-tabs"><button onClick={() => setTab("orders")} aria-pressed={tab === "orders"}>Orders ({orders.length})</button><button onClick={() => setTab("content")} aria-pressed={tab === "content"}>Content</button><a href="/admin/email-preview">Email previews</a></nav>
-      {tab === "orders" ? (orders.length ? orders.map((order) => <OrderCard key={order.id} order={order} />) : <p>No orders yet.</p>) : (
+      <nav className="admin-tabs"><button onClick={() => setTab("orders")} aria-pressed={tab === "orders"}>Orders ({orders.length})</button><button onClick={() => setTab("discounts")} aria-pressed={tab === "discounts"}>Discounts ({discounts.length})</button><button onClick={() => setTab("carts")} aria-pressed={tab === "carts"}>Abandoned carts ({carts.filter((c) => c.status === "open").length})</button><button onClick={() => setTab("settings")} aria-pressed={tab === "settings"}>Settings</button><button onClick={() => setTab("content")} aria-pressed={tab === "content"}>Content</button><a href="/admin/email-preview">Email previews</a></nav>
+      {tab === "orders" ? (orders.length ? orders.map((order) => <OrderCard key={order.id} order={order} />) : <p>No orders yet.</p>) : tab === "discounts" ? <DiscountsTab discounts={discounts} /> : tab === "carts" ? <CartsTab carts={carts} /> : tab === "settings" ? <SettingsTab settings={settings} /> : (
         <>
           <p>Edit the JSON and save. Prices are in kobo (100 kobo = 1 naira). Upload an image, then paste its URL into a product&apos;s image fields.</p>
-          <JsonEditor label="Store settings (fees, parks, offers, CAC certificate)" storeKey="settings" initial={settings} />
+          <JsonEditor label="All store settings (parks, CAC certificate, everything)" storeKey="settings" initial={settings} />
           {products.map((product) => <JsonEditor key={product.id} label={`Product: ${product.name}`} storeKey={`product:${product.id}`} initial={product} />)}
         </>
       )}

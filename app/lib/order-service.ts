@@ -4,6 +4,8 @@ import { createBachsCheckout, fetchCheckoutPaid } from "./bachs";
 import { sendOrderEmail } from "./emails";
 import { attachCheckout, createOrder, getOrderById, markPaid, type OrderItem } from "./orders";
 import { priceCart, type DeliveryChoice } from "./pricing";
+import { checkDiscount, redeemDiscount } from "./discounts";
+import { captureCart, markCartsRecovered } from "./carts";
 import { newOrderNumber } from "./codes";
 import { secret } from "./db";
 
@@ -11,6 +13,7 @@ export type CheckoutInput = {
   customer: { name: string; email: string; phone: string };
   delivery: { type: "home" | "park"; parkId?: string; address?: string; city?: string; state?: string; notes?: string };
   items: { productId: string; quantity: number; options?: Record<string, string> }[];
+  discountCode?: string;
 };
 
 const clean = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
@@ -45,7 +48,12 @@ export async function startCheckout(input: CheckoutInput) {
   });
   if (!lines.length) throw new HttpError(400, "Your cart is empty.");
 
-  const priced = priceCart(lines, settings, delivery, giftOf);
+  let priced = priceCart(lines, settings, delivery, giftOf);
+  if (clean(input.discountCode, 40)) {
+    const check = await checkDiscount(input.discountCode, priced.subtotalKobo);
+    if (!check.ok) throw new HttpError(400, check.message);
+    priced = priceCart(lines, settings, delivery, giftOf, check.discount);
+  }
   const items: OrderItem[] = priced.lines.map((line) => ({
     productId: line.product.id, name: line.product.name, image: line.product.image, options: line.options,
     quantity: line.quantity, freeUnits: line.freeUnits, unitKobo: line.product.priceKobo, totalKobo: line.totalKobo,
@@ -56,8 +64,10 @@ export async function startCheckout(input: CheckoutInput) {
     id, number, email, name, phone, deliveryType: delivery.type, parkId: priced.park?.id ?? null, parkName: priced.park?.name ?? null,
     address: delivery.type === "home" ? address : null, city: delivery.type === "home" ? city : priced.park?.city ?? null, state: delivery.type === "home" ? state : null,
     notes: clean(input.delivery?.notes, 500) || null, items, gifts: priced.gifts,
-    subtotalKobo: priced.subtotalKobo, savingsKobo: priced.savingsKobo, deliveryFeeKobo: priced.deliveryFeeKobo, totalKobo: priced.totalKobo,
+    subtotalKobo: priced.subtotalKobo, savingsKobo: priced.savingsKobo, discountCode: priced.discountCode, discountKobo: priced.discountKobo, deliveryFeeKobo: priced.deliveryFeeKobo, totalKobo: priced.totalKobo,
   });
+  // Keep the cart on file so a reminder can go out if they leave the payment page. A failure here must never block payment.
+  await captureCart(email, name, priced.lines.map((l) => ({ productId: l.product.id, quantity: l.quantity, options: l.options })), priced.totalKobo).catch((e) => console.error("Cart capture failed", e));
   const order = (await getOrderById(id))!;
   const checkout = await createBachsCheckout(order, getSiteUrl().toString().replace(/\/$/, ""));
   await attachCheckout(id, checkout.checkoutId);
@@ -72,6 +82,8 @@ export async function settleOrder(orderId: string) {
     const result = await fetchCheckoutPaid(order.bachsCheckoutId, order.totalKobo);
     if (result.paid && (await markPaid(order.id))) {
       order = (await getOrderById(order.id))!;
+      if (order.discountCode) await redeemDiscount(order.discountCode).catch((e) => console.error("Could not count discount use", e));
+      await markCartsRecovered(order.email).catch((e) => console.error("Could not close cart", e));
       const settings = await getSettings();
       await sendOrderEmail("confirmation", order, settings, getSiteUrl().toString());
     } else {

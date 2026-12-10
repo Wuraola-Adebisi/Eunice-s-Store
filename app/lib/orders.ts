@@ -10,7 +10,7 @@ export type Order = {
   email: string; name: string; phone: string;
   deliveryType: "home" | "park"; parkId: string | null; parkName: string | null; address: string | null; city: string | null; state: string | null; notes: string | null;
   items: OrderItem[]; gifts: Gift[];
-  subtotalKobo: number; savingsKobo: number; deliveryFeeKobo: number; totalKobo: number;
+  subtotalKobo: number; savingsKobo: number; discountCode: string | null; discountKobo: number; deliveryFeeKobo: number; totalKobo: number;
   bachsCheckoutId: string | null; deliveryCode: string | null; codeAttempts: number; adminNote: string | null;
 };
 
@@ -24,7 +24,7 @@ function fromRow(row: Row): Order {
     deliveryType: row.delivery_type as "home" | "park", parkId: (row.park_id as string) ?? null, parkName: (row.park_name as string) ?? null,
     address: (row.address as string) ?? null, city: (row.city as string) ?? null, state: (row.state as string) ?? null, notes: (row.notes as string) ?? null,
     items: JSON.parse(row.items_json as string), gifts: JSON.parse((row.gifts_json as string) || "[]"),
-    subtotalKobo: row.subtotal_kobo as number, savingsKobo: row.savings_kobo as number, deliveryFeeKobo: row.delivery_fee_kobo as number, totalKobo: row.total_kobo as number,
+    subtotalKobo: row.subtotal_kobo as number, savingsKobo: row.savings_kobo as number, discountCode: (row.discount_code as string) ?? null, discountKobo: (row.discount_kobo as number) ?? 0, deliveryFeeKobo: row.delivery_fee_kobo as number, totalKobo: row.total_kobo as number,
     bachsCheckoutId: (row.bachs_checkout_id as string) ?? null, deliveryCode: (row.delivery_code as string) ?? null,
     codeAttempts: (row.code_attempts as number) ?? 0, adminNote: (row.admin_note as string) ?? null,
   };
@@ -33,10 +33,10 @@ function fromRow(row: Row): Order {
 export async function createOrder(order: Omit<Order, "status" | "createdAt" | "paidAt" | "shippedAt" | "deliveredAt" | "bachsCheckoutId" | "deliveryCode" | "codeAttempts" | "adminNote">) {
   await getDb().prepare(
     `INSERT INTO orders (id, number, status, created_at, email, name, phone, delivery_type, park_id, park_name, address, city, state, notes,
-      items_json, gifts_json, subtotal_kobo, savings_kobo, delivery_fee_kobo, total_kobo)
-     VALUES (?1,?2,'pending',?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19)`,
+      items_json, gifts_json, subtotal_kobo, savings_kobo, delivery_fee_kobo, total_kobo, discount_code, discount_kobo)
+     VALUES (?1,?2,'pending',?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20,?21)`,
   ).bind(order.id, order.number, nowIso(), order.email, order.name, order.phone, order.deliveryType, order.parkId, order.parkName, order.address, order.city, order.state, order.notes,
-    JSON.stringify(order.items), JSON.stringify(order.gifts), order.subtotalKobo, order.savingsKobo, order.deliveryFeeKobo, order.totalKobo).run();
+    JSON.stringify(order.items), JSON.stringify(order.gifts), order.subtotalKobo, order.savingsKobo, order.deliveryFeeKobo, order.totalKobo, order.discountCode, order.discountKobo).run();
 }
 
 export async function attachCheckout(orderId: string, checkoutId: string) {

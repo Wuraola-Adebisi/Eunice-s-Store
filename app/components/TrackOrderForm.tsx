@@ -33,7 +33,7 @@ export default function TrackOrderForm() {
           <h2>{labels[result.status] ?? result.status}</h2>
           <p>Order {result.number}. {result.deliveryType === "park" ? `Pickup at ${result.parkName}.` : "Home delivery."}</p>
           <ul>{result.items.map((item, i) => <li key={i}>{item.name} x {item.quantity}{Object.values(item.options).length ? ` (${Object.values(item.options).join(", ")})` : ""}</li>)}</ul>
-          {result.deliveryCode && <div className="code-card"><span>Your delivery code</span><strong>{result.deliveryCode}</strong><p>Share it only when your order is in your hands.</p></div>}
+          {result.deliveryCode && <div className="code-card"><span>Your delivery code</span><strong>{result.deliveryCode}</strong><p>Say it to the rider or park agent when your order arrives.</p></div>}
         </div>
       )}
     </>

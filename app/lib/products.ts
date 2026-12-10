@@ -48,7 +48,6 @@ export function salePercent(product: StoreProduct) {
 export const products: StoreProduct[] = [
   {
     id: "velvet-cushion",
-    freeDeliveryMinUnits: 1,
     bundleMinUnits: 2,
     bundleSaveKobo: 500000,
     name: "Velvet Accent Cushion",
@@ -67,7 +66,6 @@ export const products: StoreProduct[] = [
   },
   {
     id: "retro-runner-sneakers",
-    freeDeliveryMinUnits: 1,
     giftMinUnits: 1,
     name: "Retro Runner Sneakers",
     tagline: "A white and silver runner that goes with everything.",
@@ -85,7 +83,6 @@ export const products: StoreProduct[] = [
   },
   {
     id: "lug-sole-mules",
-    freeDeliveryMinUnits: 1,
     giftMinUnits: 1,
     name: "Lug Sole Leather Mules",
     tagline: "The easy slip-on with a sole that makes the outfit.",
@@ -103,7 +100,6 @@ export const products: StoreProduct[] = [
   },
   {
     id: "glow-table-lamp",
-    freeDeliveryMinUnits: 1,
     bundleMinUnits: 2,
     bundleSaveKobo: 1000000,
     name: "Glow Sculpted Table Lamp",

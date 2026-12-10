@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import JsonLd from "./components/JsonLd";
-import { getAllProducts } from "./lib/cms";
+import { getAllProducts, getSettings } from "./lib/cms";
 import { itemListLd } from "./lib/seo";
 import { getSiteUrl } from "./lib/site";
 import SiteShell from "./components/SiteShell";
@@ -15,11 +15,14 @@ import CertificateSection from "./components/CertificateSection";
 import NewsletterSection from "./components/NewsletterSection";
 import FaqPreview from "./components/FaqPreview";
 
-export const metadata: Metadata = {
-  title: { absolute: "Eunice's Store | Cushions, sneakers, mules and lamps in Nigeria" },
-  description: "Shop velvet cushions, New Balance style sneakers, lug sole mules and sculpted table lamps. Delivery is free on every order, and you can collect at a park or get it at home.",
-  alternates: { canonical: "/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const free = (await getSettings()).freeDelivery;
+  return {
+    title: { absolute: "Eunice's Store | Cushions, sneakers, mules and lamps in Nigeria" },
+    description: `Shop velvet cushions, New Balance style sneakers, lug sole mules and sculpted table lamps. ${free ? "Delivery is free on every order, and you" : "You"} can collect at a park or get it at home.`,
+    alternates: { canonical: "/" },
+  };
+}
 
 export default async function HomePage() {
   const products = await getAllProducts();

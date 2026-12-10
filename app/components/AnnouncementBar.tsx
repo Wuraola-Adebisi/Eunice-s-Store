@@ -10,13 +10,14 @@ import { offersOf } from "../lib/offers";
 export default function AnnouncementBar() {
   const { products } = useStoreData();
   const pathname = usePathname();
+  const { settings } = useStoreData();
   const messages = useMemo(() => {
-    const list: { text: string; href: string; cta: string }[] = [{ text: "Free delivery on every order", href: "/shipping", cta: "How it works" }];
+    const list: { text: string; href: string; cta: string }[] = [settings.freeDelivery ? { text: "Free delivery on every order", href: "/shipping", cta: "How it works" } : { text: "Pay online. Park pickup or home delivery across Nigeria", href: "/shipping", cta: "How it works" }];
     // A product page also mentions that product's own extra deal.
     const current = products.find((product) => pathname === `/shop/${product.id}`);
-    if (current) for (const offer of offersOf(current, current.gift?.name)) if (offer.kind !== "delivery") list.push({ text: `${current.name}: ${offer.short}`, href: "#buy", cta: "See it" });
+    if (current) for (const offer of offersOf(current, current.gift?.name, settings.freeDelivery)) if (offer.kind !== "delivery") list.push({ text: `${current.name}: ${offer.short}`, href: "#buy", cta: "See it" });
     return list;
-  }, [products, pathname]);
+  }, [products, pathname, settings.freeDelivery]);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 

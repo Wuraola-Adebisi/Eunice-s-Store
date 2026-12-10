@@ -58,7 +58,7 @@ export default function CheckoutConfirmation({ orderId }: { orderId: string }) {
         <div className="code-card" aria-label="Your delivery code">
           <span>Your delivery code</span>
           <strong>{paid.deliveryCode}</strong>
-          <p>Give this code to the {paid.deliveryType === "park" ? "park agent" : "rider"} only when your order is in your hands. Do not share it before that.</p>
+          <p>Say this code to the {paid.deliveryType === "park" ? "park agent" : "rider"} when your order arrives. They only hand it over if it matches.</p>
         </div>
         <p>{paid.deliveryType === "park" ? `Pickup: ${paid.parkName}.` : "Your order will be delivered to your address."} We emailed the code to you too.</p>
         <div className="actions"><Link className="button-primary" href="/">Keep browsing</Link></div>

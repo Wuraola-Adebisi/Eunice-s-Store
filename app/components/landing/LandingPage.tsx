@@ -30,7 +30,7 @@ export default function LandingPage({ product, settings, index, related = [] }: 
   const rating = ratingSummary(product);
   const gallery = [product.image, ...(product.galleryImages ?? [])];
   const gift = landing.gift?.name ? landing.gift : undefined;
-  const offers = offersOf(product, gift?.name);
+  const offers = offersOf(product, gift?.name, settings.freeDelivery);
   const faqs = [...landing.faqs, ...commonFaqs(settings, offers.map((o) => o.short))];
   const ticker = [...offers.map((o) => o.short), `${settings.returnDays}-day returns`, "Park pickup or home delivery", "4-digit delivery code", "Registered business"];
 
@@ -136,7 +136,7 @@ export default function LandingPage({ product, settings, index, related = [] }: 
         <div className="lp-delivery">
           <div className="lp-delivery-card"><ParkArt /><h3>Park pickup</h3><p>Collect at the motor park you choose. Lower fee.</p></div>
           <div className="lp-delivery-card"><HomeArt /><h3>Home delivery</h3><p>A rider brings it to your address. Keep your phone close.</p></div>
-          <div className="lp-delivery-card"><PinCard /><h3>Your 4-digit code</h3><p>We email it after you pay. Give it to the rider or agent only when your order is in your hands.</p></div>
+          <div className="lp-delivery-card"><PinCard /><h3>Your 4-digit code</h3><p>We email it after you pay. Say it to the rider or agent when they arrive, so the parcel only goes to you.</p></div>
         </div>
       </div>
     ),

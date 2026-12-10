@@ -6,9 +6,9 @@ export type Offer = { kind: OfferKind; units: number; title: string; short: stri
 type OfferProduct = Pick<StoreProduct, "freeUnitEvery" | "freeDeliveryMinUnits" | "giftMinUnits" | "bundleMinUnits" | "bundleSaveKobo">;
 
 /** The offers this product runs, in the order they are shown. Free delivery always comes first. */
-export function offersOf(product: OfferProduct, giftName?: string): Offer[] {
+export function offersOf(product: OfferProduct, giftName?: string, freeDeliveryEverywhere = false): Offer[] {
   const list: Offer[] = [];
-  const del = product.freeDeliveryMinUnits ?? 0;
+  const del = freeDeliveryEverywhere ? 1 : product.freeDeliveryMinUnits ?? 0;
   if (del > 0) list.push({ kind: "delivery", units: del, title: "Free delivery", short: del === 1 ? "Free delivery" : `Buy ${del}, get free delivery` });
   const bundle = product.bundleMinUnits ?? 0;
   const save = product.bundleSaveKobo ?? 0;
@@ -21,9 +21,9 @@ export function offersOf(product: OfferProduct, giftName?: string): Offer[] {
 }
 
 /** Pack sizes shown on a landing page: one unit, then each size that unlocks something more. */
-export function packSizes(product: OfferProduct, giftName?: string) {
+export function packSizes(product: OfferProduct, giftName?: string, freeDeliveryEverywhere = false) {
   const sizes = new Set<number>([1]);
-  for (const offer of offersOf(product, giftName)) if (offer.units > 1) sizes.add(offer.units);
+  for (const offer of offersOf(product, giftName, freeDeliveryEverywhere)) if (offer.units > 1) sizes.add(offer.units);
   if (sizes.size === 1) sizes.add(2);
   return Array.from(sizes).sort((a, b) => a - b).slice(0, 3);
 }
