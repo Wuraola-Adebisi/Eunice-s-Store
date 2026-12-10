@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useCart } from "./useCart";
+import { pixelEvent, pixelValue } from "../lib/pixel";
 
 type Paid = { orderNumber: string; deliveryCode: string; deliveryType: "home" | "park"; parkName: string | null; email: string };
 
@@ -29,6 +30,7 @@ export default function CheckoutConfirmation({ orderId }: { orderId: string }) {
         if (!active) return;
         if (response.ok && result.status === "paid") {
           setPaid(result);
+          pixelEvent("Purchase", { value: pixelValue(result.totalKobo ?? 0), currency: "NGN", order_id: result.orderNumber }, orderId);
           setStatus("paid");
           clearCartRef.current();
         } else if (response.status === 409 && attempts < 8) {

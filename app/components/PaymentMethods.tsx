@@ -1,11 +1,11 @@
-import { CreditCard, Landmark } from "lucide-react";
+import { paymentLabels, paymentMethods } from "../lib/payment-methods";
+import PaymentLogo from "./pay/PaymentLogo";
 
-/** The ways to pay on the secure checkout page. Only methods the payment provider confirms for naira orders belong here. */
+/** A row of small tiles for the ways to pay on the secure payment page. */
 export default function PaymentMethods() {
   return (
     <ul className="pay-methods" aria-label="Ways to pay">
-      <li><CreditCard size={18} aria-hidden="true" />Nigerian bank cards</li>
-      <li><Landmark size={18} aria-hidden="true" />Bank transfer</li>
+      {paymentMethods.map((id) => <li key={id} title={paymentLabels[id]}><PaymentLogo id={id} /><span className="sr-only">{paymentLabels[id]}</span></li>)}
     </ul>
   );
 }

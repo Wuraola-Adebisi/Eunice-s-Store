@@ -9,6 +9,7 @@ import { formatPrice } from "../../lib/products";
 import { bundleSavingFor, freeUnitsFor } from "../../lib/pricing";
 import { packSizes } from "../../lib/offers";
 import { useCart } from "../useCart";
+import { pixelEvent, pixelValue } from "../../lib/pixel";
 import ProductGallery from "../ProductGallery";
 import { Sticker, Stars, Swoosh, Sparkle } from "./Graphics";
 import { Price, PriceText } from "../Price";
@@ -68,6 +69,7 @@ export default function BuyBox({ product, settings, arrival, rating, review }: P
     }
     for (const entry of grouped.values()) addItem(product.id, entry.quantity, entry.options);
     burst(cta.current);
+    pixelEvent("AddToCart", { content_ids: [product.id], content_name: product.name, content_type: "product", value: pixelValue(pay), currency: "NGN" });
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1600);
     window.setTimeout(openDrawer, 350);

@@ -8,6 +8,8 @@ export type StoreSettings = {
   deliveryDaysMin: number;
   deliveryDaysMax: number;
   whatsappNumber: string;
+  /** Meta Pixel ID from Events Manager. Leave empty until the ad account is ready. */
+  metaPixelId: string;
   supportEmail: string;
   returnDays: number;
   /** One switch for free delivery on every order and every product page. */
@@ -27,6 +29,7 @@ export const defaultSettings: StoreSettings = {
   deliveryDaysMax: 5,
   // Placeholder until the real number is added in Admin > Settings.
   whatsappNumber: "2348012345678",
+  metaPixelId: "",
   supportEmail: "hello@eunicestore.com",
   returnDays: 7,
   freeDelivery: true,

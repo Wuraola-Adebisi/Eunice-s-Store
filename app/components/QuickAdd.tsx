@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { burst } from "../lib/confetti";
 import Link from "next/link";
 import { useCart } from "./useCart";
+import { pixelEvent, pixelValue } from "../lib/pixel";
 import type { ClientProduct } from "./StoreData";
 
 /** Quick add for cards. Options such as size are chosen right on the card. */
@@ -19,6 +20,7 @@ export default function QuickAdd({ product, full = false }: { product: ClientPro
   function add() {
     if (sized && !choice[sized.name]) { setError(`Choose a ${sized.name.toLowerCase()}`); return; }
     addItem(product.id, 1, choice);
+    pixelEvent("AddToCart", { content_ids: [product.id], content_name: product.name, content_type: "product", value: pixelValue(product.priceKobo), currency: "NGN" });
     burst(button.current);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1600);

@@ -1,5 +1,6 @@
 "use client";
 
+import Wordmark from "../Wordmark";
 import Link from "next/link";
 import { useStoreData } from "../StoreData";
 import PaymentMethods from "../PaymentMethods";
@@ -10,7 +11,7 @@ export default function LandingFooter() {
   const whatsapp = (settings.whatsappNumber || "").replace(/\D/g, "");
   return (
     <footer className="lp-footer">
-      <h2>Eunice&apos;s Store</h2>
+      <Link href="/" className="footer-brand" aria-label="Eunice's Store home"><Wordmark /></Link>
       {!settings.cac.isPlaceholder && <p>{settings.cac.businessName} · {settings.cac.rcNumber}</p>}
       <p>Questions? <a href={`mailto:${settings.supportEmail}`}>{settings.supportEmail}</a>{whatsapp && <> or <a href={`https://wa.me/${whatsapp}`}>WhatsApp us</a></>}</p>
       <div className="lp-footer-links">

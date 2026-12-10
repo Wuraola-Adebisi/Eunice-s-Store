@@ -13,7 +13,7 @@ export async function GET(request: Request) {
     if (order.status === "pending") return NextResponse.json({ message: "Payment is not confirmed yet. This can take a minute." }, { status: 409 });
     if (order.status === "cancelled") return NextResponse.json({ error: "This order was cancelled." }, { status: 410 });
     return NextResponse.json({
-      status: "paid", orderNumber: order.number, deliveryCode: order.deliveryCode, deliveryType: order.deliveryType, parkName: order.parkName, email: order.email,
+      status: "paid", orderNumber: order.number, deliveryCode: order.deliveryCode, deliveryType: order.deliveryType, parkName: order.parkName, email: order.email, totalKobo: order.totalKobo,
     });
   } catch (error) {
     console.error("Verify failed", error);

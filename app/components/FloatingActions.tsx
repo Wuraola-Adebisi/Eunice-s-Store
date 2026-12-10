@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUp, MessageCircle } from "lucide-react";
+import { ArrowUp } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon";
 import { useEffect, useState } from "react";
 import { useStoreData } from "./StoreData";
 
@@ -30,7 +31,7 @@ export default function FloatingActions() {
       )}
       {WHATSAPP_NUMBER && (
         <a className="fab fab-whatsapp" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Eunice's Store, I have a question.")}`} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
-          <MessageCircle size={24} aria-hidden="true" />
+          <WhatsAppIcon size={28} />
         </a>
       )}
     </div>

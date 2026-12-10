@@ -7,6 +7,7 @@ import Link from "next/link";
 import { formatPrice } from "../lib/products";
 import type { DeliveryChoice } from "../lib/pricing";
 import { useCart } from "./useCart";
+import { pixelEvent } from "../lib/pixel";
 import { usePricedCart, useStoreData } from "./StoreData";
 import DetailsFields from "./checkout/DetailsFields";
 import DeliveryFields, { type DeliveryType } from "./checkout/DeliveryFields";
@@ -27,6 +28,12 @@ export default function CheckoutForm() {
   const discount = useDiscount(cart);
   const delivery = useMemo<DeliveryChoice>(() => ({ type }), [type]);
   const priced = usePricedCart(items, delivery, discount.applied);
+
+  // Once, when the checkout page opens with items in the cart.
+  useEffect(() => {
+    if (items.length) pixelEvent("InitiateCheckout", { num_items: items.reduce((n, l) => n + l.quantity, 0), currency: "NGN" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // A link from a reminder email can carry a code and the buyer's details.
   useEffect(() => {

@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { X, Settings2 } from "lucide-react";
+import { CONSENT_EVENT, CONSENT_KEY } from "../lib/consent";
 
 type Preferences = { essential: true; analytics: boolean; marketing: boolean };
-const STORAGE_KEY = "eunices-store-cookie-preferences";
+const STORAGE_KEY = CONSENT_KEY;
 const defaultPreferences: Preferences = { essential: true, analytics: false, marketing: false };
 
 export default function CookieConsent() {
@@ -29,6 +30,7 @@ export default function CookieConsent() {
   function save(next: Preferences) {
     setPreferences(next);
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
+    window.dispatchEvent(new Event(CONSENT_EVENT));
     setVisible(false);
     setOpen(false);
   }

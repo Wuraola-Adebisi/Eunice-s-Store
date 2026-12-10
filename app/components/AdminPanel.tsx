@@ -157,6 +157,7 @@ function SettingsTab({ settings }: { settings: StoreSettings }) {
         <label>Second reminder after (hours)<input type="number" min={2} value={ac.secondAfterHours} onChange={(e) => setS({ ...s, abandonedCarts: { ...ac, secondAfterHours: Math.max(2, Number(e.target.value)) } })} /></label>
         <label className="admin-wide">Discount code added to the second reminder (optional, make it in Discounts first)<input value={ac.recoveryCode} onChange={(e) => setS({ ...s, abandonedCarts: { ...ac, recoveryCode: e.target.value.toUpperCase() } })} placeholder="COMEBACK5" /></label>
         <label>Support email<input type="email" value={s.supportEmail} onChange={(e) => setS({ ...s, supportEmail: e.target.value })} /></label>
+        <label>Meta Pixel ID<input value={s.metaPixelId ?? ""} onChange={(e) => setS({ ...s, metaPixelId: e.target.value.replace(/\D/g, "") })} placeholder="Add when the ad account is ready" inputMode="numeric" /></label>
         <label>WhatsApp number<input value={s.whatsappNumber} onChange={(e) => setS({ ...s, whatsappNumber: e.target.value })} placeholder="2348012345678" /></label>
         <label>Delivery days, from<input type="number" min={1} value={s.deliveryDaysMin} onChange={(e) => setS({ ...s, deliveryDaysMin: Number(e.target.value) })} /></label>
         <label>Delivery days, to<input type="number" min={1} value={s.deliveryDaysMax} onChange={(e) => setS({ ...s, deliveryDaysMax: Number(e.target.value) })} /></label>

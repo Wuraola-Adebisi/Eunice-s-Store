@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+import WhatsAppIcon from "../../WhatsAppIcon";
 import type { ProductRecord } from "../../../lib/cms";
 import type { StoreSettings } from "../../../lib/settings";
 import { formatPrice } from "../../../lib/products";
@@ -25,7 +25,7 @@ export default function KnowSection({ product, settings }: Props) {
       <div className="lp-copy">
         <h2 className="lp-h2">Good to know</h2>
         <div className="lp-ask">
-          <MessageCircle size={26} aria-hidden="true" />
+          <WhatsAppIcon size={30} />
           <div><h3>Still deciding?</h3><p>Prefer to chat? We usually reply within a few hours.</p></div>
           <a className="lp-cta lp-cta-inline" href={wa ? `https://wa.me/${wa}?text=${encodeURIComponent(`Hi, I have a question about the ${product.name}`)}` : `mailto:${settings.supportEmail}`} rel="noopener">{wa ? "Chat on WhatsApp" : "Email us"}</a>
         </div>

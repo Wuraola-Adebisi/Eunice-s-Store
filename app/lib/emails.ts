@@ -28,7 +28,7 @@ const copy: Record<EmailKind, { subject: (n: string) => string; kicker: string; 
 
 /** Three steps with numbered circles. Done steps are blue, the current one is blue with a lime ring, the rest are white. */
 /** The wordmark as an image. Falls back to the store name in text when images are blocked. */
-const logo = (site: string) => `<img src="${site}/brand/wordmark-email.png" alt="Eunice's Store" width="150" height="41" style="display:block;border:0;font-size:22px;font-weight:900;color:${BLUE}">`;
+const logo = (site: string) => `<img src="${site}/brand/wordmark-email.png" alt="Eunice's Store" width="150" height="47" style="display:block;border:0;font-size:22px;font-weight:900;color:${BLUE}">`;
 
 function tracker(step: number) {
   const labels = ["Paid", "On the way", "Delivered"];

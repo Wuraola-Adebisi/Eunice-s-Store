@@ -633,7 +633,9 @@
 .footer-cur { display: grid; gap: 8px; color: #fff; }
 .footer-cur small { font-size: 13px; opacity: .75; }
 .pay-methods { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.pay-methods li { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 10px; background: #fff; color: #0b2868; font-size: 14px; font-weight: 700; }
+.pay-methods li { display: grid; place-items: center; width: 48px; height: 32px; border-radius: 6px; background: #fff; color: #0b2868; }
+.pay-verve { font: italic 800 13px/1 Inter, sans-serif; letter-spacing: -.02em; color: #1a1f71; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .lp-footer .pay-methods { justify-content: center; margin: 14px 0; }
 .footer-bottom { padding-right: 72px; align-items: end; }
 .checkout-cur-note { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: #eef3ff; color: #0b2868; font-size: 14px; line-height: 1.4; }
@@ -675,7 +677,7 @@
 
 /* ---- Wordmark ---- */
 .wm { display: block; width: auto; color: #0b2868; }
-.wm-inline { height: 46px; }
+.wm-inline { height: 54px; }
 .wm-stacked { height: 120px; }
 .header .wordmark, .lp-header .wordmark { display: inline-flex; align-items: center; }
 .footer .wm { color: #fff; --wm-accent: #e3f56b; height: 56px; }
@@ -758,3 +760,14 @@ body.has-buy-bar .lp-footer { padding-bottom: 104px; }
 .cookie-copy p { margin: 0; font-size: 14px; }
 @media (max-width: 700px) { .cookie-banner { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; } .cookie-copy p { font-size: 13px; } }
 .lp-trust2 .lp-pill { margin-bottom: 14px; }
+
+/* ---- Guarantee banner ---- */
+.lp-guarantee { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(18px, 4vw, 40px); background: none; padding-block: 8px; }
+.lp-guarantee h2 { margin: 0 0 6px; color: #fff; font-size: clamp(26px, 3.4vw, 40px); }
+.lp-guarantee p { margin: 0; max-width: 56ch; color: #dbe6ff; }
+.lp-guarantee-badge { display: grid; place-items: center; align-content: center; width: 112px; height: 112px; border-radius: 50%; background: var(--neon); color: var(--ink); text-align: center; transform: rotate(-6deg); box-shadow: 0 0 0 6px rgba(227, 245, 107, .28); }
+.lp-guarantee-badge b { font-size: 46px; line-height: .95; }
+.lp-guarantee-badge i { font: 800 12px/1.1 Inter, sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: .08em; }
+@media (max-width: 760px) { .lp-guarantee { grid-template-columns: 1fr; justify-items: start; } }
+.lp-footer .footer-brand { margin-bottom: 10px; }
+.lp-footer .wm { color: #fff; --wm-accent: #e3f56b; height: 56px; }

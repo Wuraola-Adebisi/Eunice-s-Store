@@ -18,11 +18,13 @@ import StorySection from "./sections/StorySection";
 import ReviewsSection from "./sections/ReviewsSection";
 import KnowSection from "./sections/KnowSection";
 import FaqSection from "./sections/FaqSection";
+import GuaranteeBanner from "./sections/GuaranteeBanner";
 import TrustSection from "./sections/TrustSection";
+import PixelEvent from "../pixel/PixelEvent";
 import PerksStrip from "./PerksStrip";
 import RelatedSection from "./sections/RelatedSection";
 
-type Block = { id: string; theme: "white" | "soft"; node: ReactNode };
+type Block = { id: string; theme: "white" | "soft" | "blue"; node: ReactNode };
 type Props = { product: ProductRecord; settings: StoreSettings; index: number; related?: ProductRecord[] };
 
 /**
@@ -43,7 +45,8 @@ export default function LandingPage({ product, settings, related = [] }: Props) 
     !!landing.problem && { id: "why", theme: "soft", node: <WhySection problem={landing.problem!} image={gallery[1 % gallery.length]} /> },
     { id: "story", theme: "white", node: <StorySection product={product} fallbackImage={gallery[0]} /> },
     landing.reviews.length > 0 && { id: "reviews", theme: "white", node: <ReviewsSection reviews={landing.reviews} rating={rating} /> },
-    !settings.cac.isPlaceholder && { id: "trust", theme: "white", node: <TrustSection cac={settings.cac} /> },
+    { id: "trust", theme: "white", node: <TrustSection cac={settings.cac} /> },
+    { id: "promise", theme: "blue", node: <GuaranteeBanner days={settings.returnDays} /> },
     { id: "know", theme: "white", node: <KnowSection product={product} settings={settings} /> },
     { id: "faq", theme: "white", node: <FaqSection faqs={faqs} /> },
     related.length > 0 && { id: "related", theme: "white", node: <RelatedSection related={related} /> },
@@ -54,6 +57,7 @@ export default function LandingPage({ product, settings, related = [] }: Props) 
     <main className="lp" data-product={product.id}>
       <JsonLd data={faqLd(faqs.map((f) => [f.q, f.a]))} />
       <section id="buy" className="lp-section lp-hero" data-theme="white"><div className="lp-wrap"><BuyBox product={product} settings={settings} arrival={arrival} rating={rating} review={topReview(product, 200)} /></div></section>
+      <PixelEvent name="ViewContent" params={{ content_ids: [product.id], content_name: product.name, content_type: "product", value: product.priceKobo / 100, currency: "NGN" }} />
       <PerksStrip perks={perksOf(product, settings, rating)} />
       {sections.map((block, i) => (
         <section key={block.id} id={block.id} className="lp-section" data-theme={block.theme} data-last={i === sections.length - 1 ? "" : undefined}>{block.node}</section>
