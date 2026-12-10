@@ -1,22 +1,40 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "eunices-store",
-  "main": "worker.ts",
-  "compatibility_date": "2025-04-01",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "eunices-store",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
-      "migrations_dir": "migrations"
-    }
-  ],
-  "triggers": { "crons": ["*/30 * * * *"] },
-  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "eunices-store-media" }],
-  "vars": {
-    "NEXT_PUBLIC_SITE_URL": "https://REPLACE_WITH_YOUR_DOMAIN",
-    "STORE_CHECKOUT_ENABLED": "false"
-  }
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "eunices-store",
+	"main": "worker.ts",
+	"compatibility_date": "2025-04-01",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "eunices-store",
+			"database_id": "4c8308ec-80fa-4c08-91bc-3ed4eb0e03c7",
+			"migrations_dir": "migrations"
+		}
+	],
+	"triggers": {
+		"crons": [
+			"*/30 * * * *"
+		]
+	},
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "eunices-store-media"
+		}
+	],
+		"vars": {
+		"NEXT_PUBLIC_SITE_URL": "https://eunices-store.eunicestore.workers.dev",
+		"STORE_CHECKOUT_ENABLED": "true"
+	},
+	"images": {
+		"binding": "IMAGES"
+	}
 }
