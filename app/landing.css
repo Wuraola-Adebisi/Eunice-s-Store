@@ -556,3 +556,13 @@
   .lp-numbered li > span { font-size: 28px; }
 }
 .lp-left { min-width: 0; }
+
+/* Cookie notice: dark blue so it stands out from the white pages */
+.cookie-banner { background: var(--deep, #0b2868); border: 0; color: #fff; box-shadow: 0 18px 50px rgba(11, 40, 104, .45), 0 0 0 1px rgba(255, 255, 255, .12); }
+.cookie-banner .cookie-copy strong { color: #fff; font-size: 17px; }
+.cookie-banner .cookie-copy p { color: #dbe6ff; }
+.cookie-banner .cookie-copy a { color: var(--neon); }
+.cookie-banner .cookie-actions .button-secondary, .cookie-banner .cookie-actions button:not(.button-primary) { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, .6); }
+.cookie-banner .cookie-actions .button-secondary:hover, .cookie-banner .cookie-actions button:not(.button-primary):hover { background: rgba(255, 255, 255, .14); }
+.cookie-banner .cookie-actions .button-primary { background: var(--neon); color: var(--ink); border-color: var(--neon); }
+.cookie-panel { border: 2px solid var(--brand); box-shadow: 0 24px 70px rgba(11, 40, 104, .45); }
