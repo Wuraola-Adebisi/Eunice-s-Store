@@ -116,14 +116,23 @@ export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreS
       </td></tr>
       <tr><td style="background:${DEEP};padding:24px 28px;font-size:13px;line-height:1.7;color:#c9d6f5">
         <strong style="color:${NEON};font-size:15px">Eunice's Store</strong><br>
-        ${esc(settings.cac.businessName)} &middot; ${esc(settings.cac.rcNumber)}<br>
-        Questions? Reply to this email or write to <a href="mailto:${esc(settings.supportEmail)}" style="color:#fff">${esc(settings.supportEmail)}</a>.<br>
+        ${settings.cac.isPlaceholder ? "" : `${esc(settings.cac.businessName)} &middot; ${esc(settings.cac.rcNumber)}<br>`}
+        ${helpLine(settings, `Hi, I have a question about order ${order.number}`)}<br>
         <a href="${site}/returns" style="color:#fff">Returns</a> &middot; <a href="${site}/shipping" style="color:#fff">Delivery</a> &middot; <a href="${site}/faq" style="color:#fff">FAQs</a> &middot; <a href="${site}/privacy" style="color:#fff">Privacy</a>
       </td></tr>
     </table>
   </td></tr></table></body></html>`;
   const text = [c.title(firstName), c.lead, "", `Order ${order.number}`, ...order.items.map((i) => `- ${i.name} x ${i.quantity}: ${formatPrice(i.totalKobo)}`), `Total paid: ${formatPrice(order.totalKobo)}`, order.deliveryCode && kind !== "delivered" ? `Delivery code: ${order.deliveryCode} (say it to the ${who} when your order arrives)` : "", `Track: ${trackUrl}`].filter(Boolean).join("\n");
   return { subject: c.subject(order.number), html, text };
+}
+
+/** The help line in the footer of every email: WhatsApp first, because buyers want a quick answer. */
+function helpLine(settings: StoreSettings, message: string) {
+  const wa = settings.whatsappNumber.replace(/\D/g, "");
+  const mail = `<a href="mailto:${esc(settings.supportEmail)}" style="color:#fff">${esc(settings.supportEmail)}</a>`;
+  return wa
+    ? `Questions? <a href="https://wa.me/${wa}?text=${encodeURIComponent(message)}" style="color:${NEON};font-weight:800">Chat with us on WhatsApp</a> or write to ${mail}.`
+    : `Questions? Reply to this email or write to ${mail}.`;
 }
 
 /** Sends through Resend. Without a key it logs and skips, so checkout still works. */
@@ -180,10 +189,11 @@ export function renderCartEmail({ cart, priced, settings, siteUrl, number, code 
         <div style="margin-top:6px;font-size:13px;color:${MUTED}">${esc(offer)}</div>
         ${codeBlock}
         <div style="margin-top:28px;text-align:center"><a href="${esc(link)}" style="display:inline-block;padding:16px 36px;border-radius:999px;background:${BLUE};color:#ffffff;font-weight:800;font-size:16px;text-decoration:none">Complete my order</a></div>
-        <div style="margin-top:22px;font-size:13px;line-height:1.6;color:${MUTED};text-align:center">You pay online on a secure page, and you can return unused items within ${settings.returnDays} days.</div>
+        
       </td></tr>
       <tr><td style="background:${DEEP};padding:22px 28px;font-size:13px;line-height:1.7;color:#c9d6f5">
-        <strong style="color:${NEON}">Eunice's Store</strong> &middot; ${esc(settings.cac.businessName)}<br>
+        <strong style="color:${NEON}">Eunice's Store</strong><br>
+        ${helpLine(settings, "Hi, I have a question about my cart")}<br>
         You got this because you started an order with this email address. <a href="${esc(unsubscribe)}" style="color:#fff">Stop these reminders</a> &middot; <a href="${site}/privacy" style="color:#fff">Privacy</a>
       </td></tr>
     </table>

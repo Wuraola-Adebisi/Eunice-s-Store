@@ -54,9 +54,9 @@ export function ratingSummary(product: ProductRecord) {
 }
 
 /** One short, high-rated review to show on a product card. */
-export function topReview(product: ProductRecord) {
-  const best = [...product.landing.reviews].filter((r) => r.body.length <= 110).sort((a, b) => b.rating - a.rating || a.body.length - b.body.length)[0];
-  return best ? { body: best.body, name: best.name } : null;
+export function topReview(product: ProductRecord, maxLength = 110) {
+  const best = [...product.landing.reviews].filter((r) => r.body.length <= maxLength).sort((a, b) => b.rating - a.rating || a.body.length - b.body.length)[0];
+  return best ? { body: best.body, name: best.name, rating: best.rating, location: best.location } : null;
 }
 
 export function giftOf(product: StoreProduct & { landing?: LandingContent }) {

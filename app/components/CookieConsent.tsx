@@ -36,7 +36,7 @@ export default function CookieConsent() {
   if (!visible) return null;
   return <div className="cookie-consent" role="region" aria-label="Cookie preferences">
     {!open ? <div className="cookie-banner">
-      <div className="cookie-copy"><strong>Your privacy matters.</strong><p>We use essential cookies to make the store work. You can choose whether to allow optional analytics and marketing cookies.</p><Link href="/privacy">Read our privacy policy</Link></div>
+      <div className="cookie-copy"><p>We use essential cookies to run the store. Analytics and marketing cookies are optional. <Link href="/privacy">Privacy policy</Link></p></div>
       <div className="cookie-actions"><button type="button" className="button-secondary" onClick={() => setOpen(true)}><Settings2 size={16}/> Preferences</button><button type="button" className="button-secondary" onClick={() => save(defaultPreferences)}>Reject optional</button><button type="button" className="button-primary" onClick={() => save({ essential: true, analytics: true, marketing: true })}>Accept all</button></div>
     </div> : <div className="cookie-panel" role="dialog" aria-modal="true" aria-labelledby="cookie-title">
       <div className="cookie-panel-head"><div><span className="eyebrow">Your choices</span><h2 id="cookie-title">Cookie preferences</h2></div><button type="button" className="icon-button" aria-label="Close preferences" onClick={() => setOpen(false)}><X size={20}/></button></div>

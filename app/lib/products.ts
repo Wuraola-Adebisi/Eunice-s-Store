@@ -27,6 +27,8 @@ export type StoreProduct = {
   freeUnitEvery?: number;
   /** Units of this product that unlock free delivery for the whole order. */
   freeDeliveryMinUnits?: number;
+  /** Real number of pieces sold so far, shown on the product page. Leave empty to hide it. */
+  soldCount?: number;
   /** Units of this product that unlock its free gift. */
   giftMinUnits?: number;
   /** Buying this many at once saves bundleSaveKobo, for every full set. Used on low and mid priced products. */

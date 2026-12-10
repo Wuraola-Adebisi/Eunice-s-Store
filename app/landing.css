@@ -735,3 +735,27 @@
 .lp-how li { display: grid; gap: 8px; align-content: start; }
 .lp-how h3 { margin: 4px 0 0; font-size: 18px; }
 .lp-how p { margin: 0; color: var(--body); }
+
+/* Review under add to cart, sticky bar rating, certificate section, footer clearance */
+.lp-featured-review { margin: 18px 0 0; padding: 14px 16px; border: 1px dashed var(--line-strong, #b9c6e6); border-radius: 16px; background: var(--soft); }
+.lp-featured-review figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 14px; }
+.lp-featured-review blockquote { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--body); }
+.lp-sticky-rating { display: block; font-size: 13px; }
+.lp-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); font-size: 14px; font-weight: 700; color: var(--ink); }
+.lp-facts2 { margin: 20px 0 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.lp-facts2 div { display: flex; justify-content: space-between; gap: 16px; padding: 16px 20px; }
+.lp-facts2 div + div { border-top: 1px solid var(--line); }
+.lp-facts2 dt { color: var(--muted); }
+.lp-facts2 dd { margin: 0; font-weight: 800; color: var(--ink); text-align: right; }
+.lp-cert2 { justify-self: center; max-width: 420px; transform: rotate(2deg); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: 0 24px 48px -24px rgba(11, 40, 104, .35); background: #fff; }
+.lp-cert2 img { display: block; width: 100%; height: auto; }
+body.has-buy-bar .lp-footer { padding-bottom: 104px; }
+.lp-narrow .lp-faq-list { margin-top: 28px; }
+
+@media (min-width: 861px) { .lp-left { position: sticky; top: 104px; align-self: start; } }
+/* A slimmer cookie notice that leaves the page readable */
+.cookie-banner { padding: 12px 18px; gap: 16px; }
+.cookie-copy strong { display: none; }
+.cookie-copy p { margin: 0; font-size: 14px; }
+@media (max-width: 700px) { .cookie-banner { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; } .cookie-copy p { font-size: 13px; } }
+.lp-trust2 .lp-pill { margin-bottom: 14px; }

@@ -18,6 +18,7 @@ function cleaned(draft: ProductRecord): ProductRecord {
   if (!d.badge?.trim()) delete d.badge;
   if (!d.bundleMinUnits || !d.bundleSaveKobo) { delete d.bundleMinUnits; delete d.bundleSaveKobo; }
   if (!d.giftMinUnits) delete d.giftMinUnits;
+  if (!d.soldCount) delete d.soldCount;
   if (!d.freeUnitEvery) delete d.freeUnitEvery;
   l.highlights = l.highlights.filter(keep);
   l.options = l.options.filter((o) => keep(o.name) && o.values.length);
@@ -113,6 +114,7 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
       </Section>
 
       <Section title="Offers and gift" hint="Buy more save, free gift">
+        <Num label="Pieces sold so far" value={draft.soldCount} onChange={(v) => edit((d) => { d.soldCount = v; })} hint="Only enter a real number. It shows in the perks strip. Leave empty to hide it" />
         <Num label="Buy this many to save" value={draft.bundleMinUnits} onChange={(v) => edit((d) => { d.bundleMinUnits = v; })} hint="For example 2. Leave empty for no saving" />
         <Naira label="Amount saved" kobo={draft.bundleSaveKobo} optional onChange={(v) => edit((d) => { d.bundleSaveKobo = v; })} hint="Taken off for every full set" />
         <Text label="Free gift (optional)" value={l.gift?.name} onChange={(v) => L((x) => { x.gift = { ...(x.gift ?? {}), name: v }; })} hint="For example Spare bulb. Leave empty for no gift" />
