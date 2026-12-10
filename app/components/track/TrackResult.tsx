@@ -26,7 +26,7 @@ export default function TrackResult({ data, whatsapp }: { data: TrackData; whats
       )}
       {live && <p><strong>Total paid {formatPrice(data.totalKobo)}</strong></p>}
       {data.deliveryCode && <div className="code-card"><span>Your delivery code</span><strong>{data.deliveryCode}</strong><p>Say it to the rider or park agent when your order arrives.</p></div>}
-      {whatsapp && <p className="track-help">Something not right? <a href={`https://wa.me/${whatsapp}`}>Message us on WhatsApp</a>. We reply within 1 hour.</p>}
+      {whatsapp && <p className="track-help">Something not right? <a href={`https://wa.me/${whatsapp}`}>Message us on WhatsApp</a>. We usually reply within a few hours.</p>}
     </div>
   );
 }

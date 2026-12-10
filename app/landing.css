@@ -677,11 +677,8 @@
 .wm-name { font-weight: 900; letter-spacing: -.055em; }
 .wm-tag { display: inline-block; padding: .1em .26em .14em; border-radius: .24em; background: #e3f56b; color: #0b2868; font-weight: 900; letter-spacing: -.04em; font-size: .84em; transform: rotate(-4deg); }
 .header .wordmark, .lp-header .wordmark { display: inline-flex; font-size: inherit; }
-.wm-xl { display: flex; flex-wrap: nowrap; align-items: center; gap: .1em; color: #fff; font-size: min(11.8vw, 180px); padding: .06em .04em .1em; }
-.wm-xl .wm-name { letter-spacing: -.07em; }
-.wm-xl .wm-tag { font-size: .8em; transform: rotate(-3deg); }
-.footer-mark { display: block; max-width: var(--max, 1200px); margin: clamp(40px, 6vw, 72px) auto 0; padding-top: clamp(24px, 4vw, 48px); border-top: 1px solid rgba(255,255,255,.18); overflow: hidden; }
-.footer-mark:hover { color: #fff; }
+.footer .wm { color: #fff; font-size: 40px; }
+.footer-brand { display: inline-block; margin-bottom: 20px; }
 .menu-top .wm { font-size: 34px; }
 .header, .lp-header { min-height: 84px; }
 :root { --header-h: 84px; }
