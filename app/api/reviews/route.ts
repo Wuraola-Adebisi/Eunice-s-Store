@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { rateLimit } from "../../lib/rate-limit";
 import { getMedia } from "../../lib/db";
+import { optimiseUpload } from "../../lib/optimise-image";
 import { sniffImage } from "../../lib/image-type";
 import { saveReview } from "../../lib/reviews";
 
@@ -19,8 +20,9 @@ export async function POST(request: Request) {
     const bytes = await file.arrayBuffer();
     const image = sniffImage(new Uint8Array(bytes.slice(0, 16)));
     if (!image) return NextResponse.json({ error: "Photos must be JPG, PNG or WebP files under 6 MB." }, { status: 400 });
-    const key = `reviews/${crypto.randomUUID()}.${image.ext}`;
-    await bucket.put(key, bytes, { httpMetadata: { contentType: image.type } });
+    const stored = await optimiseUpload({ bytes, type: image.type, ext: image.ext }, 1200);
+    const key = `reviews/${crypto.randomUUID()}.${stored.ext}`;
+    await bucket.put(key, stored.bytes, { httpMetadata: { contentType: stored.type } });
     photos.push(`/media/${key}`);
   }
   const result = await saveReview({

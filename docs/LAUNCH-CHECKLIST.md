@@ -66,8 +66,8 @@ Tick each box as you go. The order matters: the domain comes first because sever
 - [ ] Riders or courier chosen, and what you pay them agreed
 - [ ] Packaging ready
 - [ ] You know the rider flow: you tell the rider the 4-digit code from the order, the rider checks it with the customer
-- [ ] A habit for checking Admin > Orders every day, because there is no new-order alert yet
-- [ ] A place to keep stock counts, and the product set to Sold out when it runs out
+- [ ] A new-order alert reaches you: once Resend is set up (section 4), every paid order emails the support address. Until then, check Admin > Orders every day
+- [ ] Units in stock entered on each product page (Admin > product > The basics). Paid orders take units off and the product shows Sold out at zero. Check the numbers now and then against what is on your shelf
 
 ## 7. Safety
 
@@ -99,11 +99,16 @@ Tick each box as you go. The order matters: the domain comes first because sever
 - Customer accounts and order history
 - Loyalty points
 - Back-in-stock alerts
-- An alert to you when a new order arrives
-- Homepage wording editable from the admin (it is written in the code)
+
+## 10. Added later
 
 - [ ] Admin > Settings: untick "Show placeholder reviews". They are written by us, not by buyers, and must not be live. They also switch off for any product that has a real review.
 - [ ] Admin > Settings: enter the real business name, RC number and certificate photo (the page shows sample details until you do).
 - [ ] Admin > Settings: add the Meta Pixel ID once the ad account is ready.
 - [ ] Run `npm run db:migrate:remote` once (adds the reviews table), then deploy.
 - [ ] Reviews: set the days after delivery in Admin > Settings, and print the packaging card (see docs/REVIEWS.md).
+- [ ] Admin > Site text and Pages: read every heading, FAQ answer and policy page once, and edit them to match how you really work.
+- [ ] Admin > Settings: store name, logo word and logo tag are final. If the name changed, replace the sharing picture (`app/opengraph-image.png`), the favicon and the app icons.
+- [ ] Add the `images` binding to `wrangler.jsonc` (see docs/META-EVENTS.md), so uploaded photos are shrunk and saved as WebP. Upload each product photo again after that, because older uploads stay as they were.
+- [ ] Meta Conversions API (optional, needs the Meta Pixel ID): create the token in Events Manager, run `npx wrangler secret put META_CAPI_TOKEN`, and check one test purchase in Events Manager > Test events (see docs/META-EVENTS.md).
+- [ ] Run `npm run db:migrate:remote` after pulling these changes (adds the ad matching columns).

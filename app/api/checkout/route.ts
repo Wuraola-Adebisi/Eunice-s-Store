@@ -7,7 +7,7 @@ export async function POST(request: Request) {
   if (limited) return limited;
   try {
     const body = (await request.json()) as CheckoutInput;
-    const result = await startCheckout(body);
+    const result = await startCheckout(body, { ip: request.headers.get("cf-connecting-ip") ?? undefined, ua: request.headers.get("user-agent") ?? undefined });
     return NextResponse.json({ authorizationUrl: result.url, orderId: result.orderId });
   } catch (error) {
     if (error instanceof HttpError) return NextResponse.json({ error: error.message }, { status: error.status });

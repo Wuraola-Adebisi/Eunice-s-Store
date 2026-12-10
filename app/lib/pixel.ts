@@ -11,3 +11,11 @@ export function pixelEvent(name: string, params?: Record<string, unknown>, event
 
 /** Naira amount for pixel events. */
 export const pixelValue = (kobo: number) => Math.round(kobo) / 100;
+
+const cookie = (name: string) => document.cookie.split("; ").find((part) => part.startsWith(`${name}=`))?.slice(name.length + 1);
+
+/** What the server needs to match this buyer to an ad click. Empty unless marketing cookies are allowed. */
+export function trackingInfo() {
+  if (typeof document === "undefined" || !marketingAllowed()) return { marketing: false };
+  return { marketing: true, fbp: cookie("_fbp"), fbc: cookie("_fbc") };
+}

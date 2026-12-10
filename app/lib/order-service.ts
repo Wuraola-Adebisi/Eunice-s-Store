@@ -2,6 +2,7 @@ import { getSiteUrl } from "./site";
 import { getAllProducts, getSettings, giftOf } from "./cms";
 import { createBachsCheckout, fetchCheckoutPaid } from "./bachs";
 import { sendOrderEmail } from "./emails";
+import { sendPurchaseEvent } from "./meta-capi";
 import { alertOwner } from "./owner-alert";
 import { stockLimit, takeFromStock } from "./stock";
 import { attachCheckout, createOrder, getOrderById, markPaid, type OrderItem } from "./orders";
@@ -16,12 +17,24 @@ export type CheckoutInput = {
   delivery: { type: "home" | "park"; address?: string; city?: string; state?: string; notes?: string };
   items: { productId: string; quantity: number; options?: Record<string, string> }[];
   discountCode?: string;
+  /** Sent by the browser. Used only when marketing is true. */
+  tracking?: { marketing?: boolean; fbp?: string; fbc?: string };
 };
+
+/** What the server sees about the buyer's connection. */
+export type ClientInfo = { ip?: string; ua?: string };
 
 const clean = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
 
+/** Ad matching details, kept only when the buyer allowed marketing cookies. */
+function trackingFrom(sent: CheckoutInput["tracking"], client: ClientInfo) {
+  if (!sent?.marketing) return { consent: false, fbp: null, fbc: null, ip: null, ua: null };
+  const text = (value: unknown, max: number) => (typeof value === "string" && value.trim() ? value.trim().slice(0, max) : null);
+  return { consent: true, fbp: text(sent.fbp, 120), fbc: text(sent.fbc, 200), ip: text(client.ip, 64), ua: text(client.ua, 300) };
+}
+
 /** Validates the buyer's cart against live product data, prices it on the server and opens Bachs checkout. */
-export async function startCheckout(input: CheckoutInput) {
+export async function startCheckout(input: CheckoutInput, client: ClientInfo = {}) {
   if (secret("STORE_CHECKOUT_ENABLED") !== "true") throw new HttpError(503, "Checkout is not open yet.");
   const [catalogue, settings] = await Promise.all([getAllProducts(), getSettings()]);
   const name = clean(input.customer?.name, 120);
@@ -67,6 +80,7 @@ export async function startCheckout(input: CheckoutInput) {
     address: delivery.type === "home" ? address : null, city, state,
     notes: clean(input.delivery?.notes, 500) || null, items, gifts: priced.gifts,
     subtotalKobo: priced.subtotalKobo, savingsKobo: priced.savingsKobo, discountCode: priced.discountCode, discountKobo: priced.discountKobo, deliveryFeeKobo: priced.deliveryFeeKobo, totalKobo: priced.totalKobo,
+    tracking: trackingFrom(input.tracking, client),
   });
   // Keep the cart on file so a reminder can go out if they leave the payment page. A failure here must never block payment.
   await captureCart(email, name, priced.lines.map((l) => ({ productId: l.product.id, quantity: l.quantity, options: l.options })), priced.totalKobo).catch((e) => console.error("Cart capture failed", e));
@@ -90,6 +104,7 @@ export async function settleOrder(orderId: string) {
       const settings = await getSettings();
       await sendOrderEmail("confirmation", order, settings, getSiteUrl().toString());
       await alertOwner(order, settings, getSiteUrl().toString()).catch((e) => console.error("Owner alert failed", e));
+      await sendPurchaseEvent(order, settings, getSiteUrl().toString()).catch((e) => console.error("Meta event failed", e));
     } else {
       order = (await getOrderById(order.id))!;
     }

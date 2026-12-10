@@ -7,7 +7,7 @@ import Link from "next/link";
 import { formatPrice } from "../lib/products";
 import type { DeliveryChoice } from "../lib/pricing";
 import { useCart } from "./useCart";
-import { pixelEvent } from "../lib/pixel";
+import { pixelEvent, trackingInfo } from "../lib/pixel";
 import { usePricedCart, useStoreData } from "./StoreData";
 import DetailsFields from "./checkout/DetailsFields";
 import DeliveryFields, { type DeliveryType } from "./checkout/DeliveryFields";
@@ -65,6 +65,7 @@ export default function CheckoutForm() {
         delivery: { type, address: form.get("address"), city: form.get("city"), state: form.get("state"), notes: form.get("notes") },
         items: cart,
         discountCode: discount.applied?.code,
+        tracking: trackingInfo(),
       }));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Checkout could not be started. Please try again.");
