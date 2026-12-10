@@ -1,15 +1,14 @@
 import Link from "next/link";
-import { Check, ShieldCheck, Truck } from "lucide-react";
+import { Check } from "lucide-react";
 import type { ProductRecord } from "../lib/cms";
 import { toClientProduct } from "../lib/cms";
-import { offersOf } from "../lib/offers";
 import { isOnSale } from "../lib/products";
 import type { StoreSettings } from "../lib/settings";
 import QuickAdd from "./QuickAdd";
 import SpotlightGallery from "./SpotlightGallery";
 import WishlistButton from "./WishlistButton";
 import { ProductArt, Sticker, Sparkle, Stars } from "./landing/Graphics";
-import { Price, PriceText } from "./Price";
+import { Price } from "./Price";
 
 const themes = ["white", "neon", "white", "blue"] as const;
 
@@ -17,7 +16,6 @@ const themes = ["white", "neon", "white", "blue"] as const;
 export default function ProductSpotlight({ product, settings, index }: { product: ProductRecord; settings: StoreSettings; index: number }) {
   const client = toClientProduct(product);
   const theme = themes[index % themes.length];
-  const offers = offersOf(product, product.landing.gift?.name, settings.freeDelivery).filter((o) => o.kind === "delivery");
   const photos = [product.image, ...(product.galleryImages ?? [])].slice(0, 4);
   const rating = client.rating;
   const flip = index % 2 === 1;
@@ -43,18 +41,15 @@ export default function ProductSpotlight({ product, settings, index }: { product
 
           <p className="spot-price"><strong><Price kobo={product.priceKobo}/></strong>{isOnSale(product) && <s><Price kobo={product.compareAtPriceKobo as number}/></s>}<span className={`spot-stock is-${product.availability}`}>{product.availability === "inStock" ? "In stock" : product.availability === "comingSoon" ? "Coming soon" : "Sold out"}</span></p>
 
-          {offers.length > 0 && <ul className="spot-offers">{offers.map((o) => <li key={o.kind}><PriceText text={o.short}/></li>)}</ul>}
 
           <ul className="spot-points">{product.landing.highlights.map((h) => <li key={h}><Check size={16} aria-hidden="true" /> {h}</li>)}</ul>
 
           <dl className="spot-facts">
             {product.landing.options.map((o) => <div key={o.name}><dt>{o.name}</dt><dd>{o.values.length > 6 ? `${o.values[0]} to ${o.values[o.values.length - 1]}` : o.values.join(", ")}</dd></div>)}
             <div><dt>Delivery</dt><dd>{settings.deliveryDaysMin} to {settings.deliveryDaysMax} working days</dd></div>
-            <div><dt>Returns</dt><dd>{settings.returnDays} days, unused</dd></div>
           </dl>
 
           <QuickAdd product={client} full />
-          <p className="spot-assure"><Truck size={16} aria-hidden="true" /> Park pickup or home delivery <ShieldCheck size={16} aria-hidden="true" /> 4-digit delivery code</p>
           <Link className="spot-more" href={`/shop/${product.id}`}>See the full page, reviews and FAQs</Link>
         </article>
       </div>

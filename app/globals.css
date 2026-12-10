@@ -262,7 +262,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* Trust strip */
 .trust-strip { margin-top: clamp(48px, 7vw, 96px); border-block: 1px solid var(--line); background: var(--soft); }
-.trust-strip ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: var(--max); margin: 0 auto; padding: 28px var(--page-x); }
+.trust-strip ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: var(--max); margin: 0 auto; padding: 28px var(--page-x); }
 .trust-strip li { display: flex; align-items: flex-start; gap: 14px; color: var(--ink); }
 .trust-strip svg { flex: none; margin-top: 2px; }
 .trust-strip strong { display: block; line-height: 1.3; }

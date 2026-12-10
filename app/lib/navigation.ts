@@ -10,7 +10,6 @@ export function buildNavigation(products: NavProduct[]): NavItem[] {
     { label: "Collections", href: "/#collections", children: categories.map((c) => ({ label: c, href: `/shop?category=${encodeURIComponent(c)}` })) },
     { label: "New arrivals", href: "/shop?sort=newest" },
     { label: "Bestsellers", href: "/shop?sort=popular" },
-    { label: "Offers", href: "/#offers" },
     {
       label: "Help", href: "/faq",
       children: [

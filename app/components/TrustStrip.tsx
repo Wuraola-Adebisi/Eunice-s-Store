@@ -1,10 +1,9 @@
-import { Lock, MessageCircle, RefreshCw, Truck } from "lucide-react";
+import { Lock, MessageCircle, Truck } from "lucide-react";
 
 const items = [
-  { title: "Park or home delivery", text: "A 4-digit code protects your order.", Icon: Truck },
+  { title: "Park or home delivery", text: "Collect nearby or have it brought to you.", Icon: Truck },
   { title: "Secure checkout", text: "Pay securely online through Bachs.", Icon: Lock },
-  { title: "7-day change of mind", text: "Unused, in original packaging.", Icon: RefreshCw },
-  { title: "Real people to talk to", text: "Email us any time.", Icon: MessageCircle },
+  { title: "Real people to talk to", text: "Message us before or after you order.", Icon: MessageCircle },
 ];
 
 export default function TrustStrip() {

@@ -182,10 +182,16 @@ export default function LandingPage({ product, settings, related = [] }: { produ
           </div>
         </div>
         <div className="lp-faq-list">
+          <details><summary>How to order</summary><ol className="lp-know-steps">
+            <li><strong>Choose and add to cart.</strong> Pick your options on this page and add it to your cart.</li>
+            <li><strong>Pay securely online.</strong> Choose park pickup or home delivery at checkout and pay online. Payment is always made before delivery. We do not take payment at the door.</li>
+            <li><strong>Get your delivery code.</strong> We email your receipt and a 4-digit code. Keep it for delivery.</li>
+            <li><strong>Say the code when it arrives.</strong> Tell the code to the rider or park agent. They hand your order over once it matches, so it only goes to you.</li>
+          </ol></details>
           <details><summary>Description</summary><p>{landing.story.body}</p></details>
           <details><summary>How to use</summary><ol className="lp-know-steps">{landing.steps.map((step) => <li key={step.title}><strong>{step.title}.</strong> {step.body}</li>)}</ol></details>
           <details><summary>Details and sizes</summary><dl className="lp-specs">{specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd><PriceText text={v}/></dd></div>)}</dl></details>
-          <details><summary>Delivery and returns</summary><p>{`Pick park pickup or home delivery at checkout. Delivery takes ${settings.deliveryDaysMin} to ${settings.deliveryDaysMax} working days. You can return unused items in their original packaging within ${settings.returnDays} days of delivery.`}</p></details>
+          <details><summary>Delivery and returns</summary><p>{`Pick park pickup or home delivery at checkout. Delivery takes ${settings.deliveryDaysMin} to ${settings.deliveryDaysMax} working days. You can return unused items in their original packaging within ${settings.returnDays} days of delivery.`} <a href="/returns">Read the full returns and refunds policy</a>.</p></details>
           {faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p><PriceText text={a}/></p></details>)}
         </div>
       </div>

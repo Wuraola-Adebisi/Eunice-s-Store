@@ -670,3 +670,33 @@
 .mail-when, .mail-subject { margin: 6px 0; line-height: 1.5; }
 .mail-frame { width: 100%; height: 1100px; border: 1px solid var(--line, #dfe5f3); border-radius: 12px; background: #fff; margin-top: 8px; }
 @media (max-width: 600px) { .mail-frame { height: 1300px; } }
+
+/* ---- Wordmark ---- */
+.wm { display: inline-flex; align-items: center; gap: .14em; font-size: 44px; line-height: 1; color: #0b2868; white-space: nowrap; }
+.wm-name { font-weight: 900; letter-spacing: -.055em; }
+.wm-tag { display: inline-block; padding: .1em .26em .14em; border-radius: .24em; background: #e3f56b; color: #0b2868; font-weight: 900; letter-spacing: -.04em; font-size: .84em; transform: rotate(-4deg); }
+.header .wordmark, .lp-header .wordmark { display: inline-flex; font-size: inherit; }
+.wm-xl { display: flex; flex-wrap: nowrap; align-items: center; gap: .1em; color: #fff; font-size: min(11.8vw, 180px); padding: .06em .04em .1em; }
+.wm-xl .wm-name { letter-spacing: -.07em; }
+.wm-xl .wm-tag { font-size: .8em; transform: rotate(-3deg); }
+.footer-mark { display: block; max-width: var(--max, 1200px); margin: clamp(40px, 6vw, 72px) auto 0; padding-top: clamp(24px, 4vw, 48px); border-top: 1px solid rgba(255,255,255,.18); overflow: hidden; }
+.footer-mark:hover { color: #fff; }
+.menu-top .wm { font-size: 34px; }
+.header, .lp-header { min-height: 84px; }
+:root { --header-h: 84px; }
+@media (max-width: 860px) { .wm { font-size: 34px; } .header, .lp-header { min-height: 70px; } :root { --header-h: 70px; } }
+@media (max-width: 480px) { .wm { font-size: 26px; } }
+.hero-simple .hero-jump { margin-top: 26px; }
+
+/* ---- Policy pages ---- */
+.policy-glance { margin: 0 0 28px; padding: 6px 22px; border-radius: 18px; background: #eef3ff; border: 1px solid #cfdcf7; }
+.policy-glance dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 28px; margin: 0; }
+.policy-glance div { padding: 14px 0; border-bottom: 1px solid #cfdcf7; }
+.policy-glance div:nth-last-child(-n+2) { border-bottom: 0; }
+.policy-glance dt { font-size: 13px; font-weight: 800; color: #3b4a6b; }
+.policy-glance dd { margin: 2px 0 0; font-weight: 700; color: #0b2868; line-height: 1.4; }
+.legal-content ul, .legal-content ol { padding-left: 1.3em; display: grid; gap: 6px; margin: 0 0 1em; }
+@media (max-width: 600px) { .policy-glance dl { grid-template-columns: 1fr; } .policy-glance div:nth-last-child(2) { border-bottom: 1px solid #cfdcf7; } }
+.proof-empty { max-width: 720px; padding: 22px 24px; border-radius: 18px; background: #eef3ff; border: 1px dashed #9db6ea; color: #0b2868; }
+.proof-empty p { margin: 0; line-height: 1.55; }
+.legal-content ul { list-style: disc; } .legal-content ol { list-style: decimal; }

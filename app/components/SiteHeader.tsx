@@ -8,6 +8,7 @@ import { buildNavigation } from "../lib/navigation";
 import { useStoreData } from "./StoreData";
 import AnnouncementBar from "./AnnouncementBar";
 import CurrencySwitch from "./CurrencySwitch";
+import Wordmark from "./Wordmark";
 import SearchOverlay from "./SearchOverlay";
 import { useCart } from "./useCart";
 import { useDialog } from "./useDialog";
@@ -32,7 +33,7 @@ export default function SiteHeader() {
       <AnnouncementBar />
       <header className="header">
         <button className="mobile-menu" type="button" aria-label="Open menu" aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(true)}><Menu size={24} strokeWidth={1.8} aria-hidden="true" /></button>
-        <Link className="wordmark" href="/" aria-label="Eunice's Store home">Eunice&apos;s Store</Link>
+        <Link className="wordmark" href="/" aria-label="Eunice's Store home"><Wordmark /></Link>
         <nav className="nav" aria-label="Main navigation">
           {mainNavigation.map((item) => item.children ? (
             <div className="nav-item has-menu" key={item.label}>
@@ -52,7 +53,7 @@ export default function SiteHeader() {
       </header>
     </div>
     {menuOpen && <div ref={menuRef} id="mobile-menu" className="menu-overlay" role="dialog" aria-modal="true" aria-label="Menu" tabIndex={-1}>
-      <div className="menu-top"><Link className="wordmark" href="/" onClick={closeMenu}>Eunice&apos;s Store</Link><button type="button" className="icon-button" aria-label="Close menu" onClick={closeMenu}><X size={24} aria-hidden="true"/></button></div>
+      <div className="menu-top"><Link className="wordmark" href="/" onClick={closeMenu} aria-label="Eunice's Store home"><Wordmark /></Link><button type="button" className="icon-button" aria-label="Close menu" onClick={closeMenu}><X size={24} aria-hidden="true"/></button></div>
       <button type="button" className="menu-search" onClick={() => { closeMenu(); setSearchOpen(true); }}><Search size={20} aria-hidden="true"/> Search the shop</button>
       <div className="menu-currency"><span>Currency</span><CurrencySwitch variant="list" /></div>
       <nav className="menu-links" aria-label="Mobile navigation">

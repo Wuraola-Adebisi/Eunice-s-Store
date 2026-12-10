@@ -135,7 +135,7 @@ export default function CheckoutForm() {
           <div className="checkout-fields">
             <label className="field-wide">Delivery notes <span>(optional)</span><textarea name="notes" rows={2} maxLength={500} placeholder="Landmarks or anything the rider should know" /></label>
           </div>
-          <p className="code-note">After you pay, you get a 4-digit delivery code by email. Say it to the {type === "park" ? "park agent" : "rider"} when your order arrives. They only hand it over if it matches.</p>
+          <p className="code-note">You pay online now. We do not take payment on delivery, and the rider or park agent never collects money. After you pay, you get a 4-digit delivery code by email. Say it to the {type === "park" ? "park agent" : "rider"} when your order arrives. They only hand it over if it matches.</p>
         </div>
 
         {error && <p className="checkout-error" role="alert">{error}</p>}

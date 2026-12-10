@@ -1,17 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Truck } from "lucide-react";
 import { getAllProducts, getSettings } from "../lib/cms";
-import { Sparkle, Sticker } from "./landing/Graphics";
+import { Sparkle } from "./landing/Graphics";
 
 const PLACES = ["hp-a", "hp-b", "hp-c", "hp-d"];
-const band = (free: boolean, returnDays: number) => [free ? "Free delivery on every order" : "Delivery across Nigeria", "Pay online, safely", "Park pickup or home delivery", `${returnDays}-day returns`, "Delivery code for every order", "Registered business"];
 
 /** A short, airy hero: one line, one button, one offer, and the products around it. A moving band closes it off. */
 export default async function HomeHero() {
   const [all, settings] = await Promise.all([getAllProducts(), getSettings()]);
   const products = all.slice(0, 4);
-  const BAND = band(settings.freeDelivery, settings.returnDays);
+  const BAND = ["Pay securely online", "Park pickup or home delivery", `Delivered in ${settings.deliveryDaysMin} to ${settings.deliveryDaysMax} working days`, "Clear prices before you pay", "Real people to talk to"];
   return (
     <>
       <section className="hero hero-simple" aria-labelledby="home-hero-heading">
@@ -26,13 +24,12 @@ export default async function HomeHero() {
               <Image src={product.image} alt="" fill priority sizes="(max-width: 860px) 40vw, 22vw" />
             </span>
           ))}
-          {settings.freeDelivery && <Sticker text="Free delivery" className="hero-sticker" />}
         </div>
 
         <div className="hero-simple-inner">
-          {settings.freeDelivery && <p className="hero-pill"><Truck size={16} aria-hidden="true" /> Free delivery on every order</p>}
           <h1 id="home-hero-heading"><span className="hero-line">Things <mark>worth</mark></span><span className="hero-line">having at home.</span></h1>
           <Link className="button-primary hero-button" href="#shop">Shop now</Link>
+          <ul className="hero-jump" aria-label="Jump to a product">{all.map((product) => <li key={product.id}><a href={`#p-${product.id}`}>{product.category}</a></li>)}</ul>
         </div>
       </section>
       <div className="home-band" aria-hidden="true">
