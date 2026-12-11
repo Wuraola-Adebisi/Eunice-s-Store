@@ -5,18 +5,18 @@ import type { SavedCart } from "./carts";
 import { formatPrice } from "./products";
 import { secret } from "./db";
 
-const BLUE = "#1749b8";
-const DEEP = "#0b2868";
-const NEON = "#e3f56b";
-const INK = "#0b2868";
-const BODY = "#34406a";
-const MUTED = "#6c7597";
-const LINE = "#dfe5f4";
-const SOFT = "#f3f7d4";
-const FONT = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif";
+export const BLUE = "#1749b8";
+export const DEEP = "#0b2868";
+export const NEON = "#e3f56b";
+export const INK = "#0b2868";
+export const BODY = "#34406a";
+export const MUTED = "#6c7597";
+export const LINE = "#dfe5f4";
+export const SOFT = "#f3f7d4";
+export const FONT = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif";
 
-const esc = (value: string) => value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char] as string);
-const abs = (siteUrl: string, path: string) => (path.startsWith("http") ? path : siteUrl.replace(/\/$/, "") + path);
+export const esc = (value: string) => value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char] as string);
+export const abs = (siteUrl: string, path: string) => (path.startsWith("http") ? path : siteUrl.replace(/\/$/, "") + path);
 
 export type EmailKind = "confirmation" | "shipped" | "delivered";
 

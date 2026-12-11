@@ -102,8 +102,8 @@ export async function settleOrder(orderId: string) {
       if (order.discountCode) await redeemDiscount(order.discountCode).catch((e) => console.error("Could not count discount use", e));
       await markCartsRecovered(order.email).catch((e) => console.error("Could not close cart", e));
       const settings = await getSettings();
-      await sendOrderEmail("confirmation", order, settings, getSiteUrl().toString()).catch((e) => console.error("Confirmation email failed", e));
       await alertOwner(order, settings, getSiteUrl().toString()).catch((e) => console.error("Owner alert failed", e));
+      await sendOrderEmail("confirmation", order, settings, getSiteUrl().toString()).catch((e) => console.error("Confirmation email failed", e));
       await sendPurchaseEvent(order, settings, getSiteUrl().toString()).catch((e) => console.error("Meta event failed", e));
     } else {
       order = (await getOrderById(order.id))!;
