@@ -38,7 +38,7 @@ export const defaultSettings: StoreSettings = {
   sampleReviews: true,
   reviewRequests: { enabled: true, afterDays: 3, thanksCode: "" },
   // Temporary: order alerts go to this address while testing. Use the store address before launch (Admin > Settings).
-  supportEmail: "wuraola.adebisi@gmail.com",
+  supportEmail: "the.wuraola.adebisi@gmail.com",
   returnDays: 7,
   freeDelivery: true,
   riderCodeEntryEnabled: false,
