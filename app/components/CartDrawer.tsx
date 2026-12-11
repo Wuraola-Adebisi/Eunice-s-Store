@@ -10,6 +10,7 @@ import { useDialog } from "./useDialog";
 import { usePricedCart } from "./StoreData";
 import OfferNudge, { nudgeText } from "./OfferNudge";
 import { Price } from "./Price";
+import { KeepBrowsing } from "./HomeLink";
 
 const HOME = { type: "home" as const };
 
@@ -34,7 +35,7 @@ export default function CartDrawer() {
         {priced.lines.length === 0 ? (
           <div className="drawer-empty">
             <p>Your cart is empty.</p>
-            <Link className="button-primary" href="/" onClick={closeDrawer}>Keep browsing</Link>
+            <KeepBrowsing className="button-primary" onClick={closeDrawer} />
           </div>
         ) : (
           <>

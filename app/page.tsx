@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const products = await getAllProducts();
   return (
-    <SiteShell>
+    <SiteShell full>
       <JsonLd data={itemListLd(getSiteUrl(), products)} />
       <main>
         <HomeHero />

@@ -15,7 +15,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   const [records, settings] = await Promise.all([getStorefrontProducts(), getSettings()]);
   const products: ClientProduct[] = records.map(toClientProduct);
   return (
-    <SiteShell>
+    <SiteShell full>
       <main>
         <section className="page-hero"><h1>Shop</h1><p>{settings.freeDelivery ? "Free delivery on every order." : "Pay online, with park pickup or home delivery."}</p></section>
         <ShopCatalogue products={products} initialSort={(sorts as readonly string[]).includes(sort ?? "") ? (sort as (typeof sorts)[number]) : "featured"} initialCategory={category} />

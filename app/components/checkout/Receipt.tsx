@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatPrice } from "../../lib/products";
+import { KeepBrowsing } from "../HomeLink";
 
 export type ReceiptData = {
   orderNumber: string; name: string; email: string; paidAt: string | null; emailsOn?: boolean;
@@ -76,7 +77,7 @@ export default function Receipt({ data }: { data: ReceiptData }) {
           <li>When it arrives, say your 4-digit code to the {who}.</li>
         </ol>
         <div className="actions">
-          <Link className="button-primary" href="/">Keep browsing</Link>
+          <KeepBrowsing className="button-primary" whenFocused="hide" />
           <Link className="button-secondary" href="/track-order">Track this order</Link>
         </div>
       </div>

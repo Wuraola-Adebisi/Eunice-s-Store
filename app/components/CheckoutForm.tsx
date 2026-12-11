@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
+import { KeepBrowsing } from "./HomeLink";
 import { formatPrice } from "../lib/products";
 import type { DeliveryChoice } from "../lib/pricing";
 import { useCart } from "./useCart";
@@ -74,7 +74,7 @@ export default function CheckoutForm() {
   }
 
   if (!priced.lines.length) {
-    return <section className="checkout-layout"><div className="checkout-empty"><h2>Your cart is empty.</h2><p>Add something before continuing.</p><Link className="button-primary" href="/">Keep browsing</Link></div></section>;
+    return <section className="checkout-layout"><div className="checkout-empty"><h2>Your cart is empty.</h2><p>Add something before continuing.</p><KeepBrowsing className="button-primary" /></div></section>;
   }
 
   return (

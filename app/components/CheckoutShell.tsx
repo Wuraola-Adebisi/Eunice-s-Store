@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Lock } from "lucide-react";
 import Wordmark from "./Wordmark";
 import { useStoreData } from "./StoreData";
+import { BrandMark } from "./HomeLink";
 import CurrencySwitch from "./CurrencySwitch";
 import CartDrawer from "./CartDrawer";
 import FloatingActions from "./FloatingActions";
@@ -15,7 +16,7 @@ export default function CheckoutShell({ children }: { children: React.ReactNode 
   return (
     <div className="site-shell checkout-shell">
       <header className="checkout-bar">
-        <Link className="wordmark" href="/" aria-label={`${settings.brand.name} home`}><Wordmark /></Link>
+        <BrandMark className="wordmark" label={`${settings.brand.name} home`}><Wordmark /></BrandMark>
         <span className="checkout-secure"><Lock size={16} aria-hidden="true" /> Secure checkout</span>
         <CurrencySwitch />
       </header>

@@ -17,6 +17,8 @@ export type StoreSettings = {
   brand: { name: string; short: string; tag: string };
   supportEmail: string;
   returnDays: number;
+  /** Ad pages keep visitors on one product: no shop menu, no "You may also like", no links to the homepage. */
+  focusedPages: boolean;
   /** One switch for free delivery on every order and every product page. */
   freeDelivery: boolean;
   /** Lets riders confirm a delivery on the website with the order number and code. Off by default: the rider just checks the code with the buyer. */
@@ -42,6 +44,7 @@ export const defaultSettings: StoreSettings = {
   returnDays: 7,
   freeDelivery: true,
   riderCodeEntryEnabled: false,
+  focusedPages: true,
   abandonedCarts: { enabled: true, firstAfterHours: 1, secondAfterHours: 24, recoveryCode: "" },
   currencies: defaultCurrencies,
   brand: { name: "Eunice's Store", short: "Eunice's", tag: "Store" },

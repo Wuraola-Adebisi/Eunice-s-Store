@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { KeepBrowsing } from "./HomeLink";
 import { lineKey } from "../lib/pricing";
 import { useCart } from "./useCart";
 import CartItemRow from "./CartItemRow";
@@ -21,7 +21,7 @@ export default function CartPageContent() {
         <div className="cart-empty">
           <h2>Your bag is empty.</h2>
           <p>You have not added anything yet.</p>
-          <Link className="button-primary" href="/">Keep browsing</Link>
+          <KeepBrowsing className="button-primary" />
         </div>
       </section>
     );
@@ -32,7 +32,7 @@ export default function CartPageContent() {
       <div className="cart-lines">
         <div className="cart-lines-heading">
           <h2>{priced.units} {priced.units === 1 ? "item" : "items"} in your bag</h2>
-          <Link className="cart-keep-shopping" href="/">Keep browsing</Link>
+          <KeepBrowsing className="cart-keep-shopping" whenFocused="hide" />
         </div>
         <OfferNudge text={nudgeText(priced.lines)} />
         {priced.lines.map((line) => {
