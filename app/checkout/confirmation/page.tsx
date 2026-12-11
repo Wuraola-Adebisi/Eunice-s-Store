@@ -8,10 +8,6 @@ export default async function CheckoutConfirmationPage({ searchParams }: { searc
   return (
     <SiteShell>
       <main>
-        <section className="page-hero">
-          <h1>Checking your payment</h1>
-          <p>We’re confirming the payment directly with our payment provider.</p>
-        </section>
         <CheckoutConfirmation orderId={order || ""} />
       </main>
     </SiteShell>

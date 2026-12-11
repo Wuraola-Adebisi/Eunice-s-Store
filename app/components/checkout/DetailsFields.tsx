@@ -6,10 +6,9 @@ export default function DetailsFields({ prefill, onEmailBlur }: { prefill: Prefi
       <h2>Your details</h2>
       <div className="checkout-fields">
         <label>Full name<input name="name" autoComplete="name" required maxLength={120} defaultValue={prefill.name} key={`n${prefill.name ?? ""}`} /></label>
-        <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254} defaultValue={prefill.email} key={`e${prefill.email ?? ""}`} onBlur={onEmailBlur} /></label>
+        <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254} defaultValue={prefill.email} key={`e${prefill.email ?? ""}`} onBlur={onEmailBlur} /><small className="checkout-hint">Your receipt and delivery code are emailed here.</small></label>
         <label className="field-wide">Phone number<input name="phone" type="tel" autoComplete="tel" required maxLength={40} /></label>
       </div>
-      <p className="checkout-hint">Your receipt and delivery code are emailed here.</p>
     </div>
   );
 }

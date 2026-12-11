@@ -14,7 +14,11 @@ export async function GET(request: Request) {
     if (order.status === "pending") return NextResponse.json({ message: "Payment is not confirmed yet. This can take a minute." }, { status: 409 });
     if (order.status === "cancelled") return NextResponse.json({ error: "This order was cancelled." }, { status: 410 });
     return NextResponse.json({
-      status: "paid", orderNumber: order.number, deliveryCode: order.deliveryCode, deliveryType: order.deliveryType, parkName: order.parkName, email: order.email, totalKobo: order.totalKobo,
+      status: "paid", orderNumber: order.number, name: order.name, email: order.email, paidAt: order.paidAt,
+      deliveryCode: order.deliveryCode, deliveryType: order.deliveryType, parkName: order.parkName, address: order.address, city: order.city, state: order.state,
+      items: order.items.map((item) => ({ name: item.name, image: item.image, options: item.options, quantity: item.quantity, freeUnits: item.freeUnits, totalKobo: item.totalKobo })),
+      gifts: order.gifts.map((gift) => gift.name),
+      subtotalKobo: order.subtotalKobo, savingsKobo: order.savingsKobo, discountCode: order.discountCode, discountKobo: order.discountKobo, deliveryFeeKobo: order.deliveryFeeKobo, totalKobo: order.totalKobo,
       // Lets the page promise an email only when email sending is set up.
       emailsOn: Boolean(secret("RESEND_API_KEY")),
     });
