@@ -32,7 +32,7 @@
 	],
 		"vars": {
 		"NEXT_PUBLIC_SITE_URL": "https://eunices-store.eunicestore.workers.dev",
-		"STORE_CHECKOUT_ENABLED": "true"
+		"STORE_CHECKOUT_ENABLED": "false"
 	},
 	"images": {
 		"binding": "IMAGES"
