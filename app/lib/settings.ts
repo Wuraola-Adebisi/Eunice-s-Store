@@ -35,7 +35,8 @@ export const defaultSettings: StoreSettings = {
   deliveryDaysMin: 2,
   deliveryDaysMax: 7,
   // Placeholder until the real number is added in Admin > Settings.
-  whatsappNumber: "2348012345678",
+  // International format with no plus sign or spaces. Can be changed in Admin > Settings.
+  whatsappNumber: "2349034106259",
   metaPixelId: "",
   sampleReviews: true,
   reviewRequests: { enabled: true, afterDays: 3, thanksCode: "" },
