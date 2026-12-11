@@ -1,4 +1,6 @@
 import type { PricedLine } from "../lib/pricing";
+import { packList } from "../lib/offers";
+import { perksAt } from "../lib/pricing";
 import { formatPrice } from "../lib/products";
 import { PriceText } from "./Price";
 
@@ -13,6 +15,19 @@ export function nudgeText(lines: PricedLine[]) {
   let best: { gap: number; text: string } | null = null;
   const consider = (gap: number, text: string) => { if (gap > 0 && (!best || gap < best.gap)) best = { gap, text }; };
   for (const { name, product, quantity } of totals.values()) {
+    const packs = packList(product);
+    if (packs) {
+      // The next pack up, and the first thing it adds that this quantity does not have yet.
+      const next = packs.find((pack) => pack.units > quantity);
+      if (!next) continue;
+      const now = perksAt(quantity, product);
+      const then = perksAt(next.units, product);
+      const gap = next.units - quantity;
+      if (then.savingKobo > now.savingKobo) consider(gap, `Add ${gap} more ${name} and save ${formatPrice(then.savingKobo)}.`);
+      else if (then.gift && !now.gift) consider(gap, `Add ${gap} more ${name} for a free gift.`);
+      else if (then.freeDelivery && !now.freeDelivery) consider(gap, `Add ${gap} more ${name} for free delivery.`);
+      continue;
+    }
     const set = product.bundleMinUnits ?? 0;
     if (set > 1 && (product.bundleSaveKobo ?? 0) > 0) {
       const gap = set - (quantity % set);

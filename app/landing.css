@@ -796,6 +796,8 @@
 
 .lp-lead { margin: 8px auto 0; max-width: 52ch; color: var(--body); }
 .pack-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 920px; margin: 36px auto 0; }
+.pack-cards:has(> :nth-child(3)) { max-width: 1180px; }
+.pack-cards .lp-pack-perks em { white-space: nowrap; }
 .pack-cards .lp-pack { grid-template-columns: 64px 1fr auto; text-align: left; font: inherit; width: 100%; background: #fff; align-content: start; padding: 20px; }
 .pack-cards .lp-pack:hover { border-color: var(--brand); }
 .pack-pick { grid-column: 1 / -1; margin-top: 12px; display: grid; place-items: center; min-height: 48px; border-radius: 999px; background: var(--ink); color: var(--neon); font-weight: 800; }

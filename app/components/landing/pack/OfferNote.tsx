@@ -1,5 +1,5 @@
 import type { ProductRecord } from "../../../lib/cms";
-import { bundleSavingFor, freeUnitsFor } from "../../../lib/pricing";
+import { freeUnitsFor, perksAt } from "../../../lib/pricing";
 import { offersOf } from "../../../lib/offers";
 import { formatPrice } from "../../../lib/products";
 import { PriceText } from "../../Price";
@@ -8,10 +8,12 @@ import { PriceText } from "../../Price";
 export default function OfferNote({ product, qty, freeDelivery }: { product: ProductRecord; qty: number; freeDelivery: boolean }) {
   const gift = product.landing.gift?.name;
   const offers = offersOf(product, gift, freeDelivery);
-  const saving = bundleSavingFor(qty, product) + freeUnitsFor(qty, product) * product.priceKobo;
+  const perks = perksAt(qty, product);
+  const saving = perks.savingKobo + freeUnitsFor(qty, product) * product.priceKobo;
   const got: string[] = [];
   if (saving > 0) got.push(`You save ${formatPrice(saving)}`);
-  for (const offer of offers) if ((offer.kind === "delivery" || offer.kind === "gift") && qty >= offer.units) got.push(offer.kind === "gift" && gift ? `Free ${gift.toLowerCase()}` : offer.title);
+  if (freeDelivery || perks.freeDelivery) got.push("Free delivery");
+  if (perks.gift && gift) got.push(`Free ${gift.toLowerCase()}`);
   const next = offers.filter((offer) => offer.units > qty).sort((a, b) => a.units - b.units)[0];
   if (!got.length && !next) return null;
   return (

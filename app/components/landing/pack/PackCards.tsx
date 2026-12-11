@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import type { ProductRecord } from "../../../lib/cms";
-import { bundleSavingFor, freeUnitsFor } from "../../../lib/pricing";
+import { freeUnitsFor, perksAt } from "../../../lib/pricing";
 import { formatPrice } from "../../../lib/products";
 import { Price, PriceText } from "../../Price";
 import PackArt from "./PackArt";
@@ -18,8 +18,6 @@ function tagFor(index: number, total: number, saving: number, count: number) {
 /** The bundle offers as cards. Choosing one sets the quantity in the buy box at the top of the page. */
 export default function PackCards({ product, packs, freeDelivery }: Props) {
   const gift = product.landing.gift;
-  const minDelivery = freeDelivery ? 1 : product.freeDeliveryMinUnits ?? 0;
-  const minGift = product.giftMinUnits ?? 0;
   const choose = (count: number) => {
     window.dispatchEvent(new CustomEvent("pick-pack", { detail: count }));
     document.getElementById("buy")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -28,12 +26,13 @@ export default function PackCards({ product, packs, freeDelivery }: Props) {
     <div className="pack-cards">
       {packs.map((count, index) => {
         const freeUnits = freeUnitsFor(count, product);
-        const saving = bundleSavingFor(count, product);
+        const perks = perksAt(count, product);
+        const saving = perks.savingKobo;
         const price = product.priceKobo * (count - freeUnits) - saving;
-        const hasGift = Boolean(minGift && count >= minGift && gift?.name);
-        const perks: string[] = [];
-        if (saving > 0) perks.push(`Save ${formatPrice(saving)}`);
-        if (minDelivery && count >= minDelivery) perks.push("Free delivery");
+        const hasGift = Boolean(perks.gift && gift?.name);
+        const tags: string[] = [];
+        if (saving > 0) tags.push(`Save ${formatPrice(saving)}`);
+        if (freeDelivery || perks.freeDelivery) tags.push("Free delivery");
         const tag = tagFor(index, packs.length, saving + freeUnits, count);
         return (
           <button type="button" key={count} className="lp-pack" onClick={() => choose(count)}>
@@ -41,7 +40,7 @@ export default function PackCards({ product, packs, freeDelivery }: Props) {
             <span className="lp-pack-main">
               <span className="lp-pack-title">{freeUnits > 0 ? `Buy ${count - freeUnits}, get ${freeUnits} free` : count === 1 ? "Just 1" : `Buy ${count}`}</span>
               {count > 1 && <span className="lp-pack-each"><Price kobo={Math.round(price / count)} /> each</span>}
-              {perks.length > 0 && <span className="lp-pack-perks">{perks.map((perk) => <em key={perk}><PriceText text={perk} /></em>)}</span>}
+              {tags.length > 0 && <span className="lp-pack-perks">{tags.map((tag) => <em key={tag}><PriceText text={tag} /></em>)}</span>}
             </span>
             <span className="lp-pack-price"><Price kobo={price} />{(freeUnits > 0 || saving > 0) && <s><Price kobo={product.priceKobo * count} /></s>}</span>
             {tag && <span className="lp-pack-flag">{tag}</span>}

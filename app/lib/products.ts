@@ -40,7 +40,15 @@ export type StoreProduct = {
   /** Buying this many at once saves bundleSaveKobo, for every full set. Used on low and mid priced products. */
   bundleMinUnits?: number;
   bundleSaveKobo?: number;
+  /**
+   * The packs shown on the product page, each with its own offers. When this is set it replaces the four
+   * "buy this many" fields above, which are only kept so products saved before packs existed still work.
+   */
+  packs?: PackOffer[];
 };
+
+/** One pack on the product page and what it comes with. An order gets the offers of the biggest pack it reaches. */
+export type PackOffer = { units: number; freeDelivery?: boolean; gift?: boolean; saveKobo?: number };
 
 export function isOnSale(product: StoreProduct) {
   return typeof product.compareAtPriceKobo === "number" && product.compareAtPriceKobo > product.priceKobo;

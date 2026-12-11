@@ -3,6 +3,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import type { ProductRecord } from "../../lib/cms";
+import { packList, packsFromLegacy } from "../../lib/offers";
+import { perksAt } from "../../lib/pricing";
+import { formatPrice, type PackOffer } from "../../lib/products";
 import PalettePicker from "./PalettePicker";
 import { Area, Check, Csv, Field, List, Naira, Num, Photo, Section, Text } from "./fields";
 
@@ -20,8 +23,14 @@ function cleaned(draft: ProductRecord): ProductRecord {
   d.galleryImages = (d.galleryImages ?? []).filter(keep);
   if (!d.compareAtPriceKobo) delete d.compareAtPriceKobo;
   if (!d.badge?.trim()) delete d.badge;
-  if (!d.bundleMinUnits || !d.bundleSaveKobo) { delete d.bundleMinUnits; delete d.bundleSaveKobo; }
-  if (!d.giftMinUnits) delete d.giftMinUnits;
+  if (Array.isArray(d.packs)) {
+    // Packs replace the older "buy this many" fields, so those are dropped once packs are saved.
+    d.packs = packList(d) ?? [];
+    delete d.bundleMinUnits; delete d.bundleSaveKobo; delete d.giftMinUnits; delete d.freeDeliveryMinUnits;
+  } else {
+    if (!d.bundleMinUnits || !d.bundleSaveKobo) { delete d.bundleMinUnits; delete d.bundleSaveKobo; }
+    if (!d.giftMinUnits) delete d.giftMinUnits;
+  }
   if (!d.soldCount) delete d.soldCount;
   if (d.stock === undefined) delete d.stock;
   if (!d.freeUnitEvery) delete d.freeUnitEvery;
@@ -58,11 +67,19 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
 
   const edit = (fn: (d: ProductRecord) => void) => { setMsg(""); setDraft((current) => { const next = structuredClone(current); fn(next); return next; }); };
   const L = (fn: (l: Landing) => void) => edit((d) => fn(d.landing));
+  // Products saved before packs existed show their old offers as packs, and are switched over when saved.
+  const packs = draft.packs ?? packsFromLegacy(draft);
 
   async function save() {
     if (!draft.name.trim()) return setMsg("Give the product a name first.");
     if (!(draft.priceKobo > 0)) return setMsg("Enter a price above zero.");
     if (draft.published !== false && !draft.image) return setMsg("Add a main photo before publishing, or untick Published.");
+    if (draft.packs) {
+      const sizes = draft.packs.map((pack) => pack.units);
+      if (sizes.some((units) => !(units >= 1))) return setMsg("Every pack needs at least 1 piece.");
+      if (new Set(sizes).size !== sizes.length) return setMsg("Two packs have the same number of pieces. Give each pack a different size.");
+      if (draft.packs.some((pack) => pack.gift) && !draft.landing.gift?.name?.trim()) return setMsg("A pack includes the free gift, so give the gift a name.");
+    }
     setBusy(true);
     try {
       const value = cleaned(draft);
@@ -127,12 +144,20 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
           render={(b, set) => <><Field label="Icon"><select value={b.icon ?? "heart"} onChange={(e) => set({ ...b, icon: e.target.value as Icon })}>{ICONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field><Text label="Title" value={b.title} onChange={(v) => set({ ...b, title: v })} /><Area label="Sentence" rows={2} value={b.body} onChange={(v) => set({ ...b, body: v })} /></>} />
       </Section>
 
-      <Section title="Offers and gift" hint="Buy more save, free gift">
+      <Section title="Packs and offers" hint="What each pack comes with">
         <Num label="Pieces sold so far" value={draft.soldCount} onChange={(v) => edit((d) => { d.soldCount = v; })} hint="Only enter a real number. It shows in the perks strip. Leave empty to hide it" />
-        <Num label="Buy this many to save" value={draft.bundleMinUnits} onChange={(v) => edit((d) => { d.bundleMinUnits = v; })} hint="For example 2. Leave empty for no saving" />
-        <Naira label="Amount saved" kobo={draft.bundleSaveKobo} optional onChange={(v) => edit((d) => { d.bundleSaveKobo = v; })} hint="Taken off for every full set" />
-        <Text label="Free gift (optional)" value={l.gift?.name} onChange={(v) => L((x) => { x.gift = { ...(x.gift ?? {}), name: v }; })} hint="For example Spare bulb. Leave empty for no gift" />
-        <Num label="Buy this many to get the gift" value={draft.giftMinUnits} onChange={(v) => edit((d) => { d.giftMinUnits = v; })} hint="1 means every order gets it" />
+        <List<PackOffer> label="Packs" hint="Up to 3, shown as cards on the product page. An order gets the offers of the biggest pack it reaches. If free delivery is on for the whole store in Settings, every pack gets it anyway" items={packs} onChange={(items) => edit((d) => { d.packs = items; })} blank={() => ({ units: (packs[packs.length - 1]?.units ?? 0) + 1, freeDelivery: false, gift: false, saveKobo: 0 })} addLabel="Add a pack" max={3}
+          render={(pack, set) => {
+            const saving = perksAt(pack.units, { packs: [pack] }).savingKobo;
+            return <>
+              <Num label="Pieces in this pack" value={pack.units} onChange={(v) => set({ ...pack, units: v ?? 0 })} />
+              <Naira label="Money off this pack" kobo={pack.saveKobo || undefined} optional onChange={(v) => set({ ...pack, saveKobo: v ?? 0 })} hint="Leave empty for no money off" />
+              <Check label="Free delivery" checked={pack.freeDelivery} onChange={(v) => set({ ...pack, freeDelivery: v })} />
+              <Check label="Free gift" checked={pack.gift} onChange={(v) => set({ ...pack, gift: v })} />
+              {pack.units >= 1 && draft.priceKobo > 0 && <p className="ed-hint ed-wide">Shoppers pay {formatPrice(draft.priceKobo * pack.units - saving)} for {pack.units === 1 ? "1 piece" : `${pack.units} pieces`}{saving > 0 ? `, down from ${formatPrice(draft.priceKobo * pack.units)}` : ""}.</p>}
+            </>;
+          }} />
+        <Text label="Free gift" value={l.gift?.name} onChange={(v) => L((x) => { x.gift = { ...(x.gift ?? {}), name: v }; })} hint="For example Pair of crew socks. Tick Free gift on the packs that include it" />
         {l.gift?.name && <Photo label="Gift photo (optional)" value={l.gift.image} onChange={(url) => L((x) => { x.gift = { ...(x.gift ?? { name: "" }), image: url }; })} onRemove={() => L((x) => { if (x.gift) delete x.gift.image; })} />}
       </Section>
 
