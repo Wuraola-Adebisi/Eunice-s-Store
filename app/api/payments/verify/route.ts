@@ -16,7 +16,7 @@ export async function GET(request: Request) {
     return NextResponse.json({
       status: "paid", orderNumber: order.number, name: order.name, email: order.email, paidAt: order.paidAt,
       deliveryCode: order.deliveryCode, deliveryType: order.deliveryType, parkName: order.parkName, address: order.address, city: order.city, state: order.state,
-      items: order.items.map((item) => ({ name: item.name, image: item.image, options: item.options, quantity: item.quantity, freeUnits: item.freeUnits, totalKobo: item.totalKobo })),
+      items: order.items.map((item) => ({ productId: item.productId, name: item.name, image: item.image, options: item.options, quantity: item.quantity, freeUnits: item.freeUnits, totalKobo: item.totalKobo })),
       gifts: order.gifts.map((gift) => gift.name),
       subtotalKobo: order.subtotalKobo, savingsKobo: order.savingsKobo, discountCode: order.discountCode, discountKobo: order.discountKobo, deliveryFeeKobo: order.deliveryFeeKobo, totalKobo: order.totalKobo,
       // Lets the page promise an email only when email sending is set up.

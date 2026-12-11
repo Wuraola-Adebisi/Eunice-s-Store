@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatPrice } from "../../lib/products";
-import { KeepBrowsing } from "../HomeLink";
+import { KeepBrowsing, useFocused } from "../HomeLink";
 
 export type ReceiptData = {
   orderNumber: string; name: string; email: string; paidAt: string | null; emailsOn?: boolean;
   deliveryCode: string; deliveryType: "home" | "park"; parkName: string | null; address: string | null; city: string | null; state: string | null;
-  items: { name: string; image: string; options: Record<string, string>; quantity: number; freeUnits: number; totalKobo: number }[];
+  items: { productId: string; name: string; image: string; options: Record<string, string>; quantity: number; freeUnits: number; totalKobo: number }[];
   gifts: string[];
   subtotalKobo: number; savingsKobo: number; discountCode: string | null; discountKobo: number; deliveryFeeKobo: number; totalKobo: number;
 };
@@ -15,6 +15,7 @@ const trimStop = (text: string) => text.replace(/[.\s]+$/, "");
 
 /** The receipt shown after a paid order. It mirrors the confirmation email. */
 export default function Receipt({ data }: { data: ReceiptData }) {
+  const focused = useFocused() && data.items.length > 0;
   const who = data.deliveryType === "park" ? "park agent" : "rider";
   const place = [data.deliveryType === "park" ? data.parkName : data.address, data.city, data.state].filter(Boolean).map((part) => trimStop(String(part))).join(", ");
   const paidOn = data.paidAt ? new Date(data.paidAt).toLocaleDateString("en-NG", { day: "numeric", month: "long", year: "numeric" }) : "";
@@ -77,7 +78,9 @@ export default function Receipt({ data }: { data: ReceiptData }) {
           <li>When it arrives, say your 4-digit code to the {who}.</li>
         </ol>
         <div className="actions">
-          <KeepBrowsing className="button-primary" whenFocused="hide" />
+          {focused
+            ? <Link className="button-primary" href={`/shop/${data.items[0].productId}`}>Back to {data.items[0].name}</Link>
+            : <KeepBrowsing className="button-primary" whenFocused="hide" />}
           <Link className="button-secondary" href="/track-order">Track this order</Link>
         </div>
       </div>
