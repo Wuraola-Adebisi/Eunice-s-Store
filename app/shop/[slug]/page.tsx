@@ -40,7 +40,7 @@ export default async function ProductPage({ params }: PageProps) {
     <div className="site-shell" data-palette={product.palette} style={paletteVars(product.palette)}>
       <JsonLd data={[productLd(getSiteUrl(), product, settings), breadcrumbLd(getSiteUrl(), [["Home", "/"], ["Shop", "/shop"], [product.name, `/shop/${product.id}`]])]} />
       <LandingHeader />
-      <LandingPage product={product} settings={settings} index={index} related={settings.focusedPages ? [] : all.filter((item) => item.id !== product.id).slice(0, 3)} />
+      <LandingPage product={product} settings={settings} index={index} related={!settings.relatedProducts || settings.focusedPages ? [] : all.filter((item) => item.id !== product.id).slice(0, 3)} />
       <LandingFooter />
       <CartDrawer />
       <FloatingActions />

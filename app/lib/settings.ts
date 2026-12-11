@@ -19,6 +19,8 @@ export type StoreSettings = {
   returnDays: number;
   /** Ad pages keep visitors on one product: no shop menu, no "You may also like", no links to the homepage. */
   focusedPages: boolean;
+  /** Show "You may also like" at the bottom of product pages. Off while products are in different niches. */
+  relatedProducts: boolean;
   /** One switch for free delivery on every order and every product page. */
   freeDelivery: boolean;
   /** Lets riders confirm a delivery on the website with the order number and code. Off by default: the rider just checks the code with the buyer. */
@@ -46,6 +48,7 @@ export const defaultSettings: StoreSettings = {
   freeDelivery: true,
   riderCodeEntryEnabled: false,
   focusedPages: false,
+  relatedProducts: false,
   abandonedCarts: { enabled: true, firstAfterHours: 1, secondAfterHours: 24, recoveryCode: "" },
   currencies: defaultCurrencies,
   brand: { name: "Eunice's Store", short: "Eunice's", tag: "Store" },
