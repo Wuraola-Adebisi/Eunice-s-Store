@@ -45,7 +45,7 @@ export const defaultSettings: StoreSettings = {
   returnDays: 7,
   freeDelivery: true,
   riderCodeEntryEnabled: false,
-  focusedPages: true,
+  focusedPages: false,
   abandonedCarts: { enabled: true, firstAfterHours: 1, secondAfterHours: 24, recoveryCode: "" },
   currencies: defaultCurrencies,
   brand: { name: "Eunice's Store", short: "Eunice's", tag: "Store" },
