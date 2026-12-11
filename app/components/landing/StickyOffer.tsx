@@ -1,14 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Price } from "../Price";
-import { Stars } from "./Graphics";
 
-type Props = { name: string; image: string; priceKobo: number; arrival: string; rating: { average: number; count: number } | null; cta: string };
+type Props = { name: string; priceKobo: number; cta: string };
 
-/** Shows once the buy box has scrolled away, and steps aside when the footer comes into view so it never covers it. */
-export default function StickyOffer({ name, image, priceKobo, arrival, rating, cta }: Props) {
+/** A floating bar that appears once the buy box has scrolled away, and steps aside when the footer comes into view so it never covers it. */
+export default function StickyOffer({ name, priceKobo, cta }: Props) {
   const [pastBuyBox, setPastBuyBox] = useState(false);
   const [atFooter, setAtFooter] = useState(false);
   const visible = pastBuyBox && !atFooter;
@@ -29,14 +27,9 @@ export default function StickyOffer({ name, image, priceKobo, arrival, rating, c
   }, [visible]);
 
   return (
-    <div className={visible ? "lp-sticky is-visible" : "lp-sticky"} inert={!visible}>
-      <span className="lp-sticky-thumb"><Image src={image} alt="" fill sizes="48px" /></span>
-      <div className="lp-sticky-info">
-        {rating && <span className="lp-sticky-rating"><Stars rating={rating.average} /> {rating.average} ({rating.count})</span>}
-        <strong>{name}</strong><span>From <Price kobo={priceKobo} /></span>
-      </div>
-      <span className="lp-sticky-arrival">Get it by <strong>{arrival}</strong></span>
-      <button type="button" className="lp-cta lp-cta-small" onClick={() => document.getElementById("buy")?.scrollIntoView({ behavior: "smooth", block: "start" })}>{cta}</button>
+    <div className={visible ? "lp-dock is-visible" : "lp-dock"} inert={!visible}>
+      <p className="lp-dock-info"><strong>{name}</strong><span><Price kobo={priceKobo} /></span></p>
+      <button type="button" className="lp-dock-cta" onClick={() => document.getElementById("buy")?.scrollIntoView({ behavior: "smooth", block: "start" })}>{cta}</button>
     </div>
   );
 }
