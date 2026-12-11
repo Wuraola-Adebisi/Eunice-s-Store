@@ -52,11 +52,7 @@ export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreS
   const c = copy[kind];
   const site = siteUrl.replace(/\/$/, "");
   const firstName = order.name.split(" ")[0] || "there";
-  const lead = order.items[0];
   const who = order.deliveryType === "park" ? "park agent" : "rider";
-
-  const hero = lead
-    ? `<tr><td style="padding:0"><img src="${esc(abs(siteUrl, lead.image))}" width="600" alt="${esc(lead.name)}" style="display:block;width:100%;max-width:600px;height:auto;max-height:340px;object-fit:cover;background:${SOFT}"></td></tr>` : "";
 
   const items = order.items.map((item) => {
     const options = Object.entries(item.options).map(([key, value]) => `${esc(key.replace(/\s*\(.*\)/, ""))}: ${esc(value)}`).join(" · ");
@@ -99,7 +95,6 @@ export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreS
         <div style="margin-top:12px;font-size:16px;line-height:1.55;color:${INK}">${esc(c.lead)}</div>
         ${tracker(c.step)}
       </td></tr>
-      ${hero}
       ${code}
       <tr><td style="padding:8px 28px 28px">
         <div style="margin-top:28px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${MUTED}">Your order</div>
