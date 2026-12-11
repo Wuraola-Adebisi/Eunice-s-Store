@@ -8,5 +8,5 @@ export default function PaymentLogo({ id }: { id: PaymentMethodId }) {
   if (id === "visa") return <svg viewBox="0 7.2 24 9.6" width="34" height="14" fill="#1a1f71" aria-hidden="true"><path d={VISA} /></svg>;
   if (id === "mastercard") return <svg viewBox="0 0 32 20" width="28" height="18" aria-hidden="true"><circle cx="12" cy="10" r="8" fill="#eb001b" /><circle cx="20" cy="10" r="8" fill="#f79e1b" /><path d="M16 3.6a8 8 0 010 12.8 8 8 0 010-12.8z" fill="#ff5f00" /></svg>;
   if (id === "verve") return <span className="pay-verve" aria-hidden="true">verve</span>;
-  return <Landmark size={18} aria-hidden="true" />;
+  return <span className="pay-transfer" aria-hidden="true"><Landmark size={16} />Transfer</span>;
 }
