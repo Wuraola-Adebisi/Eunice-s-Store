@@ -18,7 +18,7 @@ export type PageRecord = {
 };
 
 /** Addresses the app already uses. A page cannot take one of these. */
-export const RESERVED_SLUGS = ["admin", "api", "cart", "checkout", "deliver", "faq", "media", "review", "saved", "shop", "track-order", "unsubscribe", "robots.txt", "sitemap.xml", "manifest.webmanifest", "favicon.ico"];
+const RESERVED_SLUGS = ["admin", "api", "cart", "checkout", "deliver", "faq", "media", "review", "saved", "shop", "track-order", "unsubscribe", "robots.txt", "sitemap.xml", "manifest.webmanifest", "favicon.ico"];
 
 export const isPageSlug = (slug: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) && slug.length <= 60 && !RESERVED_SLUGS.includes(slug);
 

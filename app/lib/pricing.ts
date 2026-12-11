@@ -21,7 +21,7 @@ export type DiscountKind = "percent" | "fixed";
 export type AppliedDiscount = { code: string; kind: DiscountKind; value: number; minSubtotalKobo: number };
 
 /** How much a code takes off a subtotal. Zero when the order is below the code's minimum. */
-export function discountAmount(subtotalKobo: number, discount?: AppliedDiscount | null) {
+function discountAmount(subtotalKobo: number, discount?: AppliedDiscount | null) {
   if (!discount || subtotalKobo <= 0 || subtotalKobo < discount.minSubtotalKobo) return 0;
   const raw = discount.kind === "percent" ? Math.round((subtotalKobo * Math.min(Math.max(discount.value, 0), 100)) / 100) : discount.value;
   return Math.min(Math.max(raw, 0), subtotalKobo);
@@ -102,7 +102,7 @@ export function nairaString(kobo: number) {
   return (kobo / 100).toFixed(2);
 }
 
-export function optionsKey(options?: Record<string, string>) {
+function optionsKey(options?: Record<string, string>) {
   return Object.keys(options ?? {}).sort().map((key) => `${key}=${options![key]}`).join(";");
 }
 

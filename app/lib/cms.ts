@@ -28,7 +28,7 @@ export const getSettings = cache(async (): Promise<StoreSettings> => {
 });
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-export const isSlug = (value: string) => value.length <= 60 && SLUG.test(value);
+const isSlug = (value: string) => value.length <= 60 && SLUG.test(value);
 
 /** The ordered list of product ids. Before anything is saved it is the four starting products. */
 async function catalogueIds(): Promise<string[]> {
@@ -92,10 +92,6 @@ export const getStorefrontProducts = cache(async (): Promise<ProductRecord[]> =>
 
 export async function getStorefrontProduct(slug: string) {
   return (await getStorefrontProducts()).find((product) => product.id === slug);
-}
-
-export async function getProduct(slug: string) {
-  return (await getAllProducts()).find((product) => product.id === slug);
 }
 
 export function ratingSummary(product: ProductRecord) {

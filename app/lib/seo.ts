@@ -2,7 +2,7 @@ import type { ProductRecord } from "./cms";
 import { ratingSummary } from "./cms";
 import type { StoreSettings } from "./settings";
 
-export const SOCIAL_LINKS = ["https://www.instagram.com/_inmyfiles/", "https://www.tiktok.com/@_inmyfiles"];
+const SOCIAL_LINKS = ["https://www.instagram.com/_inmyfiles/", "https://www.tiktok.com/@_inmyfiles"];
 
 const absolute = (base: URL, path: string) => (path.startsWith("http") ? path : new URL(path.replace(/^\//, ""), base).toString());
 const stock = { inStock: "https://schema.org/InStock", outOfStock: "https://schema.org/OutOfStock", comingSoon: "https://schema.org/PreOrder" } as const;

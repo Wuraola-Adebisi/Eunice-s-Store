@@ -16,7 +16,7 @@ export type Order = {
 };
 
 /** Ad matching details. Only filled in when the buyer allowed marketing cookies. */
-export type Tracking = { consent: boolean; fbp: string | null; fbc: string | null; ip: string | null; ua: string | null };
+type Tracking = { consent: boolean; fbp: string | null; fbc: string | null; ip: string | null; ua: string | null };
 
 type Row = Record<string, unknown>;
 
@@ -111,7 +111,13 @@ export async function confirmDelivery(number: string, code: string): Promise<Del
   return { ok: true, order: { ...order, status: "delivered", deliveredAt: nowIso() } };
 }
 
+/** Remembers a webhook event so a repeat delivery is ignored. Returns false when it was already recorded. */
 export async function recordWebhookEvent(eventId: string) {
   const result = await getDb().prepare("INSERT OR IGNORE INTO webhook_events (id, received_at) VALUES (?, ?)").bind(eventId, nowIso()).run();
   return (result.meta?.changes ?? 0) > 0;
+}
+
+/** Lets Bachs deliver an event again after our handler failed. */
+export async function forgetWebhookEvent(eventId: string) {
+  await getDb().prepare("DELETE FROM webhook_events WHERE id = ?").bind(eventId).run();
 }

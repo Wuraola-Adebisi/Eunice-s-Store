@@ -74,7 +74,7 @@ export const DEFAULT_PRODUCT_FAQS: QA[] = [
 
 export type SiteText = { text?: Record<string, string>; faqs?: QA[]; productFaqs?: QA[] };
 
-export const copyDefaults: Record<string, string> = Object.fromEntries(COPY_FIELDS.map((field) => [field.key, field.value]));
+const copyDefaults: Record<string, string> = Object.fromEntries(COPY_FIELDS.map((field) => [field.key, field.value]));
 
 /** The saved text laid over the defaults. Blank entries keep the default. */
 export function mergeCopy(saved?: Record<string, string>) {

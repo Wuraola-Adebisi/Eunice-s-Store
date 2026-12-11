@@ -36,12 +36,16 @@ npx wrangler secret put CF_ACCESS_AUD
 
 ## 4. Bachs (payments)
 
-1. Make a Bachs account and copy your **sandbox** API key (starts with `sk_sandbox_`). Use it as `BACHS_API_KEY`.
-2. In the Bachs dashboard add a webhook that points to `https://YOUR-DOMAIN/api/payments/webhook`. Copy the signing secret it gives you. That is `BACHS_WEBHOOK_SECRET`.
-3. Set `STORE_CHECKOUT_ENABLED` to `"true"` in `wrangler.jsonc` and redeploy.
-4. Make a test order on the site and pay with a Bachs test card. Check three things: the order shows as paid in the admin, you receive the confirmation email with the 4-digit code, and the confirmation page shows the code.
-5. If the order stays unpaid, open the Bachs webhook log and send me the payload. The webhook field names have not been checked against a real Bachs event yet.
-6. When all of that works, swap in the live key and live webhook secret and redeploy.
+You can test everything in the Bachs sandbox before your account is verified. No bank details are needed for that.
+
+1. Make a Bachs account. In the dashboard, open the Developer Portal and click **Switch to sandbox**. A "Sandbox mode" banner shows when you are in it.
+2. Under **API Keys**, click **Create secret key**. The key starts with `sk_sandbox_`. That is `BACHS_API_KEY`.
+3. Set `BACHS_API_BASE_URL` to `https://sandbox-api.bachs.io`.
+4. Under **Webhooks**, click **Add destination**. Use `https://YOUR-DOMAIN/api/payments/webhook` and choose the events "Checkout completed" and "Collection succeeded". Open the destination and copy its signing secret. That is `BACHS_WEBHOOK_SECRET`.
+5. Set `STORE_CHECKOUT_ENABLED` to `true` and redeploy.
+6. Place a test order. The sandbox checkout has a **Test cards** button. Card payments succeed by default, and `4000000000000002` is declined. Check three things: the order shows as paid in the admin, the confirmation page shows the order number and 4-digit code, and the confirmation email arrives (only once Resend is set up).
+7. If the order stays unpaid, open the webhook log in the Bachs Developer Portal and look at the failed delivery. The confirmation page also asks Bachs directly, so a paid order is confirmed there even if the webhook is late.
+8. To go live: get the account verified in Bachs (Settings, Compliance), add the bank account for payouts, create a live key (`sk_live_`), remove `BACHS_API_BASE_URL` or set it to `https://api.bachs.io`, add the webhook again in live mode and replace `BACHS_WEBHOOK_SECRET`. Then redeploy.
 
 ## 5. Admin login (Cloudflare Access)
 

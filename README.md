@@ -1,14 +1,15 @@
 # Eunice's Store
 
-Next.js 15 storefront on Cloudflare (OpenNext). Each product has its own standalone landing page at `/shop/<slug>`.
+Next.js 15 storefront on Cloudflare (OpenNext).
 
 ## What is in here
 
-- Four product landing pages with pack selector (buy 2 get 1 free, free delivery on 2+, free gift on 2+), reviews, FAQ, CAC certificate section and a sticky buy bar.
-- Checkout with park pickup or home delivery. Payment through Bachs, confirmed by webhook and by re-fetching the checkout session.
+- Product landing pages at `/shop/<slug>` with pack selector, reviews, FAQ and a sticky buy bar. Each product can use its own colour preset.
+- Checkout with park pickup or home delivery. Payment through Bachs, confirmed by webhook and by asking Bachs directly when the buyer returns.
 - A 4-digit delivery code per paid order. Riders and park agents confirm at `/deliver` with order number and code. Five wrong tries lock the order.
-- Emails (confirmation, shipped, delivered) sent through Resend. Preview at `/admin/email-preview`.
-- Content (settings, delivery fees, product copy) stored in Cloudflare D1 and edited at `/admin`. Images upload to R2.
+- Emails (confirmation, shipped, delivered, cart reminders) sent through Resend. The owner gets an email for each paid order.
+- Stock counts per product, reviews with photos, discount codes, abandoned cart reminders, and Meta Pixel plus Conversions API events.
+- Everything editable at `/admin`: products (add, hide, delete, reorder), pages, site text, store name, settings, orders, reviews and discounts. Content lives in Cloudflare D1 and images in R2. See `docs/ADMIN-CONTENT.md`.
 
 ## Setup
 
@@ -23,6 +24,9 @@ Next.js 15 storefront on Cloudflare (OpenNext). Each product has its own standal
 
 Keep `STORE_CHECKOUT_ENABLED=false` until prices, fees, the CAC certificate and test payments are checked. Then set it to `true`.
 
-## Placeholders to replace
+## Documents
 
-Product prices, delivery fees, park list, gifts, copy, FAQ answers, the CAC certificate image and RC number, and the sample product photos.
+- `docs/SETUP.md`: first-time setup, step by step.
+- `docs/LAUNCH-CHECKLIST.md`: what to finish before taking real orders.
+- `docs/ADMIN-CONTENT.md`: what each part of the admin changes.
+- `docs/REVIEWS.md` and `docs/META-EVENTS.md`: reviews and ad tracking.

@@ -1,5 +1,5 @@
 /** Adds working days (Monday to Friday) to a date. */
-export function addWorkingDays(from: Date, days: number) {
+function addWorkingDays(from: Date, days: number) {
   const date = new Date(from);
   let left = days;
   while (left > 0) {

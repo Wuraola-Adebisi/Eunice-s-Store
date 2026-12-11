@@ -3,7 +3,7 @@
 
 export type Palette = { id: string; name: string; brand: string; deep: string; accent: string; soft: string };
 
-export const DEFAULT_PALETTE: Palette = { id: "default", name: "Blue and lime", brand: "#1749b8", deep: "#0b2868", accent: "#e3f56b", soft: "#f3f7d4" };
+const DEFAULT_PALETTE: Palette = { id: "default", name: "Blue and lime", brand: "#1749b8", deep: "#0b2868", accent: "#e3f56b", soft: "#f3f7d4" };
 
 export const PALETTES: Palette[] = [
   DEFAULT_PALETTE,
@@ -17,17 +17,17 @@ export const PALETTES: Palette[] = [
   { id: "olive-leaf", name: "Olive leaf", brand: "#5b5e28", deep: "#2a2c10", accent: "#f5f3ce", soft: "#f5f3ce" },
 ];
 
-export const paletteOf = (id?: string): Palette => PALETTES.find((palette) => palette.id === id) ?? DEFAULT_PALETTE;
+const paletteOf = (id?: string): Palette => PALETTES.find((palette) => palette.id === id) ?? DEFAULT_PALETTE;
 
 type Rgb = [number, number, number];
 const toRgb = (hex: string): Rgb => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Rgb;
 const toHex = (rgb: Rgb) => `#${rgb.map((n) => Math.round(n).toString(16).padStart(2, "0")).join("")}`;
 /** `amount` of the second colour mixed into the first. */
-export const mix = (a: string, b: string, amount: number) => { const [x, y] = [toRgb(a), toRgb(b)]; return toHex(x.map((n, i) => n + (y[i] - n) * amount) as Rgb); };
+const mix = (a: string, b: string, amount: number) => { const [x, y] = [toRgb(a), toRgb(b)]; return toHex(x.map((n, i) => n + (y[i] - n) * amount) as Rgb); };
 
 const channel = (n: number) => { const c = n / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
 const luminance = (hex: string) => { const [r, g, b] = toRgb(hex); return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b); };
-export const contrast = (a: string, b: string) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+const contrast = (a: string, b: string) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
 
 /** The CSS variables a product page sets on its wrapper. Nothing is returned for the standard palette. */
 export function paletteVars(id?: string): Record<string, string> | undefined {

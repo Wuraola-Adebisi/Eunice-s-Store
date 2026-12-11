@@ -5,7 +5,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, ImagePlus, Plus, Trash2, Upload } from "lucide-react";
 
 /** Sends an image to storage and returns its address on the site, for example /media/abc.jpg. */
-export async function uploadImage(file: File): Promise<string> {
+async function uploadImage(file: File): Promise<string> {
   const form = new FormData();
   form.set("file", file);
   const response = await fetch("/api/admin/upload", { method: "POST", body: form });

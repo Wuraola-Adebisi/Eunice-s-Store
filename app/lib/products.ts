@@ -1,4 +1,4 @@
-export type ProductTone = "sky" | "butter" | "lilac" | "peach" | "lime";
+type ProductTone = "sky" | "butter" | "lilac" | "peach" | "lime";
 
 export type StoreProduct = {
   id: string;

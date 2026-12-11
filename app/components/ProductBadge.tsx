@@ -1,7 +1,7 @@
 import type { StoreProduct } from "../lib/products";
 import { isOnSale, salePercent } from "../lib/products";
 
-export function productBadge(product: StoreProduct) {
+function productBadge(product: StoreProduct) {
   if (product.availability === "outOfStock") return { label: "Sold out", kind: "muted" };
   if (product.availability === "comingSoon") return { label: "Coming soon", kind: "muted" };
   if (isOnSale(product)) return { label: `${salePercent(product)}% off`, kind: "sale" };

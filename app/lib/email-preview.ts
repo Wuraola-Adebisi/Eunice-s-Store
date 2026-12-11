@@ -4,7 +4,7 @@ import { priceCart } from "./pricing";
 import { getSiteUrl } from "./site";
 import type { Order } from "./orders";
 
-export const emailList = [
+const emailList = [
   { kind: "confirmation", name: "Order confirmed", when: "Sent to the customer as soon as payment goes through. Includes their delivery code." },
   { kind: "shipped", name: "On its way", when: "Sent when you press Mark shipped on an order." },
   { kind: "delivered", name: "Delivered", when: "Sent when you press Mark delivered, or when the rider code is confirmed on the site." },
@@ -12,7 +12,7 @@ export const emailList = [
   { kind: "reminder2", name: "Cart reminder 2", when: "The second reminder. It includes your recovery discount code if you set one in Settings." },
 ] as const;
 
-export type EmailPreviewKind = (typeof emailList)[number]["kind"];
+type EmailPreviewKind = (typeof emailList)[number]["kind"];
 
 /** Builds one email with sample details so you can see how it looks. */
 export async function buildEmailPreview(kind: string) {

@@ -6,7 +6,7 @@ import openNext from "./.open-next/worker.js";
 type Env = { NEXT_PUBLIC_SITE_URL: string; CRON_SECRET?: string } & Record<string, unknown>;
 type Ctx = { waitUntil(promise: Promise<unknown>): void };
 
-export default {
+const worker = {
   fetch: (request: Request, env: Env, ctx: Ctx) => openNext.fetch(request, env, ctx),
 
   async scheduled(_event: unknown, env: Env, ctx: Ctx) {
@@ -16,3 +16,4 @@ export default {
   },
 };
 
+export default worker;

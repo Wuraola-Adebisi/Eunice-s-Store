@@ -1,6 +1,6 @@
 import { formatPrice, type StoreProduct } from "./products";
 
-export type OfferKind = "free-unit" | "delivery" | "gift" | "bundle";
+type OfferKind = "free-unit" | "delivery" | "gift" | "bundle";
 export type Offer = { kind: OfferKind; units: number; title: string; short: string };
 
 type OfferProduct = Pick<StoreProduct, "freeUnitEvery" | "freeDeliveryMinUnits" | "giftMinUnits" | "bundleMinUnits" | "bundleSaveKobo">;

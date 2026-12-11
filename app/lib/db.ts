@@ -1,7 +1,7 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 /** Minimal shapes of the Cloudflare bindings this app uses, so no extra type package is needed. */
-export interface D1Statement { bind(...values: unknown[]): D1Statement; first<T = unknown>(column?: string): Promise<T | null>; all<T = unknown>(): Promise<{ results: T[] }>; run(): Promise<{ meta?: { changes?: number } }> }
+interface D1Statement { bind(...values: unknown[]): D1Statement; first<T = unknown>(column?: string): Promise<T | null>; all<T = unknown>(): Promise<{ results: T[] }>; run(): Promise<{ meta?: { changes?: number } }> }
 export interface D1Database { prepare(query: string): D1Statement; batch(statements: D1Statement[]): Promise<unknown[]> }
 export interface R2Bucket {
   put(key: string, value: ArrayBuffer | ReadableStream | string, options?: { httpMetadata?: { contentType?: string; cacheControl?: string } }): Promise<unknown>;

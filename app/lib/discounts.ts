@@ -13,7 +13,7 @@ const fromRow = (row: Row): DiscountCode => ({
   endsAt: (row.ends_at as string) ?? null, active: row.active === 1 || row.active === true, note: (row.note as string) ?? "", createdAt: row.created_at as string,
 });
 
-export const normaliseCode = (code: unknown) => String(code ?? "").toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 32);
+const normaliseCode = (code: unknown) => String(code ?? "").toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 32);
 
 export async function listDiscounts() {
   const { results } = await getDb().prepare("SELECT * FROM discount_codes ORDER BY created_at DESC").all<Row>();

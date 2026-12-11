@@ -35,7 +35,8 @@ export async function fetchCheckoutPaid(checkoutId: string, expectedKobo: number
   const status = String(session.status ?? "").toLowerCase();
   const paymentStatus = String(session.payment_status ?? "").toLowerCase();
   const paid = ["completed", "succeeded", "paid"].includes(status) || ["succeeded", "paid"].includes(paymentStatus);
-  const amountOk = !session.amount || Math.round(parseFloat(session.amount) * 100) >= expectedKobo;
+  const receivedKobo = session.amount ? Math.round(parseFloat(session.amount) * 100) : 0;
+  const amountOk = receivedKobo >= expectedKobo && (!session.currency || session.currency === "NGN");
   return { paid: paid && amountOk, status, paymentStatus };
 }
 

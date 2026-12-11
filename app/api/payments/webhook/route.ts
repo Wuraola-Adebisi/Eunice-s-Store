@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { BachsWebhookError, verifyWebhook } from "../../../lib/bachs";
-import { getOrderByCheckout, recordWebhookEvent } from "../../../lib/orders";
+import { forgetWebhookEvent, getOrderByCheckout, recordWebhookEvent } from "../../../lib/orders";
 import { settleOrder } from "../../../lib/order-service";
 
 /** Finds a value by key anywhere in the event, because the payload shape differs between event types. */
@@ -36,6 +36,7 @@ export async function POST(request: Request) {
     await settleOrder(order.id);
   } catch (error) {
     console.error("Could not settle order from webhook", error);
+    await forgetWebhookEvent(event.id).catch(() => {});
     return new NextResponse("Retry", { status: 500 });
   }
   return new NextResponse(null, { status: 200 });
