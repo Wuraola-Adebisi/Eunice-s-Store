@@ -8,7 +8,7 @@ import { Area, Check, Csv, Field, List, Naira, Num, Photo, Section, Text } from 
 
 type Landing = ProductRecord["landing"];
 type Icon = Landing["benefits"][number]["icon"];
-const ICONS: [Icon, string][] = [["sparkle", "Sparkle"], ["heart", "Heart"], ["truck", "Delivery truck"], ["shield", "Shield"], ["sun", "Sun"], ["layers", "Layers"]];
+const ICONS: [Icon, string][] = [["palette", "Palette"], ["footprints", "Footprints"], ["eye", "Eye"], ["heart", "Heart"], ["truck", "Delivery truck"], ["shield", "Shield"], ["sun", "Sun"], ["layers", "Layers"]];
 const ARTS: [Landing["art"], string][] = [["cushion", "Cushion"], ["shoe", "Sneaker"], ["mule", "Mule"], ["lamp", "Lamp"]];
 
 /** Removes empty rows and empty optional fields before saving. */
@@ -123,8 +123,8 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
           render={(s, set) => <input className="ed-input" value={s} onChange={(e) => set(e.target.value)} placeholder="Easy to clean" />} />
         <List<{ name: string; values: string[] }> label="Choices the buyer must make" hint="Size, colour, style" items={l.options} onChange={(items) => L((x) => { x.options = items; })} blank={() => ({ name: "", values: [] })} addLabel="Add a choice"
           render={(o, set) => <><Text label="Name of the choice" value={o.name} onChange={(v) => set({ ...o, name: v })} placeholder="Size (EU)" /><Csv label="The options, separated by commas" values={o.values} onChange={(values) => set({ ...o, values })} hint="Cream, Amber" /></>} />
-        <List<{ title: string; body: string; icon: Icon }> label="Small benefit cards" hint="Shown under the photos, each with an icon" items={l.benefits} onChange={(items) => L((x) => { x.benefits = items.map((b) => ({ ...b, icon: b.icon ?? "sparkle" })); })} blank={() => ({ title: "", body: "", icon: "sparkle" as Icon })} addLabel="Add a card" max={6}
-          render={(b, set) => <><Field label="Icon"><select value={b.icon ?? "sparkle"} onChange={(e) => set({ ...b, icon: e.target.value as Icon })}>{ICONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field><Text label="Title" value={b.title} onChange={(v) => set({ ...b, title: v })} /><Area label="Sentence" rows={2} value={b.body} onChange={(v) => set({ ...b, body: v })} /></>} />
+        <List<{ title: string; body: string; icon: Icon }> label="Small benefit cards" hint="Shown under the photos, each with an icon" items={l.benefits} onChange={(items) => L((x) => { x.benefits = items.map((b) => ({ ...b, icon: b.icon ?? "heart" })); })} blank={() => ({ title: "", body: "", icon: "heart" as Icon })} addLabel="Add a card" max={6}
+          render={(b, set) => <><Field label="Icon"><select value={b.icon ?? "heart"} onChange={(e) => set({ ...b, icon: e.target.value as Icon })}>{ICONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field><Text label="Title" value={b.title} onChange={(v) => set({ ...b, title: v })} /><Area label="Sentence" rows={2} value={b.body} onChange={(v) => set({ ...b, body: v })} /></>} />
       </Section>
 
       <Section title="Offers and gift" hint="Buy more save, free gift">

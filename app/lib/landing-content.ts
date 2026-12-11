@@ -34,7 +34,7 @@ export type LandingContent = {
   /** Four close-up details shown around a product photo. */
   callouts?: { title: string; subtitle: string; items: { title: string; body: string }[] };
   benefitsTitle: string;
-  benefits: { title: string; body: string; icon: "sparkle" | "heart" | "truck" | "shield" | "sun" | "layers" }[];
+  benefits: { title: string; body: string; icon: "palette" | "footprints" | "eye" | "heart" | "truck" | "shield" | "sun" | "layers" }[];
   story: { title: string; body: string; image?: string };
   stepsTitle: string;
   steps: { title: string; body: string }[];
@@ -75,7 +75,7 @@ export const landingContent: Record<string, LandingContent> = {
     benefitsTitle: "What you get",
     benefits: [
       { title: "Velvet you want to touch", body: "The pile catches the light and feels soft the second you pick one up.", icon: "heart" },
-      { title: "Colour with a plan", body: "Rust, blush, sky, teal and olive sit well together, so mixing styles looks chosen.", icon: "sparkle" },
+      { title: "Colour with a plan", body: "Rust, blush, sky, teal and olive sit well together, so mixing styles looks chosen.", icon: "palette" },
       { title: "A faster refresh", body: "A new cushion changes a sofa quicker than a new paint colour and costs a fraction of it.", icon: "layers" },
       { title: "Fits every corner", body: "Sofa, bed, reading chair or the window seat nobody uses.", icon: "sun" },
     ],
@@ -121,7 +121,7 @@ export const landingContent: Record<string, LandingContent> = {
     ] },
     benefitsTitle: "Why they work",
     benefits: [
-      { title: "Goes with your wardrobe", body: "White and silver sits quietly next to almost every colour you own.", icon: "sparkle" },
+      { title: "Goes with your wardrobe", body: "White and silver sits quietly next to almost every colour you own.", icon: "palette" },
       { title: "Soft where it counts", body: "A thick sole takes the edge off long days on your feet.", icon: "heart" },
       { title: "Room to breathe", body: "Mesh panels let air through when the afternoon heats up.", icon: "sun" },
       { title: "A shape people notice", body: "The layered retro runner look catches the eye without shouting.", icon: "layers" },
@@ -171,7 +171,7 @@ export const landingContent: Record<string, LandingContent> = {
     ] },
     benefitsTitle: "Why they win mornings",
     benefits: [
-      { title: "One step on", body: "No laces and no buckles. Your foot goes in and you are out of the door.", icon: "sparkle" },
+      { title: "One step on", body: "No laces and no buckles. Your foot goes in and you are out of the door.", icon: "footprints" },
       { title: "A sole with presence", body: "The lug sole adds height and grip, and gives a plain outfit some weight.", icon: "layers" },
       { title: "Two moods", body: "Tan is warm and bright. Brown croc is darker and sharper.", icon: "heart" },
       { title: "Dress up or down", body: "Wear them with tailored trousers on Monday and denim on Saturday.", icon: "sun" },
@@ -219,7 +219,7 @@ export const landingContent: Record<string, LandingContent> = {
     benefitsTitle: "What it does for a room",
     benefits: [
       { title: "A glow that is kind to eyes", body: "Soft light at eye level is easier to sit in than a bright ceiling bulb.", icon: "sun" },
-      { title: "Good looking in daylight", body: "The sculpted shape works as decor even when it is switched off.", icon: "sparkle" },
+      { title: "Good looking in daylight", body: "The sculpted shape works as decor even when it is switched off.", icon: "eye" },
       { title: "Fits small spaces", body: "It sits on a bedside table, a shelf, a desk or a stack of books.", icon: "layers" },
       { title: "An easy gift", body: "Hard to dislike and simple to wrap.", icon: "heart" },
     ],
