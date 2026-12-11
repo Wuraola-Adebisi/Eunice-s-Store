@@ -920,3 +920,18 @@ body.has-buy-bar .lp-footer { padding-bottom: 104px; }
 .admin-card p button { min-height: 30px; margin-left: 6px; padding: 0 10px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .admin-card p button:hover { background: #f3f4f6; }
 .admin-note { align-items: center; }
+
+/* Admin: orders tabs and filters */
+.orders-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 16px; border-bottom: 1px solid var(--line); }
+.orders-tabs button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.orders-tabs button:hover { color: var(--ink); }
+.orders-tabs button[aria-selected="true"] { border-bottom-color: var(--ink); color: var(--ink); }
+.orders-tabs em { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: #eef0f3; font-size: 12px; font-style: normal; font-weight: 600; text-align: center; }
+.orders-filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 12px; }
+.orders-filters label { display: grid; gap: 4px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.orders-filters input, .orders-filters select { min-height: 38px; padding: 0 10px; border: 1px solid #d1d5db; background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 400; }
+.orders-search { flex: 1 1 260px; }
+.orders-count { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+.orders-count button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.orders-note, .orders-empty { margin: 0 0 14px; padding: 14px 16px; border-radius: 10px; background: #fff; border: 1px solid var(--line); color: var(--body); line-height: 1.5; }
+.admin-when { color: var(--muted); font-size: 13px; }
