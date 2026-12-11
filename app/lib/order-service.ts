@@ -43,7 +43,7 @@ export async function startCheckout(input: CheckoutInput, client: ClientInfo = {
   if (!name || !/^\S+@\S+\.\S+$/.test(email) || phone.replace(/\D/g, "").length < 7) throw new HttpError(400, "Enter your name, a valid email and a phone number.");
 
   const delivery: DeliveryChoice = { type: input.delivery?.type === "park" ? "park" : "home" };
-  const address = clean(input.delivery?.address, 500);
+  const address = clean(input.delivery?.address, 500).replace(/[.,\s]+$/, "");
   const city = clean(input.delivery?.city, 120);
   const state = clean(input.delivery?.state, 120);
   if (address.length < 5 || !city || !state) throw new HttpError(400, delivery.type === "park" ? "Enter the park name and address, city and state." : "Enter your street address, city and state.");

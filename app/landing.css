@@ -886,3 +886,37 @@ body.has-buy-bar .lp-footer { padding-bottom: 104px; }
 .ed-palette[aria-pressed="true"] { border-color: #0b2868; box-shadow: 0 0 0 2px #0b2868; }
 .ed-swatches { display: flex; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0, 0, 0, .12); }
 .ed-swatches i { width: 34px; height: 22px; }
+
+/* ---- Admin: calm theme. Neutral greys, no lime, small radii. Scoped so the shop is untouched. ---- */
+.admin-shell {
+  --ink: #1b2430; --body: #3d4654; --muted: #6b7280; --line: #e5e7eb; --tint: #f7f8fa; --tint-line: #e5e7eb;
+  --neon: #eef0f3; --neon-ink: #1b2430; --soft: #f3f4f6; --soft-2: #e9ebef;
+  background: #f7f8fa; color: var(--body); font-size: 15px;
+}
+.admin-side { background: #fff; color: var(--ink); border-right: 1px solid var(--line); }
+.side-brand { font-size: 17px; font-weight: 700; letter-spacing: 0; }
+.side-group { opacity: 1; color: var(--muted); font-size: 11px; font-weight: 600; }
+.side-item { min-height: 38px; border-radius: 8px; color: var(--body); font-weight: 500; font-size: 14px; }
+.side-item:hover { background: #f3f4f6; }
+.side-item[aria-current="page"] { background: #eef0f3; color: var(--ink); font-weight: 700; }
+.side-item em { background: #e5e7eb; color: var(--body); font-weight: 600; }
+.side-item[aria-current="page"] em { background: var(--ink); color: #fff; }
+.side-out { border-top-color: var(--line); }
+.side-toggle { border-color: var(--line); color: var(--ink); font-weight: 600; }
+.admin-h1 { font-size: 22px; font-weight: 700; letter-spacing: 0; margin-bottom: 16px; }
+.admin-content h2, .admin-content h3 { letter-spacing: 0; }
+.admin-card, .ed-product { border-radius: 10px; padding: 16px; box-shadow: none; }
+.admin-card header strong { font-size: 16px; }
+.admin-actions button, .admin-note button, .admin-upload, .mail-tabs button { min-height: 36px; padding: 0 14px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; }
+.admin-actions button:hover, .admin-note button:hover, .admin-upload:hover { background: #f3f4f6; }
+.mail-tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.admin-status { padding: 2px 8px; border-radius: 6px; background: #f3f4f6; color: var(--body); font-size: 12px; font-weight: 600; text-transform: capitalize; }
+.admin-status.is-paid { background: #e7f1ea; color: #25613a; }
+.admin-status.is-shipped { background: #e8eef8; color: #2f4a7a; }
+.admin-status.is-delivered { background: #e7f1ea; color: #25613a; }
+.admin-status.is-cancelled { background: #f6e8e6; color: #8a3a30; }
+.admin-shell input, .admin-shell select, .admin-shell textarea { border-radius: 8px; }
+.admin-shell .button-primary, .admin-shell .button-secondary { min-height: 38px; padding: 0 16px; border-radius: 8px; font-size: 14px; }
+.admin-card p button { min-height: 30px; margin-left: 6px; padding: 0 10px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.admin-card p button:hover { background: #f3f4f6; }
+.admin-note { align-items: center; }
