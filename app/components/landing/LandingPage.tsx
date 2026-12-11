@@ -11,7 +11,6 @@ import { deliveryWindow } from "../../lib/dates";
 import JsonLd from "../JsonLd";
 import { faqLd } from "../../lib/seo";
 import BuyBox from "./BuyBox";
-import StickyOffer from "./StickyOffer";
 import FeaturesSection from "./sections/FeaturesSection";
 import HowItWorksSection from "./sections/HowItWorksSection";
 import GallerySection from "./sections/GallerySection";
@@ -70,7 +69,6 @@ export default async function LandingPage({ product, settings, related = [] }: P
       {sections.map((block, i) => (
         <section key={block.id} id={block.id} className="lp-section" data-theme={block.theme} data-last={i === sections.length - 1 ? "" : undefined}>{block.node}</section>
       ))}
-      <StickyOffer name={product.name} priceKobo={product.priceKobo} cta="Choose options" />
     </main>
   );
 }

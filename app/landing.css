@@ -278,7 +278,6 @@
 .reveal.is-in { opacity: 1; transform: none; transition: opacity .7s var(--ease) var(--d, 0s), transform .7s var(--ease) var(--d, 0s); }
 .scroll-progress { position: absolute; inset: 0 0 auto 0; height: 4px; z-index: 5; background: transparent; }
 .scroll-progress div { height: 100%; transform-origin: left; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--neon), var(--brand)); }
-.site-header-wrap { position: relative; }
 
 .hero-simple { background: #fff; }
 .hero-line { display: block; opacity: 0; transform: translateY(40px); animation: rise .8s var(--ease) forwards; }
@@ -645,10 +644,9 @@
 .lp-featured-review { margin: 18px 0 0; padding: 14px 16px; border: 1px dashed var(--line-strong, var(--tint-line)); border-radius: 16px; background: var(--soft); }
 .lp-featured-review figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 14px; }
 .lp-featured-review blockquote { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--body); }
-body.has-buy-bar .lp-footer { padding-bottom: 104px; }
 .lp-narrow .lp-faq-list { margin-top: 28px; }
 
-@media (min-width: 861px) { .lp-left { position: sticky; top: 104px; align-self: start; } }
+@media (min-width: 861px) { .lp-left { position: sticky; top: calc(var(--announce-h) + var(--header-h) + 20px); align-self: start; } }
 /* A slimmer cookie notice that leaves the page readable */
 .cookie-banner { padding: 12px 18px; gap: 16px; }
 .cookie-copy strong { display: none; }
@@ -724,7 +722,7 @@ body.has-buy-bar .lp-footer { padding-bottom: 104px; }
 
 /* ---- Reviews ---- */
 .rv-layout { display: grid; grid-template-columns: 300px 1fr; gap: 32px; margin-top: 32px; align-items: start; }
-.rv-summary { position: sticky; top: calc(var(--header-h, 72px) + 16px); padding: 24px; border-radius: 22px; background: var(--soft); border: 1px solid var(--line); }
+.rv-summary { position: sticky; top: calc(var(--announce-h, 40px) + var(--header-h, 72px) + 16px); padding: 24px; border-radius: 22px; background: var(--soft); border: 1px solid var(--line); }
 .rv-score { display: grid; justify-items: start; gap: 4px; margin-bottom: 18px; }
 .rv-score strong { font-size: 56px; line-height: 1; color: var(--ink); }
 .rv-score span:last-child { color: var(--muted); font-weight: 600; font-size: 14px; }
@@ -938,15 +936,3 @@ body.has-buy-bar .lp-footer { padding-bottom: 104px; }
   .lp-verify-body { order: -1; }
   .lp-verify-cert { width: min(240px, 100%); justify-self: center; }
 }
-
-/* ---- Floating buy bar ---- */
-.lp-dock { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; gap: 16px; width: min(560px, calc(100% - 32px)); padding: 8px 8px 8px 22px; border-radius: 999px; background: var(--ink); color: #fff; box-shadow: var(--lift); transform: translate(-50%, calc(100% + 32px)); transition: transform .3s var(--ease); }
-.lp-dock.is-visible { transform: translate(-50%, 0); }
-.lp-dock-info { display: grid; flex: 1; min-width: 0; margin: 0; line-height: 1.25; }
-.lp-dock-info strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lp-dock-info span { font-size: 14px; color: var(--neon); font-weight: 700; }
-.lp-dock-cta { flex: none; min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--neon); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; transition: background .2s ease, color .2s ease; }
-.lp-dock-cta:hover { background: #fff; }
-.lp-dock-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-@media (max-width: 520px) { .lp-dock { padding-left: 18px; gap: 10px; } .lp-dock-cta { padding: 0 16px; } }
-@media (prefers-reduced-motion: reduce) { .lp-dock { transition: none; } }

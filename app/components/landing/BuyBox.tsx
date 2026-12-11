@@ -117,7 +117,7 @@ export default function BuyBox({ product, settings, arrival, rating, review }: P
         )}
         {error && <p className="lp-error" role="alert">{error}</p>}
 
-        <button type="button" ref={cta} className={`lp-cta ${added ? "is-added" : ""}`} onClick={add} disabled={unavailable} data-purchase-anchor>
+        <button type="button" ref={cta} className={`lp-cta ${added ? "is-added" : ""}`} onClick={add} disabled={unavailable}>
           {unavailable ? "Not available right now" : added ? "Added to cart \u2713" : <>Add to cart <span aria-hidden="true">·</span> <span key={pay} className="price-pop"><Price kobo={pay}/></span></>}
         </button>
 
