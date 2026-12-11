@@ -28,6 +28,10 @@ const mix = (a: string, b: string, amount: number) => { const [x, y] = [toRgb(a)
 const channel = (n: number) => { const c = n / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
 const luminance = (hex: string) => { const [r, g, b] = toRgb(hex); return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b); };
 const contrast = (a: string, b: string) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+/** How colourful a colour is, from 0 (grey) to 255. */
+const chroma = (hex: string) => { const rgb = toRgb(hex); return Math.max(...rgb) - Math.min(...rgb); };
+/** A light, washed-out accent (cream, beige, pale pink) that would vanish as a button on a white page. */
+const fadesOnWhite = (hex: string) => contrast(hex, "#ffffff") < 1.6 && chroma(hex) < 60;
 
 /** The CSS variables a product page sets on its wrapper. Nothing is returned for the standard palette. */
 export function paletteVars(id?: string): Record<string, string> | undefined {
@@ -35,7 +39,10 @@ export function paletteVars(id?: string): Record<string, string> | undefined {
   if (palette.id === DEFAULT_PALETTE.id) return undefined;
   const { brand, deep, accent, soft } = palette;
   const rgb = (hex: string) => toRgb(hex).join(", ");
+  // Main buttons use the accent when it stands out, and the brand colour when the accent is too pale to see on white.
+  const cta: Record<string, string> = fadesOnWhite(accent) ? { "--cta": brand, "--cta-ink": "#ffffff", "--cta-hover": deep, "--cta-hover-ink": "#ffffff" } : {};
   return {
+    ...cta,
     "--brand": brand, "--brand-deep": deep, "--ink": deep, "--neon": accent,
     "--neon-ink": contrast(accent, deep) >= 7 ? deep : "#101828",
     "--soft": mix(soft, "#ffffff", 0.55), "--soft-2": mix(soft, "#ffffff", 0.25),

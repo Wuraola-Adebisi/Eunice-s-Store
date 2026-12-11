@@ -33,6 +33,11 @@ export type LandingContent = {
   different?: { title: string; intro: string; points: { title: string; body: string }[] };
   /** Four close-up details shown around a product photo. */
   callouts?: { title: string; subtitle: string; items: { title: string; body: string }[] };
+  /**
+   * The written description under the buy box. Paragraphs are separated by a blank line.
+   * `note` is small print (for example "Colour may vary slightly"), `fit` is a sizing line, and `details` and `care` are bullet points.
+   */
+  about?: { body: string; note?: string; fit?: string; details?: string[]; care?: string[] };
   benefitsTitle: string;
   benefits: { title: string; body: string; icon: "palette" | "footprints" | "eye" | "heart" | "truck" | "shield" | "sun" | "layers" }[];
   story: { title: string; body: string; image?: string };

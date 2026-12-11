@@ -39,6 +39,17 @@ function cleaned(draft: ProductRecord): ProductRecord {
   l.options = l.options.filter((o) => keep(o.name) && o.values.length);
   if (!l.gift?.name?.trim()) delete l.gift; else if (!l.gift.image) delete l.gift.image;
   l.benefits = l.benefits.filter((b) => keep(b.title));
+  if (l.about) {
+    const a = l.about;
+    a.body = (a.body ?? "").trim();
+    a.details = (a.details ?? []).map((x) => x.trim()).filter(Boolean);
+    a.care = (a.care ?? []).map((x) => x.trim()).filter(Boolean);
+    if (!a.note?.trim()) delete a.note;
+    if (!a.fit?.trim()) delete a.fit;
+    if (!a.details.length) delete a.details;
+    if (!a.care.length) delete a.care;
+    if (!a.body && !a.note && !a.fit && !a.details && !a.care) delete l.about;
+  }
   l.steps = l.steps.filter((s) => keep(s.title));
   l.reviews = l.reviews.filter((r) => keep(r.name) && keep(r.body));
   l.faqs = l.faqs.filter(([q, a]) => keep(q) && keep(a));
@@ -67,6 +78,8 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
 
   const edit = (fn: (d: ProductRecord) => void) => { setMsg(""); setDraft((current) => { const next = structuredClone(current); fn(next); return next; }); };
   const L = (fn: (l: Landing) => void) => edit((d) => fn(d.landing));
+  const about = draft.landing.about ?? { body: "" };
+  const A = (fn: (x: NonNullable<Landing["about"]>) => void) => L((x) => { x.about = x.about ?? { body: "" }; fn(x.about); });
   // Products saved before packs existed show their old offers as packs, and are switched over when saved.
   const packs = draft.packs ?? packsFromLegacy(draft);
 
@@ -142,6 +155,16 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
           render={(o, set) => <><Text label="Name of the choice" value={o.name} onChange={(v) => set({ ...o, name: v })} placeholder="Size (EU)" /><Csv label="The options, separated by commas" values={o.values} onChange={(values) => set({ ...o, values })} hint="Cream, Amber" /></>} />
         <List<{ title: string; body: string; icon: Icon }> label="Small benefit cards" hint="Shown under the photos, each with an icon" items={l.benefits} onChange={(items) => L((x) => { x.benefits = items.map((b) => ({ ...b, icon: b.icon ?? "heart" })); })} blank={() => ({ title: "", body: "", icon: "heart" as Icon })} addLabel="Add a card" max={6}
           render={(b, set) => <><Field label="Icon"><select value={b.icon ?? "heart"} onChange={(e) => set({ ...b, icon: e.target.value as Icon })}>{ICONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field><Text label="Title" value={b.title} onChange={(v) => set({ ...b, title: v })} /><Area label="Sentence" rows={2} value={b.body} onChange={(v) => set({ ...b, body: v })} /></>} />
+      </Section>
+
+      <Section title="Product description" hint="Folding panels under the buy button: description, details and care">
+        <Area label="Description" rows={7} value={about.body} onChange={(v) => A((x) => { x.body = v; })} hint="What it is, what it is made of, how it feels and what to wear or use it with. Leave a blank line between paragraphs" />
+        <Text label="Small print (optional)" wide value={about.note} onChange={(v) => A((x) => { x.note = v; })} placeholder="Colour may vary slightly from screen to screen." hint="Shown in italics under the description" />
+        <Text label="Fit or size note (optional)" wide value={about.fit} onChange={(v) => A((x) => { x.fit = v; })} placeholder="Fits true to size. Take your usual size." />
+        <List<string> label="Details" hint="Short facts, one per line. Materials, measurements, what is in the box" items={about.details ?? []} onChange={(items) => A((x) => { x.details = items; })} blank={() => ""} addLabel="Add a detail" max={14}
+          render={(item, set) => <input className="ed-input" value={item} onChange={(e) => set(e.target.value)} placeholder="Upper: polished leather" />} />
+        <List<string> label="Care" hint="How to clean and look after it. Leave empty to hide" items={about.care ?? []} onChange={(items) => A((x) => { x.care = items; })} blank={() => ""} addLabel="Add a care point" max={8}
+          render={(item, set) => <input className="ed-input" value={item} onChange={(e) => set(e.target.value)} placeholder="Wipe clean with a soft, damp cloth" />} />
       </Section>
 
       <Section title="Packs and offers" hint="What each pack comes with">

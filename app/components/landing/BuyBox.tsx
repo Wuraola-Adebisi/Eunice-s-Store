@@ -16,6 +16,7 @@ import ProductGallery from "../ProductGallery";
 import { Sticker, Stars, Swoosh, Sparkle } from "./Graphics";
 import { Price } from "../Price";
 import FeaturedReview from "./FeaturedReview";
+import ProductAbout from "./ProductAbout";
 
 type Props = { product: ProductRecord; settings: StoreSettings; arrival: string; rating: { average: number; count: number } | null; review: React.ComponentProps<typeof FeaturedReview>["review"] };
 
@@ -126,6 +127,7 @@ export default function BuyBox({ product, settings, arrival, rating, review }: P
           <li><Lock size={18} aria-hidden="true" /> <span>Pay securely online. Nothing to pay at the door.</span></li>
         </ul>
         <FeaturedReview review={review} />
+        <ProductAbout about={product.landing.about} />
       </div>
     </div>
   );
