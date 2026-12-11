@@ -37,7 +37,8 @@ export const defaultSettings: StoreSettings = {
   metaPixelId: "",
   sampleReviews: true,
   reviewRequests: { enabled: true, afterDays: 3, thanksCode: "" },
-  supportEmail: "hello@eunicestore.com",
+  // Temporary: order alerts go to this address while testing. Use the store address before launch (Admin > Settings).
+  supportEmail: "wuraola.adebisi@gmail.com",
   returnDays: 7,
   freeDelivery: true,
   riderCodeEntryEnabled: false,

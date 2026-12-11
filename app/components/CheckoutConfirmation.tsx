@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCart } from "./useCart";
 import { pixelEvent, pixelValue } from "../lib/pixel";
 
-type Paid = { orderNumber: string; deliveryCode: string; deliveryType: "home" | "park"; parkName: string | null; email: string };
+type Paid = { orderNumber: string; deliveryCode: string; deliveryType: "home" | "park"; parkName: string | null; email: string; emailsOn?: boolean };
 
 export default function CheckoutConfirmation({ orderId }: { orderId: string }) {
   const [status, setStatus] = useState<"checking" | "paid" | "pending" | "error">("checking");
@@ -56,13 +56,13 @@ export default function CheckoutConfirmation({ orderId }: { orderId: string }) {
     return (
       <section className="checkout-result is-paid">
         <h2>Payment received. Thank you.</h2>
-        <p>Order <strong>{paid.orderNumber}</strong>. A confirmation has been sent to {paid.email}.</p>
+        <p>Order <strong>{paid.orderNumber}</strong>.{paid.emailsOn ? ` A confirmation is on its way to ${paid.email}.` : " Please save your order number and the code below."}</p>
         <div className="code-card" aria-label="Your delivery code">
           <span>Your delivery code</span>
           <strong>{paid.deliveryCode}</strong>
           <p>Say this code to the {paid.deliveryType === "park" ? "park agent" : "rider"} when your order arrives. They only hand it over if it matches.</p>
         </div>
-        <p>{paid.deliveryType === "park" ? `Pickup: ${paid.parkName}.` : "Your order will be delivered to your address."} We emailed the code to you too.</p>
+        <p>{paid.deliveryType === "park" ? `Pickup: ${(paid.parkName ?? "").replace(/[.\s]+$/, "")}.` : "Your order will be delivered to your address."}{paid.emailsOn ? " We are emailing the code to you too." : ""}</p>
         <div className="actions"><Link className="button-primary" href="/">Keep browsing</Link></div>
       </section>
     );
