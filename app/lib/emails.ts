@@ -30,28 +30,27 @@ const copy: Record<EmailKind, { subject: (n: string) => string; kicker: string; 
 /** The wordmark in plain HTML, so it shows even when images are blocked. */
 const logo = (brand: StoreSettings["brand"]) => `<span style="font-size:26px;font-weight:900;letter-spacing:-.055em;color:${DEEP}">${esc(brand.short)}</span> ${brand.tag ? `<span style="display:inline-block;padding:2px 6px;border-radius:5px;background:${NEON};color:${DEEP};font-size:12px;font-weight:800;vertical-align:middle;position:relative;top:-2px">${esc(brand.tag)}</span>` : ""}`;
 
-function tracker(step: number) {
+function tracker(step: number, date: string) {
   const labels = ["Paid", "On the way", "Delivered"];
   const cells = labels.map((label, index) => {
-    const done = index < step;
-    const now = index === step;
-    const bg = done || now ? BLUE : "#ffffff";
-    const fg = done || now ? "#ffffff" : MUTED;
-    const ring = now ? `box-shadow:0 0 0 4px ${DEEP}22;` : "";
-    return `<td align="center" style="width:33%;padding:0 2px"><div style="width:34px;height:34px;line-height:34px;border-radius:17px;background:${bg};color:${fg};font-weight:800;font-size:14px;border:2px solid ${BLUE};${ring}text-align:center;margin:0 auto">${done ? "&#10003;" : index + 1}</div><div style="margin-top:8px;font-size:12px;font-weight:${now ? 800 : 600};color:${INK}">${label}</div></td>`;
+    const reached = index <= step;
+    return `<td style="width:33%;padding:0 3px;vertical-align:top"><div style="height:5px;border-radius:3px;background:${reached ? BLUE : LINE}"></div><div style="margin-top:8px;font-size:12px;font-weight:${index === step ? 800 : 600};color:${reached ? INK : MUTED};text-align:left">${label}</div>${index === step ? `<div style="font-size:12px;color:${MUTED};text-align:left">${esc(date)}</div>` : ""}</td>`;
   });
   return `<table role="presentation" width="100%" style="margin-top:26px"><tr>${cells.join("")}</tr></table>`;
 }
 
 function codeBoxes(code: string) {
-  const cells = code.split("").map((digit) => `<td style="padding:0 5px"><div style="width:58px;height:72px;line-height:72px;border-radius:14px;background:${NEON};color:${INK};font-size:40px;font-weight:900;text-align:center">${esc(digit)}</div></td>`).join("");
-  return `<table role="presentation" align="center" style="margin:16px auto 0"><tr>${cells}</tr></table>`;
+  const cells = code.split("").map((digit) => `<td style="padding:0 3px 0 0"><div style="width:38px;height:50px;line-height:50px;border-radius:10px;background:${NEON};color:${INK};font-size:28px;font-weight:900;text-align:center">${esc(digit)}</div></td>`).join("");
+  return `<table role="presentation" style="margin:10px 0 0"><tr>${cells}</tr></table>`;
 }
 
 export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreSettings, siteUrl: string) {
   const c = copy[kind];
   const site = siteUrl.replace(/\/$/, "");
   const firstName = order.name.split(" ")[0] || "there";
+  const stepIso = kind === "delivered" ? order.deliveredAt : kind === "shipped" ? order.shippedAt : order.paidAt ?? order.createdAt;
+  const stepDate = new Date(stepIso ?? order.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Africa/Lagos" });
+  const etaLine = `Expected ${settings.deliveryDaysMin} to ${settings.deliveryDaysMax} working days from dispatch.`;
   const who = order.deliveryType === "park" ? "park agent" : "rider";
 
   const items = order.items.map((item) => {
@@ -70,10 +69,8 @@ export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreS
     : `<strong style="color:${INK}">Home delivery</strong><br>${esc(order.address ?? "")}<br>${esc([order.city, order.state].filter(Boolean).join(", "))}`;
 
   const code = order.deliveryCode && kind !== "delivered"
-    ? `<tr><td style="padding:0 28px"><div style="margin-top:28px;padding:26px 20px;border-radius:20px;background:${BLUE};text-align:center;color:#fff">
-        <div style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:${NEON}">Your delivery code</div>
-        ${codeBoxes(order.deliveryCode)}
-        <div style="margin-top:16px;font-size:14px;line-height:1.55;color:#dbe6ff">Say this code to the ${who} <strong style="color:#fff">when your order arrives</strong>. We gave the same code to them, and they only hand over the parcel if it matches.</div></div></td></tr>` : "";
+    ? `<div style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${MUTED}">Delivery code</div>${codeBoxes(order.deliveryCode)}<div style="margin-top:8px;font-size:13px;line-height:1.5;color:${BODY}">Say it to the ${who} when your order arrives.</div>`
+    : "";
 
   const next = kind === "confirmation"
     ? ["We pack your order and send you a message when it leaves.", `Keep your phone close. Your ${who} may call you.`, `When it arrives, say your 4-digit code to the ${who}.`]
@@ -88,15 +85,15 @@ export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreS
   <div style="display:none;max-height:0;overflow:hidden">${esc(c.lead)}</div>
   <table role="presentation" width="100%" style="background:#eef2fb"><tr><td align="center" style="padding:24px 12px">
     <table role="presentation" width="100%" style="max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden">
-      <tr><td style="padding:22px 28px"><table role="presentation" width="100%"><tr><td>${logo(settings.brand)}</td><td align="right" style="font-size:13px;font-weight:700;color:${MUTED}">Order ${esc(order.number)}</td></tr></table></td></tr>
-      <tr><td style="background:${NEON};padding:34px 28px 30px;color:${INK}">
-        <span style="display:inline-block;padding:5px 14px;border-radius:999px;background:${BLUE};color:#fff;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase">${c.kicker}</span>
-        <div style="margin-top:14px;font-size:34px;line-height:1.08;font-weight:900;letter-spacing:-.03em;color:${INK}">${esc(c.title(firstName))}</div>
-        <div style="margin-top:12px;font-size:16px;line-height:1.55;color:${INK}">${esc(c.lead)}</div>
-        ${tracker(c.step)}
+      <tr><td align="center" style="padding:30px 28px 0">${logo(settings.brand)}</td></tr>
+      <tr><td align="center" style="padding:34px 28px 0">
+        <span style="display:inline-block;padding:5px 14px;border-radius:999px;background:${NEON};color:${INK};font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase">${c.kicker}</span>
+        <div style="margin-top:16px;font-size:34px;line-height:1.1;font-weight:900;letter-spacing:-.03em;color:${INK}">${esc(c.title(firstName))}</div>
+        <div style="margin-top:12px;font-size:16px;line-height:1.55;color:${BODY}">${esc(c.lead)}</div>
+        <div style="margin-top:10px;font-size:13px;font-weight:700;color:${MUTED}">Order ${esc(order.number)}</div>
       </td></tr>
-      ${code}
-      <tr><td style="padding:8px 28px 28px">
+      <tr><td style="padding:0 28px">${tracker(c.step, stepDate)}</td></tr>
+      <tr><td style="padding:0 28px 32px">
         <div style="margin-top:28px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${MUTED}">Your order</div>
         <table role="presentation" width="100%" style="margin-top:6px">${items}</table>
         ${gifts}
@@ -107,16 +104,19 @@ export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreS
           <tr><td style="padding:4px 0">Delivery</td><td style="text-align:right">${order.deliveryFeeKobo === 0 ? "Free" : formatPrice(order.deliveryFeeKobo)}</td></tr>
           <tr><td style="padding:12px 0 0;font-size:19px;font-weight:900;color:${INK};border-top:2px solid ${INK}">Total paid</td><td style="padding:12px 0 0;text-align:right;font-size:19px;font-weight:900;color:${INK};border-top:2px solid ${INK}">${formatPrice(order.totalKobo)}</td></tr>
         </table>
-        <div style="margin-top:24px;padding:16px 18px;border-radius:16px;background:${SOFT};font-size:14px;line-height:1.6;color:${BODY}">${deliveryLine}<div style="margin-top:8px;color:${MUTED}">Expected ${settings.deliveryDaysMin} to ${settings.deliveryDaysMax} working days from dispatch.</div></div>
+        <table role="presentation" width="100%" style="margin-top:28px;border-top:1px solid ${LINE}"><tr>
+          <td style="width:${code ? "50%" : "100%"};padding:20px 12px 0 0;vertical-align:top;font-size:14px;line-height:1.6;color:${BODY}"><div style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${MUTED}">Delivering to</div><div style="margin-top:6px">${esc(order.name)}<br>${deliveryLine}<div style="margin-top:6px;color:${MUTED}">${esc(etaLine)}</div></div></td>
+          ${code ? `<td style="width:50%;padding:20px 0 0 12px;vertical-align:top">${code}</td>` : ""}
+        </tr></table>
+        <table role="presentation" width="100%" style="margin-top:22px;border-top:1px solid ${LINE}"><tr><td style="padding:16px 0 0;font-size:14px;line-height:1.5;color:${BODY}"><strong style="color:${INK}">${settings.returnDays}-day return guarantee</strong><br>Not for you? Send it back within ${settings.returnDays} days of delivery.</td></tr></table>
         ${nextBlock}
         <div style="margin-top:30px;text-align:center"><a href="${esc(trackUrl)}" style="display:inline-block;padding:16px 34px;border-radius:999px;background:${BLUE};color:#ffffff;font-weight:800;font-size:16px;text-decoration:none">Track your order</a>
         <div style="margin-top:10px;font-size:13px;color:${MUTED}">Use order ${esc(order.number)} and this email address.</div></div>
       </td></tr>
-      <tr><td style="background:${DEEP};padding:24px 28px;font-size:13px;line-height:1.7;color:#c9d6f5">
-        <strong style="color:${NEON};font-size:15px">${esc(settings.brand.name)}</strong><br>
+      <tr><td align="center" style="padding:22px 28px 30px;border-top:1px solid ${LINE};font-size:13px;line-height:1.7;color:${MUTED}">
+        ${helpLine(settings, `Hi, I have a question about order ${order.number}`, true)}<br>
         ${settings.cac.isPlaceholder ? "" : `${esc(settings.cac.businessName)} &middot; ${esc(settings.cac.rcNumber)}<br>`}
-        ${helpLine(settings, `Hi, I have a question about order ${order.number}`)}<br>
-        <a href="${site}/returns" style="color:#fff">Returns</a> &middot; <a href="${site}/shipping" style="color:#fff">Delivery</a> &middot; <a href="${site}/faq" style="color:#fff">FAQs</a> &middot; <a href="${site}/privacy" style="color:#fff">Privacy</a>
+        <a href="${site}/returns" style="color:${MUTED}">Returns</a> &middot; <a href="${site}/shipping" style="color:${MUTED}">Delivery</a> &middot; <a href="${site}/faq" style="color:${MUTED}">FAQs</a> &middot; <a href="${site}/privacy" style="color:${MUTED}">Privacy</a>
       </td></tr>
     </table>
   </td></tr></table></body></html>`;
@@ -125,11 +125,11 @@ export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreS
 }
 
 /** The help line in the footer of every email: WhatsApp first, because buyers want a quick answer. */
-function helpLine(settings: StoreSettings, message: string) {
+function helpLine(settings: StoreSettings, message: string, light = false) {
   const wa = settings.whatsappNumber.replace(/\D/g, "");
-  const mail = `<a href="mailto:${esc(settings.supportEmail)}" style="color:#fff">${esc(settings.supportEmail)}</a>`;
+  const mail = `<a href="mailto:${esc(settings.supportEmail)}" style="color:${light ? BLUE : "#fff"}">${esc(settings.supportEmail)}</a>`;
   return wa
-    ? `Questions? <a href="https://wa.me/${wa}?text=${encodeURIComponent(message)}" style="color:${NEON};font-weight:800">Chat with us on WhatsApp</a> or write to ${mail}.`
+    ? `Questions? <a href="https://wa.me/${wa}?text=${encodeURIComponent(message)}" style="color:${light ? BLUE : NEON};font-weight:800">Chat with us on WhatsApp</a> or write to ${mail}.`
     : `Questions? Reply to this email or write to ${mail}.`;
 }
 
