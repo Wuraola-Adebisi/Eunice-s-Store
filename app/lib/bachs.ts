@@ -1,4 +1,4 @@
-import { Bachs, webhooks, BachsWebhookError } from "@bachs/sdk";
+import { Bachs, BachsApiError, webhooks, BachsWebhookError } from "@bachs/sdk";
 import type { Order } from "./orders";
 import { secret } from "./db";
 import { nairaString } from "./pricing";
@@ -12,20 +12,34 @@ function client() {
   return new Bachs({ apiKey, ...(baseURL ? { baseURL } : {}) });
 }
 
+/** Writes what Bachs said to the worker log (view with wrangler tail). No keys or card data are involved. */
+function logBachsFailure(label: string, error: unknown) {
+  if (error instanceof BachsApiError) {
+    console.error(label, { status: error.statusCode, code: error.errorCode, fields: error.fieldErrors, requestId: error.requestId, body: error.body });
+  } else {
+    console.error(label, error);
+  }
+}
+
 /** Opens a hosted Bachs checkout for the exact order total. Returns the page to send the buyer to. */
 export async function createBachsCheckout(order: Order, siteUrl: string) {
   const bachs = client();
-  const session = await bachs.checkoutSessions.create(
-    {
-      pricing: { currency: "NGN", price_type: "fixed", amount: nairaString(order.totalKobo) },
-      customer: { email: order.email, name: order.name, phone_number: order.phone },
-      reference: order.number,
-      metadata: { order_id: order.id, order_number: order.number },
-      success_url: `${siteUrl}/checkout/confirmation?order=${encodeURIComponent(order.id)}`,
-      cancel_url: `${siteUrl}/checkout`,
-    },
-    { idempotencyKey: `checkout-${order.id}` },
-  );
+  const session = await bachs.checkoutSessions
+    .create(
+      {
+        pricing: { currency: "NGN", price_type: "fixed", amount: nairaString(order.totalKobo) },
+        customer: { email: order.email, name: order.name, phone_number: order.phone },
+        reference: order.number,
+        metadata: { order_id: order.id, order_number: order.number },
+        success_url: `${siteUrl}/checkout/confirmation?order=${encodeURIComponent(order.id)}`,
+        cancel_url: `${siteUrl}/checkout`,
+      },
+      { idempotencyKey: `checkout-${order.id}` },
+    )
+    .catch((error: unknown) => {
+      logBachsFailure("Could not open Bachs checkout", error);
+      throw error;
+    });
   return { checkoutId: session.checkout_id, url: session.checkout_url };
 }
 

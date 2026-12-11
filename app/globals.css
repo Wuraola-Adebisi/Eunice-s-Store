@@ -518,3 +518,12 @@ body.has-buy-bar .floating-actions { bottom: calc(90px + env(safe-area-inset-bot
 .quick-select { min-height: 42px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-weight: 600; }
 .product-info { display: flex; flex-direction: column; gap: 2px; }
 .quick-add { margin-top: auto; padding-top: 8px; }
+
+/* Cart drawer: offer line, savings row and line details */
+.offer-nudge { margin: 14px 20px 0; padding: 12px 14px; border-radius: 12px; background: var(--soft); color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.45; }
+.drawer-line-options { color: var(--muted); font-size: 14px; }
+.drawer-line-info .free-tag { margin-left: 8px; }
+.drawer-saved { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 15px; }
+.drawer-saved strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.drawer-foot .button-primary { margin-top: 6px; }
+.free-tag { padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--ink); font-size: 12px; font-style: normal; font-weight: 700; }
