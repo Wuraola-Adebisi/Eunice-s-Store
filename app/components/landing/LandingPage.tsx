@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import type { ProductRecord } from "../../lib/cms";
 import { ratingSummary } from "../../lib/cms";
-import { topReview } from "../../lib/cms";
 import { getSiteContent, getText } from "../../lib/site-copy";
 import { pageFaqs } from "../../lib/page-faqs";
 import { packSizes } from "../../lib/offers";
@@ -63,7 +62,7 @@ export default async function LandingPage({ product, settings, related = [] }: P
   return (
     <main className="lp" data-product={product.id}>
       <JsonLd data={faqLd(faqs.map((f) => [f.q, f.a]))} />
-      <section id="buy" className="lp-section lp-hero" data-theme="white"><div className="lp-wrap"><BuyBox product={product} settings={settings} arrival={arrival} rating={rating} review={topReview(product, 200)} /></div></section>
+      <section id="buy" className="lp-section lp-hero" data-theme="white"><div className="lp-wrap"><BuyBox product={product} settings={settings} arrival={arrival} rating={rating} /></div></section>
       <PixelEvent name="ViewContent" params={{ content_ids: [product.id], content_name: product.name, content_type: "product", value: product.priceKobo / 100, currency: "NGN" }} />
       <PerksStrip perks={perksOf(product, settings, rating)} />
       {sections.map((block, i) => (

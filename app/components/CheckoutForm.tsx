@@ -13,6 +13,7 @@ import DetailsFields from "./checkout/DetailsFields";
 import DeliveryFields, { type DeliveryType } from "./checkout/DeliveryFields";
 import OrderSummary from "./checkout/OrderSummary";
 import { useDiscount } from "./checkout/useDiscount";
+import PaymentMethods from "./PaymentMethods";
 import { startPayment } from "./checkout/startPayment";
 
 export default function CheckoutForm() {
@@ -83,7 +84,10 @@ export default function CheckoutForm() {
         <DetailsFields prefill={prefill} onEmailBlur={rememberCart} />
         <DeliveryFields type={type} onType={setType} free={priced.freeDelivery} parkFeeKobo={settings.parkPickupFeeKobo} homeFeeKobo={settings.homeDeliveryFeeKobo} />
         {error && <p className="checkout-error" role="alert">{error}</p>}
-        <button className="button-primary checkout-submit" type="submit" disabled={busy}>{busy ? "Preparing your order…" : `Pay ${formatPrice(priced.totalKobo)}`}</button>
+        <div className="checkout-pay">
+          <button className="button-primary checkout-submit" type="submit" disabled={busy}>{busy ? "Preparing your order…" : `Pay ${formatPrice(priced.totalKobo)}`}</button>
+          <PaymentMethods />
+        </div>
       </form>
       <OrderSummary priced={priced} discount={discount} />
     </section>

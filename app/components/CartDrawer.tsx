@@ -10,6 +10,7 @@ import { useDialog } from "./useDialog";
 import { usePricedCart } from "./StoreData";
 import OfferNudge, { nudgeText } from "./OfferNudge";
 import { Price } from "./Price";
+import DeliveryFeeNote from "./DeliveryFeeNote";
 import { KeepBrowsing } from "./HomeLink";
 
 const HOME = { type: "home" as const };
@@ -69,7 +70,7 @@ export default function CartDrawer() {
             <div className="drawer-foot">
               {priced.savingsKobo > 0 && <div className="drawer-saved"><span>You saved</span><strong><Price kobo={priced.savingsKobo}/></strong></div>}
               <div className="drawer-subtotal"><span>Subtotal</span><strong><Price kobo={priced.subtotalKobo}/></strong></div>
-              <p>{priced.freeDelivery ? "Delivery is free on this order." : "Delivery is added at checkout, based on park pickup or home delivery."}</p>
+              <DeliveryFeeNote free={priced.freeDelivery} />
               <Link className="button-primary" href="/checkout" onClick={closeDrawer}>Checkout</Link>
             </div>
           </>

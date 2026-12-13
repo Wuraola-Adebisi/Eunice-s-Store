@@ -9,20 +9,23 @@ import type { StoreSettings } from "../../lib/settings";
 import { bundleSavingFor, freeUnitsFor } from "../../lib/pricing";
 import QtyStepper from "./pack/QtyStepper";
 import OfferNote from "./pack/OfferNote";
+import PackTiles from "./pack/PackTiles";
+import MobileBuyBar from "./MobileBuyBar";
+import BuyProof from "./BuyProof";
+import { packSizes } from "../../lib/offers";
 import OptionPicker from "./pack/OptionPicker";
 import { useCart } from "../useCart";
 import { pixelEvent, pixelValue } from "../../lib/pixel";
 import ProductGallery from "../ProductGallery";
-import { Sticker, Stars, Swoosh, Sparkle } from "./Graphics";
+import { Sticker, Stars } from "./Graphics";
 import { Price } from "../Price";
-import FeaturedReview from "./FeaturedReview";
 import ProductAbout from "./ProductAbout";
 
-type Props = { product: ProductRecord; settings: StoreSettings; arrival: string; rating: { average: number; count: number } | null; review: React.ComponentProps<typeof FeaturedReview>["review"] };
+type Props = { product: ProductRecord; settings: StoreSettings; arrival: string; rating: { average: number; count: number } | null };
 
 const needsChoice = (name: string) => /size/i.test(name);
 
-export default function BuyBox({ product, settings, arrival, rating, review }: Props) {
+export default function BuyBox({ product, settings, arrival, rating }: Props) {
   const { addItem, openDrawer } = useCart();
   const options = product.landing.options;
   const [qty, setQty] = useState(1);
@@ -42,6 +45,12 @@ export default function BuyBox({ product, settings, arrival, rating, review }: P
   }
 
   useEffect(() => {
+    const onAdd = () => add();
+    window.addEventListener("buy-box-add", onAdd);
+    return () => window.removeEventListener("buy-box-add", onAdd);
+  });
+
+  useEffect(() => {
     const onPick = (event: Event) => pickPack(Number((event as CustomEvent).detail) || 1);
     window.addEventListener("pick-pack", onPick);
     return () => window.removeEventListener("pick-pack", onPick);
@@ -55,6 +64,10 @@ export default function BuyBox({ product, settings, arrival, rating, review }: P
   const free = freeUnitsFor(qty, product);
   const pay = product.priceKobo * (qty - free) - bundleSavingFor(qty, product);
   const unavailable = product.availability === "outOfStock" || product.availability === "comingSoon";
+  // What the same quantity would cost at full price, so a sale or pack saving can be shown against it.
+  const fullKobo = (product.compareAtPriceKobo && product.compareAtPriceKobo > product.priceKobo ? product.compareAtPriceKobo : product.priceKobo) * qty;
+  const packs = packSizes(product, product.landing.gift?.name, settings.freeDelivery);
+  const stockText = product.availability === "inStock" ? (typeof product.stock === "number" && product.stock <= LOW_STOCK ? `Only ${product.stock} left` : "In stock") : product.availability === "comingSoon" ? "Coming soon" : "Sold out";
 
   function add() {
     for (const unit of units) {
@@ -85,24 +98,29 @@ export default function BuyBox({ product, settings, arrival, rating, review }: P
     <div className="lp-buy">
       <div className="lp-left">
       <div className="lp-gallery">
-        <Swoosh className="lp-hero-swoosh" />
-        <Sparkle className="lp-hero-sparkle lp-hero-sparkle-a" size={34} />
-        <Sparkle className="lp-hero-sparkle lp-hero-sparkle-b" size={22} />
         <div className="lp-gallery-frame"><ProductGallery name={product.name} image={product.image} imageAlt={product.imageAlt} images={product.galleryImages} /></div>
         <Sticker text={product.landing.sticker} className="lp-hero-sticker" />
       </div>
       </div>
-      <div className="lp-buy-card">
+      <div className="lp-buy-card lp-pdp">
         {rating && <a className="lp-rating" href="#reviews"><Stars rating={rating.average} /> <strong>{rating.average}</strong> <span>{rating.count} {rating.count === 1 ? "review" : "reviews"}</span></a>}
-        <h1>{product.landing.headline}</h1>
-        <p className="lp-product-name">{product.name} <span className={`lp-stock is-${product.availability}`}>{product.availability === "inStock" ? (typeof product.stock === "number" && product.stock <= LOW_STOCK ? `Only ${product.stock} left` : "In stock") : product.availability === "comingSoon" ? "Coming soon" : "Sold out"}</span></p>
+        <h1>{product.name}</h1>
         <p className="lp-sub">{product.landing.subheadline}</p>
         {product.landing.highlights.length > 0 && (
-          <ul className="lp-chips">{product.landing.highlights.slice(0, 3).map((item) => <li key={item}><Check size={15} aria-hidden="true" /> {item}</li>)}</ul>
+          <ul className="lp-ticks">{product.landing.highlights.slice(0, 3).map((item) => <li key={item}><Check size={15} strokeWidth={2.6} aria-hidden="true" /> {item}</li>)}</ul>
         )}
 
-        <QtyStepper qty={qty} onChange={pickPack} max={stockLimit(product)} />
-        <OfferNote product={product} qty={qty} freeDelivery={settings.freeDelivery} />
+        <div className="lp-price-row">
+          <strong className="lp-price"><span key={pay} className="price-pop"><Price kobo={pay} /></span></strong>
+          {fullKobo > pay && <s className="lp-price-was"><Price kobo={fullKobo} /></s>}
+          {fullKobo > pay && <span className="lp-price-save">Save <Price kobo={fullKobo - pay} /></span>}
+          {qty > 1 && <span className="lp-price-for">for {qty}</span>}
+          <span className={`lp-stock is-${product.availability}`}>{stockText}</span>
+        </div>
+
+        {packs.length > 1
+          ? <PackTiles product={product} packs={packs} qty={qty} freeDelivery={settings.freeDelivery} onPick={pickPack} />
+          : <OfferNote product={product} qty={qty} freeDelivery={settings.freeDelivery} />}
 
         {options.length > 0 && (
           <div className="lp-options" id="options">
@@ -118,17 +136,21 @@ export default function BuyBox({ product, settings, arrival, rating, review }: P
         )}
         {error && <p className="lp-error" role="alert">{error}</p>}
 
-        <button type="button" ref={cta} className={`lp-cta ${added ? "is-added" : ""}`} onClick={add} disabled={unavailable}>
-          {unavailable ? "Not available right now" : added ? "Added to cart \u2713" : <>Add to cart <span aria-hidden="true">·</span> <span key={pay} className="price-pop"><Price kobo={pay}/></span></>}
-        </button>
+        <div className="lp-buy-row" data-buy-row>
+          <QtyStepper qty={qty} onChange={pickPack} max={stockLimit(product)} compact />
+          <button type="button" ref={cta} className={`lp-cta ${added ? "is-added" : ""}`} onClick={add} disabled={unavailable}>
+            {unavailable ? "Not available right now" : added ? "Added to cart \u2713" : "Add to cart"}
+          </button>
+        </div>
 
-        <ul className="lp-reassure">
-          <li><Truck size={18} aria-hidden="true" /> <span>Get it by <strong>{arrival}</strong></span></li>
-          <li><Lock size={18} aria-hidden="true" /> <span>Pay securely online. Nothing to pay at the door.</span></li>
+        <ul className="lp-assure">
+          <li><Truck size={17} aria-hidden="true" /> <span>Get it by <strong>{arrival}</strong></span></li>
+          <li><Lock size={17} aria-hidden="true" /> <span>Secure online payment</span></li>
         </ul>
-        <FeaturedReview review={review} />
+        <BuyProof reviews={product.landing.reviews} returnDays={settings.returnDays} />
         <ProductAbout about={product.landing.about} />
       </div>
+      <MobileBuyBar name={product.name} priceKobo={pay} disabled={unavailable} />
     </div>
   );
 }
