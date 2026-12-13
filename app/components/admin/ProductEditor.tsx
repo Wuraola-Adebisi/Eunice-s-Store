@@ -58,7 +58,7 @@ function cleaned(draft: ProductRecord): ProductRecord {
   if (l.intro) { l.intro.lines = l.intro.lines.filter(keep); if (!keep(l.intro.title)) delete l.intro; }
   if (l.problem) { l.problem.points = l.problem.points.filter((p) => keep(p.title)); if (!keep(l.problem.title) || !l.problem.points.length) delete l.problem; }
   if (l.different) { l.different.points = l.different.points.filter((p) => keep(p.title)); if (!keep(l.different.title) || !l.different.points.length) delete l.different; }
-  if (l.callouts) { l.callouts.items = l.callouts.items.filter((p) => keep(p.title)); if (!keep(l.callouts.title) || !l.callouts.items.length) delete l.callouts; }
+  if (l.callouts) { l.callouts.items = l.callouts.items.filter((p) => keep(p.title)); if (!l.callouts.items.length) delete l.callouts; }
   return d;
 }
 
@@ -190,8 +190,7 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
       </Section>
 
       <Section title="Up close and specifications" hint="Details labelled around the main photo, then the spec list">
-        <Text label="Heading" wide value={callouts.title} onChange={(v) => L((x) => { x.callouts = { ...callouts, title: v }; })} />
-        <Text label="Line under the heading" wide value={callouts.subtitle} onChange={(v) => L((x) => { x.callouts = { ...callouts, subtitle: v }; })} />
+        <Text label="Line under the heading" hint="The heading itself is set once for every product in Site text" wide value={callouts.subtitle} onChange={(v) => L((x) => { x.callouts = { ...callouts, subtitle: v }; })} />
         <List<{ title: string; body: string }> label="Details" items={callouts.items} onChange={(items) => L((x) => { x.callouts = { ...callouts, items }; })} blank={() => ({ title: "", body: "" })} addLabel="Add a detail" max={4}
           render={(p, set) => <><Text label="Title" value={p.title} onChange={(v) => set({ ...p, title: v })} /><Text label="Short line" value={p.body} onChange={(v) => set({ ...p, body: v })} /></>} />
         <List<[string, string]> label="Specifications" hint="Shown under the close-up photos. For example Material: Velvet. Sizes and colours are added on their own" items={l.specs ?? []} onChange={(items) => L((x) => { x.specs = items; })} blank={() => ["", ""]} addLabel="Add a row"

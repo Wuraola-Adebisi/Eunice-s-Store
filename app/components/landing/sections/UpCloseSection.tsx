@@ -14,7 +14,7 @@ export function specRows(product: ProductRecord): [string, string][] {
  * The close-up section, right under the buy box: the main photo with its details labelled around it,
  * the other photos in an even row, then the specifications.
  */
-export default function UpCloseSection({ product }: { product: ProductRecord }) {
+export default function UpCloseSection({ product, title }: { product: ProductRecord; title: string }) {
   const { callouts } = product.landing;
   const items = (callouts?.items ?? []).filter((item) => item.title.trim());
   const half = Math.ceil(items.length / 2);
@@ -24,7 +24,7 @@ export default function UpCloseSection({ product }: { product: ProductRecord }) 
 
   return (
     <div className="lp-wrap">
-      <h2 className="lp-h2 lp-center">{callouts?.title?.trim() || "See it up close"}</h2>
+      <h2 className="lp-h2 lp-center">{title}</h2>
       {callouts?.subtitle?.trim() && <p className="lp-center lp-lead">{callouts.subtitle}</p>}
 
       {items.length > 0 && (

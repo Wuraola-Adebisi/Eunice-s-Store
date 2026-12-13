@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { StoreSettings } from "../../../lib/settings";
 
 /** The company behind the store and its CAC registration. Replace the sample name, RC number and certificate image in Admin > Settings before launch. */
-export default function TrustSection({ cac }: { cac: StoreSettings["cac"] }) {
+export default function TrustSection({ cac, title }: { cac: StoreSettings["cac"]; title: string }) {
   return (
     <div className="lp-wrap">
       <div className="lp-verify">
@@ -11,8 +11,8 @@ export default function TrustSection({ cac }: { cac: StoreSettings["cac"] }) {
           <figcaption>Certificate of incorporation</figcaption>
         </figure>
         <div className="lp-verify-body">
-          <p className="lp-verify-label">The company behind this store</p>
-          <h2 className="lp-h2">{cac.businessName}</h2>
+          <h2 className="lp-h2">{title}</h2>
+          <p className="lp-verify-name">{cac.businessName}</p>
           <p>Registered with the Corporate Affairs Commission of Nigeria. The certificate shown here carries the same name and RC number.</p>
           <p className="lp-verify-rc"><span>RC number</span>{cac.rcNumber}</p>
         </div>
