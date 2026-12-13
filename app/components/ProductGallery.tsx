@@ -42,7 +42,7 @@ export default function ProductGallery({ name, image, imageAlt, images = [], vid
             <button key={index} type="button" className={item.kind === "video" ? "product-gallery-slide is-video" : "product-gallery-slide"} onClick={() => { setActive(index); setZoomOpen(true); }} aria-label={item.kind === "video" ? `Play video, ${index + 1} of ${gallery.length}` : `Zoom image ${index + 1} of ${gallery.length}`}>
               {item.kind === "video"
                 ? <><video src={item.src} poster={videoPoster(item.src)} muted loop playsInline autoPlay preload="metadata" aria-hidden="true" /><span className="gallery-play" aria-hidden="true"><Play size={22} fill="currentColor" /></span></>
-                : <FitImage src={item.src} alt={index === 0 ? imageAlt : `${name}, view ${index + 1}`} priority={index === 0} sizes="(max-width: 900px) 92vw, 45vw" />}
+                : <FitImage src={item.src} alt={index === 0 ? imageAlt : `${name}, view ${index + 1}`} priority={index === 0} sizes="(max-width: 900px) 92vw, 45vw" whenUnsure="contain" />}
             </button>
           ))}
         </div>

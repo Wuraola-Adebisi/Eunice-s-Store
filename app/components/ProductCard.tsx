@@ -17,8 +17,8 @@ export default function ProductCard({ product }: { product: ClientProduct }) {
     <article className="product-card" data-tone={product.tone ?? "sky"}>
       <div className="product-visual-wrap">
         <Link href={`/shop/${product.id}`} className="product-visual" aria-label={`View ${product.name}`}>
-          <FitImage src={product.image} alt={product.imageAlt} sizes="(max-width: 900px) 48vw, 25vw" className="product-photo" />
-          {second && <FitImage src={second} alt="" sizes="(max-width: 900px) 48vw, 25vw" className="product-photo product-photo-alt" />}
+          <FitImage src={product.image} alt={product.imageAlt} sizes="(max-width: 900px) 48vw, 25vw" className="product-photo" whenUnsure="contain" />
+          {second && <FitImage src={second} alt="" sizes="(max-width: 900px) 48vw, 25vw" className="product-photo product-photo-alt" whenUnsure="contain" />}
         </Link>
         <ProductBadge product={product} />
         <WishlistButton productId={product.id} name={product.name} />

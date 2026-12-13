@@ -4,7 +4,11 @@ import Image from "next/image";
 import { useState, type SyntheticEvent } from "react";
 import { loaderFor } from "../lib/cloudinary-loader";
 
-type Props = { src: string; alt: string; sizes: string; priority?: boolean; className?: string; quality?: number };
+type Props = {
+  src: string; alt: string; sizes: string; priority?: boolean; className?: string; quality?: number;
+  /** What to do when the photo cannot be read (for example a host that blocks it): product photos stay whole, scene photos fill. */
+  whenUnsure?: "contain" | "cover";
+};
 type Fit = { mode: "cover" } | { mode: "contain"; colour: string };
 
 /**
@@ -56,14 +60,15 @@ function chooseFit(img: HTMLImageElement): Fit {
  * A product photo that looks right in any frame, whatever its shape. Studio shots show whole on their own
  * background colour, scene photos fill the frame. The choice is made per photo once it loads.
  */
-export default function FitImage({ src, alt, sizes, priority, className = "", quality = 90 }: Props) {
+export default function FitImage({ src, alt, sizes, priority, className = "", quality = 90, whenUnsure = "cover" }: Props) {
   const [fit, setFit] = useState<Fit | null>(null);
   // Cloudinary photos are requested so their colours can be read. If that ever fails, load them the plain way.
   const [readable, setReadable] = useState(true);
   const loader = loaderFor(src);
+  const unsure: Fit = whenUnsure === "contain" ? { mode: "contain", colour: "#ffffff" } : { mode: "cover" };
 
   function onLoad(event: SyntheticEvent<HTMLImageElement>) {
-    try { setFit(chooseFit(event.currentTarget)); } catch { setFit({ mode: "cover" }); }
+    try { setFit(chooseFit(event.currentTarget)); } catch { setFit(unsure); }
   }
 
   const classes = ["fit-img", fit ? `is-ready is-${fit.mode}` : "", className].filter(Boolean).join(" ");
@@ -81,7 +86,7 @@ export default function FitImage({ src, alt, sizes, priority, className = "", qu
         onLoad={onLoad}
         loader={loader}
         crossOrigin={loader && readable ? "anonymous" : undefined}
-        onError={() => { if (loader && readable) setReadable(false); else setFit({ mode: "cover" }); }}
+        onError={() => { if (loader && readable) setReadable(false); else setFit(unsure); }}
       />
     </span>
   );

@@ -414,7 +414,8 @@ details > summary { cursor: pointer; }
   .category-tile { flex: 0 0 62%; scroll-snap-align: start; }
 }
 @media (max-width: 480px) { .announcement p a { display: none; } }
-@media (max-width: 900px) { .product-gallery-slide { aspect-ratio: 1 / 1; } }
+/* 4:5 on every screen, the shape product photos are prepared in. */
+@media (max-width: 900px) { .product-gallery-slide { aspect-ratio: 4 / 5; } }
 
 /* Checkout: delivery choice, code card, order summary extras */
 .delivery-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
