@@ -13,6 +13,8 @@ import SiteTextTab from "./admin/SiteTextTab";
 import type { SiteContent } from "../lib/site-copy";
 import PagesTab from "./admin/PagesTab";
 import OrdersTab from "./admin/OrdersTab";
+import SubscribersTab from "./admin/SubscribersTab";
+import type { Newsletter, Subscriber } from "../lib/subscribers";
 import type { PageRecord } from "../lib/page-types";
 import type { StoredReview } from "../lib/reviews";
 import { List, Naira, Photo, Text, Check as CheckField } from "./admin/fields";
@@ -196,9 +198,9 @@ function EmailsTab() {
   );
 }
 
-type View = "orders" | "discounts" | "carts" | "reviews" | "settings" | "advanced" | "emails" | "products" | "pages" | "text" | `product:${string}`;
+type View = "orders" | "discounts" | "carts" | "reviews" | "subscribers" | "settings" | "advanced" | "emails" | "products" | "pages" | "text" | `product:${string}`;
 
-export default function AdminPanel({ orders, products, settings, discounts, carts, reviews, pages, site }: { orders: Order[]; products: ProductRecord[]; settings: StoreSettings; discounts: DiscountCode[]; carts: SavedCart[]; reviews: StoredReview[]; pages: PageRecord[]; site: SiteContent }) {
+export default function AdminPanel({ orders, products, settings, discounts, carts, reviews, pages, site, subscribers, newsletters }: { orders: Order[]; products: ProductRecord[]; settings: StoreSettings; discounts: DiscountCode[]; carts: SavedCart[]; reviews: StoredReview[]; pages: PageRecord[]; site: SiteContent; subscribers: Subscriber[]; newsletters: Newsletter[] }) {
   const [view, setViewState] = useState<View>("orders");
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -211,7 +213,7 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
 
   const go = (next: View) => { setViewState(next); setMenuOpen(false); window.history.replaceState(null, "", `#${next}`); window.scrollTo({ top: 0 }); };
   const openCarts = carts.filter((c) => c.status === "open").length;
-  const label = view.startsWith("product:") ? products.find((p) => `product:${p.id}` === view)?.name ?? "Product" : { orders: "Orders", discounts: "Discounts", carts: "Abandoned carts", reviews: "Reviews", settings: "Settings", advanced: "Advanced", emails: "Emails", products: "All products", pages: "Pages", text: "Site text" }[view as string] ?? "Admin";
+  const label = view.startsWith("product:") ? products.find((p) => `product:${p.id}` === view)?.name ?? "Product" : { orders: "Orders", discounts: "Discounts", carts: "Abandoned carts", reviews: "Reviews", subscribers: "Email list", settings: "Settings", advanced: "Advanced", emails: "Emails", products: "All products", pages: "Pages", text: "Site text" }[view as string] ?? "Admin";
   const item = (v: View, text: string, count?: number) => (
     <button type="button" key={v} className="side-item" aria-current={view === v ? "page" : undefined} onClick={() => go(v)}><span>{text}</span>{count !== undefined && count > 0 && <em>{count}</em>}</button>
   );
@@ -229,6 +231,7 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
           {item("discounts", "Discounts", discounts.length)}
           {item("carts", "Abandoned carts", openCarts)}
           {item("reviews", "Reviews", reviews.filter((r) => r.status === "pending").length)}
+          {item("subscribers", "Email list")}
           <p className="side-group">Products and pages</p>
           {item("products", "All products")}
           {products.map((p) => item(`product:${p.id}`, p.published === false ? `${p.name} (hidden)` : p.name))}
@@ -247,6 +250,7 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
         <div hidden={view !== "discounts"}><DiscountsTab discounts={discounts} /></div>
         <div hidden={view !== "carts"}><CartsTab carts={carts} /></div>
         <div hidden={view !== "reviews"}><ReviewsTab reviews={reviews} /></div>
+        <div hidden={view !== "subscribers"}><SubscribersTab subscribers={subscribers} newsletters={newsletters} products={products} supportEmail={settings.supportEmail} /></div>
         <div hidden={view !== "products"}><ProductsTab products={products} /></div>
         <div hidden={view !== "pages"}><PagesTab pages={pages} /></div>
         <div hidden={view !== "text"}><SiteTextTab saved={site.saved} faqs={site.faqs} productFaqs={site.productFaqs} /></div>

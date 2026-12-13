@@ -12,6 +12,7 @@ import OfferNote from "./pack/OfferNote";
 import PackTiles from "./pack/PackTiles";
 import MobileBuyBar from "./MobileBuyBar";
 import BuyProof from "./BuyProof";
+import NewsletterForm from "../NewsletterForm";
 import { packSizes } from "../../lib/offers";
 import OptionPicker from "./pack/OptionPicker";
 import { useCart } from "../useCart";
@@ -142,6 +143,13 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
             {unavailable ? "Not available right now" : added ? "Added to cart \u2713" : "Add to cart"}
           </button>
         </div>
+
+        {unavailable && (
+          <div className="lp-restock">
+            <p><strong>{product.availability === "comingSoon" ? "Coming soon." : "Sold out for now."}</strong> Leave your email and we will tell you the moment it is back.</p>
+            <NewsletterForm source="restock" tag={`restock:${product.id}`} button="Notify me" done="Done. We will email you when it is back in stock." />
+          </div>
+        )}
 
         <ul className="lp-assure">
           <li><Truck size={17} aria-hidden="true" /> <span>Get it by <strong>{arrival}</strong></span></li>

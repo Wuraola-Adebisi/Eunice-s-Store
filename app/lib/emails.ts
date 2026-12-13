@@ -150,6 +150,23 @@ export async function sendEmail(to: string, subject: string, html: string, text?
   return response.ok;
 }
 
+/** Sends up to 100 different emails in one request through Resend's batch endpoint. */
+export async function sendBatch(emails: { to: string; subject: string; html: string; text?: string; headers?: Record<string, string> }[]) {
+  const key = secret("RESEND_API_KEY");
+  const from = secret("EMAIL_FROM") || "Store <orders@example.com>";
+  if (!key) {
+    console.warn("RESEND_API_KEY is not set. Batch not sent:", emails.length);
+    return false;
+  }
+  const response = await fetch("https://api.resend.com/emails/batch", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify(emails.slice(0, 100).map((email) => ({ from, ...email }))),
+  });
+  if (!response.ok) console.error("Batch email failed", response.status, await response.text());
+  return response.ok;
+}
+
 export async function sendOrderEmail(kind: EmailKind, order: Order, settings: StoreSettings, siteUrl: string) {
   const { subject, html, text } = renderOrderEmail(kind, order, settings, siteUrl);
   return sendEmail(order.email, subject, html, text);
