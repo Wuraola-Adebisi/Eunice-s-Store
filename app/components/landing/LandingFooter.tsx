@@ -24,7 +24,7 @@ export default function LandingFooter() {
         {!focused && <Link href="/">More from the store</Link>}
       </div>
       <PaymentMethods />
-      <p>&copy; {new Date().getFullYear()} {settings.brand.name}. You pay in naira.</p>
+      <p>&copy; {new Date().getFullYear()} {settings.brand.name}</p>
     </footer>
   );
 }

@@ -33,7 +33,6 @@ export const COPY_FIELDS: CopyField[] = [
   { key: "lp.offersTitle", group: "Product page headings", label: "Packs section heading", value: "Buy more, get more" },
   { key: "lp.offersLead", group: "Product page headings", label: "Packs section sentence", value: "Pick a pack and we set the quantity for you. The saving comes off at checkout.", long: true },
   { key: "lp.knowTitle", group: "Product page headings", label: "Details section heading", value: "Good to know" },
-  { key: "lp.knowDetails", group: "Product page headings", label: "Details card heading", value: "Details and sizes" },
   { key: "lp.knowOrder", group: "Product page headings", label: "How to order card heading", value: "How to order" },
   { key: "lp.howToOrder", group: "Product page headings", label: "How to order steps", value: "Choose and add to cart | Pick your options on this page and add it to your cart.\nPay securely online | Choose park pickup or home delivery at checkout. We do not take payment at the door.\nGet your delivery code | We email your receipt and a 4-digit code. Keep it for delivery.\nSay the code on arrival | The rider or park agent hands your order over once it matches.", long: true, hint: "One step per line: title | sentence" },
   { key: "lp.promiseTitle", group: "Return promise banner", label: "Heading", value: "Our {days}-day promise." },

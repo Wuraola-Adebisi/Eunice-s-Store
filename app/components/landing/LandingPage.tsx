@@ -12,7 +12,7 @@ import { faqLd } from "../../lib/seo";
 import BuyBox from "./BuyBox";
 import FeaturesSection from "./sections/FeaturesSection";
 import HowItWorksSection from "./sections/HowItWorksSection";
-import GallerySection from "./sections/GallerySection";
+import UpCloseSection from "./sections/UpCloseSection";
 import WhySection from "./sections/WhySection";
 import StorySection from "./sections/StorySection";
 import ReviewsSection from "./sections/ReviewsSection";
@@ -43,16 +43,17 @@ export default async function LandingPage({ product, settings, related = [] }: P
   const packs = packSizes(product, landing.gift?.name, settings.freeDelivery);
 
   const blocks: (Block | false)[] = [
-    landing.benefits.length > 0 && { id: "features", theme: "white", node: <FeaturesSection product={product} title={text("lp.featuresTitle")} /> },
+    // Close-ups and specs first, then the packs, so the buyer knows the product before the deals.
+    { id: "details", theme: "white", node: <UpCloseSection product={product} /> },
     packs.length > 1 && { id: "offers", theme: "soft", node: <OffersSection product={product} packs={packs} freeDelivery={settings.freeDelivery} title={text("lp.offersTitle")} lead={text("lp.offersLead")} /> },
+    landing.benefits.length > 0 && { id: "features", theme: "white", node: <FeaturesSection product={product} title={text("lp.featuresTitle")} /> },
     landing.steps.length > 0 && { id: "how", theme: "white", node: <HowItWorksSection product={product} /> },
-    gallery.length > 1 && { id: "gallery", theme: "white", node: <GallerySection images={gallery} alt={product.imageAlt} /> },
     !!landing.problem && { id: "why", theme: "soft", node: <WhySection problem={landing.problem!} image={gallery[1 % gallery.length]} /> },
     { id: "story", theme: "white", node: <StorySection product={product} fallbackImage={gallery[0]} /> },
     landing.reviews.length > 0 && { id: "reviews", theme: "white", node: <ReviewsSection reviews={landing.reviews} rating={rating} alt={product.imageAlt} image={product.image} /> },
     { id: "trust", theme: "white", node: <TrustSection cac={settings.cac} /> },
     { id: "promise", theme: "blue", node: <GuaranteeBanner days={settings.returnDays} title={text("lp.promiseTitle")} body={text("lp.promiseText")} badge={text("lp.promiseBadge")} link={text("lp.promiseLink")} /> },
-    { id: "know", theme: "white", node: <KnowSection product={product} title={text("lp.knowTitle")} details={text("lp.knowDetails")} order={text("lp.knowOrder")} steps={text("lp.howToOrder")} /> },
+    { id: "know", theme: "white", node: <KnowSection title={text("lp.knowTitle")} order={text("lp.knowOrder")} steps={text("lp.howToOrder")} /> },
     { id: "faq", theme: "white", node: <FaqSection faqs={faqs} /> },
     { id: "chat", theme: "soft", node: <ChatSection product={product} settings={settings} title={text("lp.chatTitle")} body={text("lp.chatText")} button={text("lp.chatButton")} emailButton={text("lp.chatEmail")} message={text("lp.chatMessage", { product: product.name })} /> },
     related.length > 0 && { id: "related", theme: "white", node: <RelatedSection related={related} /> },

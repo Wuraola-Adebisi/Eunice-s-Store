@@ -71,6 +71,8 @@ export const landingContent: Record<string, LandingContent> = {
       { title: "Stripes and blocks together", body: "A stripe next to a colour block gives you pattern without the chaos." },
       { title: "Buy more, pay less", body: "Order two or more together and the saving comes off at checkout automatically." },
     ] },
+    // Sample values. Replace them with the real measurements and materials in admin.
+    specs: [["Cover", "Cotton velvet"], ["Insert", "Polyester fibre, included"], ["Size", "45 x 45 cm"], ["Closure", "Hidden zip"], ["Care", "Spot clean, or dry clean the cover"]],
     callouts: { title: "Small details. Big difference.", subtitle: "What you will notice when it arrives.", items: [
       { title: "Velvet finish", body: "Soft to touch and rich in colour." },
       { title: "Two designs", body: "Bold stripes or clean colour blocks." },
@@ -118,6 +120,8 @@ export const landingContent: Record<string, LandingContent> = {
       { title: "Mesh that lets air through", body: "Breathable panels keep your feet from feeling shut in." },
       { title: "Sizes 36 to 45", body: "Unisex sizing across ten EU sizes, so most feet are covered." },
     ] },
+    // Sample values. Replace them with the real measurements and materials in admin.
+    specs: [["Upper", "Mesh with synthetic leather overlays"], ["Lining", "Breathable textile"], ["Sole", "Layered rubber, about 4 cm"], ["Fastening", "Laces"], ["Fit", "True to size"]],
     callouts: { title: "Small details. Big difference.", subtitle: "What you will notice when you open the box.", items: [
       { title: "Chunky sole", body: "Cushioned and layered for the retro look." },
       { title: "Mesh panels", body: "Let air in and add texture." },
@@ -168,6 +172,8 @@ export const landingContent: Record<string, LandingContent> = {
       { title: "A glossy finish", body: "It catches the light and looks neat with jeans or tailored trousers." },
       { title: "Two colours", body: "Tan for warm outfits, brown croc for darker ones." },
     ] },
+    // Sample values. Replace them with the real measurements and materials in admin.
+    specs: [["Upper", "Polished leather"], ["Lining", "Soft leather"], ["Sole", "Rubber lug sole"], ["Sole height", "4 cm"], ["Fit", "True to size"]],
     callouts: { title: "Small details. Big difference.", subtitle: "What you will notice when you try them on.", items: [
       { title: "Lug sole", body: "Chunky tread for height and grip." },
       { title: "Glossy finish", body: "A polished look that wipes clean." },
@@ -215,6 +221,8 @@ export const landingContent: Record<string, LandingContent> = {
       { title: "A small footprint", body: "It fits a bedside table, shelf, desk or a stack of books." },
       { title: "Two styles", body: "Cream for a calm, light look. Amber for a warmer one." },
     ] },
+    // Sample values. Replace them with the real measurements and materials in admin.
+    specs: [["Shade", "Ribbed glass"], ["Height", "30 cm"], ["Base width", "18 cm"], ["Bulb", "E27 warm white LED, included"], ["Cable", "1.5 m with an inline switch"], ["Plug", "UK 3-pin"]],
     callouts: { title: "Small details. Big difference.", subtitle: "What you will notice when you switch it on.", items: [
       { title: "Sculpted body", body: "A shape worth looking at." },
       { title: "Warm glow", body: "Soft light that is easy to sit in." },

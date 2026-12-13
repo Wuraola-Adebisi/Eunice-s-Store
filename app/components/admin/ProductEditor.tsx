@@ -204,11 +204,13 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
           render={(p, set) => <><Text label="Title" value={p.title} onChange={(v) => set({ ...p, title: v })} /><Area label="Explain it" rows={2} value={p.body} onChange={(v) => set({ ...p, body: v })} /></>} />
       </Section>
 
-      <Section title="Close-up details" hint="Four details around a photo">
+      <Section title="Up close and specifications" hint="Details labelled around the main photo, then the spec list">
         <Text label="Heading" wide value={callouts.title} onChange={(v) => L((x) => { x.callouts = { ...callouts, title: v }; })} />
         <Text label="Line under the heading" wide value={callouts.subtitle} onChange={(v) => L((x) => { x.callouts = { ...callouts, subtitle: v }; })} />
         <List<{ title: string; body: string }> label="Details" items={callouts.items} onChange={(items) => L((x) => { x.callouts = { ...callouts, items }; })} blank={() => ({ title: "", body: "" })} addLabel="Add a detail" max={4}
           render={(p, set) => <><Text label="Title" value={p.title} onChange={(v) => set({ ...p, title: v })} /><Text label="Short line" value={p.body} onChange={(v) => set({ ...p, body: v })} /></>} />
+        <List<[string, string]> label="Specifications" hint="Shown under the close-up photos. For example Material: Velvet. Sizes and colours are added on their own" items={l.specs ?? []} onChange={(items) => L((x) => { x.specs = items; })} blank={() => ["", ""]} addLabel="Add a row"
+          render={(f, set) => <><Text label="Label" value={f[0]} onChange={(v) => set([v, f[1]])} /><Text label="Value" value={f[1]} onChange={(v) => set([f[0], v])} /></>} />
       </Section>
 
       <Section title="The story and how to use it" hint="Also shown under Description and How to use">
@@ -228,8 +230,6 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
       <Section title="Questions and answers" hint="Product specific questions. Shared ones are added automatically">
         <List<[string, string]> label="FAQs" items={l.faqs} onChange={(items) => L((x) => { x.faqs = items; })} blank={() => ["", ""]} addLabel="Add a question"
           render={(f, set) => <><Text label="Question" wide value={f[0]} onChange={(v) => set([v, f[1]])} /><Area label="Answer" rows={3} value={f[1]} onChange={(v) => set([f[0], v])} /></>} />
-        <List<[string, string]> label="Extra rows in the Details table" hint="For example Material: Velvet" items={l.specs ?? []} onChange={(items) => L((x) => { x.specs = items; })} blank={() => ["", ""]} addLabel="Add a row"
-          render={(f, set) => <><Text label="Label" value={f[0]} onChange={(v) => set([v, f[1]])} /><Text label="Value" value={f[1]} onChange={(v) => set([f[0], v])} /></>} />
       </Section>
 
       <div className="ed-bar ed-bar-bottom">
