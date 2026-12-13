@@ -9,6 +9,7 @@ const csp = [
   "script-src 'self' 'unsafe-inline' https://connect.facebook.net",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://res.cloudinary.com https://www.facebook.com",
+  "media-src 'self' https://res.cloudinary.com",
   "font-src 'self' data:",
   "connect-src 'self' https://www.facebook.com https://connect.facebook.net",
   "frame-ancestors 'none'",
@@ -19,7 +20,11 @@ const csp = [
 
 const nextConfig: NextConfig = {
   async redirects() {
-    return [{ source: "/about", destination: "/", permanent: true }];
+    return [
+      { source: "/about", destination: "/", permanent: true },
+      // The cushion was replaced by the juicer. Old links land on the new product.
+      { source: "/shop/velvet-cushion", destination: "/shop/cold-press-juicer", permanent: false },
+    ];
   },
   async headers() {
     return [
@@ -42,6 +47,12 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "res.cloudinary.com",
         pathname: "/dnkfg07ov/image/upload/**",
+      },
+      // Still frames Cloudinary makes from product videos, used as thumbnails.
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+        pathname: "/dnkfg07ov/video/upload/**",
       },
     ],
   },

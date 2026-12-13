@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ProductRecord } from "../../../lib/cms";
+import { videoPoster } from "../../../lib/video";
 
 /** The product's own spec rows, then its choices (sizes, colours) so buyers see every option in one place. */
 export function specRows(product: ProductRecord): [string, string][] {
@@ -18,7 +19,9 @@ export default function UpCloseSection({ product, title }: { product: ProductRec
   const { callouts } = product.landing;
   const items = (callouts?.items ?? []).filter((item) => item.title.trim());
   const half = Math.ceil(items.length / 2);
-  const photos = (product.galleryImages ?? []).slice(0, 4);
+  // Videos lead the row so it moves, then photos fill the rest of the four places.
+  const clips = (product.videos ?? []).filter(Boolean).slice(0, 2);
+  const photos = (product.galleryImages ?? []).slice(0, Math.max(0, 4 - clips.length));
   const specs = specRows(product);
   const number = (i: number) => String(i + 1).padStart(2, "0");
 
@@ -45,8 +48,11 @@ export default function UpCloseSection({ product, title }: { product: ProductRec
         </div>
       )}
 
-      {photos.length > 0 && (
-        <ul className="uc-strip" aria-label="More photos" style={{ "--uc-cols": photos.length } as React.CSSProperties}>
+      {photos.length + clips.length > 0 && (
+        <ul className="uc-strip" aria-label="More photos and videos" style={{ "--uc-cols": photos.length + clips.length } as React.CSSProperties}>
+          {clips.map((src) => (
+            <li key={src} className="is-video"><video src={src} poster={videoPoster(src, 700)} muted loop playsInline autoPlay preload="metadata" aria-label={`${product.name} video`} /></li>
+          ))}
           {photos.map((src, i) => (
             <li key={src + i}><Image src={src} alt={`${product.imageAlt}, photo ${i + 2}`} width={600} height={750} sizes="(max-width: 700px) 70vw, 25vw" /></li>
           ))}

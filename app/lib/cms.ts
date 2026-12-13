@@ -30,11 +30,14 @@ export const getSettings = cache(async (): Promise<StoreSettings> => {
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const isSlug = (value: string) => value.length <= 60 && SLUG.test(value);
 
+/** Starting products that were swapped for another. A saved list still holding the old id shows the new product in its place. */
+const REPLACED: Record<string, string> = { "velvet-cushion": "cold-press-juicer" };
+
 /** The ordered list of product ids. Before anything is saved it is the four starting products. */
 async function catalogueIds(): Promise<string[]> {
   const saved = await readKey<{ ids?: unknown }>("catalogue");
   const ids = Array.isArray(saved?.ids) ? saved.ids.filter((id): id is string => typeof id === "string" && isSlug(id)) : null;
-  return ids ?? seedProducts.map((seed) => seed.id);
+  return ids ? [...new Set(ids.map((id) => REPLACED[id] ?? id))] : seedProducts.map((seed) => seed.id);
 }
 
 /** Stock at zero or below always reads as sold out, so the shop never offers what is gone. */

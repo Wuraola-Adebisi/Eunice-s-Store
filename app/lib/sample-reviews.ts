@@ -6,12 +6,11 @@ import type { Review } from "./landing-content";
  * They also switch off by themselves for any product that has a real review.
  */
 export const sampleReviews: Record<string, Review[]> = {
-  "velvet-cushion": [
-    { name: "Adaeze O.", location: "Lagos", rating: 5, title: "Instantly fixed my sofa", body: "I bought the rust and blush stripe for a grey sofa that looked tired. It was the cheapest fix and the room looks planned now. The velvet is soft and the colour matches the photos.", date: "2026-11-21", verified: true, variant: "Style: Rust and blush stripe", photos: ["/products/cushion/2.jpg"] },
-    { name: "Funke A.", location: "Ibadan", rating: 5, title: "Colours work together", body: "Ordered two different styles and they sit well side by side. Delivery took three days.", date: "2026-11-09", verified: true, variant: "Style: Teal colour block" },
-    { name: "Ngozi E.", location: "Abuja", rating: 4, title: "Lovely, a little firm", body: "Beautiful colour and good stitching. It is filled quite firmly, so I added a softer insert for the bed. Still happy with it.", date: "2026-10-30", verified: true, variant: "Style: Olive colour block" },
-    { name: "Tomi B.", location: "Lagos", rating: 5, body: "Bought three for the living room. The free mini cushion was a nice surprise.", date: "2026-10-18", verified: true, variant: "Style: Rust and sky stripe", photos: ["/products/cushion/3.jpg"] },
-    { name: "Hauwa M.", location: "Kaduna", rating: 5, body: "Good quality for the price. The cover zips off and the velvet did not shed.", date: "2026-10-04", verified: true },
+  "cold-press-juicer": [
+    { name: "Adaeze O.", location: "Lagos", rating: 5, title: "Juice every morning now", body: "I gave up on my old juicer because it clogged with carrots. This one keeps going and the juice has hardly any foam.", date: "2026-11-21", verified: true },
+    { name: "Funke A.", location: "Ibadan", rating: 5, title: "Ginger shots sorted", body: "I make a week of ginger and lemon shots on Sunday. Cleaning takes about five minutes.", date: "2026-11-09", verified: true },
+    { name: "Ngozi E.", location: "Abuja", rating: 4, title: "Great, but cut small", body: "Smooth juice and quiet. Cut hard fruit smaller than you think and it never stops.", date: "2026-10-30", verified: true },
+    { name: "Tomi B.", location: "Lagos", rating: 5, body: "Plugged straight into my socket. Delivery took three days.", date: "2026-10-18", verified: true },
   ],
   "retro-runner-sneakers": [
     { name: "Chidera N.", location: "Enugu", rating: 5, title: "Comfortable from day one", body: "No break-in period at all. I wore them for a full day of walking on the first day and my feet were fine. They go with jeans and with dresses.", date: "2026-11-24", verified: true, variant: "Size (EU): 42", photos: ["/products/sneakers/2.jpg", "/products/sneakers/3.jpg"] },

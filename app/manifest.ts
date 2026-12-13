@@ -8,7 +8,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
   return {
     name: brand.name,
     short_name: brand.short,
-    description: "Cushions, sneakers, mules and lamps with delivery across Nigeria.",
+    description: "Kitchen, home and shoes, with delivery across Nigeria.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

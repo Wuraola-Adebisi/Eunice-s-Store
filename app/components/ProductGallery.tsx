@@ -1,15 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import { useDialog } from "./useDialog";
+import { mediaList, videoPoster } from "../lib/video";
 
-type Props = { name: string; image: string; imageAlt: string; images?: string[] };
+type Props = { name: string; image: string; imageAlt: string; images?: string[]; videos?: string[] };
 
-export default function ProductGallery({ name, image, imageAlt, images = [] }: Props) {
+export default function ProductGallery({ name, image, imageAlt, images = [], videos = [] }: Props) {
   // Repeated image entries are kept on purpose: they hold gallery positions until more product photography is added.
-  const gallery = [image, ...images].filter(Boolean);
+  const gallery = mediaList(image, images, videos);
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [zoomOpen, setZoomOpen] = useState(false);
@@ -35,9 +36,11 @@ export default function ProductGallery({ name, image, imageAlt, images = [] }: P
     <div className="product-gallery">
       <div className="product-gallery-main">
         <div className="product-gallery-track" ref={trackRef} onScroll={onScroll}>
-          {gallery.map((src, index) => (
-            <button key={index} type="button" className="product-gallery-slide" onClick={() => { setActive(index); setZoomOpen(true); }} aria-label={`Zoom image ${index + 1} of ${gallery.length}`}>
-              <Image src={src} alt={index === 0 ? imageAlt : `${name}, view ${index + 1}`} fill priority={index === 0} sizes="(max-width: 900px) 92vw, 45vw" />
+          {gallery.map((item, index) => (
+            <button key={index} type="button" className={item.kind === "video" ? "product-gallery-slide is-video" : "product-gallery-slide"} onClick={() => { setActive(index); setZoomOpen(true); }} aria-label={item.kind === "video" ? `Play video, ${index + 1} of ${gallery.length}` : `Zoom image ${index + 1} of ${gallery.length}`}>
+              {item.kind === "video"
+                ? <><video src={item.src} poster={videoPoster(item.src)} muted loop playsInline autoPlay preload="metadata" aria-hidden="true" /><span className="gallery-play" aria-hidden="true"><Play size={22} fill="currentColor" /></span></>
+                : <Image src={item.src} alt={index === 0 ? imageAlt : `${name}, view ${index + 1}`} fill priority={index === 0} sizes="(max-width: 900px) 92vw, 45vw" />}
             </button>
           ))}
         </div>
@@ -51,11 +54,15 @@ export default function ProductGallery({ name, image, imageAlt, images = [] }: P
             {gallery.map((_, index) => <span key={index} className={index === active ? "is-active" : ""} />)}
           </div>
           <div className="product-gallery-thumbnails" aria-label="Product images">
-            {gallery.map((src, index) => (
-              <button key={index} type="button" className={index === active ? "is-active" : ""} onClick={() => goTo(index)} aria-label={`Show image ${index + 1} of ${gallery.length}`} aria-pressed={index === active}>
-                <Image src={src} alt="" fill sizes="88px" />
-              </button>
-            ))}
+            {gallery.map((item, index) => {
+              const thumb = item.kind === "video" ? videoPoster(item.src, 200) : item.src;
+              return (
+                <button key={index} type="button" className={`${index === active ? "is-active" : ""}${item.kind === "video" ? " is-video" : ""}`.trim()} onClick={() => goTo(index)} aria-label={`Show ${item.kind === "video" ? "video" : "image"} ${index + 1} of ${gallery.length}`} aria-pressed={index === active}>
+                  {thumb ? <Image src={thumb} alt="" fill sizes="88px" /> : <span className="thumb-video" aria-hidden="true" />}
+                  {item.kind === "video" && <span className="gallery-play is-small" aria-hidden="true"><Play size={12} fill="currentColor" /></span>}
+                </button>
+              );
+            })}
           </div>
         </>
       )}
@@ -64,7 +71,9 @@ export default function ProductGallery({ name, image, imageAlt, images = [] }: P
         <div ref={zoomRef} className="lightbox" role="dialog" aria-modal="true" aria-label={`${name} images`} tabIndex={-1}>
           <button type="button" className="lightbox-close icon-button" aria-label="Close image" onClick={closeZoom}><X size={26} aria-hidden="true" /></button>
           <div className="lightbox-stage">
-            <Image src={gallery[active] ?? image} alt={imageAlt} fill sizes="100vw" />
+            {gallery[active]?.kind === "video"
+              ? <video key={gallery[active].src} src={gallery[active].src} poster={videoPoster(gallery[active].src)} controls autoPlay playsInline className="lightbox-video" />
+              : <Image src={gallery[active]?.src ?? image} alt={imageAlt} fill sizes="100vw" />}
           </div>
           {gallery.length > 1 && (
             <>

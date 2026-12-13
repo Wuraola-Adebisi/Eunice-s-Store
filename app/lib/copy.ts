@@ -45,8 +45,8 @@ export const COPY_FIELDS: CopyField[] = [
   { key: "lp.chatButton", group: "Still deciding panel", label: "Button with WhatsApp", value: "Chat on WhatsApp" },
   { key: "lp.chatEmail", group: "Still deciding panel", label: "Button without WhatsApp", value: "Email us" },
   { key: "lp.chatMessage", group: "Still deciding panel", label: "Message the button starts", value: "Hi, I have a question about the {product}" },
-  { key: "seo.siteTitle", group: "Google and sharing", label: "Homepage title", value: "{brand} | Cushions, sneakers, mules and lamps in Nigeria" },
-  { key: "seo.siteDescription", group: "Google and sharing", label: "Homepage description", value: "Shop velvet cushions, New Balance style sneakers, lug sole mules and sculpted table lamps. Pay online, choose park pickup or home delivery across Nigeria, and return within {days} days.", long: true },
+  { key: "seo.siteTitle", group: "Google and sharing", label: "Homepage title", value: "{brand} | Juicers, sneakers, mules and lamps in Nigeria" },
+  { key: "seo.siteDescription", group: "Google and sharing", label: "Homepage description", value: "Shop the Ninja cold press juicer, New Balance style sneakers, lug sole mules and sculpted table lamps. Pay online, choose park pickup or home delivery across Nigeria, and return within {days} days.", long: true },
   { key: "seo.shareTitle", group: "Google and sharing", label: "Title when a link is shared", value: "{brand} | Things worth having at home" },
 ];
 

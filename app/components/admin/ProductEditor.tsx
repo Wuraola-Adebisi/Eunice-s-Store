@@ -21,6 +21,8 @@ function cleaned(draft: ProductRecord): ProductRecord {
   const keep = (s: string | undefined) => !!s?.trim();
   d.name = d.name.trim();
   d.galleryImages = (d.galleryImages ?? []).filter(keep);
+  d.videos = (d.videos ?? []).map((v) => v.trim()).filter((v) => /^https:\/\//.test(v));
+  if (!d.videos.length) delete d.videos;
   if (!d.compareAtPriceKobo) delete d.compareAtPriceKobo;
   if (!d.badge?.trim()) delete d.badge;
   if (Array.isArray(d.packs)) {
@@ -119,7 +121,7 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
 
       <Section title="The basics" hint="Name, price and what shows on cards" open>
         <Text label="Product name" value={draft.name} onChange={(v) => edit((d) => { d.name = v; })} />
-        <Text label="Category" value={draft.category} onChange={(v) => edit((d) => { d.category = v; })} hint="For example Cushions or Lamps" />
+        <Text label="Category" value={draft.category} onChange={(v) => edit((d) => { d.category = v; })} hint="For example Kitchen or Lamps" />
         <Text label="Tagline" value={draft.tagline} onChange={(v) => edit((d) => { d.tagline = v; })} hint="One short line shown on product cards" wide />
         <Area label="Short description" value={draft.description} onChange={(v) => edit((d) => { d.description = v; })} rows={3} hint="Used for search results and sharing" />
         <Naira label="Price" kobo={draft.priceKobo} onChange={(v) => edit((d) => { d.priceKobo = v ?? 0; })} />
@@ -136,6 +138,8 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
         <Text label="Describe the main photo" value={draft.imageAlt} onChange={(v) => edit((d) => { d.imageAlt = v; })} hint="Read aloud for people who cannot see it, and used by Google" wide />
         <List<string> label="More photos" items={draft.galleryImages ?? []} onChange={(items) => edit((d) => { d.galleryImages = items; })} blank={() => ""} addLabel="Add a photo slot" max={10}
           render={(url, set) => <Photo label="Photo" value={url} onChange={set} onRemove={() => set("")} />} />
+        <List<string> label="Videos (links)" hint="Paste a video link, for example from Cloudinary. Videos play muted in the photo gallery and the close-up row" items={draft.videos ?? []} onChange={(items) => edit((d) => { d.videos = items; })} blank={() => ""} addLabel="Add a video link" max={4}
+          render={(v, set) => <input className="ed-input" value={v} onChange={(e) => set(e.target.value)} placeholder="https://res.cloudinary.com/.../video/upload/....mp4" />} />
       </Section>
 
       <Section title="Page colours" hint="Pick the colours this product's page uses. The rest of the shop stays as it is">

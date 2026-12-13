@@ -10,6 +10,8 @@ export type StoreProduct = {
   image: string;
   imageAlt: string;
   galleryImages?: string[];
+  /** Video links (for example from Cloudinary). They play muted in the gallery and the close-up row. */
+  videos?: string[];
   isFeatured?: boolean;
   /** Hidden from the shop, the homepage, search engines and direct links when false. Missing means published. */
   published?: boolean;
@@ -63,21 +65,32 @@ export function salePercent(product: StoreProduct) {
 // Edit text, prices and images from /admin, which saves over these defaults.
 export const products: StoreProduct[] = [
   {
-    id: "velvet-cushion",
-    bundleMinUnits: 2,
-    bundleSaveKobo: 500000,
-    name: "Velvet Accent Cushion",
-    tagline: "Colour for the sofa, the bed and the corner that needs it.",
-    description: "A soft velvet cushion in bold stripes, colour blocks and checks to liven up a sofa, bed or reading chair.",
-    priceKobo: 1850000,
+    id: "cold-press-juicer",
+    name: "Ninja Cold Press Juicer",
+    tagline: "Fresh juice and wellness shots at home, without the pulp clogging up.",
+    description: "The Ninja JC151 slow juicer. A 150 W motor turns a 9-segment auger that presses fruit and vegetables instead of shredding them, with an anti-clog filter and two pulp settings.",
+    // Placeholder price. Set the real one in admin.
+    priceKobo: 29500000,
     currency: "NGN",
-    category: "Cushions",
-    image: "/products/cushion/2.jpg",
-    imageAlt: "Stack of striped and colour-block velvet cushions",
-    galleryImages: ["/products/cushion/1.jpg", "/products/cushion/3.jpg"],
+    category: "Kitchen",
+    image: "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797171686/Ninja_Cold_Press_Juicer_2-Speed_Slow_Masticating_Gray_m2qkpo.jpg",
+    imageAlt: "Ninja Cold Press Juicer in grey",
+    galleryImages: [
+      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797171700/Ninja_Cold_Press_Juicer_Fresh_Juice_at_Home_w4hlr6.jpg",
+      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797171686/Freshness_Reimagined_The_Ninja_Cold_Press_Juicer_That_Turns_Everyday_Produce_Into_Liquid_Gold_z4qfeg.jpg",
+      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797171701/Ninja_Cold_Press_Juicer_with_Anti-Clog_Filter_JC151UK_f2idnq.jpg",
+      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797171700/Ninja_JC151_NeverClog_Cold_Press_Juicer_glf0uc.jpg",
+      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797171700/Slow_Juicer_von_Ninja_jzwwkd.jpg",
+      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797171701/Slow_Juicer_von_Ninja_vigbut.jpg",
+    ],
+    videos: [
+      "https://res.cloudinary.com/dnkfg07ov/video/upload/v1797171696/Make_your_nutrient_pack_juice_and_wellness_shots_with_the_UK_Cold_Press_Juicer_khrjgr.mp4",
+      "https://res.cloudinary.com/dnkfg07ov/video/upload/v1797171693/4b35a4ddb1721ee3d9ceac080f7273f8_720w_s0ohax.mp4",
+      "https://res.cloudinary.com/dnkfg07ov/video/upload/v1797171698/Download_zp2kvp.mp4",
+    ],
     isFeatured: true,
     availability: "inStock",
-    tone: "peach",
+    tone: "lime",
     isBestseller: true,
   },
   {

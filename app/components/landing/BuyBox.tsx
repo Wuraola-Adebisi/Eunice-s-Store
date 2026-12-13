@@ -99,7 +99,7 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
     <div className="lp-buy">
       <div className="lp-left">
       <div className="lp-gallery">
-        <div className="lp-gallery-frame"><ProductGallery name={product.name} image={product.image} imageAlt={product.imageAlt} images={product.galleryImages} /></div>
+        <div className="lp-gallery-frame"><ProductGallery name={product.name} image={product.image} imageAlt={product.imageAlt} images={product.galleryImages} videos={product.videos} /></div>
         <Sticker text={product.landing.sticker} className="lp-hero-sticker" />
       </div>
       </div>

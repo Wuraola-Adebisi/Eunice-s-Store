@@ -1121,3 +1121,4 @@
 .sp-split .lp-timeline h3 { margin: 0; align-self: end; }
 .sp-split .lp-timeline p { grid-column: 2; max-width: none; }
 .lp-circles.is-grid .lp-circle { width: 64px; height: 64px; margin: 0 0 12px 6px; }
+.uc-strip li.is-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
