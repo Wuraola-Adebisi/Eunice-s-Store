@@ -40,19 +40,23 @@ export default async function LandingPage({ product, settings, related = [] }: P
   const faqs = pageFaqs(product, settings, productFaqs);
   const packs = packSizes(product, landing.gift?.name, settings.freeDelivery);
 
+  // The product's photos handed out down the page in turn, so each section has one and neighbours differ.
+  const photos = [product.image, ...(product.galleryImages ?? [])];
+  const photo = (n: number) => photos[n % photos.length];
+
   const blocks: (Block | false)[] = [
     // Close-ups and specs first, then the packs, so the buyer knows the product before the deals.
     { id: "details", theme: "white", node: <UpCloseSection product={product} /> },
     packs.length > 1 && { id: "offers", theme: "soft", node: <OffersSection product={product} packs={packs} freeDelivery={settings.freeDelivery} title={text("lp.offersTitle")} lead={text("lp.offersLead")} /> },
-    landing.benefits.length > 0 && { id: "features", theme: "white", node: <FeaturesSection product={product} title={text("lp.featuresTitle")} /> },
-    landing.steps.length > 0 && { id: "how", theme: "white", node: <HowItWorksSection product={product} /> },
-    (landing.different?.points.length ?? 0) > 0 && { id: "different", theme: "soft", node: <DifferentSection product={product} /> },
+    landing.benefits.length > 0 && { id: "features", theme: "white", node: <FeaturesSection product={product} title={text("lp.featuresTitle")} photo={photo(1)} /> },
+    landing.steps.length > 0 && { id: "how", theme: "white", node: <HowItWorksSection product={product} photo={photo(2)} /> },
+    (landing.different?.points.length ?? 0) > 0 && { id: "different", theme: "soft", node: <DifferentSection product={product} photo={photo(3)} /> },
     landing.reviews.length > 0 && { id: "reviews", theme: "white", node: <ReviewsSection reviews={landing.reviews} rating={rating} alt={product.imageAlt} image={product.image} /> },
     { id: "trust", theme: "white", node: <TrustSection cac={settings.cac} /> },
-    { id: "promise", theme: "blue", node: <GuaranteeBanner days={settings.returnDays} title={text("lp.promiseTitle")} body={text("lp.promiseText")} badge={text("lp.promiseBadge")} link={text("lp.promiseLink")} /> },
-    { id: "know", theme: "white", node: <KnowSection title={text("lp.knowTitle")} order={text("lp.knowOrder")} steps={text("lp.howToOrder")} /> },
-    { id: "faq", theme: "white", node: <FaqSection faqs={faqs} /> },
-    { id: "chat", theme: "soft", node: <ChatSection product={product} settings={settings} title={text("lp.chatTitle")} body={text("lp.chatText")} button={text("lp.chatButton")} emailButton={text("lp.chatEmail")} message={text("lp.chatMessage", { product: product.name })} /> },
+    { id: "promise", theme: "blue", node: <GuaranteeBanner days={settings.returnDays} title={text("lp.promiseTitle")} body={text("lp.promiseText")} badge={text("lp.promiseBadge")} link={text("lp.promiseLink")} photo={photo(4)} alt={product.imageAlt} /> },
+    { id: "know", theme: "white", node: <KnowSection title={text("lp.knowTitle")} order={text("lp.knowOrder")} steps={text("lp.howToOrder")} photo={photo(0)} alt={product.imageAlt} /> },
+    { id: "faq", theme: "white", node: <FaqSection faqs={faqs} photo={photo(1 + Math.floor(photos.length / 2))} alt={product.imageAlt} /> },
+    { id: "chat", theme: "soft", node: <ChatSection product={product} settings={settings} title={text("lp.chatTitle")} body={text("lp.chatText")} button={text("lp.chatButton")} emailButton={text("lp.chatEmail")} message={text("lp.chatMessage", { product: product.name })}  photo={photo(2 + Math.floor(photos.length / 2))}/> },
     related.length > 0 && { id: "related", theme: "white", node: <RelatedSection related={related} /> },
   ];
   const sections = blocks.filter((block): block is Block => Boolean(block));

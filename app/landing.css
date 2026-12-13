@@ -1065,3 +1065,59 @@
   .df-grid li { grid-template-columns: 34px 1fr; column-gap: 14px; padding: 16px; }
   .df-check { grid-row: span 2; margin: 0; }
 }
+
+/* ---- Product photos beside section content ---- */
+.sp-photo { position: relative; margin: 0; overflow: hidden; border-radius: 26px; background: var(--soft); box-shadow: var(--pop); }
+.sp-photo img { object-fit: cover; transition: transform .6s var(--ease); }
+.sp-photo:hover img { transform: scale(1.03); }
+.sp-photo.is-tall { aspect-ratio: 4 / 5; }
+.sp-photo.is-square { aspect-ratio: 1; }
+.sp-photo.is-wide { aspect-ratio: 16 / 10; }
+.sp-photo.is-round { aspect-ratio: 1; border-radius: 50%; box-shadow: none; }
+.sp-split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.sp-split.is-flip > .sp-photo { order: 2; }
+.sp-split.is-faq { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); align-items: start; }
+.sp-split.is-faq .lp-faq-list { margin-top: 24px; }
+.sp-photo.is-sticky { position: sticky; top: calc(var(--announce-h, 40px) + var(--header-h, 76px) + 24px); }
+.sp-body { min-width: 0; }
+.lp-circles.is-grid { grid-template-columns: 1fr 1fr; text-align: left; margin-top: 28px; }
+.lp-circles.is-grid p { margin: 0; }
+.df-photo { margin-top: 28px; }
+
+.lp-guarantee-art { position: relative; flex: none; }
+.lp-guarantee-art .sp-photo { width: 150px; border: 4px solid var(--neon); }
+.lp-guarantee-art .sp-photo + .lp-guarantee-badge { position: absolute; right: -18px; bottom: -10px; width: 76px; height: 76px; }
+.lp-guarantee-art .sp-photo + .lp-guarantee-badge b { font-size: 30px; }
+.lp-guarantee-art .sp-photo + .lp-guarantee-badge i { font-size: 9px; }
+
+.lp-chat-art { position: relative; flex: none; }
+.lp-chat-art .sp-photo { width: 128px; border: 4px solid #fff; }
+.lp-chat-art .sp-photo + .lp-chat-icon { position: absolute; right: -10px; bottom: -6px; width: 56px; height: 56px; border: 3px solid var(--brand); }
+
+.lp-know.is-photo { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: stretch; max-width: 1080px; margin-inline: auto; }
+.lp-know.is-photo .sp-photo { aspect-ratio: auto; min-height: 320px; }
+
+@media (max-width: 860px) {
+  .sp-split, .sp-split.is-faq { grid-template-columns: 1fr; gap: 24px; }
+  .sp-split.is-flip > .sp-photo { order: 0; }
+  .sp-photo.is-tall { aspect-ratio: 4 / 3; }
+  .sp-photo.is-sticky { position: relative; top: 0; }
+  .lp-circles.is-grid { grid-template-columns: 1fr 1fr; gap: 20px 14px; }
+  .lp-know.is-photo { grid-template-columns: 1fr; }
+  .lp-know.is-photo .sp-photo { min-height: 0; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 760px) {
+  .lp-guarantee-art .sp-photo { width: 120px; }
+  .lp-chat-art .sp-photo { width: 104px; }
+}
+@media (prefers-reduced-motion: reduce) { .sp-photo img { transition: none; } }
+/* Beside a photo the steps stack vertically, as on phones. */
+.sp-split .lp-timeline { grid-template-columns: 1fr; gap: 26px; margin-top: 28px; }
+.sp-split .lp-timeline::before, .sp-split .lp-timeline::after { top: 26px; bottom: 26px; left: 25px; right: auto; width: 3px; height: auto; }
+.sp-split .lp-timeline::after { transform: scaleY(0); transform-origin: top; }
+.sp-split .lp-timeline.is-in::after { transform: scaleY(1); }
+.sp-split .lp-timeline li { grid-template-columns: 52px 1fr; justify-items: start; text-align: left; column-gap: 16px; row-gap: 2px; }
+.sp-split .lp-timeline-dot { grid-row: 1 / 3; }
+.sp-split .lp-timeline h3 { margin: 0; align-self: end; }
+.sp-split .lp-timeline p { grid-column: 2; max-width: none; }
+.lp-circles.is-grid .lp-circle { width: 64px; height: 64px; margin: 0 0 12px 6px; }
