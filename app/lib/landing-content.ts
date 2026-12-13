@@ -47,8 +47,6 @@ export type LandingContent = {
   faqs: [string, string][];
 };
 
-const sizes = ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45"];
-
 export const landingContent: Record<string, LandingContent> = {
   "cold-press-juicer": {
     headline: "Fresh juice. No clogged filter.",
@@ -93,53 +91,46 @@ export const landingContent: Record<string, LandingContent> = {
       ["Is there a warranty?", "Message us on WhatsApp before you order and we will confirm the warranty that comes with your unit."],
     ],
   },
-  "retro-runner-sneakers": {
-    headline: "The pair your outfit has been missing.",
-    sticker: "Fresh pair",
-    art: "shoe",
-    subheadline: "White and silver with a thick, cushioned sole. Wear them with jeans, a skirt or whatever you were going to wear anyway.",
-    highlights: ["Chunky cushioned sole", "Mesh panels", "Unisex sizing"],
-    strip: ["Cushioned sole", "Breathable mesh", "Goes with everything", "Sizes 36 to 45", "Retro runner look", "Easy to style"],
-    options: [{ name: "Size (EU)", values: sizes }],
-    gift: { name: "Pair of crew socks" },
-    intro: { title: "Why do good-looking sneakers end up in the cupboard?", lines: ["Many pairs look great in the photo, then feel hard on the foot or clash with half your clothes.", "These combine a thick, cushioned sole with breathable mesh, in a colour that goes with most things."], highlight: "One pair that works with most of your wardrobe." },
-    problem: { title: "Why your current pair stays at home", points: [
-      { title: "They only suit one outfit", body: "A loud colour or a very narrow style means you leave them behind half the time." },
-      { title: "Thin soles, tired feet", body: "A flat sole gives little cushioning on a long day of walking and standing." },
-      { title: "Hot by the afternoon", body: "Solid, closed uppers hold in heat, and you feel it as the day warms up." },
+  "roomba-robot-vacuum": {
+    headline: "Clean floors. You did not lift a finger.",
+    sticker: "Hands free",
+    art: "lamp",
+    subheadline: "A robot vacuum that maps your home, steers around clutter and empties itself into its dock. Set a schedule and come back to clean floors.",
+    highlights: ["Empties itself", "Maps every room", "Avoids cords and clutter"],
+    strip: ["Self-emptying", "LiDAR mapping", "Avoids obstacles", "Pet hair", "Carpets and hard floors", "App control"],
+    options: [],
+    different: { title: "Why this robot is different", intro: "It finds its way, keeps out of trouble and does not need you to empty it after every run.", points: [
+      { title: "Empties itself", body: "After each clean it empties into the AutoEmpty dock, which holds up to 75 days of dirt in a sealed bag." },
+      { title: "Knows your layout", body: "LiDAR maps your home room by room, so it cleans in neat lines instead of bumping around." },
+      { title: "Steers around clutter", body: "It recognises cords, socks and pet mess and goes around them instead of getting stuck." },
+      { title: "Brushes that do not tangle", body: "Two rubber brushes pull up hair and dust from carpet and hard floors without wrapping." },
     ] },
-    different: { title: "Why these are different", intro: "A retro runner shape with the comfort and the colours you actually wear.", points: [
-      { title: "White and silver", body: "A quiet colour pairing that sits next to almost everything you own." },
-      { title: "A thick, cushioned sole", body: "Extra padding under your foot takes the edge off long days." },
-      { title: "Mesh that lets air through", body: "Breathable panels keep your feet from feeling shut in." },
-      { title: "Sizes 36 to 45", body: "Unisex sizing across ten EU sizes, so most feet are covered." },
+    specs: [["Model", "iRobot Roomba Plus 504 Vac (K151020)"], ["Navigation", "ClearView Pro LiDAR mapping"], ["Obstacle avoidance", "PrecisionVision AI"], ["Brushes", "Dual rubber, anti-tangle"], ["Dock", "AutoEmpty, up to 75 days of debris per bag"], ["Floors", "Carpets and hard floors"], ["Control", "Wi-Fi, Roomba Home app"], ["In the box", "Roomba Plus 504 robot, AutoEmpty dock"]],
+    callouts: { title: "A closer look", subtitle: "What you will notice after the first clean.", items: [
+      { title: "AutoEmpty dock", body: "Up to 75 days before you change the bag." },
+      { title: "LiDAR mapping", body: "Learns each room and cleans in tidy rows." },
+      { title: "Obstacle avoidance", body: "Goes around cords, socks and clutter." },
+      { title: "Dual rubber brushes", body: "Lifts hair without tangling." },
     ] },
-    // Sample values. Replace them with the real measurements and materials in admin.
-    specs: [["Upper", "Mesh with synthetic leather overlays"], ["Lining", "Breathable textile"], ["Sole", "Layered rubber, about 4 cm"], ["Fastening", "Laces"], ["Fit", "True to size"]],
-    callouts: { title: "Small details. Big difference.", subtitle: "What you will notice when you open the box.", items: [
-      { title: "Chunky sole", body: "Cushioned and layered for the retro look." },
-      { title: "Mesh panels", body: "Let air in and add texture." },
-      { title: "White and silver", body: "Clean, bright and easy to match." },
-      { title: "Ten sizes", body: "EU 36 to 45 in one style." },
-    ] },
-    benefitsTitle: "Why they work",
+    benefitsTitle: "What you get",
     benefits: [
-      { title: "Goes with your wardrobe", body: "White and silver sits quietly next to almost every colour you own.", icon: "palette" },
-      { title: "Soft where it counts", body: "A thick sole takes the edge off long days on your feet.", icon: "heart" },
-      { title: "Room to breathe", body: "Mesh panels let air through when the afternoon heats up.", icon: "sun" },
-      { title: "A shape people notice", body: "The layered retro runner look catches the eye without shouting.", icon: "layers" },
+      { title: "Floors done while you are out", body: "Schedule a clean from the app and come home to clean floors.", icon: "sun" },
+      { title: "Less dust, less sneezing", body: "Daily runs keep dust and pet hair down between deep cleans.", icon: "heart" },
+      { title: "Hands off the bin", body: "The dock empties the robot for you, so there is no daily emptying.", icon: "layers" },
+      { title: "Safe on stairs", body: "Sensors stop it before edges, so it will not tumble down the steps.", icon: "shield" },
     ],
-    story: { title: "One pair. Every outfit you have left.", body: "Plenty of shoes only suit one look. These go with an oversized tee, tailored trousers and slouchy socks. They look at home on the street and the treadmill. Delivery is free, and a pair of crew socks comes in the box.", image: "/products/sneakers/2.jpg" },
-    stepsTitle: "Get your size right",
+    story: { title: "Clean floors on autopilot", body: "Set it once and the robot handles the daily dust." },
+    stepsTitle: "Set up in three steps",
     steps: [
-      { title: "Measure your foot", body: "Stand on a sheet of paper. Mark your longest toe and your heel." },
-      { title: "Match it to the size list", body: "Between two sizes? Go up. A thick sole needs a little room." },
-      { title: "Ask us", body: "Message us your usual size on WhatsApp and we will tell you what to pick." },
+      { title: "Place the dock", body: "Put the AutoEmpty dock against a wall near a socket, with some open floor in front." },
+      { title: "Connect the app", body: "Download the Roomba Home app and connect the robot to your Wi-Fi." },
+      { title: "Map and schedule", body: "Let it run a mapping clean, name your rooms, then set the days and times you want." },
     ],
     reviews: [],
     faqs: [
-      ["Are these the real brand?", "Ask us on WhatsApp before you order and we will answer you directly about the product."],
-      ["What if the size is wrong?", "Send them back unused and in the original box within 7 days of delivery and we will sort it out."],
+      ["Does it work with Nigerian power?", "Message us on WhatsApp before you order and we will confirm the plug and voltage of the unit we send."],
+      ["Do I need Wi-Fi?", "Yes. It is set up and controlled through the Roomba Home app over Wi-Fi, and it needs to map your home before its first scheduled clean."],
+      ["Is it good with pet hair?", "Yes. The rubber brushes resist tangling, and the dock empties the hair so it does not fill the robot."],
     ],
   },
   "lug-sole-mules": {

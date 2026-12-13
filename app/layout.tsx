@@ -34,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: name,
     title: { default: text("seo.siteTitle"), template: `%s | ${name}` },
     description,
-    keywords: ["cold press juicer Nigeria", "Ninja juicer Lagos", "New Balance style sneakers", "lug sole mules", "table lamp Lagos", "home decor Nigeria", "buy online Nigeria", "park pickup delivery"],
+    keywords: ["cold press juicer Nigeria", "Ninja juicer Lagos", "Roomba robot vacuum Nigeria", "lug sole mules", "table lamp Lagos", "home decor Nigeria", "buy online Nigeria", "park pickup delivery"],
     authors: [{ name }],
     creator: name,
     publisher: name,
