@@ -80,6 +80,5 @@ export function packSizes(product: OfferProduct, giftName?: string, freeDelivery
   if (packs) return packs.map((pack) => pack.units).slice(0, 3);
   const sizes = new Set<number>([1]);
   for (const offer of offersOf(product, giftName, freeDeliveryEverywhere)) if (offer.units > 1) sizes.add(offer.units);
-  if (sizes.size === 1) sizes.add(2);
   return Array.from(sizes).sort((a, b) => a - b).slice(0, 3);
 }

@@ -628,3 +628,18 @@ details > summary { cursor: pointer; }
 .product-gallery-slide.is-video .gallery-play { left: auto; top: auto; right: 16px; bottom: 16px; margin: 0; width: 44px; height: 44px; }
 .gallery-play.is-small { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
 .thumb-video { position: absolute; inset: 0; background: var(--ink); }
+
+/* ---- Photos that always show in full (FitImage) ---- */
+.fit-img { position: absolute; inset: 0; display: block; overflow: hidden; background: #f5f5f3; transition: background-color .3s ease; }
+.fit-img > img.fit-img-fg { object-fit: contain; opacity: 1; }
+.spot-main .fit-img { opacity: 0; transition: opacity .45s ease; }
+.spot-main .fit-img.is-active { opacity: 1; }
+.product-photo-alt.fit-img { opacity: 0; }
+@media (hover: hover) { .product-visual:hover .product-photo-alt.fit-img { opacity: 1; } }
+.lightbox-image { object-fit: contain; }
+
+/* Small thumbnails show the whole product on white */
+.product-gallery-thumbnails button img, .drawer-line-image img, .cart-line-art img, .receipt-thumb img, .search-thumb img, .spot-thumbs img { object-fit: contain; background: #fff; }
+
+/* Videos keep their shape too */
+.product-gallery-slide.is-video video { object-fit: contain; background: #111; }

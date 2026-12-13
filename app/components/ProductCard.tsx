@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import FitImage from "./FitImage";
 import Link from "next/link";
 import type { ClientProduct } from "./StoreData";
 import PriceTag from "./PriceTag";
@@ -17,8 +17,8 @@ export default function ProductCard({ product }: { product: ClientProduct }) {
     <article className="product-card" data-tone={product.tone ?? "sky"}>
       <div className="product-visual-wrap">
         <Link href={`/shop/${product.id}`} className="product-visual" aria-label={`View ${product.name}`}>
-          <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 900px) 48vw, 25vw" className="product-photo" />
-          {second && <Image src={second} alt="" fill sizes="(max-width: 900px) 48vw, 25vw" className="product-photo product-photo-alt" />}
+          <FitImage src={product.image} alt={product.imageAlt} sizes="(max-width: 900px) 48vw, 25vw" className="product-photo" />
+          {second && <FitImage src={second} alt="" sizes="(max-width: 900px) 48vw, 25vw" className="product-photo product-photo-alt" />}
         </Link>
         <ProductBadge product={product} />
         <WishlistButton productId={product.id} name={product.name} />

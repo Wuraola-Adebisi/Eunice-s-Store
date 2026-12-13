@@ -42,6 +42,8 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // 90 is used for product photos so they stay sharp. 75 is the default for everything else.
+    qualities: [75, 90],
     remotePatterns: [
       {
         protocol: "https",

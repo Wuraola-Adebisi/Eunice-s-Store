@@ -1,4 +1,4 @@
-import Image from "next/image";
+import FitImage from "../../FitImage";
 import type { ProductRecord } from "../../../lib/cms";
 import { videoPoster } from "../../../lib/video";
 
@@ -38,7 +38,7 @@ export default function UpCloseSection({ product, title }: { product: ProductRec
             ))}
           </ol>
           <figure className="uc-photo">
-            <Image src={product.image} alt={product.imageAlt} width={900} height={900} sizes="(max-width: 860px) 90vw, 440px" />
+            <FitImage src={product.image} alt={product.imageAlt} sizes="(max-width: 860px) 90vw, 440px" />
           </figure>
           <ol className="uc-side is-right" start={half + 1}>
             {items.slice(half).map((item, i) => (
@@ -54,7 +54,7 @@ export default function UpCloseSection({ product, title }: { product: ProductRec
             <li key={src} className="is-video"><video src={src} poster={videoPoster(src, 700)} muted loop playsInline autoPlay preload="metadata" aria-label={`${product.name} video`} /></li>
           ))}
           {photos.map((src, i) => (
-            <li key={src + i}><Image src={src} alt={`${product.imageAlt}, photo ${i + 2}`} width={600} height={750} sizes="(max-width: 700px) 70vw, 25vw" /></li>
+            <li key={src + i}><FitImage src={src} alt={`${product.imageAlt}, photo ${i + 2}`} sizes="(max-width: 700px) 70vw, 25vw" /></li>
           ))}
         </ul>
       )}
