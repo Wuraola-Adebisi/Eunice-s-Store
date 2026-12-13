@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, type SyntheticEvent } from "react";
+import { loaderFor } from "../lib/cloudinary-loader";
 
 type Props = { src: string; alt: string; sizes: string; priority?: boolean; className?: string; quality?: number };
 
@@ -33,12 +34,15 @@ function edgeColour(img: HTMLImageElement): string | undefined {
  */
 export default function FitImage({ src, alt, sizes, priority, className = "", quality = 90 }: Props) {
   const [fill, setFill] = useState<string>();
+  // Cloudinary photos are requested so their colours can be read. If that ever fails, load them the plain way.
+  const [readable, setReadable] = useState(true);
+  const loader = loaderFor(src);
   function onLoad(event: SyntheticEvent<HTMLImageElement>) {
     try { setFill(edgeColour(event.currentTarget)); } catch { /* a photo from another site cannot be read; the frame stays light */ }
   }
   return (
     <span className={`fit-img ${className}`.trim()} style={fill ? { backgroundColor: fill } : undefined}>
-      <Image className="fit-img-fg" src={src} alt={alt} fill sizes={sizes} quality={quality} priority={priority} onLoad={onLoad} />
+      <Image className="fit-img-fg" src={src} alt={alt} fill sizes={sizes} quality={quality} priority={priority} onLoad={onLoad} loader={loader} crossOrigin={loader && readable ? "anonymous" : undefined} onError={() => { if (loader && readable) setReadable(false); }} key={readable ? "cors" : "plain"} />
     </span>
   );
 }

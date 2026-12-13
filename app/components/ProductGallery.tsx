@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import { useDialog } from "./useDialog";
 import { mediaList, videoPoster } from "../lib/video";
+import { loaderFor } from "../lib/cloudinary-loader";
 
 type Props = { name: string; image: string; imageAlt: string; images?: string[]; videos?: string[] };
 
@@ -59,7 +60,7 @@ export default function ProductGallery({ name, image, imageAlt, images = [], vid
               const thumb = item.kind === "video" ? videoPoster(item.src, 200) : item.src;
               return (
                 <button key={index} type="button" className={`${index === active ? "is-active" : ""}${item.kind === "video" ? " is-video" : ""}`.trim()} onClick={() => goTo(index)} aria-label={`Show ${item.kind === "video" ? "video" : "image"} ${index + 1} of ${gallery.length}`} aria-pressed={index === active}>
-                  {thumb ? <Image src={thumb} alt="" fill sizes="88px" quality={90} /> : <span className="thumb-video" aria-hidden="true" />}
+                  {thumb ? <Image src={thumb} alt="" fill sizes="88px" quality={90} loader={loaderFor(thumb)} /> : <span className="thumb-video" aria-hidden="true" />}
                   {item.kind === "video" && <span className="gallery-play is-small" aria-hidden="true"><Play size={12} fill="currentColor" /></span>}
                 </button>
               );
@@ -74,7 +75,7 @@ export default function ProductGallery({ name, image, imageAlt, images = [], vid
           <div className="lightbox-stage">
             {gallery[active]?.kind === "video"
               ? <video key={gallery[active].src} src={gallery[active].src} poster={videoPoster(gallery[active].src)} controls autoPlay playsInline className="lightbox-video" />
-              : <Image src={gallery[active]?.src ?? image} alt={imageAlt} fill sizes="100vw" quality={90} className="lightbox-image" />}
+              : <Image src={gallery[active]?.src ?? image} alt={imageAlt} fill sizes="100vw" quality={90} className="lightbox-image" loader={loaderFor(gallery[active]?.src ?? image)} />}
           </div>
           {gallery.length > 1 && (
             <>
