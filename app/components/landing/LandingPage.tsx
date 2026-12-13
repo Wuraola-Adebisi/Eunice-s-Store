@@ -13,8 +13,7 @@ import BuyBox from "./BuyBox";
 import FeaturesSection from "./sections/FeaturesSection";
 import HowItWorksSection from "./sections/HowItWorksSection";
 import UpCloseSection from "./sections/UpCloseSection";
-import WhySection from "./sections/WhySection";
-import StorySection from "./sections/StorySection";
+import DifferentSection from "./sections/DifferentSection";
 import ReviewsSection from "./sections/ReviewsSection";
 import OffersSection from "./sections/OffersSection";
 import ChatSection from "./sections/ChatSection";
@@ -37,7 +36,6 @@ export default async function LandingPage({ product, settings, related = [] }: P
   const [{ productFaqs }, text] = await Promise.all([getSiteContent(), getText()]);
   const { landing } = product;
   const rating = ratingSummary(product);
-  const gallery = [product.image, ...(product.galleryImages ?? [])];
   const arrival = deliveryWindow(settings.deliveryDaysMin, settings.deliveryDaysMax);
   const faqs = pageFaqs(product, settings, productFaqs);
   const packs = packSizes(product, landing.gift?.name, settings.freeDelivery);
@@ -48,8 +46,7 @@ export default async function LandingPage({ product, settings, related = [] }: P
     packs.length > 1 && { id: "offers", theme: "soft", node: <OffersSection product={product} packs={packs} freeDelivery={settings.freeDelivery} title={text("lp.offersTitle")} lead={text("lp.offersLead")} /> },
     landing.benefits.length > 0 && { id: "features", theme: "white", node: <FeaturesSection product={product} title={text("lp.featuresTitle")} /> },
     landing.steps.length > 0 && { id: "how", theme: "white", node: <HowItWorksSection product={product} /> },
-    !!landing.problem && { id: "why", theme: "soft", node: <WhySection problem={landing.problem!} image={gallery[1 % gallery.length]} /> },
-    { id: "story", theme: "white", node: <StorySection product={product} fallbackImage={gallery[0]} /> },
+    (landing.different?.points.length ?? 0) > 0 && { id: "different", theme: "soft", node: <DifferentSection product={product} /> },
     landing.reviews.length > 0 && { id: "reviews", theme: "white", node: <ReviewsSection reviews={landing.reviews} rating={rating} alt={product.imageAlt} image={product.image} /> },
     { id: "trust", theme: "white", node: <TrustSection cac={settings.cac} /> },
     { id: "promise", theme: "blue", node: <GuaranteeBanner days={settings.returnDays} title={text("lp.promiseTitle")} body={text("lp.promiseText")} badge={text("lp.promiseBadge")} link={text("lp.promiseLink")} /> },

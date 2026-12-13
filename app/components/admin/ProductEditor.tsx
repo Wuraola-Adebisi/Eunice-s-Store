@@ -105,8 +105,6 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
   }
 
   const l = draft.landing;
-  const intro = l.intro ?? { title: "", lines: [], highlight: "" };
-  const problem = l.problem ?? { title: "", points: [] };
   const different = l.different ?? { title: "", intro: "", points: [] };
   const callouts = l.callouts ?? { title: "", subtitle: "", items: [] };
 
@@ -184,20 +182,7 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
         {l.gift?.name && <Photo label="Gift photo (optional)" value={l.gift.image} onChange={(url) => L((x) => { x.gift = { ...(x.gift ?? { name: "" }), image: url }; })} onRemove={() => L((x) => { if (x.gift) delete x.gift.image; })} />}
       </Section>
 
-      <Section title="Opening question" hint="The short section right after the top of the page">
-        <Text label="Question" wide value={intro.title} onChange={(v) => L((x) => { x.intro = { ...intro, title: v }; })} />
-        <List<string> label="Two short lines" items={intro.lines} onChange={(lines) => L((x) => { x.intro = { ...intro, lines }; })} blank={() => ""} addLabel="Add a line" max={4}
-          render={(s, set) => <textarea className="ed-input" rows={2} value={s} onChange={(e) => set(e.target.value)} />} />
-        <Text label="Highlighted sentence" wide value={intro.highlight} onChange={(v) => L((x) => { x.intro = { ...intro, highlight: v }; })} />
-      </Section>
-
-      <Section title="The problem" hint="Dark blue section with numbered points">
-        <Text label="Heading" wide value={problem.title} onChange={(v) => L((x) => { x.problem = { ...problem, title: v }; })} />
-        <List<{ title: string; body: string }> label="Numbered points" items={problem.points} onChange={(points) => L((x) => { x.problem = { ...problem, points }; })} blank={() => ({ title: "", body: "" })} addLabel="Add a point" max={5}
-          render={(p, set) => <><Text label="Title" value={p.title} onChange={(v) => set({ ...p, title: v })} /><Area label="Explain it" rows={2} value={p.body} onChange={(v) => set({ ...p, body: v })} /></>} />
-      </Section>
-
-      <Section title="Why it is different" hint="Checklist next to a photo">
+      <Section title="What makes it different" hint="A heading, one line, and up to four reasons shown as cards">
         <Text label="Heading" wide value={different.title} onChange={(v) => L((x) => { x.different = { ...different, title: v }; })} />
         <Area label="Short intro" rows={2} value={different.intro} onChange={(v) => L((x) => { x.different = { ...different, intro: v }; })} />
         <List<{ title: string; body: string }> label="Checklist" items={different.points} onChange={(points) => L((x) => { x.different = { ...different, points }; })} blank={() => ({ title: "", body: "" })} addLabel="Add an item" max={6}
@@ -213,10 +198,7 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
           render={(f, set) => <><Text label="Label" value={f[0]} onChange={(v) => set([v, f[1]])} /><Text label="Value" value={f[1]} onChange={(v) => set([f[0], v])} /></>} />
       </Section>
 
-      <Section title="The story and how to use it" hint="Also shown under Description and How to use">
-        <Text label="Story heading" wide value={l.story.title} onChange={(v) => L((x) => { x.story = { ...x.story, title: v }; })} />
-        <Area label="Story text" rows={5} value={l.story.body} onChange={(v) => L((x) => { x.story = { ...x.story, body: v }; })} />
-        <Photo label="Story photo (optional)" value={l.story.image} onChange={(url) => L((x) => { x.story = { ...x.story, image: url }; })} onRemove={() => L((x) => { delete x.story.image; })} hint="If empty, the main photo is used" />
+      <Section title="How it works" hint="Numbered steps for using the product">
         <Text label="Steps heading" wide value={l.stepsTitle} onChange={(v) => L((x) => { x.stepsTitle = v; })} />
         <List<{ title: string; body: string }> label="Steps" items={l.steps} onChange={(items) => L((x) => { x.steps = items; })} blank={() => ({ title: "", body: "" })} addLabel="Add a step" max={8}
           render={(p, set) => <><Text label="Step" value={p.title} onChange={(v) => set({ ...p, title: v })} /><Area label="Explain it" rows={2} value={p.body} onChange={(v) => set({ ...p, body: v })} /></>} />

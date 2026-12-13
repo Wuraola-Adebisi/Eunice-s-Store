@@ -1049,3 +1049,19 @@
   .ld-ladder { grid-template-columns: 1fr; max-width: 440px; gap: 26px; }
 }
 .lp-know.is-single { grid-template-columns: minmax(0, 720px); justify-content: center; }
+
+/* ---- What makes it different ---- */
+.df-wrap { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.df-lead .lp-h2 { margin-bottom: 14px; }
+.df-lead p { margin: 0; max-width: 40ch; font-size: 18px; line-height: 1.55; color: var(--sec-body, var(--body)); }
+.df-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.df-grid li { display: grid; gap: 6px; align-content: start; padding: 22px; border-radius: 20px; background: #fff; border: 1px solid var(--line); }
+.df-check { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 6px; border-radius: 50%; background: var(--neon); color: var(--neon-ink, var(--ink)); }
+.df-grid strong { font-size: 18px; line-height: 1.25; color: var(--ink); }
+.df-grid li > span:last-child { font-size: 15px; line-height: 1.55; color: var(--body); }
+@media (max-width: 860px) {
+  .df-wrap { grid-template-columns: 1fr; }
+  .df-grid { grid-template-columns: 1fr; gap: 10px; }
+  .df-grid li { grid-template-columns: 34px 1fr; column-gap: 14px; padding: 16px; }
+  .df-check { grid-row: span 2; margin: 0; }
+}
