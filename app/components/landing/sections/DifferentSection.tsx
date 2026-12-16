@@ -12,7 +12,7 @@ export default function DifferentSection({ product, photo }: { product: ProductR
       <div className="df-lead">
         <h2 className="lp-h2">{different.title}</h2>
         {different.intro?.trim() && <p>{different.intro}</p>}
-        {photo && <SectionPhoto src={photo} alt={product.imageAlt} shape="wide" className="df-photo" />}
+        {photo && <SectionPhoto src={photo} alt={product.imageAlt} className="df-photo" />}
       </div>
       <ul className="df-grid">
         {points.map((point) => (

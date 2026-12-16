@@ -6,7 +6,7 @@ export default function HowItWorksSection({ product, photo }: { product: Product
   const { stepsTitle, steps } = product.landing;
   return (
     <div className={photo ? "lp-wrap sp-split is-flip" : "lp-wrap"}>
-      {photo && <SectionPhoto src={photo} alt={product.imageAlt} shape="square" />}
+      {photo && <SectionPhoto src={photo} alt={product.imageAlt} />}
       <div className="sp-body">
         <h2 className={photo ? "lp-h2" : "lp-h2 lp-center"}>{stepsTitle}</h2>
         <Timeline steps={steps} />
