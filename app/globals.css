@@ -188,7 +188,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .lightbox-nav.is-next { right: 12px; }
 
 /* Sections */
-.section { width: 100%; max-width: var(--max); margin: 0 auto; padding: clamp(48px, 7vw, 96px) var(--page-x) 0; }
+.section { width: 100%; max-width: var(--max); margin: 0 auto; padding: clamp(72px, 9vw, 128px) var(--page-x) 0; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: clamp(20px, 3vw, 34px); }
 .section-heading h2 { font-size: clamp(26px, 3.4vw, 40px); }
 
