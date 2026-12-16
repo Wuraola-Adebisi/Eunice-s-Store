@@ -15,6 +15,16 @@ export const PALETTES: Palette[] = [
   { id: "cherry-cola", name: "Cherry cola", brand: "#9a0002", deep: "#460007", accent: "#f2c4bc", soft: "#efe6de" },
   { id: "black-cherry", name: "Black cherry", brand: "#640011", deep: "#460007", accent: "#f5f3ce", soft: "#f5f3ce" },
   { id: "olive-leaf", name: "Olive leaf", brand: "#5b5e28", deep: "#2a2c10", accent: "#f5f3ce", soft: "#f5f3ce" },
+  { id: "tomato-sunshine", name: "Tomato and sunshine", brand: "#d52518", deep: "#5c0f0a", accent: "#ffc926", soft: "#f3e8cc" },
+  { id: "forest-kiwi", name: "Forest and kiwi", brand: "#18542a", deep: "#0c2e16", accent: "#9abc05", soft: "#f3e8cc" },
+  { id: "plum-wasabi", name: "Plum and wasabi", brand: "#351e28", deep: "#1f1117", accent: "#e9f056", soft: "#d7efff" },
+  { id: "cassis-topaze", name: "Cassis and topaze", brand: "#351e28", deep: "#1f1117", accent: "#ff5c34", soft: "#aeb8a0" },
+  { id: "emerald-lime", name: "Emerald and lime", brand: "#084734", deep: "#042a1e", accent: "#cef17b", soft: "#cdedb3" },
+  { id: "iris-june-bud", name: "Iris and June bud", brand: "#6b4fb5", deep: "#2e1f57", accent: "#bed35a", soft: "#fff2ec" },
+  { id: "denim-pistachio", name: "Denim and pistachio", brand: "#2d6bab", deep: "#14365c", accent: "#b9c255", soft: "#e6f1fa" },
+  { id: "grassland", name: "Grassland", brand: "#4c6a10", deep: "#223008", accent: "#c4cd23", soft: "#f0ede5" },
+  { id: "cherry-sage", name: "Cherry and sage", brand: "#77272b", deep: "#2f0707", accent: "#a8b889", soft: "#faf6e2" },
+  { id: "moss-olive", name: "Moss and olive", brand: "#364129", deep: "#1a1f12", accent: "#9e973d", soft: "#faf6e2" },
 ];
 
 const paletteOf = (id?: string): Palette => PALETTES.find((palette) => palette.id === id) ?? DEFAULT_PALETTE;

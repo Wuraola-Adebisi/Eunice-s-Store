@@ -12,7 +12,7 @@ export default function PalettePicker({ value, onChange }: Props) {
       {PALETTES.map((palette) => (
         <button key={palette.id} type="button" className="ed-palette" aria-pressed={current === palette.id} onClick={() => onChange(palette.id)}>
           <span className="ed-swatches" aria-hidden="true">
-            {[palette.brand, palette.deep, palette.accent, palette.soft].map((colour) => <i key={colour} style={{ background: colour }} />)}
+            {[palette.brand, palette.deep, palette.accent, palette.soft].map((colour, i) => <i key={i} style={{ background: colour }} />)}
           </span>
           <span>{palette.name}</span>
         </button>
