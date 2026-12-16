@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FaqAnswer from "../components/FaqAnswer";
 import type { Metadata } from "next";
 import SiteShell from "../components/SiteShell";
 import { getSiteContent, getText } from "../lib/site-copy";
@@ -18,7 +19,7 @@ export default async function FAQPage() {
   return <SiteShell><main>
     <section className="page-hero"><span className="eyebrow">{text("faq.eyebrow")}</span><h1>{text("faq.heading")}</h1><p>{text("faq.intro")}</p></section>
     <section className="content-page legal-content">
-      {faqs.map(({ q, a, link, linkLabel }) => <section className="faq-item" key={q}><h2>{fill(q)}</h2><p>{fill(a)}</p>{link && <p><Link href={link}>{linkLabel}</Link></p>}</section>)}
+      {faqs.map(({ q, a, link, linkLabel }) => <section className="faq-item" key={q}><h2>{fill(q)}</h2><FaqAnswer text={fill(a)} />{link && <p><Link href={link}>{linkLabel}</Link></p>}</section>)}
     </section>
   </main></SiteShell>;
 }

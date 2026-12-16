@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FaqAnswer from "./FaqAnswer";
 import { getSiteContent, getText } from "../lib/site-copy";
 import { fmt } from "../lib/copy";
 import { getSettings } from "../lib/cms";
@@ -17,7 +18,7 @@ export default async function FaqPreview() {
         {faqs.slice(0, 5).map(({ q, a }) => (
           <details key={q}>
             <summary>{fill(q)}</summary>
-            <p>{fill(a)}</p>
+            <FaqAnswer text={fill(a)} />
           </details>
         ))}
       </div>

@@ -64,9 +64,12 @@ export const DEFAULT_FAQS: QA[] = [
   { q: "How can I track my order?", a: "Use the order reference in your dispatch confirmation or contact our support team with your order number for an update." },
 ];
 
-/** Questions on every product page, after the product's own first question. `{registered}` becomes the registered business sentence once the CAC details are filled in. */
+/**
+ * Questions on every product page, after the product's own first question. `{registered}` becomes the registered business line once the CAC details are filled in.
+ * In any answer, a line starting with "- " shows as a bullet point, and a new line starts a new paragraph.
+ */
 export const DEFAULT_PRODUCT_FAQS: QA[] = [
-  { q: "Why don't you offer payment on delivery?", a: "We understand that paying before you receive an order can feel risky, with so many fraudulent sellers around. Here is what protects you: you pay on a secure checkout page, we email your receipt and a 4-digit delivery code straight away, and the rider or park agent only hands the parcel over when you say that code.{registered} We ask for payment before dispatch to avoid the cost of unclaimed orders, which keeps our prices low." },
+  { q: "Why don't you offer payment on delivery?", a: "Paying first can feel risky, so here is how you are covered:\n- You pay on a secure checkout page.\n- Your receipt and a 4-digit delivery code reach your email straight away.\n- The rider or park agent only hands over your parcel when you give them the code.{registered}\nPaying upfront also cuts the cost of unclaimed orders, which keeps our prices low." },
   { q: "What is your return policy?", a: "Unused items in their original packaging can be returned within {days} days of delivery. Faulty or wrong items are covered too.", link: "/returns", linkLabel: "Read the full policy" },
   { q: "How does delivery work?", a: "We aim to deliver within {minDays} to {maxDays} days, depending on your location. You can follow your order on the track order page." },
   { q: "Can I change or cancel my order?", a: "Message us as soon as you can after paying. If your order has not been dispatched, we can change the details or cancel it." },
@@ -101,3 +104,8 @@ export function mergeQa(saved: unknown, fallback: QA[]): QA[] {
 export function fmt(text: string, vars: Record<string, string | number>) {
   return text.replace(/\{(\w+)\}/g, (match, key: string) => (key in vars ? String(vars[key]) : match));
 }
+
+/** Earlier wording of a default answer. A saved copy still holding it word for word is shown with the current wording instead. */
+export const RETIRED_ANSWERS: Record<string, string> = {
+  "We understand that paying before you receive an order can feel risky, with so many fraudulent sellers around. Here is what protects you: you pay on a secure checkout page, we email your receipt and a 4-digit delivery code straight away, and the rider or park agent only hands the parcel over when you say that code.{registered} We ask for payment before dispatch to avoid the cost of unclaimed orders, which keeps our prices low.": DEFAULT_PRODUCT_FAQS[0].a,
+};

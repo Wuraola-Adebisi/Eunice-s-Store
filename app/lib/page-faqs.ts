@@ -1,6 +1,6 @@
 import type { ProductRecord } from "./cms";
 import type { StoreSettings } from "./settings";
-import { fmt, type QA } from "./copy";
+import { fmt, RETIRED_ANSWERS, type QA } from "./copy";
 
 export type Faq = { q: string; a: string; href?: { url: string; label: string } };
 
@@ -11,10 +11,10 @@ export type Faq = { q: string; a: string; href?: { url: string; label: string } 
 export function pageFaqs(product: ProductRecord, settings: StoreSettings, items: QA[]): Faq[] {
   const sizeGuide = /size/i.test(product.landing.stepsTitle);
   const own = product.landing.faqs.filter(([q]) => !(sizeGuide && /size/i.test(q))).slice(0, 1).map(([q, a]) => ({ q, a }));
-  const registered = settings.cac.isPlaceholder ? "" : ` ${settings.brand.name} is operated by ${settings.cac.businessName}, registered with the Corporate Affairs Commission (${settings.cac.rcNumber}).`;
+  const registered = settings.cac.isPlaceholder ? "" : `\nWe are registered with the Corporate Affairs Commission as ${settings.cac.businessName}, ${settings.cac.rcNumber}.`;
   const vars = { brand: settings.brand.name, days: settings.returnDays, minDays: settings.deliveryDaysMin, maxDays: settings.deliveryDaysMax, registered };
   return [
     ...own,
-    ...items.map(({ q, a, link, linkLabel }) => ({ q: fmt(q, vars), a: fmt(a, vars), ...(link ? { href: { url: link, label: linkLabel || "Read more" } } : {}) })),
+    ...items.map(({ q, a, link, linkLabel }) => ({ q: fmt(q, vars), a: fmt(RETIRED_ANSWERS[a] ?? a, vars), ...(link ? { href: { url: link, label: linkLabel || "Read more" } } : {}) })),
   ];
 }
