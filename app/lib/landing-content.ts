@@ -48,47 +48,46 @@ export type LandingContent = {
 };
 
 export const landingContent: Record<string, LandingContent> = {
-  "cold-press-juicer": {
-    headline: "Fresh juice. No clogged filter.",
-    sticker: "Cold pressed",
+  "cherry-shoulder-bag": {
+    headline: "The small bag that makes the outfit.",
+    sticker: "Cherry red",
     art: "lamp",
-    subheadline: "A slow, cold press juicer that squeezes fruit and vegetables instead of shredding them. Juice, wellness shots and drinks in three steps.",
-    highlights: ["Anti-clog filter", "Two pulp settings", "Dishwasher-safe parts"],
-    strip: ["Cold pressed", "Anti-clog filter", "Less foam", "Two pulp settings", "Easy to clean", "Wellness shots"],
+    subheadline: "A compact shoulder bag in deep cherry red. It sits neatly under your arm, holds the everyday things and lifts a plain outfit straight away.",
+    highlights: ["Deep cherry colour", "Zip top", "Sits under the arm"],
+    strip: ["Cherry red", "Zip top", "Cherry charm", "Under-arm fit", "Goes with denim", "Easy to wipe clean"],
     options: [],
-    intro: { title: "Why does home juicing stop after a week?", lines: ["Most juicers clog, foam and take longer to clean than to use.", "A cold press juicer keeps going and rinses clean."], highlight: "Fresh juice you will actually keep making." },
-    different: { title: "Why this juicer is different", intro: "It presses slowly instead of spinning fast, so you get more juice, less foam and a filter that keeps going.", points: [
-      { title: "Presses, does not shred", body: "A 9-segment auger crushes and squeezes, so the juice comes out smooth with less froth." },
-      { title: "Keeps going without clogging", body: "The anti-clog filter pushes pulp out of the way, so you can juice a full batch without stopping to scrape." },
-      { title: "Your pulp, your choice", body: "Two filters in the box: one for clear juice, one for juice with more body." },
-      { title: "Rinses clean fast", body: "The removable parts are dishwasher safe, and a cleaning brush comes in the box." },
+    different: { title: "Why this bag is different", intro: "Small enough to carry all day, bold enough to be the one thing people notice.", points: [
+      { title: "A colour that works hard", body: "Deep cherry red goes with black, white, denim and neutrals, so one bag covers most of your wardrobe." },
+      { title: "Fits close to the body", body: "The short strap keeps it snug under your arm, out of the way in a crowd." },
+      { title: "Zip, not a flap", body: "A full zip top keeps your phone, keys and cards secure." },
+      { title: "A little detail", body: "The cherry charm adds a playful touch without making the bag look busy." },
     ] },
-    specs: [["Model", "Ninja JC151"], ["Motor", "150 W, low-speed cold press"], ["Juice jug", "700 ml"], ["Pulp container", "1.1 litres"], ["Filters", "2, for less pulp or more pulp"], ["Size", "40.5 x 18.2 x 30.8 cm (H x W x D)"], ["Weight", "3.6 kg"], ["Power", "230 V, UK 3-pin plug"], ["In the box", "Motor base, juice jug, pulp container, tamper, 2 pulp filters, cleaning brush, recipe guide"]],
-    callouts: { title: "A closer look", subtitle: "What you will notice the first time you use it.", items: [
-      { title: "9-segment auger", body: "Crushes and presses slowly for smooth juice." },
-      { title: "Anti-clog filter", body: "Keeps pulp moving so you do not have to stop." },
-      { title: "Two pulp filters", body: "Clear juice or juice with more body." },
-      { title: "Dishwasher-safe parts", body: "Take it apart, load it, done." },
+    // Sample values. Replace them with the real measurements and materials in admin.
+    specs: [["Material", "Faux leather (PU)"], ["Colour", "Cherry red"], ["Closure", "Zip top"], ["Strap", "Short shoulder strap"], ["Size", "About 25 x 14 x 8 cm"], ["Fits", "Phone, keys, cards, lip balm and sunglasses"], ["Care", "Wipe clean with a soft, damp cloth"]],
+    callouts: { title: "A closer look", subtitle: "What you will notice the first time you carry it.", items: [
+      { title: "Glossy cherry finish", body: "A rich red that catches the light." },
+      { title: "Full zip top", body: "Keeps the everyday things secure." },
+      { title: "Short shoulder strap", body: "Sits snug under your arm." },
+      { title: "Cherry charm", body: "A small detail that finishes it." },
     ] },
     benefitsTitle: "What you get",
     benefits: [
-      { title: "Juice with less foam", body: "Slow pressing keeps air out, so the glass is juice, not froth.", icon: "layers" },
-      { title: "Wellness shots at home", body: "Ginger, lemon and turmeric shots for less than you pay outside.", icon: "heart" },
-      { title: "Works through a full batch", body: "The anti-clog filter keeps pulp moving while you feed it.", icon: "shield" },
-      { title: "Easy mornings", body: "Assemble, juice and rinse before the kettle boils.", icon: "sun" },
+      { title: "Goes with most outfits", body: "Red works as a neutral with black, white, denim and beige.", icon: "palette" },
+      { title: "Holds the essentials", body: "Phone, keys, cards and the small things you reach for.", icon: "layers" },
+      { title: "Secure on the move", body: "The zip and close fit keep things in place in busy places.", icon: "shield" },
+      { title: "Day to evening", body: "Smart enough for dinner, easy enough for errands.", icon: "sun" },
     ],
-    story: { title: "Fresh juice, made at home", body: "Cold pressing squeezes juice out slowly instead of spinning it fast, so you get a smoother glass with less foam." },
-    stepsTitle: "Juice in three steps",
+    story: { title: "One bag, many outfits", body: "A small bag in a strong colour does more for an outfit than a big one in a safe colour." },
+    stepsTitle: "Style it three ways",
     steps: [
-      { title: "Prep your produce", body: "Wash and cut fruit and vegetables to fit the chute. Remove hard stones and thick rinds." },
-      { title: "Pick your pulp", body: "Fit the less-pulp filter for clear juice or the more-pulp filter for a thicker glass." },
-      { title: "Press and pour", body: "Switch on, feed the chute, use the tamper if needed, and pour from the 700 ml jug." },
+      { title: "With denim", body: "Jeans and a white tee. The red does all the work." },
+      { title: "With black", body: "An all-black outfit with one red bag looks put together straight away." },
+      { title: "With neutrals", body: "Beige, cream or brown, with the bag as the one pop of colour." },
     ],
     reviews: [],
     faqs: [
-      ["Does it work with Nigerian sockets?", "Yes. It runs on 230 V and comes with a UK 3-pin plug, the same as most sockets in Nigeria."],
-      ["Can it juice leafy greens and ginger?", "Yes. Cut ginger into small pieces and roll leafy greens before feeding them in. Harder produce goes through best in small batches."],
-      ["Is there a warranty?", "Message us on WhatsApp before you order and we will confirm the warranty that comes with your unit."],
+      ["Will my phone fit?", "Most phones fit. If yours is very large, message us with the model and we will measure it for you."],
+      ["Is the colour the same as the photos?", "It is a deep cherry red. Screens show colour differently, so it may look a little brighter or darker in person."],
     ],
   },
   "roomba-robot-vacuum": {

@@ -31,7 +31,7 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const isSlug = (value: string) => value.length <= 60 && SLUG.test(value);
 
 /** Starting products that were swapped for another. A saved list still holding the old id shows the new product in its place. */
-const REPLACED: Record<string, string> = { "velvet-cushion": "cold-press-juicer", "retro-runner-sneakers": "roomba-robot-vacuum" };
+const REPLACED: Record<string, string> = { "velvet-cushion": "cherry-shoulder-bag", "cold-press-juicer": "cherry-shoulder-bag", "retro-runner-sneakers": "roomba-robot-vacuum" };
 
 /** The ordered list of product ids. Before anything is saved it is the four starting products. */
 async function catalogueIds(): Promise<string[]> {

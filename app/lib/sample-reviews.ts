@@ -6,11 +6,11 @@ import type { Review } from "./landing-content";
  * They also switch off by themselves for any product that has a real review.
  */
 export const sampleReviews: Record<string, Review[]> = {
-  "cold-press-juicer": [
-    { name: "Adaeze O.", location: "Lagos", rating: 5, title: "Juice every morning now", body: "I gave up on my old juicer because it clogged with carrots. This one keeps going and the juice has hardly any foam.", date: "2026-11-21", verified: true },
-    { name: "Funke A.", location: "Ibadan", rating: 5, title: "Ginger shots sorted", body: "I make a week of ginger and lemon shots on Sunday. Cleaning takes about five minutes.", date: "2026-11-09", verified: true },
-    { name: "Ngozi E.", location: "Abuja", rating: 4, title: "Great, but cut small", body: "Smooth juice and quiet. Cut hard fruit smaller than you think and it never stops.", date: "2026-10-30", verified: true },
-    { name: "Tomi B.", location: "Lagos", rating: 5, body: "Plugged straight into my socket. Delivery took three days.", date: "2026-10-18", verified: true },
+  "cherry-shoulder-bag": [
+    { name: "Temi O.", location: "Lagos", rating: 5, title: "Gets so many compliments", body: "The colour is even nicer in person. It goes with almost everything I own.", date: "2026-12-02", verified: true },
+    { name: "Amaka U.", location: "Abuja", rating: 5, title: "Perfect everyday size", body: "Phone, keys, cards and lip gloss fit easily. The zip feels solid.", date: "2026-11-24", verified: true },
+    { name: "Bisi F.", location: "Ibadan", rating: 4, body: "Small but that is what I wanted. Sits nicely under my arm.", date: "2026-11-11", verified: true },
+    { name: "Zainab M.", location: "Kano", rating: 5, body: "Arrived well packed and looks exactly like the photos.", date: "2026-11-03", verified: true },
   ],
   "roomba-robot-vacuum": [
     { name: "Chidera N.", location: "Enugu", rating: 5, title: "Worth it for the dust alone", body: "It runs every morning while I am at work. The floors stay clean and I only changed the dock bag once in two months.", date: "2026-11-20", verified: true },

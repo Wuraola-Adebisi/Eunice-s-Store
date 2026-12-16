@@ -23,7 +23,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/about", destination: "/", permanent: true },
       // The cushion was replaced by the juicer. Old links land on the new product.
-      { source: "/shop/velvet-cushion", destination: "/shop/cold-press-juicer", permanent: false },
+      { source: "/shop/velvet-cushion", destination: "/shop/cherry-shoulder-bag", permanent: false },
+      { source: "/shop/cold-press-juicer", destination: "/shop/cherry-shoulder-bag", permanent: false },
       { source: "/shop/retro-runner-sneakers", destination: "/shop/roomba-robot-vacuum", permanent: false },
     ];
   },
