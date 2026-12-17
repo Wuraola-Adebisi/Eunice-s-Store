@@ -1,3 +1,4 @@
+import { splitBrandName } from "./brand-name";
 import type { Order } from "./orders";
 import type { StoreSettings } from "./settings";
 import type { PricedCart } from "./pricing";
@@ -28,7 +29,11 @@ const copy: Record<EmailKind, { subject: (n: string) => string; kicker: string; 
 
 /** Three steps with numbered circles. Done steps are blue, the current one is blue with a lime ring, the rest are white. */
 /** The wordmark in plain HTML, so it shows even when images are blocked. */
-const logo = (brand: StoreSettings["brand"]) => `<span style="font-size:26px;font-weight:800;letter-spacing:-.035em;color:${DEEP}">${esc(brand.name)}</span>`;
+export const logo = (brand: StoreSettings["brand"]) => {
+  const { pre, main } = splitBrandName(brand.name);
+  const small = pre ? `<span style="display:inline-block;vertical-align:top;font-size:11px;font-weight:700;line-height:1;margin:3px 3px 0 0">${esc(pre)}</span>` : "";
+  return `<span style="color:${DEEP}">${small}<span style="font-size:26px;font-weight:800;letter-spacing:-.035em;line-height:1">${esc(main)}</span></span>`;
+};
 
 function tracker(step: number, date: string) {
   const labels = ["Paid", "On the way", "Delivered"];

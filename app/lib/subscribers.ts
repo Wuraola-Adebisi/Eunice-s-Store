@@ -1,7 +1,7 @@
 import { getDb, nowIso } from "./db";
 import { getSettings } from "./cms";
 import { getSiteUrl } from "./site";
-import { abs, BLUE, BODY, DEEP, esc, FONT, INK, MUTED, NEON, sendBatch } from "./emails";
+import { abs, BLUE, BODY, DEEP, esc, FONT, INK, logo as brandLogo, MUTED, NEON, sendBatch } from "./emails";
 import { isEmail } from "./carts";
 
 export type Subscriber = {
@@ -87,7 +87,7 @@ export function renderNewsletter(draft: NewsletterDraft, recipient: { name: stri
   const fill = (text: string) => text.replace(/\{name\}/g, first);
   const unsubscribe = `${site}/unsubscribe?list=${recipient.token}`;
   const paragraphs = fill(draft.body).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
-  const logo = `<span style="font-size:26px;font-weight:800;letter-spacing:-.035em;color:${DEEP}">${esc(brand.name)}</span>`;
+  const logo = brandLogo(brand);
   const button = draft.buttonLabel?.trim() && draft.buttonLink?.trim()
     ? `<div style="margin-top:28px;text-align:center"><a href="${esc(abs(site, draft.buttonLink.trim()))}" style="display:inline-block;padding:16px 36px;border-radius:999px;background:${BLUE};color:#ffffff;font-weight:800;font-size:16px;text-decoration:none">${esc(draft.buttonLabel.trim())}</a></div>` : "";
   const image = draft.image ? `<tr><td><img src="${esc(abs(site, draft.image))}" width="600" alt="" style="display:block;width:100%;height:auto"></td></tr>` : "";

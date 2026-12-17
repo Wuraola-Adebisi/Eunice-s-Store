@@ -1147,4 +1147,6 @@
 }
 
 /* Plain text logo: the store name in bold Inter */
-.wm-text { font-weight: 800; letter-spacing: -.035em; }
+.wm-text { font-weight: 800; letter-spacing: -.035em; align-items: flex-start; gap: .1em; }
+.wm-pre { font-size: .42em; font-weight: 700; letter-spacing: -.01em; line-height: 1; margin-top: .14em; }
+.wm-main { line-height: 1; }
