@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CartContext } from "./CartContext";
 import type { CartLine, CartContextValue } from "../types/cart";
 import { lineKey } from "../lib/pricing";
+import { useStoreData } from "./StoreData";
 
 const STORAGE_KEY = "eunices-store-cart";
 const MAX_ITEM_QUANTITY = 99;
@@ -37,11 +38,19 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   const [bump, setBump] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const { products } = useStoreData();
 
   useEffect(() => {
     setItems(readStoredCart());
     setHydrated(true);
   }, []);
+
+  // Drop lines for products that were removed or hidden, so the count matches what the cart shows.
+  useEffect(() => {
+    if (!hydrated || products.length === 0) return;
+    const known = new Set(products.map((product) => product.id));
+    setItems((current) => (current.every((item) => known.has(item.productId)) ? current : current.filter((item) => known.has(item.productId))));
+  }, [hydrated, products]);
 
   useEffect(() => {
     if (!hydrated) return;
