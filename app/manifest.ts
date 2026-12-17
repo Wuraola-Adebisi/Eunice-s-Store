@@ -7,7 +7,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
   const { brand } = await getSettings();
   return {
     name: brand.name,
-    short_name: brand.short,
+    short_name: brand.name,
     description: "Bags, home and shoes, with delivery across Nigeria.",
     start_url: "/",
     display: "standalone",

@@ -124,9 +124,7 @@ function SettingsTab({ settings }: { settings: StoreSettings }) {
     <article className="admin-card">
       <h2>Store settings</h2>
       <div className="admin-form">
-        <label>Store name, used in text, titles and emails<input value={s.brand.name} maxLength={60} onChange={(e) => setS({ ...s, brand: { ...s.brand, name: e.target.value } })} /></label>
-        <label>Logo word<input value={s.brand.short} maxLength={30} onChange={(e) => setS({ ...s, brand: { ...s.brand, short: e.target.value } })} /></label>
-        <label>Logo tag, the small word on the lime highlight (empty for none)<input value={s.brand.tag} maxLength={20} onChange={(e) => setS({ ...s, brand: { ...s.brand, tag: e.target.value } })} /></label>
+        <label>Store name, used in the logo, text, titles and emails<input value={s.brand.name} maxLength={60} onChange={(e) => setS({ ...s, brand: { ...s.brand, name: e.target.value } })} /></label>
         <label className="admin-check"><input type="checkbox" checked={s.freeDelivery} onChange={(e) => setS({ ...s, freeDelivery: e.target.checked })} /> Free delivery on every order and every product page</label>
         <label className="admin-check"><input type="checkbox" checked={s.focusedPages} onChange={(e) => setS({ ...s, focusedPages: e.target.checked })} /> Keep ad pages focused on one product (no menu, no &quot;You may also like&quot;, no links to the homepage or other products)</label>
         <label className="admin-check"><input type="checkbox" checked={s.relatedProducts} onChange={(e) => setS({ ...s, relatedProducts: e.target.checked })} /> Show &quot;You may also like&quot; at the bottom of product pages</label>

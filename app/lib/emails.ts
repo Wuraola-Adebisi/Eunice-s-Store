@@ -28,7 +28,7 @@ const copy: Record<EmailKind, { subject: (n: string) => string; kicker: string; 
 
 /** Three steps with numbered circles. Done steps are blue, the current one is blue with a lime ring, the rest are white. */
 /** The wordmark in plain HTML, so it shows even when images are blocked. */
-const logo = (brand: StoreSettings["brand"]) => `<span style="font-size:26px;font-weight:900;letter-spacing:-.055em;color:${DEEP}">${esc(brand.short)}</span> ${brand.tag ? `<span style="display:inline-block;padding:2px 6px;border-radius:5px;background:${NEON};color:${DEEP};font-size:12px;font-weight:800;vertical-align:middle;position:relative;top:-2px">${esc(brand.tag)}</span>` : ""}`;
+const logo = (brand: StoreSettings["brand"]) => `<span style="font-size:26px;font-weight:800;letter-spacing:-.035em;color:${DEEP}">${esc(brand.name)}</span>`;
 
 function tracker(step: number, date: string) {
   const labels = ["Paid", "On the way", "Delivered"];
