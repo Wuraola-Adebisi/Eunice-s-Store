@@ -1145,3 +1145,7 @@
   .sp-split, .sp-split.is-faq { gap: 36px; }
   .df-wrap { gap: 32px; }
 }
+
+/* Trial logo: The Stall wordmark (SVG). Height follows the old wordmark's font size. */
+.wm-logo { display: inline-flex; align-items: center; }
+.wm-logo svg { display: block; height: 1.3em; width: auto; overflow: visible; }
