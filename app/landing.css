@@ -1146,6 +1146,5 @@
   .df-wrap { gap: 32px; }
 }
 
-/* Trial logo: The Stall wordmark (SVG). Height follows the old wordmark's font size. */
-.wm-logo { display: inline-flex; align-items: center; }
-.wm-logo svg { display: block; height: 1.3em; width: auto; overflow: visible; }
+/* Plain text logo: the store name in bold Inter */
+.wm-text { font-weight: 800; letter-spacing: -.035em; }

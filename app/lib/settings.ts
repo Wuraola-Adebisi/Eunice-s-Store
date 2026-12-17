@@ -51,6 +51,6 @@ export const defaultSettings: StoreSettings = {
   relatedProducts: false,
   abandonedCarts: { enabled: true, firstAfterHours: 1, secondAfterHours: 24, recoveryCode: "" },
   currencies: defaultCurrencies,
-  brand: { name: "Eunice's Store", short: "Eunice's", tag: "Store" },
+  brand: { name: "The Stall", short: "Eunice's", tag: "Store" },
   cac: { businessName: "Your registered business name", rcNumber: "RC 0000000", image: "/cac-placeholder.svg", isPlaceholder: true },
 };
