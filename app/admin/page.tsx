@@ -9,6 +9,7 @@ import { getAdminPages } from "../lib/pages";
 import { getSiteContent } from "../lib/site-copy";
 import AdminPanel from "../components/AdminPanel";
 import { listNewsletters, listSubscribers } from "../lib/subscribers";
+import { listSales } from "../lib/insights";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +19,6 @@ export default async function AdminPage() {
   }
   const [orders, products, settings, discounts, carts, reviews, pages] = await Promise.all([listOrders(), getAdminProducts(), getSettings(), listDiscounts().catch(() => []), listCarts().catch(() => []), listReviews().catch(() => []), getAdminPages()]);
   const site = await getSiteContent();
-  const [subscribers, newsletters] = await Promise.all([listSubscribers().catch(() => []), listNewsletters().catch(() => [])]);
-  return <AdminPanel orders={orders} products={products} settings={settings} discounts={discounts} carts={carts} reviews={reviews} pages={pages} site={site} subscribers={subscribers} newsletters={newsletters} />;
+  const [subscribers, newsletters, sales] = await Promise.all([listSubscribers().catch(() => []), listNewsletters().catch(() => []), listSales().catch(() => [])]);
+  return <AdminPanel orders={orders} products={products} settings={settings} discounts={discounts} carts={carts} reviews={reviews} pages={pages} site={site} subscribers={subscribers} newsletters={newsletters} sales={sales} />;
 }
