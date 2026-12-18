@@ -12,6 +12,7 @@ import { captureCart, markCartsRecovered } from "./carts";
 import { newOrderNumber } from "./codes";
 import { secret } from "./db";
 import { addVisit, cleanSource } from "./visits";
+import { addBuyerToList } from "./email-automation";
 
 export type CheckoutInput = {
   customer: { name: string; email: string; phone: string };
@@ -114,6 +115,7 @@ export async function settleOrder(orderId: string) {
       await takeFromStock(order.items, order.number).catch((e) => console.error("Could not update stock", e));
       if (order.discountCode) await redeemDiscount(order.discountCode).catch((e) => console.error("Could not count discount use", e));
       await markCartsRecovered(order.email).catch((e) => console.error("Could not close cart", e));
+      await addBuyerToList(order.email, order.name).catch((e) => console.error("Could not add buyer to the list", e));
       const settings = await getSettings();
       await alertOwner(order, settings, getSiteUrl().toString()).catch((e) => console.error("Owner alert failed", e));
       await sendOrderEmail("confirmation", order, settings, getSiteUrl().toString()).catch((e) => console.error("Confirmation email failed", e));

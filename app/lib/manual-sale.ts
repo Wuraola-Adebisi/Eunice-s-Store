@@ -5,6 +5,7 @@ import { createOrder, getOrderById, markPaid, setPaidAt, setStatus, type OrderIt
 import { getSiteUrl } from "./site";
 import { SALE_SOURCES } from "./sources";
 import { takeFromStock } from "./stock";
+import { addBuyerToList } from "./email-automation";
 
 export type ManualSaleInput = {
   source?: string;
@@ -88,6 +89,7 @@ export async function recordManualSale(input: ManualSaleInput) {
   if (input.delivered) await setStatus(id, "delivered");
   await takeFromStock(items, number);
 
+  if (email) await addBuyerToList(email, name).catch(() => undefined);
   const order = (await getOrderById(id))!;
   let emailed = false;
   if (input.emailReceipt && email && !input.delivered) {

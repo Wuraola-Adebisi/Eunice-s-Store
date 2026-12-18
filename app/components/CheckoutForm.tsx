@@ -67,7 +67,6 @@ export default function CheckoutForm() {
         delivery: { type, address: form.get("address"), city: form.get("city"), state: form.get("state"), notes: form.get("notes") },
         items: cart,
         discountCode: discount.applied?.code,
-        newsletter: form.get("newsletter") === "on",
         tracking: trackingInfo(),
         visit: currentVisit(),
       }));

@@ -24,8 +24,21 @@ function cleanBrand(saved: Partial<StoreSettings["brand"]> | undefined): StoreSe
 
 export const getSettings = cache(async (): Promise<StoreSettings> => {
   const [saved, rates] = await Promise.all([readKey<Partial<StoreSettings>>("settings"), liveRates()]);
-  return { ...defaultSettings, ...saved, currencies: withLiveRates(cleanCurrencies(saved?.currencies), rates), whatsappNumber: saved?.whatsappNumber?.trim() || defaultSettings.whatsappNumber, cac: { ...defaultSettings.cac, ...(saved?.cac ?? {}) }, brand: cleanBrand(saved?.brand), abandonedCarts: { ...defaultSettings.abandonedCarts, ...(saved?.abandonedCarts ?? {}) }, reviewRequests: { ...defaultSettings.reviewRequests, ...(saved?.reviewRequests ?? {}) } };
+  return { ...defaultSettings, ...saved, currencies: withLiveRates(cleanCurrencies(saved?.currencies), rates), whatsappNumber: saved?.whatsappNumber?.trim() || defaultSettings.whatsappNumber, cac: { ...defaultSettings.cac, ...(saved?.cac ?? {}) }, brand: cleanBrand(saved?.brand), abandonedCarts: { ...defaultSettings.abandonedCarts, ...(saved?.abandonedCarts ?? {}) }, reviewRequests: { ...defaultSettings.reviewRequests, ...(saved?.reviewRequests ?? {}) }, emails: cleanEmails(saved?.emails) };
 });
+
+/** Saved email settings on top of the defaults, one level deep so a new option always has a value. */
+function cleanEmails(saved: Partial<StoreSettings["emails"]> | undefined): StoreSettings["emails"] {
+  const base = defaultSettings.emails;
+  if (!saved) return base;
+  return {
+    sendHour: Math.min(23, Math.max(0, Math.floor(Number(saved.sendHour ?? base.sendHour)))),
+    minDaysBetween: Math.min(30, Math.max(0, Math.floor(Number(saved.minDaysBetween ?? base.minDaysBetween)))),
+    popup: { ...base.popup, ...(saved.popup ?? {}) }, welcome: { ...base.welcome, ...(saved.welcome ?? {}) },
+    restock: { ...base.restock, ...(saved.restock ?? {}) }, newProducts: { ...base.newProducts, ...(saved.newProducts ?? {}) },
+    winBack: { ...base.winBack, ...(saved.winBack ?? {}) },
+  };
+}
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const isSlug = (value: string) => value.length <= 60 && SLUG.test(value);

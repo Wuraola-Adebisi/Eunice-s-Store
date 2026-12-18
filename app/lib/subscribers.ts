@@ -81,7 +81,7 @@ export async function removeTag(ids: string[], tag: string) {
 }
 
 /** The newsletter in the store's email style, with a one-click unsubscribe link in the footer. */
-export function renderNewsletter(draft: NewsletterDraft, recipient: { name: string; token: string }, brand: { name: string; short: string; tag: string }, siteUrl: string) {
+export function renderNewsletter(draft: NewsletterDraft, recipient: { name: string; token: string; source?: string }, brand: { name: string; short: string; tag: string }, siteUrl: string) {
   const site = siteUrl.replace(/\/$/, "");
   const first = recipient.name.split(" ")[0] || "there";
   const fill = (text: string) => text.replace(/\{name\}/g, first);
@@ -103,7 +103,7 @@ export function renderNewsletter(draft: NewsletterDraft, recipient: { name: stri
       </td></tr>
       <tr><td style="background:${DEEP};padding:22px 28px;font-size:13px;line-height:1.7;color:#c9d6f5">
         <strong style="color:${NEON}">${esc(brand.name)}</strong><br>
-        You got this because you joined our email list. <a href="${esc(unsubscribe)}" style="color:#fff">Unsubscribe</a> &middot; <a href="${site}/privacy" style="color:#fff">Privacy</a>
+        ${recipient.source === "order" ? "You got this because you ordered from us." : "You got this because you joined our email list."} <a href="${esc(unsubscribe)}" style="color:#fff">Unsubscribe</a> &middot; <a href="${site}/privacy" style="color:#fff">Privacy</a>
       </td></tr>
     </table>
   </td></tr></table><p style="display:none;color:${MUTED}"></p></body></html>`;
@@ -111,20 +111,27 @@ export function renderNewsletter(draft: NewsletterDraft, recipient: { name: stri
   return { html, text, unsubscribe };
 }
 
-/** Sends a newsletter to the chosen subscribers (only those still subscribed), 100 at a time, and records the send. */
-export async function sendNewsletter(ids: string[], draft: NewsletterDraft) {
+export type Recipient = { id: string; email: string; name: string; token: string; source: string; tags: string[]; createdAt: string; status: string; lastSentAt: string | null };
+
+/** Everyone still subscribed, with the token their unsubscribe link needs. */
+export async function subscribedRecipients(): Promise<Recipient[]> {
+  const { results } = await getDb().prepare("SELECT * FROM subscribers WHERE status = 'subscribed' LIMIT 20000").all<Row>();
+  return results.map((row) => ({ ...fromRow(row), token: row.token as string }));
+}
+
+/**
+ * Sends one email to each recipient, 100 at a time through Resend, and notes when each was last emailed.
+ * With a label it is also written to the send history.
+ */
+export async function sendToRecipients(recipients: Recipient[], draft: NewsletterDraft, label?: string) {
   const db = getDb();
   const [settings, siteUrl] = [await getSettings(), getSiteUrl().toString()];
-  const chosen = new Set(ids);
-  const recipients = (await listSubscribers()).filter((s) => chosen.has(s.id) && s.status === "subscribed");
-  const tokens = new Map<string, string>();
-  for (const row of (await db.prepare("SELECT id, token FROM subscribers WHERE status = 'subscribed'").all<Row>()).results) tokens.set(row.id as string, row.token as string);
   let sent = 0;
   let failed = 0;
   for (let i = 0; i < recipients.length; i += 100) {
     const chunk = recipients.slice(i, i + 100);
     const emails = chunk.map((s) => {
-      const { html, text, unsubscribe } = renderNewsletter(draft, { name: s.name, token: tokens.get(s.id) ?? "" }, settings.brand, siteUrl);
+      const { html, text, unsubscribe } = renderNewsletter(draft, s, settings.brand, siteUrl);
       return { to: s.email, subject: draft.subject.replace(/\{name\}/g, s.name.split(" ")[0] || "there"), html, text, headers: { "List-Unsubscribe": `<${unsubscribe}>` } };
     });
     if (await sendBatch(emails)) {
@@ -133,9 +140,17 @@ export async function sendNewsletter(ids: string[], draft: NewsletterDraft) {
       await db.batch(chunk.map((s) => db.prepare("UPDATE subscribers SET last_sent_at = ? WHERE id = ?").bind(now, s.id)));
     } else failed += chunk.length;
   }
-  await db.prepare("INSERT INTO newsletters (id, subject, recipients, sent, failed, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
-    .bind(crypto.randomUUID(), draft.subject.slice(0, 200), recipients.length, sent, failed, nowIso()).run();
+  if (label !== undefined) {
+    await db.prepare("INSERT INTO newsletters (id, subject, recipients, sent, failed, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
+      .bind(crypto.randomUUID(), (label || draft.subject).slice(0, 200), recipients.length, sent, failed, nowIso()).run();
+  }
   return { recipients: recipients.length, sent, failed };
+}
+
+/** Sends a newsletter to the chosen subscribers (only those still subscribed) and records the send. */
+export async function sendNewsletter(ids: string[], draft: NewsletterDraft) {
+  const chosen = new Set(ids);
+  return sendToRecipients((await subscribedRecipients()).filter((s) => chosen.has(s.id)), draft, draft.subject);
 }
 
 /** One copy to the store's own address, to check how it looks before sending to everyone. */

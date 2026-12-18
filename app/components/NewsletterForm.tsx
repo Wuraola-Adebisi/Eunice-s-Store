@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 
-type Props = { source?: "footer" | "restock"; tag?: string; button?: string; placeholder?: string; done?: string };
+type Props = { source?: "footer" | "restock" | "popup"; tag?: string; button?: string; placeholder?: string; done?: string; onDone?: () => void };
 
 /** Email sign-up. The footer uses it for the newsletter, sold-out products for a back-in-stock alert. */
-export default function NewsletterForm({ source = "footer", tag, button = "Subscribe", placeholder = "Your email address", done = "You are on the list. Watch your inbox for new arrivals and offers." }: Props) {
+export default function NewsletterForm({ source = "footer", tag, button = "Subscribe", placeholder = "Your email address", done = "You are on the list. Watch your inbox for new arrivals and offers.", onDone }: Props) {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
@@ -19,7 +19,13 @@ export default function NewsletterForm({ source = "footer", tag, button = "Subsc
     const website = String(new FormData(event.currentTarget).get("website") ?? "");
     const response = await fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email.trim(), source, tag, website }) }).catch(() => null);
     const result = response ? await response.json().catch(() => ({})) : {};
-    if (response?.ok) { setState("done"); setMessage(done); return; }
+    if (response?.ok) {
+      setState("done"); setMessage(done);
+      // The sign-up pop-up stays away for good once someone has joined.
+      if (source !== "restock") try { window.localStorage.setItem("stall-subscribed", "1"); } catch { /* storage blocked */ }
+      onDone?.();
+      return;
+    }
     setState("idle");
     setMessage(result.error || "That did not go through. Please try again.");
   }

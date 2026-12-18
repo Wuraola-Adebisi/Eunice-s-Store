@@ -29,6 +29,34 @@ export type StoreSettings = {
   /** Currencies shoppers can switch to. Prices are always charged in naira. */
   currencies: CurrencyOption[];
   cac: { businessName: string; rcNumber: string; image: string; isPlaceholder: boolean };
+  /** Email list and automatic emails. Times are Lagos time. */
+  emails: EmailSettings;
+};
+
+export type EmailSettings = {
+  /** Hour of the day (0 to 23, Lagos time) when automatic emails such as new product news and "we miss you" go out. */
+  sendHour: number;
+  /** Automatic marketing emails skip anyone who got an email from you in the last this many days. */
+  minDaysBetween: number;
+  popup: { enabled: boolean; delaySeconds: number; title: string; text: string };
+  /** Sent right after someone joins from the pop-up or the footer. The code is optional. */
+  welcome: { enabled: boolean; code: string };
+  /** Emails the waiting list as soon as a sold-out product is back. */
+  restock: { enabled: boolean };
+  /** Announces a newly published product to the whole list at the next send hour. */
+  newProducts: { enabled: boolean };
+  /** "We miss you" for buyers who have not ordered in a while. The code is optional. */
+  winBack: { enabled: boolean; afterDays: number; code: string };
+};
+
+export const defaultEmailSettings: EmailSettings = {
+  sendHour: 10,
+  minDaysBetween: 3,
+  popup: { enabled: true, delaySeconds: 20, title: "Get first dibs", text: "New arrivals, restocks and offers, straight to your inbox. No spam." },
+  welcome: { enabled: true, code: "" },
+  restock: { enabled: true },
+  newProducts: { enabled: true },
+  winBack: { enabled: true, afterDays: 60, code: "" },
 };
 
 export const defaultSettings: StoreSettings = {
@@ -52,5 +80,6 @@ export const defaultSettings: StoreSettings = {
   abandonedCarts: { enabled: true, firstAfterHours: 1, secondAfterHours: 24, recoveryCode: "" },
   currencies: defaultCurrencies,
   brand: { name: "The Stall", short: "The Stall", tag: "" },
+  emails: defaultEmailSettings,
   cac: { businessName: "Your registered business name", rcNumber: "RC 0000000", image: "/cac-placeholder.svg", isPlaceholder: true },
 };

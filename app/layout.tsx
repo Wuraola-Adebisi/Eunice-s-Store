@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { CartProvider } from "./components/CartProvider";
+import EmailPopup from "./components/EmailPopup";
 import { WishlistProvider } from "./components/WishlistProvider";
 import { getStorefrontProducts, getSettings, toClientProduct } from "./lib/cms";
 import RevealOnScroll from "./components/RevealOnScroll";
@@ -62,6 +63,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <CurrencyProvider><CartProvider><WishlistProvider>{children}</WishlistProvider></CartProvider></CurrencyProvider>
           <RevealOnScroll />
           <MetaPixel />
+          <EmailPopup />
         </StoreDataProvider>
       </body>
     </html>

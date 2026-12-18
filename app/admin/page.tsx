@@ -9,7 +9,8 @@ import { getAdminPages } from "../lib/pages";
 import { getSiteContent } from "../lib/site-copy";
 import AdminPanel from "../components/AdminPanel";
 import { listNewsletters, listSubscribers } from "../lib/subscribers";
-import { listSales } from "../lib/insights";
+import { listBuyers, listSales } from "../lib/insights";
+import { listJobs } from "../lib/email-automation";
 import { listMovements } from "../lib/stock";
 import { listVisits } from "../lib/visits";
 
@@ -21,6 +22,6 @@ export default async function AdminPage() {
   }
   const [orders, products, settings, discounts, carts, reviews, pages] = await Promise.all([listOrders(), getAdminProducts(), getSettings(), listDiscounts().catch(() => []), listCarts().catch(() => []), listReviews().catch(() => []), getAdminPages()]);
   const site = await getSiteContent();
-  const [subscribers, newsletters, sales, movements, visits] = await Promise.all([listSubscribers().catch(() => []), listNewsletters().catch(() => []), listSales().catch(() => []), listMovements().catch(() => []), listVisits().catch(() => [])]);
-  return <AdminPanel orders={orders} products={products} settings={settings} discounts={discounts} carts={carts} reviews={reviews} pages={pages} site={site} subscribers={subscribers} newsletters={newsletters} sales={sales} movements={movements} visits={visits} />;
+  const [subscribers, newsletters, sales, movements, visits, jobs, buyers] = await Promise.all([listSubscribers().catch(() => []), listNewsletters().catch(() => []), listSales().catch(() => []), listMovements().catch(() => []), listVisits().catch(() => []), listJobs().catch(() => []), listBuyers().catch(() => ({}))]);
+  return <AdminPanel orders={orders} products={products} settings={settings} discounts={discounts} carts={carts} reviews={reviews} pages={pages} site={site} subscribers={subscribers} newsletters={newsletters} sales={sales} movements={movements} visits={visits} jobs={jobs} buyers={buyers} />;
 }

@@ -33,3 +33,19 @@ export async function listSales(limit = 5000): Promise<Sale[]> {
     visitSource: (row.visit_source as string) ?? null, visitCampaign: (row.visit_campaign as string) ?? null, landing: (row.landing_product as string) ?? null,
   }));
 }
+
+/** Every buyer with an email, with how many orders, when they last ordered and what they bought. Keyed by lowercase email. */
+export async function listBuyers(): Promise<Record<string, import("./audiences").BuyerSummary>> {
+  const { results } = await getDb().prepare(
+    "SELECT email, items_json, COALESCE(paid_at, created_at) AS at FROM orders WHERE status IN ('paid', 'shipped', 'delivered') AND email != '' ORDER BY at",
+  ).all<Row>();
+  const out: Record<string, import("./audiences").BuyerSummary> = {};
+  for (const row of results) {
+    const email = (row.email as string).trim().toLowerCase();
+    const buyer = (out[email] ??= { orders: 0, lastOrderAt: row.at as string, products: [] });
+    buyer.orders += 1;
+    buyer.lastOrderAt = row.at as string;
+    for (const item of JSON.parse((row.items_json as string) || "[]") as { productId: string }[]) if (!buyer.products.includes(item.productId)) buyer.products.push(item.productId);
+  }
+  return out;
+}
