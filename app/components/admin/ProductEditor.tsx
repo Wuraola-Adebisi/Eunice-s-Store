@@ -35,6 +35,7 @@ function cleaned(draft: ProductRecord): ProductRecord {
   }
   if (!d.soldCount) delete d.soldCount;
   if (d.stock === undefined) delete d.stock;
+  if (d.lowStockAt === undefined) delete d.lowStockAt;
   if (!d.freeUnitEvery) delete d.freeUnitEvery;
   l.highlights = l.highlights.filter(keep);
   l.strip = (l.strip ?? []).filter(keep);
@@ -66,6 +67,8 @@ function cleaned(draft: ProductRecord): ProductRecord {
 
 export default function ProductEditor({ product }: { product: ProductRecord }) {
   const [saved, setSaved] = useState(() => JSON.stringify(product));
+  // The count this page last loaded or saved. Sales made since then are kept unless you change the number.
+  const [stockWas, setStockWas] = useState(product.stock ?? null);
   const [draft, setDraft] = useState<ProductRecord>(() => structuredClone(product));
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
@@ -98,9 +101,11 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
     setBusy(true);
     try {
       const value = cleaned(draft);
-      const response = await fetch("/api/admin/content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: `product:${draft.id}`, value }) });
+      const response = await fetch("/api/admin/content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: `product:${draft.id}`, value, stockWas }) });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "Could not save.");
+      if (typeof result.stock === "number") value.stock = result.stock; else delete value.stock;
+      setStockWas(value.stock ?? null);
       setDraft(value); setSaved(JSON.stringify(value)); setMsg("Saved. The live page is updated.");
     } catch (e) { setMsg((e as Error).message); }
     setBusy(false);
@@ -127,7 +132,8 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
         <Naira label="Price" kobo={draft.priceKobo} onChange={(v) => edit((d) => { d.priceKobo = v ?? 0; })} />
         <Naira label="Old price (optional)" kobo={draft.compareAtPriceKobo} optional onChange={(v) => edit((d) => { d.compareAtPriceKobo = v; })} hint="Shows as a crossed-out price when higher than the price" />
         <Field label="Availability"><select value={draft.availability ?? "inStock"} onChange={(e) => edit((d) => { d.availability = e.target.value as ProductRecord["availability"]; })}><option value="inStock">In stock</option><option value="outOfStock">Sold out</option><option value="comingSoon">Coming soon</option></select></Field>
-        <Num label="Units in stock (optional)" value={draft.stock} onChange={(v) => edit((d) => { d.stock = v; })} hint="Leave empty to not count stock. Each paid order takes units off, and at 0 the product shows as sold out" />
+        <Num label="Units in stock (optional)" value={draft.stock} onChange={(v) => edit((d) => { d.stock = v; })} hint="Leave empty to not count stock. Each paid order takes units off, and at 0 the product shows as sold out. Restocks are easier in Stock, which keeps a record" />
+        <Num label="Email me when stock drops to" value={draft.lowStockAt} onChange={(v) => edit((d) => { d.lowStockAt = v; })} hint="Empty means 5. Only used when stock is counted" />
         <Field label="Little drawing on cards"><select value={l.art} onChange={(e) => L((x) => { x.art = e.target.value as Landing["art"]; })}>{ARTS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field>
         <Text label="Card badge (optional)" value={draft.badge} onChange={(v) => edit((d) => { d.badge = v; })} hint="For example New or Limited" max={20} />
         <div className="ed-checks ed-wide"><Check label="Published (visible and buyable)" checked={draft.published !== false} onChange={(v) => edit((d) => { d.published = v; })} /><Check label="Featured on the homepage" checked={draft.isFeatured} onChange={(v) => edit((d) => { d.isFeatured = v; })} /><Check label="Mark as new" checked={draft.isNew} onChange={(v) => edit((d) => { d.isNew = v; })} /><Check label="Mark as bestseller" checked={draft.isBestseller} onChange={(v) => edit((d) => { d.isBestseller = v; })} /></div>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Order } from "../../lib/orders";
 import { formatPrice } from "../../lib/products";
 import { adminCall, reloadTo } from "./adminApi";
+import { sourceLabel } from "../../lib/sources";
 
 /** A message to paste into WhatsApp for the rider. The rider releases the parcel only to someone who says the code. */
 function copyRiderMessage(order: Order) {
@@ -37,9 +38,9 @@ export default function OrderCard({ order, brand }: { order: Order; brand: strin
   };
   return (
     <article className="admin-card">
-      <header><strong>{order.number}</strong> <span className={`admin-status is-${order.status}`}>{order.status}</span> <span>{formatPrice(order.totalKobo)}</span> <span className="admin-when">{when(order)}</span></header>
-      <p>{order.name} · {order.phone} · {order.email}</p>
-      <p>{order.deliveryType === "park" ? `Park: ${[order.parkName, order.city, order.state].filter(Boolean).join(", ")}` : `Home: ${[order.address, order.city, order.state].filter(Boolean).join(", ")}`}{order.notes ? ` · Note: ${order.notes}` : ""}</p>
+      <header><strong>{order.number}</strong> <span className={`admin-status is-${order.status}`}>{order.status}</span> <span>{formatPrice(order.totalKobo)}</span> <span className="admin-when">{when(order)}</span>{order.source !== "website" && <span className="admin-source">{sourceLabel(order.source)} sale</span>}</header>
+      <p>{[order.name, order.phone, order.email].filter(Boolean).join(" · ")}</p>
+      <p>{order.deliveryType === "park" ? `Park: ${[order.parkName, order.city, order.state].filter(Boolean).join(", ") || "not given"}` : `Home: ${[order.address, order.city, order.state].filter(Boolean).join(", ") || "not given"}`}{order.notes ? ` · Note: ${order.notes}` : ""}</p>
       <ul>{order.items.map((item, i) => <li key={i}>{item.name} x {item.quantity}{item.freeUnits ? ` (${item.freeUnits} free)` : ""}{Object.values(item.options).length ? ` · ${Object.values(item.options).join(", ")}` : ""}</li>)}</ul>
       {order.gifts.length > 0 && <p>Gifts: {order.gifts.map((g) => g.name).join(", ")}</p>}
       {order.discountCode && <p>Discount: {order.discountCode} (-{formatPrice(order.discountKobo)})</p>}
@@ -47,9 +48,9 @@ export default function OrderCard({ order, brand }: { order: Order; brand: strin
       <div className="admin-actions">
         {order.status === "paid" && <button onClick={() => act("shipped")}>Mark shipped</button>}
         {(order.status === "paid" || order.status === "shipped") && <button onClick={() => act("delivered")}>Mark delivered</button>}
-        {order.status !== "delivered" && order.status !== "cancelled" && <button onClick={() => confirm("Cancel this order?") && act("cancelled")}>Cancel</button>}
+        {order.status !== "delivered" && order.status !== "cancelled" && <button onClick={() => confirm(order.status === "pending" ? "Cancel this order?" : "Cancel this order? Its units go back into stock. Refund the customer yourself.") && act("cancelled")}>Cancel</button>}
         {order.status === "delivered" && <button onClick={() => reviewAsk(order, setMsg, brand)}>Ask for a review on WhatsApp</button>}
-        {order.status === "delivered" && <button onClick={async () => { try { const r = await adminCall("/api/admin/reviews", "POST", { id: order.id, action: "request" }); setMsg(r.ok ? "Review email sent." : "Email not sent. Check that Resend is set up."); } catch (e) { setMsg((e as Error).message); } }}>Email a review request</button>}
+        {order.status === "delivered" && order.email && <button onClick={async () => { try { const r = await adminCall("/api/admin/reviews", "POST", { id: order.id, action: "request" }); setMsg(r.ok ? "Review email sent." : "Email not sent. Check that Resend is set up."); } catch (e) { setMsg((e as Error).message); } }}>Email a review request</button>}
         {order.codeAttempts >= 5 && <button onClick={() => act("unlock")}>Unlock code</button>}
       </div>
       <div className="admin-note"><input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Internal note" /><button onClick={() => act("note")}>Save note</button></div>

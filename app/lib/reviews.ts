@@ -78,6 +78,7 @@ export async function setReviewStatus(id: string, status: StoredReview["status"]
 }
 
 async function sendRequest(order: Order) {
+  if (!order.email) return false;
   const [settings, token] = await Promise.all([getSettings(), ensureReviewToken(order.id)]);
   if (!token) return false;
   const site = getSiteUrl().toString().replace(/\/$/, "");
@@ -95,7 +96,7 @@ export async function sendDueReviewRequests(now = new Date()) {
   if (!cfg.enabled) return summary;
   const due = new Date(now.getTime() - Math.max(1, cfg.afterDays) * DAY).toISOString();
   const recent = new Date(now.getTime() - 30 * DAY).toISOString();
-  const { results } = await getDb().prepare("SELECT id FROM orders WHERE status = 'delivered' AND review_requested_at IS NULL AND delivered_at <= ? AND delivered_at > ? LIMIT 25").bind(due, recent).all<{ id: string }>();
+  const { results } = await getDb().prepare("SELECT id FROM orders WHERE status = 'delivered' AND email != '' AND review_requested_at IS NULL AND delivered_at <= ? AND delivered_at > ? LIMIT 25").bind(due, recent).all<{ id: string }>();
   for (const { id } of results) {
     summary.checked++;
     const order = await getOrderById(id);

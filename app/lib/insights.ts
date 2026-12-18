@@ -6,6 +6,10 @@ export type Sale = {
   id: string; number: string; status: OrderStatus; createdAt: string; paidAt: string | null;
   name: string; email: string; phone: string; city: string | null; state: string | null; deliveryType: "home" | "park";
   items: OrderItem[]; discountCode: string | null; discountKobo: number; savingsKobo: number; deliveryFeeKobo: number; totalKobo: number;
+  /** "website", or the channel of a sale recorded in admin. */
+  source: string;
+  /** Where a website buyer came from, and the product page they landed on. */
+  visitSource: string | null; visitCampaign: string | null; landing: string | null;
 };
 
 type Row = Record<string, unknown>;
@@ -14,7 +18,7 @@ type Row = Record<string, unknown>;
 export async function listSales(limit = 5000): Promise<Sale[]> {
   const { results } = await getDb().prepare(
     `SELECT id, number, status, created_at, paid_at, name, email, phone, city, state, delivery_type, items_json,
-            discount_code, discount_kobo, savings_kobo, delivery_fee_kobo, total_kobo
+            discount_code, discount_kobo, savings_kobo, delivery_fee_kobo, total_kobo, source, visit_source, visit_campaign, landing_product
      FROM orders WHERE status IN ('paid', 'shipped', 'delivered') ORDER BY COALESCE(paid_at, created_at) DESC LIMIT ?`,
   ).bind(limit).all<Row>();
   return results.map((row) => ({
@@ -25,5 +29,7 @@ export async function listSales(limit = 5000): Promise<Sale[]> {
     items: JSON.parse((row.items_json as string) || "[]"), discountCode: (row.discount_code as string) ?? null,
     discountKobo: (row.discount_kobo as number) ?? 0, savingsKobo: (row.savings_kobo as number) ?? 0,
     deliveryFeeKobo: (row.delivery_fee_kobo as number) ?? 0, totalKobo: row.total_kobo as number,
+    source: (row.source as string) || "website",
+    visitSource: (row.visit_source as string) ?? null, visitCampaign: (row.visit_campaign as string) ?? null, landing: (row.landing_product as string) ?? null,
   }));
 }

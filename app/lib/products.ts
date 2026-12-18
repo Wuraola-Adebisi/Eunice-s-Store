@@ -17,6 +17,8 @@ export type StoreProduct = {
   published?: boolean;
   /** Units on hand. Missing means stock is not counted. At zero the product shows as sold out. */
   stock?: number;
+  /** You get a low stock email when the count drops to this many. Missing means 5. */
+  lowStockAt?: number;
   availability?: "inStock" | "outOfStock" | "comingSoon";
   /** Solid background colour used behind this product's image and buy panel. */
   tone?: ProductTone;

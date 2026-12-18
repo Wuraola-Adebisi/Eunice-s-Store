@@ -74,6 +74,7 @@ export default function OrdersTab({ orders, brand }: { orders: Order[]; brand: s
 
   return (
     <div className="orders-tab">
+      <p className="orders-record">Sold something on WhatsApp or in person? <a href="#record">Record a sale</a> so it counts in Insights and stock.</p>
       <div className="orders-tabs" role="tablist" aria-label="Order status">
         {TABS.map((item) => (
           <button key={item.id} type="button" role="tab" aria-selected={tab === item.id} onClick={() => setTab(item.id)}>

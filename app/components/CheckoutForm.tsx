@@ -8,6 +8,7 @@ import { formatPrice } from "../lib/products";
 import type { DeliveryChoice } from "../lib/pricing";
 import { useCart } from "./useCart";
 import { pixelEvent, trackingInfo } from "../lib/pixel";
+import { currentVisit } from "../lib/visit-source";
 import { usePricedCart, useStoreData } from "./StoreData";
 import DetailsFields from "./checkout/DetailsFields";
 import DeliveryFields, { type DeliveryType } from "./checkout/DeliveryFields";
@@ -68,6 +69,7 @@ export default function CheckoutForm() {
         discountCode: discount.applied?.code,
         newsletter: form.get("newsletter") === "on",
         tracking: trackingInfo(),
+        visit: currentVisit(),
       }));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Checkout could not be started. Please try again.");

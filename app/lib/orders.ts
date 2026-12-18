@@ -13,7 +13,13 @@ export type Order = {
   subtotalKobo: number; savingsKobo: number; discountCode: string | null; discountKobo: number; deliveryFeeKobo: number; totalKobo: number;
   bachsCheckoutId: string | null; deliveryCode: string | null; codeAttempts: number; adminNote: string | null;
   tracking: Tracking;
+  /** Where the order came from: "website" for checkout, or the channel of a sale recorded in admin. */
+  source: string;
+  /** Where a website buyer came from and the product page they landed on. Empty for older orders and recorded sales. */
+  visit: Visit;
 };
+
+type Visit = { source: string | null; medium: string | null; campaign: string | null; landing: string | null };
 
 /** Ad matching details. Only filled in when the buyer allowed marketing cookies. */
 type Tracking = { consent: boolean; fbp: string | null; fbc: string | null; ip: string | null; ua: string | null };
@@ -32,18 +38,22 @@ function fromRow(row: Row): Order {
     bachsCheckoutId: (row.bachs_checkout_id as string) ?? null, deliveryCode: (row.delivery_code as string) ?? null,
     codeAttempts: (row.code_attempts as number) ?? 0, adminNote: (row.admin_note as string) ?? null,
     tracking: { consent: row.marketing_consent === 1, fbp: (row.meta_fbp as string) ?? null, fbc: (row.meta_fbc as string) ?? null, ip: (row.client_ip as string) ?? null, ua: (row.client_ua as string) ?? null },
+    source: (row.source as string) || "website",
+    visit: { source: (row.visit_source as string) ?? null, medium: (row.visit_medium as string) ?? null, campaign: (row.visit_campaign as string) ?? null, landing: (row.landing_product as string) ?? null },
   };
 }
 
-export async function createOrder(order: Omit<Order, "status" | "createdAt" | "paidAt" | "shippedAt" | "deliveredAt" | "bachsCheckoutId" | "deliveryCode" | "codeAttempts" | "adminNote">) {
+export async function createOrder(order: Omit<Order, "status" | "createdAt" | "paidAt" | "shippedAt" | "deliveredAt" | "bachsCheckoutId" | "deliveryCode" | "codeAttempts" | "adminNote" | "source" | "visit"> & { source?: string; visit?: Visit }) {
   await getDb().prepare(
     `INSERT INTO orders (id, number, status, created_at, email, name, phone, delivery_type, park_id, park_name, address, city, state, notes,
       items_json, gifts_json, subtotal_kobo, savings_kobo, delivery_fee_kobo, total_kobo, discount_code, discount_kobo,
-      marketing_consent, meta_fbp, meta_fbc, client_ip, client_ua)
-     VALUES (?1,?2,'pending',?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20,?21,?22,?23,?24,?25,?26)`,
+      marketing_consent, meta_fbp, meta_fbc, client_ip, client_ua, source,
+      visit_source, visit_medium, visit_campaign, landing_product)
+     VALUES (?1,?2,'pending',?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20,?21,?22,?23,?24,?25,?26,?27,?28,?29,?30,?31)`,
   ).bind(order.id, order.number, nowIso(), order.email, order.name, order.phone, order.deliveryType, order.parkId, order.parkName, order.address, order.city, order.state, order.notes,
     JSON.stringify(order.items), JSON.stringify(order.gifts), order.subtotalKobo, order.savingsKobo, order.deliveryFeeKobo, order.totalKobo, order.discountCode, order.discountKobo,
-    order.tracking.consent ? 1 : 0, order.tracking.fbp, order.tracking.fbc, order.tracking.ip, order.tracking.ua).run();
+    order.tracking.consent ? 1 : 0, order.tracking.fbp, order.tracking.fbc, order.tracking.ip, order.tracking.ua, order.source ?? "website",
+    order.visit?.source ?? null, order.visit?.medium ?? null, order.visit?.campaign ?? null, order.visit?.landing ?? null).run();
 }
 
 export async function attachCheckout(orderId: string, checkoutId: string) {
@@ -85,6 +95,11 @@ export async function setStatus(orderId: string, status: OrderStatus) {
     return;
   }
   await getDb().prepare(`UPDATE orders SET status = ?1, ${column} = ?2 WHERE id = ?3`).bind(status, nowIso(), orderId).run();
+}
+
+/** Moves the payment time of a sale recorded by hand to the day it really happened. */
+export async function setPaidAt(orderId: string, iso: string) {
+  await getDb().prepare("UPDATE orders SET paid_at = ?1, created_at = ?1 WHERE id = ?2").bind(iso, orderId).run();
 }
 
 export async function setAdminNote(orderId: string, note: string) {

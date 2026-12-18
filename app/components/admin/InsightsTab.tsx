@@ -4,6 +4,9 @@ import { useMemo, useState } from "react";
 import type { Sale } from "../../lib/insights";
 import type { SavedCart } from "../../lib/carts";
 import type { ProductRecord } from "../../lib/cms";
+import { sourceLabel } from "../../lib/sources";
+import type { VisitRow } from "../../lib/visits";
+import InsightsTraffic from "./InsightsTraffic";
 
 type Period = "month" | "lastMonth" | "7" | "30" | "year" | "all";
 const PERIODS: [Period, string][] = [["month", "This month"], ["lastMonth", "Last month"], ["7", "Last 7 days"], ["30", "Last 30 days"], ["year", "This year"], ["all", "All time"]];
@@ -58,7 +61,7 @@ function Ranked({ rows, empty }: { rows: { label: string; value: number; display
   );
 }
 
-export default function InsightsTab({ sales, carts, products }: { sales: Sale[]; carts: SavedCart[]; products: ProductRecord[] }) {
+export default function InsightsTab({ sales, carts, products, visits }: { sales: Sale[]; carts: SavedCart[]; products: ProductRecord[]; visits: VisitRow[] }) {
   const [period, setPeriod] = useState<Period>("month");
   const [repeatOnly, setRepeatOnly] = useState(false);
   const today = lagosDay(new Date().toISOString());
@@ -103,8 +106,10 @@ export default function InsightsTab({ sales, carts, products }: { sales: Sale[];
     // Discount codes and where orders went.
     const codes = new Map<string, { orders: number; given: number; revenue: number }>();
     const states = new Map<string, number>();
+    const sources = new Map<string, { orders: number; revenue: number }>();
     let park = 0;
     for (const s of periodSales) {
+      const src = sources.get(s.source) ?? { orders: 0, revenue: 0 }; src.orders += 1; src.revenue += s.totalKobo; sources.set(s.source, src);
       if (s.discountCode) { const c = codes.get(s.discountCode) ?? { orders: 0, given: 0, revenue: 0 }; c.orders += 1; c.given += s.discountKobo; c.revenue += s.totalKobo; codes.set(s.discountCode, c); }
       const state = (s.state || s.city || "Not given").trim();
       states.set(state, (states.get(state) ?? 0) + 1);
@@ -139,6 +144,7 @@ export default function InsightsTab({ sales, carts, products }: { sales: Sale[];
       packs: [...packStats.entries()].sort((a, b) => a[0] - b[0]), freeUnits,
       codes: [...codes.entries()].sort((a, b) => b[1].orders - a[1].orders),
       states: [...states.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8), park,
+      sources: [...sources.entries()].sort((a, b) => b[1].revenue - a[1].revenue),
       carts: { started: periodCarts.length, recovered, openValue, left: [...left.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8) },
       allCustomers, repeatCustomers,
     };
@@ -147,13 +153,12 @@ export default function InsightsTab({ sales, carts, products }: { sales: Sale[];
   const productName = (id: string) => products.find((p) => p.id === id)?.name ?? id;
   const orders = data.periodSales.length;
   const shownCustomers = (repeatOnly ? data.repeatCustomers : data.allCustomers).slice(0, 50);
-  const lowStock = products.filter((p) => p.published !== false && typeof p.stock === "number").sort((a, b) => (a.stock as number) - (b.stock as number));
   const maxDay = Math.max(...data.series.map(([, v]) => v), 1);
   const best = data.products[0];
 
   const exportOrders = () => download(`orders-${from}-to-${to}.csv`, [
-    ["Order", "Date", "Status", "Customer", "Phone", "Email", "State", "City", "Delivery", "Items", "Discount code", "Discount (NGN)", "Delivery fee (NGN)", "Total (NGN)"],
-    ...data.periodSales.map((s) => [s.number, lagosDay(soldAt(s)), s.status, s.name, s.phone, s.email, s.state ?? "", s.city ?? "", s.deliveryType,
+    ["Order", "Date", "Status", "Came in through", "Customer", "Phone", "Email", "State", "City", "Delivery", "Items", "Discount code", "Discount (NGN)", "Delivery fee (NGN)", "Total (NGN)"],
+    ...data.periodSales.map((s) => [s.number, lagosDay(soldAt(s)), s.status, sourceLabel(s.source), s.name, s.phone, s.email, s.state ?? "", s.city ?? "", s.deliveryType,
       s.items.map((i) => `${i.quantity} x ${i.name}${Object.keys(i.options ?? {}).length ? ` (${Object.values(i.options).join(", ")})` : ""}`).join("; "),
       s.discountCode ?? "", s.discountKobo / 100, s.deliveryFeeKobo / 100, s.totalKobo / 100]),
   ]);
@@ -189,6 +194,8 @@ export default function InsightsTab({ sales, carts, products }: { sales: Sale[];
         {orders > 0 && <p className="ins-axis"><span>{data.byMonth ? data.series[0]?.[0] : shortDate(`${from}T12:00:00Z`)}</span><span>Highest: {naira(maxDay)}</span><span>{data.byMonth ? data.series.at(-1)?.[0] : shortDate(`${to}T12:00:00Z`)}</span></p>}
       </section>
 
+      <InsightsTraffic sales={data.periodSales} visits={visits.filter((v) => v.day >= from && v.day <= to)} products={products} />
+
       <div className="ins-grid">
         <section className="admin-card">
           <h2>Bestsellers</h2>
@@ -214,6 +221,11 @@ export default function InsightsTab({ sales, carts, products }: { sales: Sale[];
           {orders > 0 && <p className="ins-note">{count(data.park)} park pickup, {count(orders - data.park)} home delivery.</p>}
         </section>
         <section className="admin-card">
+          <h2>How orders came in</h2>
+          <Ranked empty="No sales in this period." rows={data.sources.map(([source, c]) => ({ label: sourceLabel(source), value: c.revenue, display: naira(c.revenue), sub: `${count(c.orders)} ${c.orders === 1 ? "order" : "orders"}` }))} />
+          <p className="ins-note">Website orders come from checkout. The rest are sales you recorded in Record a sale.</p>
+        </section>
+        <section className="admin-card">
           <h2>Left in abandoned carts</h2>
           <Ranked empty="No abandoned carts in this period." rows={data.carts.left.map(([id, units]) => ({ label: productName(id), value: units, display: `${count(units)} left` }))} />
           {data.carts.started > 0 && <p className="ins-note">{count(data.carts.started)} carts saved, {count(data.carts.recovered)} later bought. {naira(data.carts.openValue)} still waiting. Only carts where the shopper typed an email at checkout are saved.</p>}
@@ -234,7 +246,7 @@ export default function InsightsTab({ sales, carts, products }: { sales: Sale[];
               <tbody>
                 {shownCustomers.map((c) => (
                   <tr key={`${c.phone}-${c.email}`}>
-                    <td><strong>{c.name}</strong><small><a href={`tel:${c.phone}`}>{c.phone}</a> · {c.email}</small></td>
+                    <td><strong>{c.name}</strong><small><a href={`tel:${c.phone}`}>{c.phone}</a>{c.email && ` · ${c.email}`}</small></td>
                     <td>{c.orders > 1 ? <span className="ins-repeat">{c.orders}</span> : c.orders}</td>
                     <td>{naira(c.spent)}</td>
                     <td>{shortDate(c.last)}</td>
@@ -244,13 +256,6 @@ export default function InsightsTab({ sales, carts, products }: { sales: Sale[];
               </tbody>
             </table>
           </div>
-        )}
-      </section>
-
-      <section className="admin-card">
-        <h2>Stock now</h2>
-        {lowStock.length === 0 ? <p className="ins-empty">No product has a stock count. Add one on each product page in admin.</p> : (
-          <Ranked empty="" rows={lowStock.map((p) => ({ label: p.name, value: p.stock as number, display: (p.stock as number) === 0 ? "Sold out" : `${count(p.stock as number)} left` }))} />
         )}
       </section>
     </div>

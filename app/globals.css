@@ -704,3 +704,73 @@ details > summary { cursor: pointer; }
 .ins-table td small { display: block; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 .ins-repeat { display: inline-block; min-width: 26px; padding: 1px 8px; border-radius: 999px; background: var(--neon); font-weight: 800; text-align: center; }
 @media (max-width: 600px) { .ins-table th:nth-child(5), .ins-table td:nth-child(5) { display: none; } .ins-head-actions { margin-left: 0; } }
+
+/* Admin: stock */
+.stk-intro { margin: -4px 0 14px; }
+.stk-list { display: grid; gap: 10px; }
+.stk-item { padding: 14px 16px; border: 1px solid var(--line); border-left-width: 5px; border-radius: 14px; background: #fff; }
+.stk-item.is-ok { border-left-color: var(--tint-line); }
+.stk-item.is-low { border-left-color: #f2b53a; }
+.stk-item.is-out { border-left-color: #d92d20; }
+.stk-item.is-none { border-left-color: var(--line); }
+.stk-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.stk-name { display: grid; gap: 2px; min-width: 0; }
+.stk-name strong { color: var(--ink); overflow-wrap: anywhere; }
+.stk-name small { font-size: 12px; color: var(--muted); }
+.stk-count { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: flex-end; gap: 4px 6px; white-space: nowrap; }
+.stk-count strong { font-size: 24px; line-height: 1; color: var(--ink); }
+.stk-count span { font-size: 13px; color: var(--muted); }
+.stk-flag { font-style: normal; font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: #fdecc8; color: #7a4b00; }
+.stk-item.is-out .stk-flag { background: #fbd5d0; color: #8a1c12; }
+.stk-meta { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.stk-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.stk-actions button { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-weight: 700; color: var(--ink); cursor: pointer; }
+.stk-actions button[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.stk-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--tint); }
+.stk-form label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.stk-form input { min-height: 42px; padding: 0 12px; border: 1px solid var(--tint-line); border-radius: 10px; font: inherit; font-size: 16px; background: #fff; }
+.stk-form input[type="number"] { width: 130px; }
+.stk-note { flex: 1 1 220px; }
+.stk-save { min-height: 42px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--brand); color: #fff; font-weight: 800; cursor: pointer; }
+.stk-save:disabled { opacity: .6; }
+.stk-hint { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--muted); }
+.stk-msg { margin: 8px 0 0; font-size: 14px; color: #b42318; }
+.stk-filter { display: flex; align-items: center; gap: 8px; flex: 1 1 200px; min-width: 0; font-size: 14px; font-weight: 700; color: var(--ink); }
+.stk-filter select { flex: 1; min-width: 0; max-width: 280px; min-height: 40px; border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; font: inherit; background: #fff; }
+.stk-table td:nth-child(3) { font-weight: 800; white-space: nowrap; }
+.stk-up { color: #067647; }
+.stk-down { color: #b42318; }
+@media (max-width: 600px) { .stk-table th:nth-child(4), .stk-table td:nth-child(4) { display: none; } .stk-table td:first-child { white-space: normal; min-width: 88px; } }
+
+/* Admin: record a sale */
+.rs { display: grid; gap: 14px; }
+.rs .admin-card { margin: 0; }
+.rs h2, .rs-done h2 { font-size: 18px; margin: 0 0 12px; }
+.rs-known { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--neon); color: var(--neon-ink); font-size: 14px; }
+.rs-known button { margin-left: 4px; border: 0; background: none; padding: 0; font: inherit; font-weight: 800; text-decoration: underline; color: inherit; cursor: pointer; }
+.rs-lines { display: grid; gap: 10px; }
+.rs-line { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; padding: 12px; border-radius: 12px; background: var(--tint); }
+.rs-line label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.rs-line select, .rs-line input { min-height: 42px; padding: 0 10px; border: 1px solid var(--tint-line); border-radius: 10px; font: inherit; font-size: 16px; background: #fff; }
+.rs-product { flex: 1 1 240px; }
+.rs-small input { width: 120px; }
+.rs-remove { min-height: 42px; padding: 0 12px; border: 0; background: none; color: #b42318; font-weight: 700; cursor: pointer; }
+.rs-total { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 0; padding-top: 12px; border-top: 2px solid var(--ink); font-weight: 700; color: var(--ink); }
+.rs-total strong { font-size: 24px; }
+.rs-error { margin: 10px 0 0; color: #b42318; font-weight: 700; }
+.rs-submit { background: var(--brand) !important; color: #fff !important; border-color: var(--brand) !important; }
+.rs-code { font-size: 22px; letter-spacing: .2em; }
+.admin-source { padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--tint); color: var(--brand); }
+.orders-record { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+.orders-record a { font-weight: 800; color: var(--brand); }
+.admin-content, .ins > *, .rs > * { min-width: 0; }
+.rs .admin-form { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.rs .admin-form input:not([type="checkbox"]), .rs .admin-form select, .rs-product select { width: 100%; min-width: 0; }
+
+/* Admin: visits and links */
+.trf-intro { margin: -4px 0 12px; }
+.trf-table td small { display: block; }
+.trf-table td:first-child { min-width: 140px; }
+.trf-link { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; background: var(--tint); }
+.trf-link code { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; font-size: 13px; color: var(--ink); }
+.trf-link button { min-height: 42px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--brand); color: #fff; font-weight: 800; cursor: pointer; }

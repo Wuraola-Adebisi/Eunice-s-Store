@@ -173,6 +173,8 @@ export async function sendBatch(emails: { to: string; subject: string; html: str
 }
 
 export async function sendOrderEmail(kind: EmailKind, order: Order, settings: StoreSettings, siteUrl: string) {
+  // Sales recorded by hand may have no email.
+  if (!order.email) return false;
   const { subject, html, text } = renderOrderEmail(kind, order, settings, siteUrl);
   return sendEmail(order.email, subject, html, text);
 }

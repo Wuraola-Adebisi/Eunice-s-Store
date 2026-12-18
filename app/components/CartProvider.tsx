@@ -5,6 +5,7 @@ import { CartContext } from "./CartContext";
 import type { CartLine, CartContextValue } from "../types/cart";
 import { lineKey } from "../lib/pricing";
 import { useStoreData } from "./StoreData";
+import { countVisit, rememberVisit } from "../lib/visit-source";
 
 const STORAGE_KEY = "eunices-store-cart";
 const MAX_ITEM_QUANTITY = 99;
@@ -43,6 +44,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     setItems(readStoredCart());
     setHydrated(true);
+    // Notes where this visitor came from (an Instagram link, an ad, a WhatsApp share) so a later sale can be credited to it.
+    if (!window.location.pathname.startsWith("/admin")) rememberVisit();
   }, []);
 
   // Drop lines for products that were removed or hidden, so the count matches what the cart shows.
@@ -72,6 +75,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       if (!productId || productId.length > 120) return;
       const amount = Math.max(1, Math.floor(quantity));
       const key = lineKey(productId, options);
+      countVisit("add", productId);
       setBump((current) => current + 1);
       setItems((current) => {
         const existing = current.find((item) => lineKey(item.productId, item.options) === key);

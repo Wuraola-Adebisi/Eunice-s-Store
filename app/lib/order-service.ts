@@ -11,6 +11,7 @@ import { checkDiscount, redeemDiscount } from "./discounts";
 import { captureCart, markCartsRecovered } from "./carts";
 import { newOrderNumber } from "./codes";
 import { secret } from "./db";
+import { addVisit, cleanSource } from "./visits";
 
 export type CheckoutInput = {
   customer: { name: string; email: string; phone: string };
@@ -19,6 +20,8 @@ export type CheckoutInput = {
   discountCode?: string;
   /** Sent by the browser. Used only when marketing is true. */
   tracking?: { marketing?: boolean; fbp?: string; fbc?: string };
+  /** Where the buyer came from (a link, an ad or a referrer) and the product page they landed on. No personal data. */
+  visit?: { source?: string; medium?: string; campaign?: string; landing?: string };
 };
 
 /** What the server sees about the buyer's connection. */
@@ -31,6 +34,13 @@ function trackingFrom(sent: CheckoutInput["tracking"], client: ClientInfo) {
   if (!sent?.marketing) return { consent: false, fbp: null, fbc: null, ip: null, ua: null };
   const text = (value: unknown, max: number) => (typeof value === "string" && value.trim() ? value.trim().slice(0, max) : null);
   return { consent: true, fbp: text(sent.fbp, 120), fbc: text(sent.fbc, 200), ip: text(client.ip, 64), ua: text(client.ua, 300) };
+}
+
+/** Keeps only short, plain words from the visit details the browser sent. */
+function visitFrom(sent: CheckoutInput["visit"], productIds: string[]) {
+  const word = (value: unknown, max: number) => (typeof value === "string" ? value.toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, max) : "") || null;
+  const landing = typeof sent?.landing === "string" && productIds.includes(sent.landing) ? sent.landing : null;
+  return { source: word(sent?.source, 40), medium: word(sent?.medium, 40), campaign: word(sent?.campaign, 60), landing };
 }
 
 /** Validates the buyer's cart against live product data, prices it on the server and opens Bachs checkout. */
@@ -80,8 +90,11 @@ export async function startCheckout(input: CheckoutInput, client: ClientInfo = {
     address: delivery.type === "home" ? address : null, city, state,
     notes: clean(input.delivery?.notes, 500) || null, items, gifts: priced.gifts,
     subtotalKobo: priced.subtotalKobo, savingsKobo: priced.savingsKobo, discountCode: priced.discountCode, discountKobo: priced.discountKobo, deliveryFeeKobo: priced.deliveryFeeKobo, totalKobo: priced.totalKobo,
-    tracking: trackingFrom(input.tracking, client),
+    tracking: trackingFrom(input.tracking, client), visit: visitFrom(input.visit, catalogue.map((p) => p.id)),
   });
+  // Counts the payment page visit for each product, by where the buyer came from.
+  const source = cleanSource(input.visit?.source);
+  for (const line of priced.lines) await addVisit("checkout", line.product.id, source).catch(() => undefined);
   // Keep the cart on file so a reminder can go out if they leave the payment page. A failure here must never block payment.
   await captureCart(email, name, priced.lines.map((l) => ({ productId: l.product.id, quantity: l.quantity, options: l.options })), priced.totalKobo).catch((e) => console.error("Cart capture failed", e));
   const order = (await getOrderById(id))!;
@@ -98,7 +111,7 @@ export async function settleOrder(orderId: string) {
     const result = await fetchCheckoutPaid(order.bachsCheckoutId, order.totalKobo);
     if (result.paid && (await markPaid(order.id))) {
       order = (await getOrderById(order.id))!;
-      await takeFromStock(order.items).catch((e) => console.error("Could not update stock", e));
+      await takeFromStock(order.items, order.number).catch((e) => console.error("Could not update stock", e));
       if (order.discountCode) await redeemDiscount(order.discountCode).catch((e) => console.error("Could not count discount use", e));
       await markCartsRecovered(order.email).catch((e) => console.error("Could not close cart", e));
       const settings = await getSettings();

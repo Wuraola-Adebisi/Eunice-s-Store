@@ -15,6 +15,10 @@ import PagesTab from "./admin/PagesTab";
 import OrdersTab from "./admin/OrdersTab";
 import InsightsTab from "./admin/InsightsTab";
 import type { Sale } from "../lib/insights";
+import StockTab from "./admin/StockTab";
+import RecordSaleTab from "./admin/RecordSaleTab";
+import type { StockMovement } from "../lib/stock";
+import type { VisitRow } from "../lib/visits";
 import SubscribersTab from "./admin/SubscribersTab";
 import type { Newsletter, Subscriber } from "../lib/subscribers";
 import type { PageRecord } from "../lib/page-types";
@@ -198,9 +202,9 @@ function EmailsTab() {
   );
 }
 
-type View = "insights" | "orders" | "discounts" | "carts" | "reviews" | "subscribers" | "settings" | "advanced" | "emails" | "products" | "pages" | "text" | `product:${string}`;
+type View = "insights" | "stock" | "record" | "orders" | "discounts" | "carts" | "reviews" | "subscribers" | "settings" | "advanced" | "emails" | "products" | "pages" | "text" | `product:${string}`;
 
-export default function AdminPanel({ orders, products, settings, discounts, carts, reviews, pages, site, subscribers, newsletters, sales }: { sales: Sale[]; orders: Order[]; products: ProductRecord[]; settings: StoreSettings; discounts: DiscountCode[]; carts: SavedCart[]; reviews: StoredReview[]; pages: PageRecord[]; site: SiteContent; subscribers: Subscriber[]; newsletters: Newsletter[] }) {
+export default function AdminPanel({ orders, products, settings, discounts, carts, reviews, pages, site, subscribers, newsletters, sales, movements, visits }: { sales: Sale[]; movements: StockMovement[]; visits: VisitRow[]; orders: Order[]; products: ProductRecord[]; settings: StoreSettings; discounts: DiscountCode[]; carts: SavedCart[]; reviews: StoredReview[]; pages: PageRecord[]; site: SiteContent; subscribers: Subscriber[]; newsletters: Newsletter[] }) {
   const [view, setViewState] = useState<View>("orders");
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -213,7 +217,8 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
 
   const go = (next: View) => { setViewState(next); setMenuOpen(false); window.history.replaceState(null, "", `#${next}`); window.scrollTo({ top: 0 }); };
   const openCarts = carts.filter((c) => c.status === "open").length;
-  const label = view.startsWith("product:") ? products.find((p) => `product:${p.id}` === view)?.name ?? "Product" : { insights: "Insights", orders: "Orders", discounts: "Discounts", carts: "Abandoned carts", reviews: "Reviews", subscribers: "Email list", settings: "Settings", advanced: "Advanced", emails: "Emails", products: "All products", pages: "Pages", text: "Site text" }[view as string] ?? "Admin";
+  const stockAlerts = products.filter((p) => typeof p.stock === "number" && p.published !== false && p.stock <= (typeof p.lowStockAt === "number" ? p.lowStockAt : 5)).length;
+  const label = view.startsWith("product:") ? products.find((p) => `product:${p.id}` === view)?.name ?? "Product" : { insights: "Insights", stock: "Stock", record: "Record a sale", orders: "Orders", discounts: "Discounts", carts: "Abandoned carts", reviews: "Reviews", subscribers: "Email list", settings: "Settings", advanced: "Advanced", emails: "Emails", products: "All products", pages: "Pages", text: "Site text" }[view as string] ?? "Admin";
   const item = (v: View, text: string, count?: number) => (
     <button type="button" key={v} className="side-item" aria-current={view === v ? "page" : undefined} onClick={() => go(v)}><span>{text}</span>{count !== undefined && count > 0 && <em>{count}</em>}</button>
   );
@@ -229,6 +234,8 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
           <p className="side-group">Sales</p>
           {item("insights", "Insights")}
           {item("orders", "Orders", orders.filter((o) => o.status === "paid").length)}
+          {item("record", "Record a sale")}
+          {item("stock", "Stock", stockAlerts)}
           {item("discounts", "Discounts", discounts.length)}
           {item("carts", "Abandoned carts", openCarts)}
           {item("reviews", "Reviews", reviews.filter((r) => r.status === "pending").length)}
@@ -247,7 +254,9 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
       </aside>
       <main className="admin-content">
         <h1 className="admin-h1">{label}</h1>
-        <div hidden={view !== "insights"}>{view === "insights" && <InsightsTab sales={sales} carts={carts} products={products} />}</div>
+        <div hidden={view !== "insights"}>{view === "insights" && <InsightsTab sales={sales} carts={carts} products={products} visits={visits} />}</div>
+        <div hidden={view !== "stock"}>{view === "stock" && <StockTab products={products} sales={sales} movements={movements} />}</div>
+        <div hidden={view !== "record"}>{view === "record" && <RecordSaleTab products={products} sales={sales} />}</div>
         <div hidden={view !== "orders"}><OrdersTab orders={orders} brand={settings.brand.name} /></div>
         <div hidden={view !== "discounts"}><DiscountsTab discounts={discounts} /></div>
         <div hidden={view !== "carts"}><CartsTab carts={carts} /></div>

@@ -8,6 +8,7 @@ import CartDrawer from "../../components/CartDrawer";
 import FloatingActions from "../../components/FloatingActions";
 import CookieConsent from "../../components/CookieConsent";
 import JsonLd from "../../components/JsonLd";
+import PageView from "../../components/PageView";
 import { getStorefrontProducts, getStorefrontProduct, getSettings } from "../../lib/cms";
 import { formatPrice } from "../../lib/products";
 import { breadcrumbLd, productLd } from "../../lib/seo";
@@ -45,6 +46,7 @@ export default async function ProductPage({ params }: PageProps) {
       <CartDrawer />
       <FloatingActions />
       <CookieConsent />
+      <PageView productId={product.id} />
     </div>
   );
 }
