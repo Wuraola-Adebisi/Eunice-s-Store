@@ -8,6 +8,8 @@ export type ReceiptData = {
   deliveryCode: string; deliveryType: "home" | "park"; parkName: string | null; address: string | null; city: string | null; state: string | null;
   items: { productId: string; name: string; image: string; options: Record<string, string>; quantity: number; freeUnits: number; totalKobo: number }[];
   gifts: string[];
+  /** The buyer's own sharing code, when sharing is switched on. */
+  referral?: { code: string; friend: string; reward: string } | null;
   subtotalKobo: number; savingsKobo: number; discountCode: string | null; discountKobo: number; deliveryFeeKobo: number; totalKobo: number;
 };
 

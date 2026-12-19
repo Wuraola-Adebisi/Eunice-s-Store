@@ -1,5 +1,6 @@
 "use client";
 
+import MiniSuggestions from "./MiniSuggestions";
 import { gaEvent, naira, variantOf } from "../lib/analytics";
 import { KeepBrowsing } from "./HomeLink";
 import { lineKey } from "../lib/pricing";
@@ -20,8 +21,9 @@ export default function CartPageContent() {
     return (
       <section className="cart-layout">
         <div className="cart-empty">
-          <h2>Your bag is empty.</h2>
-          <p>You have not added anything yet.</p>
+          <h2>Your bag is waiting for something good.</h2>
+          <p>Nothing in here yet. Here are a few pieces people are loving right now.</p>
+          <MiniSuggestions title="Popular right now" />
           <KeepBrowsing className="button-primary" />
         </div>
       </section>

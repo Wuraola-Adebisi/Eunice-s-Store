@@ -1,5 +1,6 @@
 "use client";
 
+import MiniSuggestions from "./MiniSuggestions";
 import Link from "next/link";
 import { useStoreData } from "./StoreData";
 import ProductCard from "./ProductCard";
@@ -15,8 +16,9 @@ export default function SavedItems() {
       <section className="cart-layout">
         <div className="cart-empty">
           <h2>Nothing saved yet.</h2>
-          <p>Tap the heart on any piece to keep it here for later.</p>
-          <Link className="button-primary" href="/">Keep browsing</Link>
+          <p>See something you love? Tap the heart and it waits here for you, on this phone.</p>
+          <MiniSuggestions title="Worth a look" />
+          <Link className="button-primary" href="/shop">Start browsing</Link>
         </div>
       </section>
     );

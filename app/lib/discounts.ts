@@ -65,6 +65,12 @@ export async function checkDiscount(rawCode: unknown, subtotalKobo: number, now 
   const code = normaliseCode(rawCode);
   if (!code) return { ok: false, message: "Enter a discount code." };
   const found = await getDiscount(code);
+  if (!found) {
+    // Not a store code: it may be a customer's sharing code.
+    const { checkReferralCode } = await import("./referrals");
+    const friend = await checkReferralCode(code, subtotalKobo).catch(() => null);
+    if (friend) return friend;
+  }
   if (!found || !found.active) return { ok: false, message: "That code is not valid." };
   if (found.startsAt && now < new Date(found.startsAt)) return { ok: false, message: "That code is not active yet." };
   if (found.endsAt && now > new Date(found.endsAt)) return { ok: false, message: "That code has expired." };

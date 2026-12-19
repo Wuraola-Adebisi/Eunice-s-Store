@@ -26,6 +26,8 @@ import PerksStrip from "./PerksStrip";
 import RelatedSection from "./sections/RelatedSection";
 import SectionCta from "./SectionCta";
 import PageBanner from "./PageBanner";
+import RememberView from "../RememberView";
+import DiscoveryShelf from "../DiscoveryShelf";
 import type { MediaSlot } from "../../lib/landing-content";
 
 type Block = { id: string; theme: "white" | "soft" | "blue"; node: ReactNode; cta?: boolean };
@@ -67,6 +69,8 @@ export default async function LandingPage({ product, settings, related = [] }: P
     { id: "faq", cta: true, theme: "white", node: <FaqSection faqs={faqs} media={media("faq", 1 + Math.floor(photos.length / 2))} title={text("lp.faqTitle")} lead={text("lp.faqLead")} productLabel={text("lp.faqProduct", { product: product.name })} storeLabel={text("lp.faqStore")} /> },
     { id: "chat", theme: "soft", node: <ChatSection product={product} settings={settings} title={text("lp.chatTitle")} body={text("lp.chatText")} button={text("lp.chatButton")} emailButton={text("lp.chatEmail")} message={text("lp.chatMessage", { product: product.name })} media={media("chat", 2 + Math.floor(photos.length / 2))} /> },
     related.length > 0 && { id: "related", theme: "white", node: <RelatedSection related={related} /> },
+    // Without "You may also like", people who are not on an ad page still get a way to keep browsing.
+    related.length === 0 && !settings.focusedPages && { id: "explore", theme: "white", node: <DiscoveryShelf title={text("lp.discoverTitle")} exclude={[product.id]} /> },
   ];
   const sections = blocks.filter((block): block is Block => Boolean(block));
   // Designed banners sit after the section chosen for them. One whose section is not on this page goes after the trust section.
@@ -80,6 +84,7 @@ export default async function LandingPage({ product, settings, related = [] }: P
 
   return (
     <main className="lp" data-product={product.id}>
+      <RememberView id={product.id} />
       <JsonLd data={faqLd(faqs.map((f) => [f.q, f.a]))} />
       <section id="buy" className="lp-section lp-hero" data-theme="white"><div className="lp-wrap"><BuyBox product={product} settings={settings} arrival={arrival} rating={rating} /></div></section>
       <PixelEvent name="ViewContent" params={{ content_ids: [product.id], content_name: product.name, content_type: "product", value: product.priceKobo / 100, currency: "NGN" }}

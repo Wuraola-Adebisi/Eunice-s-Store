@@ -1,8 +1,9 @@
 "use client";
 
+import MiniSuggestions from "./MiniSuggestions";
 import Image from "next/image";
 import Link from "next/link";
-import { Minus, Plus, X } from "lucide-react";
+import { Minus, Plus, ShoppingBag, X } from "lucide-react";
 
 import { lineKey } from "../lib/pricing";
 import { gaEvent, naira, variantOf } from "../lib/analytics";
@@ -44,7 +45,10 @@ export default function CartDrawer() {
 
         {priced.lines.length === 0 ? (
           <div className="drawer-empty">
-            <p>Your cart is empty.</p>
+            <ShoppingBag className="empty-icon" size={40} aria-hidden="true" />
+            <p className="empty-title">Your cart is waiting for something good.</p>
+            <p className="empty-text">Start with what people are loving right now.</p>
+            <MiniSuggestions title="Popular right now" onPick={closeDrawer} />
             <KeepBrowsing className="button-primary" onClick={closeDrawer} />
           </div>
         ) : (
@@ -76,6 +80,7 @@ export default function CartDrawer() {
                 );
               })}
             </ul>
+            <MiniSuggestions title="Pairs well with your order" inCart={priced.lines.map((l) => l.product.id)} limit={2} onPick={closeDrawer} />
             <div className="drawer-foot">
               {priced.savingsKobo > 0 && <div className="drawer-saved"><span>You saved</span><strong><Price kobo={priced.savingsKobo}/></strong></div>}
               <div className="drawer-subtotal"><span>Subtotal</span><strong><Price kobo={priced.subtotalKobo}/></strong></div>

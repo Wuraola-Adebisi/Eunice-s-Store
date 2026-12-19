@@ -68,6 +68,7 @@ function cleaned(draft: ProductRecord): ProductRecord {
     });
     if (!l.banners.length) delete l.banners;
   }
+  if (l.seo) { if (!l.seo.title?.trim()) delete l.seo.title; if (!l.seo.description?.trim()) delete l.seo.description; if (!l.seo.title && !l.seo.description) delete l.seo; }
   l.highlights = l.highlights.filter(keep);
   l.strip = (l.strip ?? []).filter(keep);
   l.options = l.options.filter((o) => keep(o.name) && o.values.length);
@@ -296,6 +297,12 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
       <Section title="Questions and answers" hint="Up to 6 questions about this product, in plain words. The paying, delivery and returns questions are added from Site text">
         <List<[string, string]> label="FAQs" items={l.faqs} onChange={(items) => L((x) => { x.faqs = items; })} blank={() => ["", ""]} addLabel="Add a question"
           render={(f, set) => <><Text label="Question" wide value={f[0]} onChange={(v) => set([v, f[1]])} /><Area label="Answer" rows={3} value={f[1]} onChange={(v) => set([f[0], v])} /></>} />
+      </Section>
+
+      <Section title="Search engines" hint="What Google shows for this page. Leave empty to use the automatic version">
+        <Text label="Page title" value={l.seo?.title} onChange={(v) => L((x) => { x.seo = { ...(x.seo ?? {}), title: v }; })} placeholder={`${draft.name}: price in Nigeria`} hint={`About 50 to 60 characters. Start with what people type, for example the product name and "price in Nigeria". Now ${(l.seo?.title ?? "").length}`} wide max={90} />
+        <Area label="Description" rows={3} value={l.seo?.description} onChange={(v) => L((x) => { x.seo = { ...(x.seo ?? {}), description: v }; })} placeholder={`Buy the ${draft.name} online in Nigeria...`} hint={`About 140 to 160 characters. Say what it is, the price, and that you deliver across Nigeria. Now ${(l.seo?.description ?? "").length}`} />
+        <p className="ed-hint ed-wide">Use the words shoppers really search with, in plain sentences. Describe every photo too, under Photos. Google reads those words.</p>
       </Section>
 
       <div className="ed-bar ed-bar-bottom">

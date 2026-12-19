@@ -1,5 +1,7 @@
 "use client";
 
+import { savedRef } from "./RefCapture";
+import MiniSuggestions from "./MiniSuggestions";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
@@ -46,6 +48,11 @@ export default function CheckoutForm() {
     try { const saved = sessionStorage.getItem("eunices-prefill"); if (saved) setPrefill(JSON.parse(saved)); } catch { /* storage can be blocked */ }
     const fromLink = params.get("code");
     if (fromLink && items.length) { discount.setText(fromLink); void discount.apply(fromLink); }
+    else if (items.length) {
+      // A friend's code from a shared link, applied for them.
+      const ref = savedRef();
+      if (ref) { discount.setText(ref); void discount.apply(ref); }
+    }
     // Only on first load.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -83,7 +90,7 @@ export default function CheckoutForm() {
   }
 
   if (!priced.lines.length) {
-    return <section className="checkout-layout"><div className="checkout-empty"><h2>Your cart is empty.</h2><p>Add something before continuing.</p><KeepBrowsing className="button-primary" /></div></section>;
+    return <section className="checkout-layout"><div className="checkout-empty"><h2>Your cart is empty.</h2><p>Add something you love first, then come back to pay.</p><MiniSuggestions title="Popular right now" /><KeepBrowsing className="button-primary" /></div></section>;
   }
 
   return (

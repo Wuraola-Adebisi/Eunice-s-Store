@@ -45,7 +45,7 @@ export default function ShopCatalogue({ products, initialSort = "featured", init
         </div>
       </div>
       <p className="catalogue-count" aria-live="polite">{list.length} {list.length === 1 ? "product" : "products"}</p>
-      {list.length ? <div className="product-grid-2 home-grid">{list.slice(0, shown).map((p) => <ProductCard key={p.id} product={p} />)}</div> : <p>No products match these filters.</p>}
+      {list.length ? <div className="product-grid-2 home-grid">{list.slice(0, shown).map((p) => <ProductCard key={p.id} product={p} />)}</div> : <div className="cart-empty catalogue-empty"><h2>Nothing matches these filters.</h2><p>Try a higher price or another category. Everything else is still here.</p><button type="button" className="button-primary" onClick={() => { setCategory(ALL); setPrice(max); setInStock(false); }}>Show everything</button></div>}
       {list.length > shown && <div className="load-more"><button type="button" className="button-secondary" onClick={() => setShown(shown + PAGE)}>Load more</button></div>}
     </section>
   );

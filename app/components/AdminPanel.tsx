@@ -1,5 +1,9 @@
 "use client";
 
+import PromoTab from "./admin/PromoTab";
+import ReferralsTab from "./admin/ReferralsTab";
+import type { Referral, ReferralSettings } from "../lib/referrals";
+import type { Promo } from "../lib/promo";
 import { useEffect, useState } from "react";
 import type { Order } from "../lib/orders";
 import type { ProductRecord } from "../lib/cms";
@@ -147,6 +151,7 @@ function SettingsTab({ settings }: { settings: StoreSettings }) {
         <label className="admin-wide">Thank-you code shown after any review, whatever the rating (optional, make it in Discounts first)<input value={s.reviewRequests.thanksCode} onChange={(e) => setS({ ...s, reviewRequests: { ...s.reviewRequests, thanksCode: e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, "") } })} /></label>
         <label>Support email<input type="email" value={s.supportEmail} onChange={(e) => setS({ ...s, supportEmail: e.target.value })} /></label>
         <label>Meta Pixel ID<input value={s.metaPixelId ?? ""} onChange={(e) => setS({ ...s, metaPixelId: e.target.value.replace(/\D/g, "") })} placeholder="Add when the ad account is ready" inputMode="numeric" /></label>
+        <label>Google Search Console code (from the HTML tag option)<input value={s.googleVerification ?? ""} onChange={(e) => setS({ ...s, googleVerification: e.target.value.replace(/.*content="([^"]+)".*/, "$1").trim() })} placeholder="Paste the tag or just its code" /></label>
         <label>Google Analytics measurement ID<input value={s.gaMeasurementId ?? ""} onChange={(e) => setS({ ...s, gaMeasurementId: e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, "") })} placeholder="G-XXXXXXXXXX" /></label>
         <label>WhatsApp number<input value={s.whatsappNumber} onChange={(e) => setS({ ...s, whatsappNumber: e.target.value })} placeholder="2348012345678" /></label>
         <label>Delivery days, from<input type="number" min={1} value={s.deliveryDaysMin} onChange={(e) => setS({ ...s, deliveryDaysMin: Number(e.target.value) })} /></label>
@@ -205,9 +210,9 @@ function EmailsTab() {
   );
 }
 
-type View = "insights" | "stock" | "record" | "orders" | "discounts" | "carts" | "reviews" | "subscribers" | "settings" | "advanced" | "emails" | "products" | "pages" | "text" | `product:${string}`;
+type View = "promo" | "referrals" | "insights" | "stock" | "record" | "orders" | "discounts" | "carts" | "reviews" | "subscribers" | "settings" | "advanced" | "emails" | "products" | "pages" | "text" | `product:${string}`;
 
-export default function AdminPanel({ orders, products, settings, discounts, carts, reviews, pages, site, subscribers, newsletters, sales, movements, visits, jobs, buyers }: { sales: Sale[]; movements: StockMovement[]; visits: VisitRow[]; jobs: EmailJob[]; buyers: Record<string, BuyerSummary>; orders: Order[]; products: ProductRecord[]; settings: StoreSettings; discounts: DiscountCode[]; carts: SavedCart[]; reviews: StoredReview[]; pages: PageRecord[]; site: SiteContent; subscribers: Subscriber[]; newsletters: Newsletter[] }) {
+export default function AdminPanel({ promo, referralSettings, referrals, orders, products, settings, discounts, carts, reviews, pages, site, subscribers, newsletters, sales, movements, visits, jobs, buyers }: { promo: Promo; referralSettings: ReferralSettings; referrals: Referral[]; sales: Sale[]; movements: StockMovement[]; visits: VisitRow[]; jobs: EmailJob[]; buyers: Record<string, BuyerSummary>; orders: Order[]; products: ProductRecord[]; settings: StoreSettings; discounts: DiscountCode[]; carts: SavedCart[]; reviews: StoredReview[]; pages: PageRecord[]; site: SiteContent; subscribers: Subscriber[]; newsletters: Newsletter[] }) {
   const [view, setViewState] = useState<View>("orders");
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -221,7 +226,7 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
   const go = (next: View) => { setViewState(next); setMenuOpen(false); window.history.replaceState(null, "", `#${next}`); window.scrollTo({ top: 0 }); };
   const openCarts = carts.filter((c) => c.status === "open").length;
   const stockAlerts = products.filter((p) => typeof p.stock === "number" && p.published !== false && p.stock <= (typeof p.lowStockAt === "number" ? p.lowStockAt : 5)).length;
-  const label = view.startsWith("product:") ? products.find((p) => `product:${p.id}` === view)?.name ?? "Product" : { insights: "Insights", stock: "Stock", record: "Record a sale", orders: "Orders", discounts: "Discounts", carts: "Abandoned carts", reviews: "Reviews", subscribers: "Email marketing", settings: "Settings", advanced: "Advanced", emails: "Emails", products: "All products", pages: "Pages", text: "Site text" }[view as string] ?? "Admin";
+  const label = view.startsWith("product:") ? products.find((p) => `product:${p.id}` === view)?.name ?? "Product" : { promo: "Promo banner", referrals: "Referrals", insights: "Insights", stock: "Stock", record: "Record a sale", orders: "Orders", discounts: "Discounts", carts: "Abandoned carts", reviews: "Reviews", subscribers: "Email marketing", settings: "Settings", advanced: "Advanced", emails: "Emails", products: "All products", pages: "Pages", text: "Site text" }[view as string] ?? "Admin";
   const item = (v: View, text: string, count?: number) => (
     <button type="button" key={v} className="side-item" aria-current={view === v ? "page" : undefined} onClick={() => go(v)}><span>{text}</span>{count !== undefined && count > 0 && <em>{count}</em>}</button>
   );
@@ -241,11 +246,13 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
           {item("stock", "Stock", stockAlerts)}
           {item("discounts", "Discounts", discounts.length)}
           {item("carts", "Abandoned carts", openCarts)}
+          {item("referrals", "Referrals")}
           {item("reviews", "Reviews", reviews.filter((r) => r.status === "pending").length)}
           {item("subscribers", "Email marketing", jobs.filter((j) => j.status === "scheduled").length)}
           <p className="side-group">Products and pages</p>
           {item("products", "All products")}
           {products.map((p) => item(`product:${p.id}`, p.published === false ? `${p.name} (hidden)` : p.name))}
+          {item("promo", "Promo banner")}
           {item("pages", "Pages")}
           {item("text", "Site text")}
           <p className="side-group">Store</p>
@@ -266,6 +273,8 @@ export default function AdminPanel({ orders, products, settings, discounts, cart
         <div hidden={view !== "reviews"}><ReviewsTab reviews={reviews} /></div>
         <div hidden={view !== "subscribers"}>{view === "subscribers" && <SubscribersTab subscribers={subscribers} newsletters={newsletters} products={products} supportEmail={settings.supportEmail} settings={settings} jobs={jobs} buyers={buyers} />}</div>
         <div hidden={view !== "products"}><ProductsTab products={products} /></div>
+        <div hidden={view !== "referrals"}><ReferralsTab settings={referralSettings} referrals={referrals} /></div>
+        <div hidden={view !== "promo"}><PromoTab promo={promo} /></div>
         <div hidden={view !== "pages"}><PagesTab pages={pages} /></div>
         <div hidden={view !== "text"}><SiteTextTab saved={site.saved} faqs={site.faqs} productFaqs={site.productFaqs} /></div>
         <div hidden={view !== "settings"}><SettingsTab settings={settings} /></div>

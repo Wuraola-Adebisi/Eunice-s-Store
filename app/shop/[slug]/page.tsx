@@ -10,8 +10,7 @@ import CookieConsent from "../../components/CookieConsent";
 import JsonLd from "../../components/JsonLd";
 import PageView from "../../components/PageView";
 import { getStorefrontProducts, getStorefrontProduct, getSettings } from "../../lib/cms";
-import { formatPrice } from "../../lib/products";
-import { breadcrumbLd, productLd } from "../../lib/seo";
+import { breadcrumbLd, productLd, seoDefaults } from "../../lib/seo";
 import { getSiteUrl } from "../../lib/site";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -20,11 +19,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const [product, settings] = await Promise.all([getStorefrontProduct(slug), getSettings()]);
   if (!product) return { title: "Product not found", robots: { index: false } };
-  const description = `${product.landing.subheadline} From ${formatPrice(product.priceKobo)}. Park pickup or home delivery across Nigeria.`.slice(0, 300);
+  const auto = seoDefaults(product, settings);
+  const description = product.landing.seo?.description?.trim() || auto.description;
+  const pageTitle = product.landing.seo?.title?.trim() || auto.title;
   const images = [product.image, ...(product.galleryImages ?? [])].slice(0, 3).map((url) => ({ url, alt: product.imageAlt }));
   const title = `${product.name} | ${product.landing.headline}`;
   return {
-    title: { absolute: `${product.name} | ${settings.brand.name}` },
+    title: { absolute: pageTitle },
     description,
     alternates: { canonical: `/shop/${product.id}` },
     openGraph: { title, description, type: "website", url: `/shop/${product.id}`, siteName: settings.brand.name, locale: "en_NG", images },

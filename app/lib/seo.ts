@@ -74,3 +74,15 @@ export function faqLd(faqs: [string, string][]) {
 export function itemListLd(base: URL, products: ProductRecord[]) {
   return { "@context": "https://schema.org", "@type": "ItemList", name: "Products", itemListElement: products.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(base, `/shop/${p.id}`), name: p.name, image: absolute(base, p.image) })) };
 }
+
+/**
+ * The title and description Google shows for a product page, made from its details when none are typed in admin.
+ * They use the words Nigerian shoppers search with: the product name, "price in Nigeria", "buy online" and delivery.
+ */
+export function seoDefaults(product: ProductRecord, settings: StoreSettings) {
+  const price = `₦${(product.priceKobo / 100).toLocaleString("en-NG")}`;
+  const title = `${product.name}: price in Nigeria | ${settings.brand.name}`;
+  const lead = product.landing.subheadline.split(/(?<=\.)\s/)[0] ?? "";
+  const description = `Buy the ${product.name} online in Nigeria for ${price}. ${lead} Delivered to your door or a park near you. Pay securely, return within ${settings.returnDays} days.`;
+  return { title, description: description.length > 300 ? `${description.slice(0, 297)}...` : description };
+}

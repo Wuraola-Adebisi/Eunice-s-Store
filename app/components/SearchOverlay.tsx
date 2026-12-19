@@ -1,5 +1,6 @@
 "use client";
 
+import MiniSuggestions from "./MiniSuggestions";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -55,7 +56,8 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
         </ul>
       ) : (
         <div className="search-empty">
-          <p>Nothing matches that yet. Try another word or browse everything.</p>
+          <p>Nothing matches that yet. Try another word, or start with one of these.</p>
+          <MiniSuggestions title="Popular right now" onPick={onClose} />
           <Link className="button-primary" href="/shop" onClick={onClose}>View the collection</Link>
         </div>
       )}

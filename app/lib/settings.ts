@@ -12,6 +12,8 @@ export type StoreSettings = {
   metaPixelId: string;
   /** Google Analytics 4 measurement ID, for example G-AB12CD34EF. Empty means Google Analytics is off. */
   gaMeasurementId?: string;
+  /** The code from Google Search Console's "HTML tag" check, to prove you own the site. */
+  googleVerification?: string;
   /** Show placeholder reviews on products that have none yet. Turn off before launch. */
   sampleReviews: boolean;
   reviewRequests: { enabled: boolean; afterDays: number; /** Thank-you code shown after any review, whatever the rating. Optional. */ thanksCode: string };

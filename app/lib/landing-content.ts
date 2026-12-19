@@ -31,6 +31,8 @@ export type LandingContent = {
   media?: Partial<Record<MediaSlot, SectionMedia>>;
   /** Designed graphics or videos shown full width between sections. */
   banners?: PageBanner[];
+  /** What Google shows for this page. Empty uses a title and description made from the product's details. */
+  seo?: { title?: string; description?: string };
   /** Optional extra rows for the Details table, for example ["Material", "Velvet"]. */
   specs?: [string, string][];
   headline: string;

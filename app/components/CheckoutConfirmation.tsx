@@ -1,5 +1,6 @@
 "use client";
 
+import ReferralShare from "./ReferralShare";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useCart } from "./useCart";
@@ -64,7 +65,7 @@ export default function CheckoutConfirmation({ orderId }: { orderId: string }) {
     return () => { active = false; };
   }, [orderId]);
 
-  if (status === "paid" && paid) return <Receipt data={paid} />;
+  if (status === "paid" && paid) return <><Receipt data={paid} />{paid.referral && <div className="refer-wrap"><ReferralShare offer={paid.referral} heading="Know someone who would love this?" /></div>}</>;
 
   const title = status === "checking" ? "Checking your payment" : status === "pending" ? "Still confirming" : "Not confirmed yet";
   return (

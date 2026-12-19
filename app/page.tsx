@@ -12,6 +12,8 @@ import TrustStrip from "./components/TrustStrip";
 import BrandStatement from "./components/BrandStatement";
 import SocialProof from "./components/SocialProof";
 import FaqPreview from "./components/FaqPreview";
+import HomePromo from "./components/HomePromo";
+import DiscoveryShelf from "./components/DiscoveryShelf";
 
 export async function generateMetadata(): Promise<Metadata> {
   const text = await getText();
@@ -19,14 +21,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const products = await getAllProducts();
+  const [products, text] = await Promise.all([getAllProducts(), getText()]);
   return (
     <SiteShell full>
       <JsonLd data={itemListLd(getSiteUrl(), products)} />
       <main>
         <HomeHero />
+        <HomePromo place="home" />
         <ProductSpotlights />
         <ImageStrip />
+        <DiscoveryShelf title={text("home.discoverTitle")} lead={text("home.discoverLead")} />
         <BrandStatement />
         <SocialProof />
         <TrustStrip />

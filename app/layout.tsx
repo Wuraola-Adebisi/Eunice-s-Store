@@ -7,6 +7,7 @@ import RevealOnScroll from "./components/RevealOnScroll";
 import { CurrencyProvider } from "./components/CurrencyProvider";
 import MetaPixel from "./components/pixel/MetaPixel";
 import GoogleAnalytics from "./components/pixel/GoogleAnalytics";
+import RefCapture from "./components/RefCapture";
 import { StoreDataProvider, type ClientProduct } from "./components/StoreData";
 import JsonLd from "./components/JsonLd";
 import { getPageLinks } from "./lib/pages";
@@ -45,7 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: { title: share, description, type: "website", siteName: name, locale: "en_NG" },
     twitter: { card: "summary_large_image", title: share, description },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
-    verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined },
+    verification: { google: settings.googleVerification?.trim() || process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined },
     appleWebApp: { capable: true, title: name, statusBarStyle: "default" },
   };
 }
@@ -65,6 +66,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <RevealOnScroll />
           <MetaPixel />
           <GoogleAnalytics />
+          <RefCapture />
           <EmailPopup />
         </StoreDataProvider>
       </body>

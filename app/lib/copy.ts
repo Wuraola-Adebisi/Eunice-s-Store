@@ -4,19 +4,22 @@
 export type CopyField = { key: string; group: string; label: string; value: string; long?: boolean; hint?: string };
 
 export const COPY_FIELDS: CopyField[] = [
-  { key: "home.heroLine1", group: "Homepage top", label: "Headline, first line", value: "Things worth" },
-  { key: "home.heroLine2", group: "Homepage top", label: "Headline, second line", value: "having at home." },
-  { key: "home.heroHighlight", group: "Homepage top", label: "Word to highlight in the first line", value: "worth", hint: "Leave empty for no highlight" },
-  { key: "home.heroButton", group: "Homepage top", label: "Button", value: "Shop now" },
+  { key: "home.heroLine1", group: "Homepage top", label: "Headline, first line", value: "You were meant" },
+  { key: "home.heroLine2", group: "Homepage top", label: "Headline, second line", value: "to find this." },
+  { key: "home.heroHighlight", group: "Homepage top", label: "Word to highlight in the first line", value: "meant", hint: "Leave empty for no highlight" },
+  { key: "home.heroButton", group: "Homepage top", label: "Button", value: "Find yours" },
   { key: "home.band", group: "Homepage top", label: "Moving band under the headline", value: "Pay securely online\nPark pickup or home delivery\nDelivered in {minDays} to {maxDays} working days\nClear prices before you pay\nReal people to talk to", long: true, hint: "One phrase per line" },
-  { key: "home.brandTitle", group: "Homepage story", label: "Heading", value: "Small shop. Clear promises." },
-  { key: "home.brandText", group: "Homepage story", label: "Text", value: "{brand} sells a few things we would buy ourselves. Every order has a clear price and a delivery window you can see before you pay.", long: true },
+  { key: "home.brandTitle", group: "Homepage story", label: "Heading", value: "A small shop that gets you." },
+  { key: "home.brandText", group: "Homepage story", label: "Text", value: "{brand} picks a few things worth owning and looks after everyone who orders. You see the full price before you pay, and your parcel only changes hands when you give your code.", long: true },
   { key: "home.trust1Title", group: "Homepage three promises", label: "First, title", value: "Park or home delivery" },
   { key: "home.trust1Text", group: "Homepage three promises", label: "First, sentence", value: "Collect nearby or have it brought to you." },
   { key: "home.trust2Title", group: "Homepage three promises", label: "Second, title", value: "Secure checkout" },
   { key: "home.trust2Text", group: "Homepage three promises", label: "Second, sentence", value: "Pay securely online through Bachs." },
   { key: "home.trust3Title", group: "Homepage three promises", label: "Third, title", value: "Real people to talk to" },
   { key: "home.trust3Text", group: "Homepage three promises", label: "Third, sentence", value: "Message us before or after you order." },
+  { key: "home.discoverTitle", group: "Homepage discovery shelf", label: "Heading", value: "Find your next favourite" },
+  { key: "home.discoverLead", group: "Homepage discovery shelf", label: "Sentence", value: "Picked with you in mind. The more you look around, the better these get.", long: true },
+  { key: "lp.discoverTitle", group: "Product page headings", label: "Keep exploring shelf at the bottom", value: "Keep exploring" },
   { key: "home.faqTitle", group: "Homepage questions", label: "Heading", value: "Questions, answered" },
   { key: "home.faqIntro", group: "Homepage questions", label: "Sentence", value: "Short answers about orders, delivery and returns." },
   { key: "home.faqLink", group: "Homepage questions", label: "Link to all questions", value: "Read all FAQs" },
@@ -65,9 +68,9 @@ export const COPY_FIELDS: CopyField[] = [
   { key: "lp.ctaNote.trust", group: "Product page buttons", label: "Line under the button: why you can trust us", value: "Your parcel only changes hands when you give your code." },
   { key: "lp.ctaNote.know", group: "Product page buttons", label: "Line under the button: how to order", value: "It takes about two minutes." },
   { key: "lp.ctaNote.faq", group: "Product page buttons", label: "Line under the button: questions", value: "Another question? Chat with us just below." },
-  { key: "seo.siteTitle", group: "Google and sharing", label: "Homepage title", value: "{brand} | Bags, robot vacuums, mules and lamps in Nigeria" },
-  { key: "seo.siteDescription", group: "Google and sharing", label: "Homepage description", value: "Shop the cherry shoulder bag, the iRobot Roomba robot vacuum, lug sole mules and sculpted table lamps. Pay online, choose park pickup or home delivery across Nigeria, and return within {days} days.", long: true },
-  { key: "seo.shareTitle", group: "Google and sharing", label: "Title when a link is shared", value: "{brand} | Things worth having at home" },
+  { key: "seo.siteTitle", group: "Google and sharing", label: "Homepage title", value: "{brand} | Online store in Nigeria for things worth owning" },
+  { key: "seo.siteDescription", group: "Google and sharing", label: "Homepage description", value: "Shop bags, shoes, home finds and gadgets online in Nigeria. Based in Ibadan, delivering to your door or a park near you anywhere in Nigeria. Pay securely online and return within {days} days.", long: true },
+  { key: "seo.shareTitle", group: "Google and sharing", label: "Title when a link is shared", value: "{brand} | You were meant to find this" },
 ];
 
 /** A question and answer. `link` and `linkLabel` add an optional button under the answer. */

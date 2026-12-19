@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { rateLimit } from "../../../lib/rate-limit";
 import { settleOrder } from "../../../lib/order-service";
 import { secret } from "../../../lib/db";
+import { getReferralSettings, referralCodeFor, referralPromise } from "../../../lib/referrals";
 
 export async function GET(request: Request) {
   const limited = await rateLimit(request, "verify", 60, 600);
@@ -13,7 +14,11 @@ export async function GET(request: Request) {
     if (!order) return NextResponse.json({ error: "We could not find this order." }, { status: 404 });
     if (order.status === "pending") return NextResponse.json({ message: "Payment is not confirmed yet. This can take a minute." }, { status: 409 });
     if (order.status === "cancelled") return NextResponse.json({ error: "This order was cancelled." }, { status: 410 });
+    // The buyer's own sharing code, shown on the thank-you page when sharing is switched on.
+    const sharing = await getReferralSettings().catch(() => null);
+    const referral = sharing?.enabled ? { code: await referralCodeFor(order.email, order.name).catch(() => ""), ...referralPromise(sharing) } : null;
     return NextResponse.json({
+      referral: referral?.code ? referral : null,
       status: "paid", orderNumber: order.number, name: order.name, email: order.email, paidAt: order.paidAt,
       deliveryCode: order.deliveryCode, deliveryType: order.deliveryType, parkName: order.parkName, address: order.address, city: order.city, state: order.state,
       items: order.items.map((item) => ({ productId: item.productId, name: item.name, image: item.image, options: item.options, quantity: item.quantity, freeUnits: item.freeUnits, totalKobo: item.totalKobo })),
