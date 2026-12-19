@@ -5,7 +5,8 @@ interface D1Statement { bind(...values: unknown[]): D1Statement; first<T = unkno
 export interface D1Database { prepare(query: string): D1Statement; batch(statements: D1Statement[]): Promise<unknown[]> }
 export interface R2Bucket {
   put(key: string, value: ArrayBuffer | ReadableStream | string, options?: { httpMetadata?: { contentType?: string; cacheControl?: string } }): Promise<unknown>;
-  get(key: string): Promise<{ body: ReadableStream; httpEtag: string; httpMetadata?: { contentType?: string } } | null>;
+  /** `range` asks for part of the file, which phones do when playing videos. `size` is always the whole file's size. */
+  get(key: string, options?: { range?: { offset: number; length?: number } | { suffix: number } }): Promise<{ body: ReadableStream; httpEtag: string; size: number; httpMetadata?: { contentType?: string } } | null>;
 }
 
 type Bindings = { DB?: D1Database; MEDIA?: R2Bucket } & Record<string, unknown>;

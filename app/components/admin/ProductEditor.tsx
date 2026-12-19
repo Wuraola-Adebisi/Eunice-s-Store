@@ -7,11 +7,22 @@ import { packList, packsFromLegacy } from "../../lib/offers";
 import { perksAt } from "../../lib/pricing";
 import { formatPrice, type PackOffer } from "../../lib/products";
 import PalettePicker from "./PalettePicker";
-import { Area, Check, Csv, Field, List, Naira, Num, Photo, Section, Text } from "./fields";
+import { Area, Check, Csv, Field, List, MediaPicker, Naira, Num, Photo, Section, Text } from "./fields";
+import { MEDIA_SLOTS, type MediaSlot, type PageBanner } from "../../lib/landing-content";
 
 type Landing = ProductRecord["landing"];
 type Icon = Landing["benefits"][number]["icon"];
 const ICONS: [Icon, string][] = [["palette", "Palette"], ["footprints", "Footprints"], ["eye", "Eye"], ["heart", "Heart"], ["truck", "Delivery truck"], ["shield", "Shield"], ["sun", "Sun"], ["layers", "Layers"]];
+const SLOT_NAMES: Record<MediaSlot, [string, string]> = {
+  features: ["What you get", "Beside the icon circles"],
+  how: ["How it works", "Beside the numbered steps"],
+  different: ["What makes it different", "Under the heading, beside the reason cards"],
+  know: ["How to order", "Beside the ordering steps"],
+  faq: ["Questions and answers", "Beside the questions. Stays in view while people scroll on a computer"],
+  promise: ["Return promise", "A small round picture by the return days badge. Best for a photo or a short loop"],
+  chat: ["Chat with us", "A small round picture by the WhatsApp icon. Best for a photo or a short loop"],
+};
+const BANNER_PLACES: [string, string][] = [["buy", "Right under the buy box"], ["details", "After Up close"], ["reviews", "After Reviews"], ["offers", "After Packs"], ["features", "After What you get"], ["how", "After How it works"], ["different", "After What makes it different"], ["trust", "After Why you can trust us"], ["promise", "After Return promise"], ["know", "After How to order"], ["faq", "After Questions and answers"], ["chat", "After Chat with us"]];
 const ARTS: [Landing["art"], string][] = [["cushion", "Cushion"], ["shoe", "Sneaker"], ["mule", "Mule"], ["lamp", "Lamp"]];
 
 /** Removes empty rows and empty optional fields before saving. */
@@ -37,6 +48,26 @@ function cleaned(draft: ProductRecord): ProductRecord {
   if (d.stock === undefined) delete d.stock;
   if (d.lowStockAt === undefined) delete d.lowStockAt;
   if (!d.freeUnitEvery) delete d.freeUnitEvery;
+  if (l.media) {
+    for (const slot of MEDIA_SLOTS) {
+      const m = l.media[slot];
+      if (!m?.src?.trim()) { delete l.media[slot]; continue; }
+      m.src = m.src.trim();
+      if (!m.alt?.trim()) delete m.alt;
+      if (m.fit !== "whole") delete m.fit;
+    }
+    if (!Object.keys(l.media).length) delete l.media;
+  }
+  if (l.banners) {
+    l.banners = l.banners.filter((b) => keep(b.src)).map((b) => {
+      const out: PageBanner = { ...b, src: b.src.trim() };
+      if (!out.phoneSrc?.trim()) delete out.phoneSrc;
+      if (!out.alt?.trim()) delete out.alt;
+      if (out.link !== "buy") delete out.link;
+      return out;
+    });
+    if (!l.banners.length) delete l.banners;
+  }
   l.highlights = l.highlights.filter(keep);
   l.strip = (l.strip ?? []).filter(keep);
   l.options = l.options.filter((o) => keep(o.name) && o.values.length);
@@ -155,6 +186,32 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
 
       <Section title="Page colours" hint="Pick the colours this product's page uses. The rest of the shop stays as it is">
         <PalettePicker value={draft.palette} onChange={(id) => edit((d) => { d.palette = id === "default" ? undefined : id; })} />
+      </Section>
+      <Section title="Section pictures and videos" hint="Swap the product photo in any section for your own picture, GIF or short video">
+        <p className="ed-hint ed-wide">Sections left empty use the product photos in turn. Upload JPG, PNG, WebP or GIF up to 8 MB, or MP4, MOV or WebM video up to 30 MB. Videos play silently on a loop, only while on screen. For designed graphics with words on them, pick Show the whole picture so nothing gets cut off. 4:5 portrait (1600 x 2000) fits best.</p>
+        {MEDIA_SLOTS.map((slot) => {
+          const m = l.media?.[slot];
+          const set = (next: Partial<NonNullable<typeof m>>) => L((x) => { x.media = { ...(x.media ?? {}), [slot]: { src: "", ...(x.media?.[slot] ?? {}), ...next } }; });
+          return (
+            <div key={slot} className="ed-media-slot ed-wide">
+              <MediaPicker label={SLOT_NAMES[slot][0]} hint={SLOT_NAMES[slot][1]} value={m?.src} onChange={(src) => set({ src })} />
+              {m?.src && <div className="ed-media-opts">
+                <Field label="How to show it"><select value={m.fit ?? "fill"} onChange={(e) => set({ fit: e.target.value as "fill" | "whole" })}><option value="fill">Fill the frame (good for photos and clips)</option><option value="whole">Show the whole picture (designed graphics with words)</option></select></Field>
+                <Text label="Describe it" value={m.alt} onChange={(v) => set({ alt: v })} hint="Read aloud for people who cannot see it. If it has words on it, type them here" />
+              </div>}
+            </div>
+          );
+        })}
+      </Section>
+      <Section title="Designed banners" hint="Full width graphics or videos between sections, shown whole">
+        <List<PageBanner> label="Banners" hint="Good for offers, delivery promises or a styled shot with words. A wide banner gets small on phones, so add a tall phone version where you can (1080 x 1350 works well)" items={l.banners ?? []} onChange={(items) => L((x) => { x.banners = items; })} blank={() => ({ src: "", after: "reviews" })} addLabel="Add a banner" max={6}
+          render={(b, set) => <>
+            <MediaPicker label="Banner" value={b.src} onChange={(src) => set({ ...b, src })} hint="Computer and tablet, or every screen if you skip the phone version" />
+            <MediaPicker label="Phone version (optional)" value={b.phoneSrc} onChange={(phoneSrc) => set({ ...b, phoneSrc })} hint="Shown on phones instead" />
+            <Field label="Where it goes"><select value={b.after} onChange={(e) => set({ ...b, after: e.target.value })}>{BANNER_PLACES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field>
+            <Field label="When tapped"><select value={b.link ?? "none"} onChange={(e) => set({ ...b, link: e.target.value as "buy" | "none" })}><option value="none">Nothing</option><option value="buy">Go to the order form</option></select></Field>
+            <Text label="Describe it" value={b.alt} onChange={(v) => set({ ...b, alt: v })} hint="Type the words on the banner so people who cannot see it still get the message" wide />
+          </>} />
       </Section>
       <Section title="Top of the page" hint="Headline, short line, choices like size or colour">
         <Text label="Headline" value={l.headline} onChange={(v) => L((x) => { x.headline = v; })} wide />

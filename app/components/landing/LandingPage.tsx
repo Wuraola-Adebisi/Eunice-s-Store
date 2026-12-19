@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import type { ProductRecord } from "../../lib/cms";
 import { ratingSummary } from "../../lib/cms";
 import { getSiteContent, getText } from "../../lib/site-copy";
@@ -25,6 +25,8 @@ import PixelEvent from "../pixel/PixelEvent";
 import PerksStrip from "./PerksStrip";
 import RelatedSection from "./sections/RelatedSection";
 import SectionCta from "./SectionCta";
+import PageBanner from "./PageBanner";
+import type { MediaSlot } from "../../lib/landing-content";
 
 type Block = { id: string; theme: "white" | "soft" | "blue"; node: ReactNode; cta?: boolean };
 type Props = { product: ProductRecord; settings: StoreSettings; index: number; related?: ProductRecord[] };
@@ -44,23 +46,35 @@ export default async function LandingPage({ product, settings, related = [] }: P
   // The product's photos handed out down the page in turn, so each section has one and neighbours differ.
   const photos = [product.image, ...(product.galleryImages ?? [])];
   const photo = (n: number) => photos[n % photos.length];
+  // A picture, GIF or video chosen in admin for a section wins. Otherwise the section gets the next product photo.
+  const media = (slot: MediaSlot, n: number) => {
+    const chosen = landing.media?.[slot];
+    return chosen?.src ? { src: chosen.src, fit: chosen.fit ?? "fill", alt: chosen.alt?.trim() || product.imageAlt } : { src: photo(n), fit: "fill" as const, alt: product.imageAlt };
+  };
 
   const blocks: (Block | false)[] = [
     // Close-ups and specs first, then what buyers say, then the packs, so the buyer knows the product and trusts it before the deals.
     { id: "details", cta: true, theme: "white", node: <UpCloseSection product={product} title={text("lp.detailsTitle")} /> },
     landing.reviews.length > 0 && { id: "reviews", cta: true, theme: "white", node: <ReviewsSection reviews={landing.reviews} rating={rating} alt={product.imageAlt} image={product.image} /> },
     packs.length > 1 && { id: "offers", theme: "soft", node: <OffersSection product={product} packs={packs} freeDelivery={settings.freeDelivery} title={text("lp.offersTitle")} lead={text("lp.offersLead")} /> },
-    landing.benefits.length > 0 && { id: "features", cta: true, theme: "white", node: <FeaturesSection product={product} title={text("lp.featuresTitle")} photo={photo(1)} /> },
-    landing.steps.length > 0 && { id: "how", cta: true, theme: "white", node: <HowItWorksSection product={product} photo={photo(2)} /> },
-    (landing.different?.points.length ?? 0) > 0 && { id: "different", cta: true, theme: "soft", node: <DifferentSection product={product} photo={photo(3)} /> },
+    landing.benefits.length > 0 && { id: "features", cta: true, theme: "white", node: <FeaturesSection product={product} title={text("lp.featuresTitle")} media={media("features", 1)} /> },
+    landing.steps.length > 0 && { id: "how", cta: true, theme: "white", node: <HowItWorksSection product={product} media={media("how", 2)} /> },
+    (landing.different?.points.length ?? 0) > 0 && { id: "different", cta: true, theme: "soft", node: <DifferentSection product={product} media={media("different", 3)} /> },
     { id: "trust", cta: true, theme: "white", node: <TrustSection cac={settings.cac} title={text("lp.trustTitle")} /> },
-    { id: "promise", theme: "blue", node: <GuaranteeBanner days={settings.returnDays} title={text("lp.promiseTitle")} body={text("lp.promiseText")} badge={text("lp.promiseBadge")} link={text("lp.promiseLink")} photo={photo(4)} alt={product.imageAlt} /> },
-    { id: "know", cta: true, theme: "white", node: <KnowSection title={text("lp.knowTitle")} steps={text("lp.howToOrder")} photo={photo(0)} alt={product.imageAlt} /> },
-    { id: "faq", cta: true, theme: "white", node: <FaqSection faqs={faqs} photo={photo(1 + Math.floor(photos.length / 2))} alt={product.imageAlt} /> },
-    { id: "chat", theme: "soft", node: <ChatSection product={product} settings={settings} title={text("lp.chatTitle")} body={text("lp.chatText")} button={text("lp.chatButton")} emailButton={text("lp.chatEmail")} message={text("lp.chatMessage", { product: product.name })}  photo={photo(2 + Math.floor(photos.length / 2))}/> },
+    { id: "promise", theme: "blue", node: <GuaranteeBanner days={settings.returnDays} title={text("lp.promiseTitle")} body={text("lp.promiseText")} badge={text("lp.promiseBadge")} link={text("lp.promiseLink")} media={media("promise", 4)} /> },
+    { id: "know", cta: true, theme: "white", node: <KnowSection title={text("lp.knowTitle")} steps={text("lp.howToOrder")} media={media("know", 0)} /> },
+    { id: "faq", cta: true, theme: "white", node: <FaqSection faqs={faqs} media={media("faq", 1 + Math.floor(photos.length / 2))} /> },
+    { id: "chat", theme: "soft", node: <ChatSection product={product} settings={settings} title={text("lp.chatTitle")} body={text("lp.chatText")} button={text("lp.chatButton")} emailButton={text("lp.chatEmail")} message={text("lp.chatMessage", { product: product.name })} media={media("chat", 2 + Math.floor(photos.length / 2))} /> },
     related.length > 0 && { id: "related", theme: "white", node: <RelatedSection related={related} /> },
   ];
   const sections = blocks.filter((block): block is Block => Boolean(block));
+  // Designed banners sit after the section chosen for them. One whose section is not on this page goes after the trust section.
+  const banners = (landing.banners ?? []).filter((b) => b.src?.trim());
+  const ids = new Set(["buy", ...sections.map((s) => s.id)]);
+  const bannersAfter = (id: string) => banners.filter((b) => (ids.has(b.after) ? b.after : "trust") === id);
+  const bannerRow = (id: string) => bannersAfter(id).map((banner, k) => (
+    <section key={`banner-${id}-${k}`} className="lp-section lp-banner" data-theme="white"><PageBanner banner={banner} fallbackAlt={product.imageAlt} /></section>
+  ));
   const available = product.availability !== "outOfStock" && product.availability !== "comingSoon";
 
   return (
@@ -69,11 +83,15 @@ export default async function LandingPage({ product, settings, related = [] }: P
       <section id="buy" className="lp-section lp-hero" data-theme="white"><div className="lp-wrap"><BuyBox product={product} settings={settings} arrival={arrival} rating={rating} /></div></section>
       <PixelEvent name="ViewContent" params={{ content_ids: [product.id], content_name: product.name, content_type: "product", value: product.priceKobo / 100, currency: "NGN" }} />
       <PerksStrip perks={perksOf(product, settings, rating)} />
+      {bannerRow("buy")}
       {sections.map((block, i) => (
-        <section key={block.id} id={block.id} className="lp-section" data-theme={block.theme} data-last={i === sections.length - 1 ? "" : undefined}>
+        <Fragment key={block.id}>
+        <section id={block.id} className="lp-section" data-theme={block.theme} data-last={i === sections.length - 1 ? "" : undefined}>
           {block.node}
           {block.cta && <SectionCta label={text(`lp.ctaButton.${block.id}`)} note={text(`lp.ctaNote.${block.id}`)} priceKobo={product.priceKobo} available={available} />}
         </section>
+        {bannerRow(block.id)}
+        </Fragment>
       ))}
     </main>
   );

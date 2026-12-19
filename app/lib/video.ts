@@ -13,3 +13,13 @@ export function mediaList(image: string, images: string[] = [], videos: string[]
   if (!clips.length) return photos;
   return [photos[0], clips[0], ...photos.slice(1), ...clips.slice(1)].filter(Boolean);
 }
+
+/** True for a video file or a Cloudinary video link. GIFs count as pictures. */
+export function isVideo(url: string): boolean {
+  return /res\.cloudinary\.com\/.+\/video\/upload\//.test(url) || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url);
+}
+
+/** True for an animated GIF, which must reach the browser as it is so it keeps moving. */
+export function isGif(url: string): boolean {
+  return /\.gif(\?.*)?$/i.test(url);
+}

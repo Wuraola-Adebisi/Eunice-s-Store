@@ -13,7 +13,24 @@ export type Review = {
   sample?: boolean;
 };
 
+/** The sections down a product page that show a picture beside their text. */
+export const MEDIA_SLOTS = ["features", "how", "different", "know", "faq", "promise", "chat"] as const;
+export type MediaSlot = (typeof MEDIA_SLOTS)[number];
+
+/**
+ * A picture, GIF or video chosen for one place on the page.
+ * `fit` "fill" crops it to the frame like a photo. "whole" shows all of it at its own shape, for designed graphics with words on them.
+ */
+export type SectionMedia = { src: string; fit?: "fill" | "whole"; alt?: string };
+
+/** A full width designed graphic or video between two sections. `phoneSrc` is an optional tall version for phones. */
+export type PageBanner = { src: string; phoneSrc?: string; alt?: string; after: string; link?: "buy" | "none" };
+
 export type LandingContent = {
+  /** Pictures or videos chosen for sections. Sections without one use the product photos in turn. */
+  media?: Partial<Record<MediaSlot, SectionMedia>>;
+  /** Designed graphics or videos shown full width between sections. */
+  banners?: PageBanner[];
   /** Optional extra rows for the Details table, for example ["Material", "Velvet"]. */
   specs?: [string, string][];
   headline: string;

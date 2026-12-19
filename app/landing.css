@@ -489,7 +489,7 @@
 .ed-photo-side { display: grid; gap: 8px; align-content: start; }
 .ed-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .ed-thumb { width: 120px; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: var(--soft-2); display: grid; place-items: center; color: var(--brand); }
-.ed-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.ed-thumb :is(img, video) { width: 100%; height: 100%; object-fit: cover; }
 .ed-h3 { margin: 22px 0 0; font-size: 18px; }
 @media (max-width: 600px) {
   .ed-photo { grid-template-columns: 84px 1fr; } .ed-thumb { width: 84px; }
@@ -1079,6 +1079,12 @@
 .sp-photo.is-square { aspect-ratio: 1; }
 .sp-photo.is-wide { aspect-ratio: 16 / 10; }
 .sp-photo.is-round { aspect-ratio: 1; border-radius: 50%; box-shadow: none; }
+/* Videos and GIFs fill the frame like photos. "Whole" pictures (designed graphics with words) keep their own shape and are never cropped. */
+.sp-photo .sp-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.sp-photo.is-whole, .lp-know.is-photo .sp-photo.is-whole { aspect-ratio: auto; background: transparent; }
+.sp-photo.is-whole .sp-media { position: static; height: auto; object-fit: contain; }
+.sp-photo.is-whole:hover img { transform: none; }
+.sp-photo.is-small { border-radius: 18px; }
 .sp-split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
 .sp-split.is-flip > .sp-photo { order: 2; }
 .sp-split.is-faq { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); align-items: start; }
@@ -1108,6 +1114,7 @@
   /* Phones keep the 4:5 shape too, a little narrower than the screen so one photo does not fill it. */
   .sp-photo.is-tall, .lp-know.is-photo .sp-photo { width: min(100%, 360px); justify-self: center; margin-inline: auto; }
   .sp-photo.is-sticky { position: relative; top: 0; }
+  .sp-photo.is-whole, .lp-know.is-photo .sp-photo.is-whole { width: min(100%, 520px); justify-self: center; margin-inline: auto; }
   .lp-circles.is-grid { grid-template-columns: 1fr 1fr; gap: 20px 14px; }
   .lp-know.is-photo { grid-template-columns: 1fr; }
   .lp-know.is-photo .sp-photo { aspect-ratio: 4 / 5; }
@@ -1203,3 +1210,19 @@
   .rv-tools { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
   .rv-sort { justify-content: flex-end; }
 }
+
+/* ---- Full width designed banners between sections ---- */
+.lp-section.lp-banner { --section-y: clamp(8px, 2vw, 24px); }
+.pb-frame { width: fit-content; max-width: 100%; margin: 0 auto; overflow: hidden; border-radius: 26px; box-shadow: var(--pop); background: var(--soft); }
+.pb-link { display: block; }
+/* Tall graphics are kept to about one screen high on computers, so a portrait banner does not swallow the page. */
+.pb-media { display: block; width: auto; max-width: 100%; height: auto; max-height: min(85vh, 960px); }
+.pb-media.is-phone { display: none; }
+@media (max-width: 640px) {
+  .pb-frame { border-radius: 18px; }
+  .pb-media.is-desk { display: none; }
+  .pb-media.is-phone { display: block; }
+}
+.ed-media-slot { display: grid; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.ed-media-opts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 600px) { .ed-media-opts { grid-template-columns: 1fr; } }

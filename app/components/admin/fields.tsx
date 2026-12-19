@@ -5,10 +5,10 @@ import { useRef, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, ImagePlus, Plus, Trash2, Upload } from "lucide-react";
 
 /** Sends an image to storage and returns its address on the site, for example /media/abc.jpg. */
-async function uploadImage(file: File): Promise<string> {
+async function uploadImage(file: File, moving = false): Promise<string> {
   const form = new FormData();
   form.set("file", file);
-  const response = await fetch("/api/admin/upload", { method: "POST", body: form });
+  const response = await fetch(moving ? "/api/admin/upload?moving=1" : "/api/admin/upload", { method: "POST", body: form });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(result.error || "Upload failed");
   return result.url as string;
@@ -78,6 +78,43 @@ export function Photo({ label, value, onChange, onRemove, hint }: { label: strin
           {onRemove && value && <button type="button" className="ed-btn ed-danger" onClick={onRemove}><Trash2 size={16} aria-hidden="true" /> Remove</button>}
         </div>
         <input ref={input} type="file" accept="image/*" hidden onChange={(e) => pick(e.target.files?.[0])} />
+        {error && <span className="ed-error" role="alert">{error}</span>}
+      </div>
+    </div>
+  );
+}
+
+const looksLikeVideo = (url: string) => /\/video\/upload\//.test(url) || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url);
+
+/**
+ * A picture, GIF or short video: upload one, or paste a link (for example from Cloudinary).
+ * Videos are previewed playing, silently, the way they show on the page.
+ */
+export function MediaPicker({ label, value, onChange, hint }: { label: string; value: string | undefined; onChange: (url: string) => void; hint?: string }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  async function pick(file?: File) {
+    if (!file) return;
+    setBusy(true); setError("");
+    try { onChange(await uploadImage(file, true)); } catch (e) { setError((e as Error).message); }
+    setBusy(false);
+    if (input.current) input.current.value = "";
+  }
+  return (
+    <div className="ed-photo">
+      <div className="ed-thumb">
+        {!value ? <ImagePlus size={28} aria-hidden="true" /> : looksLikeVideo(value) ? <video src={value} muted loop playsInline autoPlay preload="metadata" /> : <img src={value} alt="" />}
+      </div>
+      <div className="ed-photo-side">
+        <span className="ed-label">{label}</span>
+        {hint && <span className="ed-hint">{hint}</span>}
+        <div className="ed-row">
+          <button type="button" className="ed-btn" onClick={() => input.current?.click()} disabled={busy}><Upload size={16} aria-hidden="true" /> {busy ? "Uploading..." : value ? "Replace" : "Upload picture or video"}</button>
+          {value && <button type="button" className="ed-btn ed-danger" onClick={() => onChange("")}><Trash2 size={16} aria-hidden="true" /> Remove</button>}
+        </div>
+        <input className="ed-input" value={value ?? ""} onChange={(e) => onChange(e.target.value.trim())} placeholder="Or paste a link: https://res.cloudinary.com/..." aria-label={`${label} link`} />
+        <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm" hidden onChange={(e) => pick(e.target.files?.[0])} />
         {error && <span className="ed-error" role="alert">{error}</span>}
       </div>
     </div>
