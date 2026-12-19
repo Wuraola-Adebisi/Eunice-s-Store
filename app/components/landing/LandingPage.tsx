@@ -30,8 +30,8 @@ type Block = { id: string; theme: "white" | "soft" | "blue"; node: ReactNode; ct
 type Props = { product: ProductRecord; settings: StoreSettings; index: number; related?: ProductRecord[] };
 
 /**
- * A product page that walks the buyer through a decision: buy box first, then what they get, how it works,
- * the product up close, why it works, the story, what buyers say and the answers. Nearly all of it is white.
+ * A product page that walks the buyer through a decision: buy box first, then the product up close,
+ * what buyers say, the packs, what they get, how it works, why it is different and the answers. Nearly all of it is white.
  */
 export default async function LandingPage({ product, settings, related = [] }: Props) {
   const [{ productFaqs }, text] = await Promise.all([getSiteContent(), getText()]);
@@ -46,13 +46,13 @@ export default async function LandingPage({ product, settings, related = [] }: P
   const photo = (n: number) => photos[n % photos.length];
 
   const blocks: (Block | false)[] = [
-    // Close-ups and specs first, then the packs, so the buyer knows the product before the deals.
+    // Close-ups and specs first, then what buyers say, then the packs, so the buyer knows the product and trusts it before the deals.
     { id: "details", cta: true, theme: "white", node: <UpCloseSection product={product} title={text("lp.detailsTitle")} /> },
+    landing.reviews.length > 0 && { id: "reviews", cta: true, theme: "white", node: <ReviewsSection reviews={landing.reviews} rating={rating} alt={product.imageAlt} image={product.image} /> },
     packs.length > 1 && { id: "offers", theme: "soft", node: <OffersSection product={product} packs={packs} freeDelivery={settings.freeDelivery} title={text("lp.offersTitle")} lead={text("lp.offersLead")} /> },
     landing.benefits.length > 0 && { id: "features", cta: true, theme: "white", node: <FeaturesSection product={product} title={text("lp.featuresTitle")} photo={photo(1)} /> },
     landing.steps.length > 0 && { id: "how", cta: true, theme: "white", node: <HowItWorksSection product={product} photo={photo(2)} /> },
     (landing.different?.points.length ?? 0) > 0 && { id: "different", cta: true, theme: "soft", node: <DifferentSection product={product} photo={photo(3)} /> },
-    landing.reviews.length > 0 && { id: "reviews", cta: true, theme: "white", node: <ReviewsSection reviews={landing.reviews} rating={rating} alt={product.imageAlt} image={product.image} /> },
     { id: "trust", cta: true, theme: "white", node: <TrustSection cac={settings.cac} title={text("lp.trustTitle")} /> },
     { id: "promise", theme: "blue", node: <GuaranteeBanner days={settings.returnDays} title={text("lp.promiseTitle")} body={text("lp.promiseText")} badge={text("lp.promiseBadge")} link={text("lp.promiseLink")} photo={photo(4)} alt={product.imageAlt} /> },
     { id: "know", cta: true, theme: "white", node: <KnowSection title={text("lp.knowTitle")} steps={text("lp.howToOrder")} photo={photo(0)} alt={product.imageAlt} /> },
@@ -62,7 +62,6 @@ export default async function LandingPage({ product, settings, related = [] }: P
   ];
   const sections = blocks.filter((block): block is Block => Boolean(block));
   const available = product.availability !== "outOfStock" && product.availability !== "comingSoon";
-  const ctaLabel = text("lp.ctaButton");
 
   return (
     <main className="lp" data-product={product.id}>
@@ -73,7 +72,7 @@ export default async function LandingPage({ product, settings, related = [] }: P
       {sections.map((block, i) => (
         <section key={block.id} id={block.id} className="lp-section" data-theme={block.theme} data-last={i === sections.length - 1 ? "" : undefined}>
           {block.node}
-          {block.cta && <SectionCta label={ctaLabel} note={text(`lp.ctaNote.${block.id}`)} priceKobo={product.priceKobo} available={available} />}
+          {block.cta && <SectionCta label={text(`lp.ctaButton.${block.id}`)} note={text(`lp.ctaNote.${block.id}`)} priceKobo={product.priceKobo} available={available} />}
         </section>
       ))}
     </main>
