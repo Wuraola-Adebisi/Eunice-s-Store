@@ -1,5 +1,6 @@
 "use client";
 
+import { gaEvent } from "../../../lib/analytics";
 import { useMemo, useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import type { Review } from "../../../lib/landing-content";
@@ -56,7 +57,7 @@ export default function ReviewsBrowser({ reviews, rating, alt, image }: { review
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reviews, filter, sort]);
 
-  const pick = (f: Filter) => { setFilter(f === filter ? "all" : f); setShown(PAGE); };
+  const pick = (f: Filter) => { const next = f === filter ? "all" : f; setFilter(next); setShown(PAGE); gaEvent("review_filter", { filter: String(next) }); };
   type Chip = { id: Filter; label: string; n: number };
   const chips: Chip[] = ([
     { id: "all", label: "All", n: reviews.length },
@@ -117,7 +118,7 @@ export default function ReviewsBrowser({ reviews, rating, alt, image }: { review
 
         <div className="rv-more">
           <p>Showing {Math.min(shown, list.length)} of {list.length}{filter !== "all" ? ` (${reviews.length} in total)` : ""}</p>
-          {shown < list.length && <button type="button" className="lp-cta lp-cta-ghost" onClick={() => setShown((n) => n + PAGE)}>Show {Math.min(PAGE, list.length - shown)} more reviews</button>}
+          {shown < list.length && <button type="button" className="lp-cta lp-cta-ghost" onClick={() => { setShown((n) => n + PAGE); gaEvent("review_more", { shown: shown + PAGE }); }}>Show {Math.min(PAGE, list.length - shown)} more reviews</button>}
           {filter !== "all" && <button type="button" className="rv-clear" onClick={() => pick("all")}>See all reviews</button>}
         </div>
       </div>

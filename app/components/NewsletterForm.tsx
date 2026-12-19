@@ -1,5 +1,6 @@
 "use client";
 
+import { gaEvent } from "../lib/analytics";
 import { useState } from "react";
 
 type Props = { source?: "footer" | "restock" | "popup"; tag?: string; button?: string; placeholder?: string; done?: string; onDone?: () => void };
@@ -21,6 +22,7 @@ export default function NewsletterForm({ source = "footer", tag, button = "Subsc
     const result = response ? await response.json().catch(() => ({})) : {};
     if (response?.ok) {
       setState("done"); setMessage(done);
+      gaEvent(source === "restock" ? "restock_alert" : "sign_up", { method: "email", source });
       // The sign-up pop-up stays away for good once someone has joined.
       if (source !== "restock") try { window.localStorage.setItem("stall-subscribed", "1"); } catch { /* storage blocked */ }
       onDone?.();

@@ -17,6 +17,7 @@ import { packSizes } from "../../lib/offers";
 import OptionPicker from "./pack/OptionPicker";
 import { useCart } from "../useCart";
 import { pixelEvent, pixelValue } from "../../lib/pixel";
+import { gaEvent, naira, variantOf } from "../../lib/analytics";
 import ProductGallery from "../ProductGallery";
 import { Sticker, Stars } from "./Graphics";
 import { Price } from "../Price";
@@ -90,6 +91,7 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
     for (const entry of grouped.values()) addItem(product.id, entry.quantity, entry.options);
     burst(cta.current);
     pixelEvent("AddToCart", { content_ids: [product.id], content_name: product.name, content_type: "product", value: pixelValue(pay), currency: "NGN" });
+    gaEvent("add_to_cart", { currency: "NGN", value: naira(pay), items: [...grouped.values()].map((g) => ({ item_id: product.id, item_name: product.name, price: naira(product.priceKobo), quantity: g.quantity, item_variant: variantOf(g.options) })) });
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1600);
     window.setTimeout(openDrawer, 350);

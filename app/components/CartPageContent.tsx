@@ -1,5 +1,6 @@
 "use client";
 
+import { gaEvent, naira, variantOf } from "../lib/analytics";
 import { KeepBrowsing } from "./HomeLink";
 import { lineKey } from "../lib/pricing";
 import { useCart } from "./useCart";
@@ -37,7 +38,7 @@ export default function CartPageContent() {
         <OfferNudge text={nudgeText(priced.lines)} />
         {priced.lines.map((line) => {
           const key = lineKey(line.product.id, line.options);
-          return <CartItemRow key={key} line={line} onQuantityChange={(next) => updateQuantity(key, next)} onRemove={() => removeItem(key)} />;
+          return <CartItemRow key={key} line={line} onQuantityChange={(next) => updateQuantity(key, next)} onRemove={() => { gaEvent("remove_from_cart", { currency: "NGN", value: naira(line.totalKobo), items: [{ item_id: line.product.id, item_name: line.product.name, quantity: line.quantity, item_variant: variantOf(line.options) }] }); removeItem(key); }} />;
         })}
       </div>
       <CartSummary priced={priced} />

@@ -105,8 +105,11 @@ export const landingContent: Record<string, LandingContent> = {
     ],
     reviews: [],
     faqs: [
-      ["Will my phone fit?", "Most phones fit. If yours is very large, message us with the model and we will measure it for you."],
-      ["Is the colour the same as the photos?", "It is a deep cherry red. Screens show colour differently, so it may look a little brighter or darker in person."],
+      ["Will my phone fit inside?", "Most phones fit. The bag is about 25 by 14 by 8 cm, so it takes your phone, keys, cards, lip balm and sunglasses. If your phone is very big, send us the model on WhatsApp and we will measure it for you before you pay."],
+      ["Is the red the same as in the photos?", "Yes, it is a deep cherry red. Phone screens show colour a little differently, so it can look slightly brighter or darker in your hand. If the colour is clearly not what you saw, our return promise covers you."],
+      ["Is it real leather?", "No. It is faux leather (PU), which is why the price is fair. It is soft, holds its shape and wipes clean with a damp cloth."],
+      ["Will it peel or fade quickly?", "Not with normal use. Keep it out of long direct sun, do not soak it, and wipe it clean instead of washing it. If it arrives with any fault, we replace it."],
+      ["Can I wear it to work and to owambe?", "Yes. It is small enough for an evening out and neat enough for work. Red goes with black, white, denim and most neutral colours."],
     ],
   },
   "roomba-robot-vacuum": {
@@ -146,9 +149,11 @@ export const landingContent: Record<string, LandingContent> = {
     ],
     reviews: [],
     faqs: [
-      ["Does it work with Nigerian power?", "Message us on WhatsApp before you order and we will confirm the plug and voltage of the unit we send."],
-      ["Do I need Wi-Fi?", "Yes. It is set up and controlled through the Roomba Home app over Wi-Fi, and it needs to map your home before its first scheduled clean."],
-      ["Is it good with pet hair?", "Yes. The rubber brushes resist tangling, and the dock empties the hair so it does not fill the robot."],
+      ["Will it work with NEPA light and my generator?", "Before you pay, message us on WhatsApp and we will confirm the plug and voltage of the exact unit we send you. It charges on its dock, so once it is charged it keeps cleaning even when light goes."],
+      ["Do I need Wi-Fi?", "Yes, for setup and scheduling. You set it up once through the Roomba Home app, and it maps your home before its first clean. After that it runs on the schedule you choose."],
+      ["Will it work on my rug and tiles?", "Yes. It cleans carpets, rugs and hard floors like tiles and wood, and moves between them on its own."],
+      ["Is it good with pet hair and sand?", "Yes. The rubber brushes do not tangle with hair, and the dock empties the dust bin by itself, so you are not emptying it every day."],
+      ["Is it original?", "Yes. It is the iRobot Roomba Plus 504 (model K151020), and it comes with the AutoEmpty dock in the box. If what you receive is not what we listed, you get your money back."],
     ],
   },
   "lug-sole-mules": {
@@ -199,8 +204,11 @@ export const landingContent: Record<string, LandingContent> = {
     ],
     reviews: [],
     faqs: [
-      ["What is the upper made of?", "Message us before you order and we will confirm the material for the colour you want."],
-      ["Do they run true to size?", "If you are between sizes, go up. Send us your usual size on WhatsApp and we will advise."],
+      ["Do they run true to size?", "Yes, order your usual size. If you are between two sizes, pick the bigger one, because the toe is closed. Not sure? Send us your usual size on WhatsApp and we will tell you which to pick."],
+      ["What if they do not fit?", "Send them back unworn within the return window and we will swap the size or refund you. Message us first so we can sort it quickly."],
+      ["Are they real leather?", "Yes. The upper is polished leather and the lining is soft leather, so they get more comfortable the more you wear them."],
+      ["Are they comfortable for a long day?", "Yes. The rubber lug sole is 4 cm high, so you get some height without the pain of heels, and it grips well on tiles and rough roads."],
+      ["How do I keep them looking new?", "Wipe them with a soft dry cloth after wearing, and use the free shoe care cloth that comes with every pair. Keep them out of the rain where you can."],
     ],
   },
   "glow-table-lamp": {
@@ -248,11 +256,24 @@ export const landingContent: Record<string, LandingContent> = {
     ],
     reviews: [],
     faqs: [
-      ["What bulb does it take?", "Message us before you order and we will confirm the bulb type and wattage."],
-      ["Will the plug fit my socket?", "Send us a photo of your socket on WhatsApp and we will confirm."],
+      ["Does it come with a bulb?", "Yes. It comes with a warm white E27 LED bulb, so it works as soon as you plug it in. You can buy the same E27 bulb in any market when it needs replacing."],
+      ["Will the plug fit my socket?", "It has a UK 3-pin plug, the same as most sockets in Nigerian homes. If your socket is a different type, a cheap adapter sorts it."],
+      ["Will the glass arrive broken?", "If the glass arrives cracked or broken, send us a photo on WhatsApp and we replace it at no cost to you. You do not carry that risk."],
+      ["Will it run on my inverter or solar?", "Yes. The LED bulb uses very little power, so it is good for inverter, solar and generator use."],
+      ["How big is it?", "It is 30 cm tall with an 18 cm base, so it fits on a bedside table, a desk or a side table. The cable is 1.5 m long and has an on and off switch."],
     ],
   },
 };
+
+/** Product questions from before the December 2026 rewrite. A saved list made only of these is replaced by the new defaults. */
+const OLD_PRODUCT_QUESTIONS = new Set([
+  "Will my phone fit?", "Is the colour the same as the photos?", "Does it work with Nigerian power?", "Do I need Wi-Fi?", "Is it good with pet hair?",
+  "What is the upper made of?", "Do they run true to size?", "What bulb does it take?", "Will the plug fit my socket?",
+]);
+
+/** True when saved product questions are untouched old defaults, so the newer defaults in this file should show instead. */
+export const isOldDefaultFaqs = (faqs: unknown) =>
+  Array.isArray(faqs) && faqs.length > 0 && faqs.every((f) => Array.isArray(f) && OLD_PRODUCT_QUESTIONS.has(String(f[0])));
 
 export function defaultLanding(): LandingContent {
   return {

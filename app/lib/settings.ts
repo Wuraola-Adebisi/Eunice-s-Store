@@ -10,6 +10,8 @@ export type StoreSettings = {
   whatsappNumber: string;
   /** Meta Pixel ID from Events Manager. Leave empty until the ad account is ready. */
   metaPixelId: string;
+  /** Google Analytics 4 measurement ID, for example G-AB12CD34EF. Empty means Google Analytics is off. */
+  gaMeasurementId?: string;
   /** Show placeholder reviews on products that have none yet. Turn off before launch. */
   sampleReviews: boolean;
   reviewRequests: { enabled: boolean; afterDays: number; /** Thank-you code shown after any review, whatever the rating. Optional. */ thanksCode: string };
@@ -68,6 +70,7 @@ export const defaultSettings: StoreSettings = {
   // International format with no plus sign or spaces. Can be changed in Admin > Settings.
   whatsappNumber: "2349034106259",
   metaPixelId: "",
+  gaMeasurementId: "",
   sampleReviews: true,
   reviewRequests: { enabled: true, afterDays: 3, thanksCode: "" },
   // Temporary: order alerts go to this address while testing. Use the store address before launch (Admin > Settings).

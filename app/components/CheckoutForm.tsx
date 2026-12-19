@@ -8,6 +8,7 @@ import { formatPrice } from "../lib/products";
 import type { DeliveryChoice } from "../lib/pricing";
 import { useCart } from "./useCart";
 import { pixelEvent, trackingInfo } from "../lib/pixel";
+import { gaEvent, naira, variantOf } from "../lib/analytics";
 import { currentVisit } from "../lib/visit-source";
 import { usePricedCart, useStoreData } from "./StoreData";
 import DetailsFields from "./checkout/DetailsFields";
@@ -31,9 +32,12 @@ export default function CheckoutForm() {
   const delivery = useMemo<DeliveryChoice>(() => ({ type }), [type]);
   const priced = usePricedCart(items, delivery, discount.applied);
 
+  const gaItems = () => priced.lines.map((line) => ({ item_id: line.product.id, item_name: line.product.name, price: naira(line.product.priceKobo), quantity: line.quantity, item_variant: variantOf(line.options) }));
+
   // Once, when the checkout page opens with items in the cart.
   useEffect(() => {
     if (items.length) pixelEvent("InitiateCheckout", { num_items: items.reduce((n, l) => n + l.quantity, 0), currency: "NGN" });
+    if (items.length) gaEvent("begin_checkout", { currency: "NGN", value: naira(priced.totalKobo), items: gaItems() });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -58,6 +62,8 @@ export default function CheckoutForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    gaEvent("add_shipping_info", { currency: "NGN", value: naira(priced.totalKobo), shipping_tier: type === "home" ? "Home delivery" : "Park pickup", coupon: discount.applied?.code, items: gaItems() });
+    gaEvent("add_payment_info", { currency: "NGN", value: naira(priced.totalKobo), coupon: discount.applied?.code, items: gaItems() });
     setError("");
     setBusy(true);
     const form = new FormData(event.currentTarget);

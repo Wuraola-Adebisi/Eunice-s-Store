@@ -3,15 +3,15 @@ import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 initOpenNextCloudflareForDev();
 
-// Scripts and styles are first-party only, apart from the Meta Pixel (loaded only when a pixel ID is saved and marketing cookies are allowed). Next.js needs inline scripts and styles to hydrate pages.
+// Scripts and styles are first-party only, apart from the Meta Pixel (loaded only when a pixel ID is saved and marketing cookies are allowed) and Google Analytics (only when a measurement ID is saved and analytics cookies are allowed). Next.js needs inline scripts and styles to hydrate pages.
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://connect.facebook.net",
+  "script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.googletagmanager.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://res.cloudinary.com https://www.facebook.com",
+  "img-src 'self' data: blob: https://res.cloudinary.com https://www.facebook.com https://*.google-analytics.com https://*.googletagmanager.com",
   "media-src 'self' https://res.cloudinary.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://www.facebook.com https://connect.facebook.net",
+  "connect-src 'self' https://www.facebook.com https://connect.facebook.net https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "object-src 'none'",

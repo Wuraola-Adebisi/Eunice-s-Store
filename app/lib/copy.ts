@@ -35,6 +35,10 @@ export const COPY_FIELDS: CopyField[] = [
   { key: "lp.offersLead", group: "Product page headings", label: "Packs section sentence", value: "Pick a pack and we set the quantity for you. The saving comes off at checkout.", long: true },
   { key: "lp.knowTitle", group: "Product page headings", label: "How to order section heading", value: "How to order" },
   { key: "lp.howToOrder", group: "Product page headings", label: "How to order steps", value: "Choose and add to cart | Pick your options on this page and add it to your cart.\nPay securely online | Choose park pickup or home delivery at checkout. We do not take payment at the door.\nGet your delivery code | We email your receipt and a 4-digit code. Keep it for delivery.\nSay the code on arrival | The rider or park agent hands your order over once it matches.", long: true, hint: "One step per line: title | sentence" },
+  { key: "lp.faqTitle", group: "Product page headings", label: "Questions section heading", value: "Questions people ask before they order" },
+  { key: "lp.faqLead", group: "Product page headings", label: "Questions section sentence", value: "Straight answers, so you know exactly what you are paying for.", long: true },
+  { key: "lp.faqProduct", group: "Product page headings", label: "Questions: label over the product questions", value: "About the {product}" },
+  { key: "lp.faqStore", group: "Product page headings", label: "Questions: label over the paying and delivery questions", value: "Paying, delivery and returns" },
   { key: "lp.trustTitle", group: "Product page headings", label: "Company section heading", value: "Who you're buying from" },
   { key: "lp.promiseTitle", group: "Return promise banner", label: "Heading", value: "Our {days}-day promise." },
   { key: "lp.promiseText", group: "Return promise banner", label: "Text", value: "Damaged, faulty or not what you ordered? We replace it or refund you. Changed your mind? Send it back unused within {days} days and we refund the item.", long: true },
@@ -85,11 +89,20 @@ export const DEFAULT_FAQS: QA[] = [
  * In any answer, a line starting with "- " shows as a bullet point, and a new line starts a new paragraph.
  */
 export const DEFAULT_PRODUCT_FAQS: QA[] = [
-  { q: "Why don't you offer payment on delivery?", a: "Paying first can feel risky, so here is how you are covered:\n- You pay on a secure checkout page.\n- Your receipt and a 4-digit delivery code reach your email straight away.\n- The rider or park agent only hands over your parcel when you give them the code.{registered}\nPaying upfront also cuts the cost of unclaimed orders, which keeps our prices low." },
-  { q: "What is your return policy?", a: "Unused items in their original packaging can be returned within {days} days of delivery. Faulty or wrong items are covered too.", link: "/returns", linkLabel: "Read the full policy" },
-  { q: "How does delivery work?", a: "We aim to deliver within {minDays} to {maxDays} days, depending on your location. You can follow your order on the track order page." },
-  { q: "Can I change or cancel my order?", a: "Message us as soon as you can after paying. If your order has not been dispatched, we can change the details or cancel it." },
+  { q: "How do I know this store is real?", a: "Fair question. There are many fake stores online, so here is what you can check:\n- Chat with us on WhatsApp before you pay. A real person replies.\n- Reviews marked Verified buyer come from real orders on our records.\n- Your parcel is only handed over when you give your delivery code, so nobody else can collect it.{registered}" },
+  { q: "Why must I pay before delivery?", a: "Paying first can feel risky, so here is how you are covered:\n- You pay on a secure checkout page.\n- Your receipt and a 4-digit delivery code reach your email straight away.\n- The rider or park agent only hands over your parcel when you give them the code.\nPaying upfront also cuts the cost of unclaimed orders, which keeps our prices low." },
+  { q: "What if what I get is not what I saw?", a: "Then you do not keep it. Send us a photo on WhatsApp within {days} days of delivery and we will replace it or refund you. Wrong item, wrong colour or a fault, it is on us." },
+  { q: "What if it gets damaged or lost on the way?", a: "You do not carry that risk. If your parcel arrives damaged or does not arrive at all, we replace it or refund you in full." },
+  { q: "Can I return it if I change my mind?", a: "Yes. Send it back unused, in its packaging, within {days} days of delivery and we refund the item.", link: "/returns", linkLabel: "See how returns work" },
+  { q: "How long does delivery take?", a: "Usually {minDays} to {maxDays} days, depending on where you are. You choose home delivery or pickup at a park near you. You see the full price, delivery included, before you pay, and you can follow your order on the track order page." },
+  { q: "What if I am not around when it arrives?", a: "Someone you trust can collect it for you. Just give them your 4-digit delivery code. Without the code, the rider will not hand it over." },
+  { q: "How can I pay?", a: "By card or bank transfer on our secure checkout page. We never ask you to send money to a personal account." },
+  { q: "Do I need to create an account?", a: "No. You only need your name, phone number, email and delivery address. Your receipt and delivery code come to your email." },
+  { q: "Can I change or cancel my order?", a: "Yes, if it has not been sent out yet. Message us on WhatsApp as soon as you can after paying and we will change the details or cancel it." },
 ];
+
+/** The store-wide product page questions from before the December 2026 rewrite. A saved list made only of these is replaced by the new defaults. */
+export const OLD_PRODUCT_FAQ_QUESTIONS = new Set(["Why don't you offer payment on delivery?", "What is your return policy?", "How does delivery work?", "Can I change or cancel my order?"]);
 
 export type SiteText = { text?: Record<string, string>; faqs?: QA[]; productFaqs?: QA[] };
 
@@ -123,5 +136,5 @@ export function fmt(text: string, vars: Record<string, string | number>) {
 
 /** Earlier wording of a default answer. A saved copy still holding it word for word is shown with the current wording instead. */
 export const RETIRED_ANSWERS: Record<string, string> = {
-  "We understand that paying before you receive an order can feel risky, with so many fraudulent sellers around. Here is what protects you: you pay on a secure checkout page, we email your receipt and a 4-digit delivery code straight away, and the rider or park agent only hands the parcel over when you say that code.{registered} We ask for payment before dispatch to avoid the cost of unclaimed orders, which keeps our prices low.": DEFAULT_PRODUCT_FAQS[0].a,
+  "We understand that paying before you receive an order can feel risky, with so many fraudulent sellers around. Here is what protects you: you pay on a secure checkout page, we email your receipt and a 4-digit delivery code straight away, and the rider or park agent only hands the parcel over when you say that code.{registered} We ask for payment before dispatch to avoid the cost of unclaimed orders, which keeps our prices low.": DEFAULT_PRODUCT_FAQS[1].a,
 };

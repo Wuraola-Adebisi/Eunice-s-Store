@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { defaultLanding, landingContent, type LandingContent } from "./landing-content";
+import { defaultLanding, isOldDefaultFaqs, landingContent, type LandingContent } from "./landing-content";
 import { products as seedProducts, type StoreProduct } from "./products";
 import { defaultSettings, type StoreSettings } from "./settings";
 import { deleteKey, readKey, writeKey } from "./content-store";
@@ -66,7 +66,10 @@ export const getAdminProducts = cache(async (): Promise<ProductRecord[]> => {
     const seed = seedProducts.find((item) => item.id === id);
     if (!seed && !saved) return null;
     const base = seed ? seedRecord(seed) : seedRecord({ ...blankProduct(id), ...saved } as StoreProduct);
-    return saved ? { ...base, ...saved, id, landing: { ...base.landing, ...(saved.landing ?? {}) } } : base;
+    if (!saved) return base;
+    const landing = { ...base.landing, ...(saved.landing ?? {}) };
+    if (isOldDefaultFaqs(saved.landing?.faqs)) landing.faqs = base.landing.faqs;
+    return { ...base, ...saved, id, landing };
   }));
   return records.filter((record): record is ProductRecord => !!record);
 });

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Minus, Plus, X } from "lucide-react";
 
 import { lineKey } from "../lib/pricing";
+import { gaEvent, naira, variantOf } from "../lib/analytics";
+import { useEffect } from "react";
 import { useCart } from "./useCart";
 import { useDialog } from "./useDialog";
 import { usePricedCart } from "./StoreData";
@@ -20,6 +22,13 @@ export default function CartDrawer() {
   const ref = useDialog<HTMLElement>(drawerOpen, closeDrawer);
   
   const priced = usePricedCart(items, HOME);
+
+  // GA4: the cart was looked at. Sent each time the drawer opens with something in it.
+  useEffect(() => {
+    if (drawerOpen && priced.lines.length) gaEvent("view_cart", { currency: "NGN", value: naira(priced.totalKobo), items: priced.lines.map((l) => ({ item_id: l.product.id, item_name: l.product.name, quantity: l.quantity, item_variant: variantOf(l.options) })) });
+    // Only when it opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [drawerOpen]);
 
   if (!drawerOpen) return null;
 
@@ -60,7 +69,7 @@ export default function CartDrawer() {
                           <output aria-live="polite">{line.quantity}</output>
                           <button type="button" aria-label={`Increase quantity of ${line.product.name}`} onClick={() => updateQuantity(key, line.quantity + 1)}><Plus size={16} aria-hidden="true" /></button>
                         </div>
-                        <button type="button" className="remove-link" onClick={() => removeItem(key)}>Remove</button>
+                        <button type="button" className="remove-link" onClick={() => { gaEvent("remove_from_cart", { currency: "NGN", value: naira(line.totalKobo), items: [{ item_id: line.product.id, item_name: line.product.name, quantity: line.quantity, item_variant: variantOf(line.options) }] }); removeItem(key); }}>Remove</button>
                       </div>
                     </div>
                   </li>

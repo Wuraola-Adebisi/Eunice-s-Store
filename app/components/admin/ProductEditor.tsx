@@ -22,7 +22,7 @@ const SLOT_NAMES: Record<MediaSlot, [string, string]> = {
   promise: ["Return promise", "A small round picture by the return days badge. Best for a photo or a short loop"],
   chat: ["Chat with us", "A small round picture by the WhatsApp icon. Best for a photo or a short loop"],
 };
-const BANNER_PLACES: [string, string][] = [["buy", "Right under the buy box"], ["details", "After Up close"], ["reviews", "After Reviews"], ["offers", "After Packs"], ["features", "After What you get"], ["how", "After How it works"], ["different", "After What makes it different"], ["trust", "After Why you can trust us"], ["promise", "After Return promise"], ["know", "After How to order"], ["faq", "After Questions and answers"], ["chat", "After Chat with us"]];
+const BANNER_PLACES: [string, string][] = [["buy", "Right under the buy box"], ["details", "After Up close"], ["reviews", "After Reviews"], ["different", "After What makes it different"], ["features", "After What you get"], ["how", "After How it works"], ["offers", "After Packs"], ["trust", "After Why you can trust us"], ["promise", "After Return promise"], ["know", "After How to order"], ["faq", "After Questions and answers"], ["chat", "After Chat with us"]];
 const ARTS: [Landing["art"], string][] = [["cushion", "Cushion"], ["shoe", "Sneaker"], ["mule", "Mule"], ["lamp", "Lamp"]];
 
 /** Removes empty rows and empty optional fields before saving. */
@@ -293,7 +293,7 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
           </>} />
       </Section>
 
-      <Section title="Questions and answers" hint="Product specific questions. Shared ones are added automatically">
+      <Section title="Questions and answers" hint="Up to 6 questions about this product, in plain words. The paying, delivery and returns questions are added from Site text">
         <List<[string, string]> label="FAQs" items={l.faqs} onChange={(items) => L((x) => { x.faqs = items; })} blank={() => ["", ""]} addLabel="Add a question"
           render={(f, set) => <><Text label="Question" wide value={f[0]} onChange={(v) => set([v, f[1]])} /><Area label="Answer" rows={3} value={f[1]} onChange={(v) => set([f[0], v])} /></>} />
       </Section>

@@ -147,6 +147,7 @@ function SettingsTab({ settings }: { settings: StoreSettings }) {
         <label className="admin-wide">Thank-you code shown after any review, whatever the rating (optional, make it in Discounts first)<input value={s.reviewRequests.thanksCode} onChange={(e) => setS({ ...s, reviewRequests: { ...s.reviewRequests, thanksCode: e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, "") } })} /></label>
         <label>Support email<input type="email" value={s.supportEmail} onChange={(e) => setS({ ...s, supportEmail: e.target.value })} /></label>
         <label>Meta Pixel ID<input value={s.metaPixelId ?? ""} onChange={(e) => setS({ ...s, metaPixelId: e.target.value.replace(/\D/g, "") })} placeholder="Add when the ad account is ready" inputMode="numeric" /></label>
+        <label>Google Analytics measurement ID<input value={s.gaMeasurementId ?? ""} onChange={(e) => setS({ ...s, gaMeasurementId: e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, "") })} placeholder="G-XXXXXXXXXX" /></label>
         <label>WhatsApp number<input value={s.whatsappNumber} onChange={(e) => setS({ ...s, whatsappNumber: e.target.value })} placeholder="2348012345678" /></label>
         <label>Delivery days, from<input type="number" min={1} value={s.deliveryDaysMin} onChange={(e) => setS({ ...s, deliveryDaysMin: Number(e.target.value) })} /></label>
         <label>Delivery days, to<input type="number" min={1} value={s.deliveryDaysMax} onChange={(e) => setS({ ...s, deliveryDaysMax: Number(e.target.value) })} /></label>

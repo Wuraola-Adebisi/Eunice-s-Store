@@ -6,6 +6,7 @@ import { getStorefrontProducts, getSettings, toClientProduct } from "./lib/cms";
 import RevealOnScroll from "./components/RevealOnScroll";
 import { CurrencyProvider } from "./components/CurrencyProvider";
 import MetaPixel from "./components/pixel/MetaPixel";
+import GoogleAnalytics from "./components/pixel/GoogleAnalytics";
 import { StoreDataProvider, type ClientProduct } from "./components/StoreData";
 import JsonLd from "./components/JsonLd";
 import { getPageLinks } from "./lib/pages";
@@ -63,6 +64,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <CurrencyProvider><CartProvider><WishlistProvider>{children}</WishlistProvider></CartProvider></CurrencyProvider>
           <RevealOnScroll />
           <MetaPixel />
+          <GoogleAnalytics />
           <EmailPopup />
         </StoreDataProvider>
       </body>

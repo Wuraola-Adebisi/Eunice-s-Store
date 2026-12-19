@@ -1226,3 +1226,11 @@
 .ed-media-slot { display: grid; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .ed-media-opts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 @media (max-width: 600px) { .ed-media-opts { grid-template-columns: 1fr; } }
+
+/* ---- Questions, in two groups ---- */
+.lp-h2.lp-faq-title { margin-bottom: 12px; }
+.lp-faq-lead { margin: 0 0 8px; font-size: 17px; line-height: 1.55; color: var(--sec-body, var(--body)); }
+.lp-faq-lead.lp-center { max-width: 46ch; margin-inline: auto; }
+.lp-faq-group { margin-top: 28px; }
+.lp-faq-group .lp-faq-list { margin-top: 0; }
+.lp-faq-group-title { margin: 0 0 12px; font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--sec-body, var(--body)); }

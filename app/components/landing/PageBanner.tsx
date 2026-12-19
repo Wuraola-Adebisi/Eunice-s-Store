@@ -25,7 +25,7 @@ export default function PageBanner({ banner, fallbackAlt }: { banner: Banner; fa
   return (
     <div className="lp-wrap">
       <figure className="pb-frame">
-        {banner.link === "buy" ? <a href="#buy" className="pb-link" aria-label={`${alt}. Go to the order form`}>{inner}</a> : inner}
+        {banner.link === "buy" ? <a href="#buy" className="pb-link" data-track="banner_click" data-track-label={banner.after} aria-label={`${alt}. Go to the order form`}>{inner}</a> : inner}
       </figure>
     </div>
   );
