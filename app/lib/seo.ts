@@ -42,7 +42,8 @@ export function productLd(base: URL, product: ProductRecord, settings: StoreSett
     category: product.category,
     brand: { "@type": "Brand", name: settings.brand.name },
     url: absolute(base, `/shop/${product.id}`),
-    ...(rating ? { aggregateRating: { "@type": "AggregateRating", ratingValue: rating.average, reviewCount: rating.count } } : {}),
+    // Only real reviews go to Google. Placeholder reviews would break its rules on review snippets.
+    ...(rating && !product.landing.reviews.some((r) => r.sample) ? { aggregateRating: { "@type": "AggregateRating", ratingValue: rating.average, reviewCount: rating.count } } : {}),
     offers: {
       "@type": "Offer",
       url: absolute(base, `/shop/${product.id}`),

@@ -9,6 +9,8 @@ export type Review = {
   variant?: string;
   /** Photo paths, for example /uploads/review-1.jpg. */
   photos?: string[];
+  /** A placeholder written by us for design and testing. Never shown as verified and never sent to Google. */
+  sample?: boolean;
 };
 
 export type LandingContent = {
