@@ -1157,3 +1157,15 @@
 .lp-sec-cta-price { opacity: .6; }
 .lp-sec-cta p { margin: 0; max-width: 34em; font-size: 14px; line-height: 1.5; color: var(--sec-body, var(--body)); }
 @media (max-width: 600px) { .lp-sec-cta .lp-cta { width: 100%; } }
+
+/* Review photos: tap to see them full size */
+.rv-photo { padding: 0; border: 0; background: none; border-radius: 12px; cursor: zoom-in; }
+.rv-photo:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.rv-viewer { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 56px 12px; background: rgba(6, 16, 40, .96); }
+.rv-viewer-frame { position: relative; width: min(100%, 700px); height: min(80vh, 875px); }
+.rv-viewer-frame img { object-fit: contain; }
+.rv-viewer-close, .rv-viewer-nav { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .14); color: #fff; cursor: pointer; }
+.rv-viewer-close { top: 12px; right: 12px; }
+.rv-viewer-nav { top: 50%; transform: translateY(-50%); }
+.rv-viewer-nav.is-prev { left: 12px; } .rv-viewer-nav.is-next { right: 12px; }
+.rv-viewer-count { position: absolute; bottom: 16px; left: 0; right: 0; margin: 0; text-align: center; color: #fff; font-size: 14px; font-weight: 700; }

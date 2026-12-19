@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { BadgeCheck } from "lucide-react";
 import type { Review } from "../../../lib/landing-content";
 import { Stars } from "../Graphics";
 import Avatar from "./Avatar";
+import ReviewPhotos from "./ReviewPhotos";
 
 const when = (iso?: string) => (iso ? new Date(iso).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" }) : "");
 
@@ -22,7 +22,7 @@ export default function ReviewCard({ review, alt, image }: { review: Review; alt
       {review.title && <h3>{review.title}</h3>}
       <p>{review.body}</p>
       {review.photos && review.photos.length > 0 && (
-        <div className="rv-photos">{review.photos.map((src) => <Image key={src} src={src} alt={`Photo from ${review.name}: ${alt}`} width={160} height={160} sizes="80px" />)}</div>
+        <ReviewPhotos photos={review.photos} alt={`Photo from ${review.name}: ${alt}`} />
       )}
       {review.variant && <small>{review.variant}</small>}
     </li>

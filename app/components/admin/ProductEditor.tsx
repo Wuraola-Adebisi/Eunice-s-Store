@@ -54,7 +54,12 @@ function cleaned(draft: ProductRecord): ProductRecord {
     if (!a.body && !a.note && !a.fit && !a.details && !a.care) delete l.about;
   }
   l.steps = l.steps.filter((s) => keep(s.title));
-  l.reviews = l.reviews.filter((r) => keep(r.name) && keep(r.body));
+  l.reviews = l.reviews.filter((r) => keep(r.name) && keep(r.body)).map((r) => {
+    const photos = (r.photos ?? []).filter(keep);
+    const out: Landing["reviews"][number] = { ...r, photos };
+    if (!photos.length) delete out.photos;
+    return out;
+  });
   l.faqs = l.faqs.filter(([q, a]) => keep(q) && keep(a));
   if (l.specs) l.specs = l.specs.filter(([k, v]) => keep(k) && keep(v));
   if (!l.story.image) delete l.story.image;
@@ -213,9 +218,22 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
           render={(p, set) => <><Text label="Step" value={p.title} onChange={(v) => set({ ...p, title: v })} /><Area label="Explain it" rows={2} value={p.body} onChange={(v) => set({ ...p, body: v })} /></>} />
       </Section>
 
-      <Section title="Customer reviews" hint="Only add real reviews. The section stays hidden until you do">
-        <List<{ name: string; location?: string; rating: number; body: string }> label="Reviews" items={l.reviews} onChange={(items) => L((x) => { x.reviews = items; })} blank={() => ({ name: "", location: "", rating: 5, body: "" })} addLabel="Add a review"
-          render={(r, set) => <><Text label="Name" value={r.name} onChange={(v) => set({ ...r, name: v })} /><Text label="City (optional)" value={r.location} onChange={(v) => set({ ...r, location: v })} /><Field label="Stars"><select value={r.rating} onChange={(e) => set({ ...r, rating: Number(e.target.value) })}>{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n}</option>)}</select></Field><Area label="What they said" rows={3} value={r.body} onChange={(v) => set({ ...r, body: v })} /></>} />
+      <Section title="Customer reviews" hint="Only add real reviews, with their photos if they sent any. Reviews buyers leave through the review link come in under Reviews">
+        <List<Landing["reviews"][number]> label="Reviews" items={l.reviews} onChange={(items) => L((x) => { x.reviews = items; })} blank={() => ({ name: "", location: "", rating: 5, body: "" })} addLabel="Add a review"
+          render={(r, set) => <>
+            <Text label="Name" value={r.name} onChange={(v) => set({ ...r, name: v })} />
+            <Text label="City (optional)" value={r.location} onChange={(v) => set({ ...r, location: v })} />
+            <Field label="Stars"><select value={r.rating} onChange={(e) => set({ ...r, rating: Number(e.target.value) })}>{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n}</option>)}</select></Field>
+            <Field label="Date (optional)"><input type="date" value={r.date ?? ""} onChange={(e) => set({ ...r, date: e.target.value || undefined })} /></Field>
+            <Text label="Short title (optional)" value={r.title} onChange={(v) => set({ ...r, title: v || undefined })} placeholder="Better than I expected" />
+            <Text label="What they bought (optional)" value={r.variant} onChange={(v) => set({ ...r, variant: v || undefined })} placeholder="Colour: Tan" />
+            <Area label="What they said" rows={3} value={r.body} onChange={(v) => set({ ...r, body: v })} />
+            {[0, 1, 2].map((i) => (r.photos?.[i] !== undefined || i === (r.photos?.length ?? 0)) && (
+              <Photo key={i} label={`Their photo ${i + 1} (optional)`} value={r.photos?.[i]} hint={i === 0 ? "Photos the buyer sent you, for example on WhatsApp. The first one also shows beside their name" : undefined}
+                onChange={(url) => { const next = [...(r.photos ?? [])]; next[i] = url; set({ ...r, photos: next.filter(Boolean) }); }}
+                onRemove={() => set({ ...r, photos: (r.photos ?? []).filter((_, j) => j !== i) })} />
+            ))}
+          </>} />
       </Section>
 
       <Section title="Questions and answers" hint="Product specific questions. Shared ones are added automatically">
