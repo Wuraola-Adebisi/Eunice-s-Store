@@ -80,6 +80,18 @@ export default async function LandingPage({ product, settings, related = [] }: P
   const bannerRow = (id: string) => bannersAfter(id).map((banner, k) => (
     <section key={`banner-${id}-${k}`} className="lp-section lp-banner" data-theme="white"><PageBanner banner={banner} fallbackAlt={product.imageAlt} /></section>
   ));
+  // Buy buttons sit at the end of every third section, counted from the last place the shopper could buy (the buy box or the packs),
+  // plus one after the questions, where people make up their minds. The sections in between keep building the case.
+  const BUY_POINTS = new Set(["offers"]);
+  const faqAt = sections.findIndex((s) => s.id === "faq");
+  const withCta = new Set<string>();
+  let since = 0;
+  sections.forEach((s, i) => {
+    if (BUY_POINTS.has(s.id)) { since = 0; return; }
+    since += 1;
+    if (since >= 3 && s.cta && i !== faqAt - 1) { withCta.add(s.id); since = 0; }
+  });
+  if (faqAt >= 0) withCta.add("faq");
   const available = product.availability !== "outOfStock" && product.availability !== "comingSoon";
 
   return (
@@ -95,7 +107,7 @@ export default async function LandingPage({ product, settings, related = [] }: P
         <Fragment key={block.id}>
         <section id={block.id} className="lp-section" data-theme={block.theme} data-last={i === sections.length - 1 ? "" : undefined}>
           {block.node}
-          {block.cta && <SectionCta section={block.id} label={text(`lp.ctaButton.${block.id}`)} note={text(`lp.ctaNote.${block.id}`)} priceKobo={product.priceKobo} available={available} />}
+          {withCta.has(block.id) && <SectionCta section={block.id} label={text(`lp.ctaButton.${block.id}`)} note={text(`lp.ctaNote.${block.id}`)} name={product.name} image={product.image} rating={rating} priceKobo={product.priceKobo} available={available} />}
         </section>
         {bannerRow(block.id)}
         </Fragment>
