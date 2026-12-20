@@ -18,7 +18,7 @@ export default function DiscoveryShelf({ title, lead, exclude = [], showRecent =
   useEffect(() => { setRecent(recentIds()); }, []);
 
   const tabs = useMemo<Tab[]>(() => {
-    const live = products.filter((p) => p.published !== false && !exclude.includes(p.id));
+    const live = products.filter((p) => p.published !== false && !p.noPromo && !exclude.includes(p.id));
     const viewed = recent.map((id) => live.find((p) => p.id === id)).filter((p): p is ClientProduct => !!p);
     const prices = live.map((p) => p.priceKobo).sort((a, b) => a - b);
     // A round price line under which about half the shop sits, for example ₦30,000.

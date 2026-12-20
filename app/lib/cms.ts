@@ -44,13 +44,17 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const isSlug = (value: string) => value.length <= 60 && SLUG.test(value);
 
 /** Starting products that were swapped for another. A saved list still holding the old id shows the new product in its place. */
-const REPLACED: Record<string, string> = { "velvet-cushion": "cherry-shoulder-bag", "cold-press-juicer": "cherry-shoulder-bag", "retro-runner-sneakers": "roomba-robot-vacuum" };
+const REPLACED: Record<string, string> = { "velvet-cushion": "cherry-shoulder-bag", "cold-press-juicer": "cherry-shoulder-bag", "retro-runner-sneakers": "dr-isla-wearable-breast-pump", "roomba-robot-vacuum": "dr-isla-wearable-breast-pump" };
+
+/** Products added alongside a swap. A saved list made before the swap gets them too, right after the product they came with. */
+const ADDED_WITH: Record<string, string[]> = { "roomba-robot-vacuum": ["dr-isla-milk-storage-bags", "glass-feeding-bottle", "baby-pacifier"], "retro-runner-sneakers": ["dr-isla-milk-storage-bags", "glass-feeding-bottle", "baby-pacifier"] };
 
 /** The ordered list of product ids. Before anything is saved it is the four starting products. */
 async function catalogueIds(): Promise<string[]> {
   const saved = await readKey<{ ids?: unknown }>("catalogue");
   const ids = Array.isArray(saved?.ids) ? saved.ids.filter((id): id is string => typeof id === "string" && isSlug(id)) : null;
-  return ids ? [...new Set(ids.map((id) => REPLACED[id] ?? id))] : seedProducts.map((seed) => seed.id);
+  if (!ids) return seedProducts.map((seed) => seed.id);
+  return [...new Set(ids.flatMap((id) => [REPLACED[id] ?? id, ...(ADDED_WITH[id] ?? [])]))];
 }
 
 /** Stock at zero or below always reads as sold out, so the shop never offers what is gone. */

@@ -19,7 +19,7 @@ export default function PackTiles({ product, packs, qty, freeDelivery, onPick }:
         const perks = perksAt(units, product);
         const full = product.priceKobo * units;
         const pay = product.priceKobo * (units - freeUnitsFor(units, product)) - perks.savingKobo;
-        const tag = pay < full ? `Save ${formatPrice(full - pay)}` : perks.gift && gift ? "Free gift" : perks.freeDelivery && !freeDelivery ? "Free delivery" : "";
+        const tag = pay < full ? `Save ${formatPrice(full - pay)}${perks.gift && gift ? " + gift" : ""}` : perks.gift && gift ? "Free gift" : perks.freeDelivery && !freeDelivery ? "Free delivery" : "";
         const selected = qty === units;
         return (
           <label key={units} className={selected ? "pk-tile is-selected" : "pk-tile"}>

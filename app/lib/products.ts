@@ -49,6 +49,16 @@ export type StoreProduct = {
    * "buy this many" fields above, which are only kept so products saved before packs existed still work.
    */
   packs?: PackOffer[];
+  /**
+   * Other products offered as tick-box extras in the buy box, by address, for example ["dr-isla-milk-storage-bags"].
+   * Each one is added to the cart at its own price. Hidden ones and sold-out ones are skipped.
+   */
+  addOns?: string[];
+  /**
+   * True for feeding bottles, teats and pacifiers. Nigerian rules (NAFDAC 2019) bar promoting them, so they are left out of
+   * suggestions, "you might like" shelves, extras and offers. They can still be bought from their own page and the shop.
+   */
+  noPromo?: boolean;
 };
 
 /** One pack on the product page and what it comes with. An order gets the offers of the biggest pack it reaches. */
@@ -91,26 +101,94 @@ export const products: StoreProduct[] = [
     palette: "black-cherry",
   },
   {
-    id: "roomba-robot-vacuum",
-    name: "iRobot Roomba Plus 504 Robot Vacuum",
-    tagline: "Vacuums the floors on its own, then empties itself into the dock.",
-    description: "The iRobot Roomba Plus 504 Vac with AutoEmpty dock. LiDAR mapping, AI obstacle avoidance and dual rubber brushes for carpets and hard floors, with up to 75 days before you empty the bag.",
-    // Placeholder price. Set the real one in admin.
-    priceKobo: 125000000,
+    id: "dr-isla-wearable-breast-pump",
+    name: "Dr Isla Wearable Breast Pump",
+    tagline: "Pump hands free, inside your bra, while you get on with your day.",
+    description: "A quiet, cordless breast pump that sits inside your bra. 4 modes, 12 suction levels, a 1600mAh battery that charges by USB-C and 19 mm and 24 mm inserts in the box.",
+    // Placeholder prices. Set the real ones in admin.
+    priceKobo: 5800000,
     currency: "NGN",
-    category: "Home",
-    image: "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797173174/iRobot_Roomba_Plus_504_Vac_lxksw6.jpg",
-    imageAlt: "iRobot Roomba Plus 504 robot vacuum with its AutoEmpty dock",
+    category: "Mum and baby",
+    image: "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789083/Ab614b4059b494fb5a97ece88e77fdb7cS.jpg_960x960q75.jpg__iluwpc.avif",
+    imageAlt: "The Dr Isla wearable breast pump in pink, with its digital display on top",
     galleryImages: [
-      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797173175/These_new_Roombas_aren_t_the_robots_I_know_and____phjerw.jpg",
-      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797173175/Best_Robot_Vacuum_Cleaners_2026___Smart_Automatic_Home_Cleaning_for_Pet_Hair_Carpets_tbonej.jpg",
-      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797173175/666814288615655866_j6dcbm.jpg",
-      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797173191/iRobot_Roomba_j7_Self-Emptying_Robot_Vacuum_wzkqew.jpg",
+      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789084/S99cf5c03fc274578a81663e95ecd0a08Y_tynnvj.avif",
+      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789084/Sda09cc6b95c84141bd008b18d31655bdg_ldrwry.avif",
+      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789084/A065b46d2aa5e4e73b7a38372e05238f6z.jpg_960x960q75.jpg__uo32ac.avif",
+      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789083/A9554e51e76594f3eab6f07ca4b8fb0ffZ.jpg_960x960q75.jpg__o6jhfu.avif",
+      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789085/Sa2536b5d7614440cbf69d033aa8de54ah_pxvbvg.avif",
     ],
+    // ac_none takes the sound out of the video itself, so it stays silent even when opened full screen.
+    videos: ["https://res.cloudinary.com/dnkfg07ov/video/upload/ac_none/v1797789141/0ad1c5d6-8fd4-47d3-9b01-dc00eb241a54-h265-hd_rkbuw5.mp4"],
     isFeatured: true,
     availability: "inStock",
     tone: "sky",
+    palette: "denim-pistachio",
     isNew: true,
+    // Two pumps means both sides at once. The pair saves money and comes with a free box of storage bags.
+    packs: [{ units: 1 }, { units: 2, saveKobo: 1000000, gift: true }],
+    addOns: ["dr-isla-milk-storage-bags"],
+  },
+  {
+    id: "dr-isla-milk-storage-bags",
+    name: "Dr Isla Breast Milk Storage Bags",
+    tagline: "Every drop you pumped, sealed, labelled and safe in the freezer.",
+    description: "A box of 30 pre-sterilised 250 ml breast milk storage bags with a double zip seal, a write-on label, a measuring scale and a pen in the box.",
+    // Placeholder price. Set the real one in admin.
+    priceKobo: 600000,
+    currency: "NGN",
+    category: "Mum and baby",
+    image: "/products/milk-bags/1.jpg",
+    imageAlt: "Dr Isla breast milk storage bag filled with milk, standing beside a pen",
+    galleryImages: ["/products/milk-bags/2.jpg", "/products/milk-bags/3.jpg", "/products/milk-bags/4.jpg"],
+    isFeatured: false,
+    availability: "inStock",
+    tone: "sky",
+    palette: "denim-pistachio",
+    isNew: true,
+    // Bags run out every few weeks, so the bigger pack is the one to push. It comes with the baby tongue cleaner as a gift.
+    packs: [{ units: 1 }, { units: 3, saveKobo: 150000, gift: true }],
+  },
+  {
+    id: "glass-feeding-bottle",
+    name: "Glass Baby Feeding Bottle",
+    tagline: "Warm the milk you stored and feed from glass, with a soft, slow-flow teat.",
+    description: "A glass feeding bottle with a soft silicone teat, for expressed milk or formula.",
+    // Hidden until real photos, sizes and a price are added in admin. The photo is only a stand-in.
+    published: false,
+    priceKobo: 950000,
+    currency: "NGN",
+    category: "Mum and baby",
+    image: "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789083/A9554e51e76594f3eab6f07ca4b8fb0ffZ.jpg_960x960q75.jpg__o6jhfu.avif",
+    imageAlt: "A baby feeding bottle filled with breast milk",
+    isFeatured: false,
+    availability: "inStock",
+    tone: "sky",
+    palette: "denim-pistachio",
+    isNew: true,
+    // Nigerian rules (NAFDAC 2019) bar discounts, tie-in sales and promotion of feeding bottles, teats and pacifiers.
+    // So this one has no packs and no extras, and is never suggested or offered as an extra. Keep it out of ads too.
+    noPromo: true,
+  },
+  {
+    id: "baby-pacifier",
+    name: "Baby Pacifier",
+    tagline: "A soft silicone soother for fussy moments and bedtime.",
+    description: "A soft silicone pacifier with a shield that lets air through, and a cover to keep it clean in your bag.",
+    // Hidden until real photos and a price are added in admin. The photo is only a stand-in.
+    published: false,
+    priceKobo: 450000,
+    currency: "NGN",
+    category: "Mum and baby",
+    image: "/products/milk-bags/1.jpg",
+    imageAlt: "Baby pacifier",
+    isFeatured: false,
+    availability: "inStock",
+    tone: "sky",
+    palette: "denim-pistachio",
+    isNew: true,
+    // Same rule as the bottle: no packs, no offers, never suggested, no ads.
+    noPromo: true,
   },
   {
     id: "lug-sole-mules",

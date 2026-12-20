@@ -23,8 +23,10 @@ export function nudgeText(lines: PricedLine[]) {
       const now = perksAt(quantity, product);
       const then = perksAt(next.units, product);
       const gap = next.units - quantity;
-      if (then.savingKobo > now.savingKobo) consider(gap, `Add ${gap} more ${name} and save ${formatPrice(then.savingKobo)}.`);
-      else if (then.gift && !now.gift) consider(gap, `Add ${gap} more ${name} for a free gift.`);
+      const giftName = (product as { landing?: { gift?: { name?: string } } }).landing?.gift?.name?.trim();
+      const newGift = then.gift && !now.gift ? (giftName ? `a free ${giftName.charAt(0).toLowerCase()}${giftName.slice(1)}` : "a free gift") : "";
+      if (then.savingKobo > now.savingKobo) consider(gap, `Add ${gap} more ${name} and save ${formatPrice(then.savingKobo)}${newGift ? `, plus ${newGift}` : ""}.`);
+      else if (newGift) consider(gap, `Add ${gap} more ${name} for ${newGift}.`);
       else if (then.freeDelivery && !now.freeDelivery) consider(gap, `Add ${gap} more ${name} for free delivery.`);
       continue;
     }

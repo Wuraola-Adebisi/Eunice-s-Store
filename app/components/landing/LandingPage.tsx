@@ -31,13 +31,13 @@ import DiscoveryShelf from "../DiscoveryShelf";
 import type { MediaSlot } from "../../lib/landing-content";
 
 type Block = { id: string; theme: "white" | "soft" | "blue"; node: ReactNode; cta?: boolean };
-type Props = { product: ProductRecord; settings: StoreSettings; index: number; related?: ProductRecord[] };
+type Props = { product: ProductRecord; settings: StoreSettings; index: number; related?: ProductRecord[]; addOns?: ProductRecord[] };
 
 /**
  * A product page that walks the buyer through a decision: buy box first, then the product up close, what buyers say,
  * why it is different, what they get, how it works, the packs, who they are buying from and the answers. Nearly all of it is white.
  */
-export default async function LandingPage({ product, settings, related = [] }: Props) {
+export default async function LandingPage({ product, settings, related = [], addOns = [] }: Props) {
   const [{ productFaqs }, text] = await Promise.all([getSiteContent(), getText()]);
   const { landing } = product;
   const rating = ratingSummary(product);
@@ -98,7 +98,7 @@ export default async function LandingPage({ product, settings, related = [] }: P
     <main className="lp" data-product={product.id}>
       <RememberView id={product.id} />
       <JsonLd data={faqLd(faqs.map((f) => [f.q, f.a]))} />
-      <section id="buy" className="lp-section lp-hero" data-theme="white"><div className="lp-wrap"><BuyBox product={product} settings={settings} arrival={arrival} rating={rating} /></div></section>
+      <section id="buy" className="lp-section lp-hero" data-theme="white"><div className="lp-wrap"><BuyBox product={product} settings={settings} arrival={arrival} rating={rating} addOns={addOns} /></div></section>
       <PixelEvent name="ViewContent" params={{ content_ids: [product.id], content_name: product.name, content_type: "product", value: product.priceKobo / 100, currency: "NGN" }}
         ga={{ name: "view_item", params: { currency: "NGN", value: product.priceKobo / 100, items: [{ item_id: product.id, item_name: product.name, price: product.priceKobo / 100 }] } }} />
       <PerksStrip perks={perksOf(product, settings, rating)} />

@@ -31,27 +31,42 @@ const bag: Sample[] = [
   { name: "Patience O.", location: "Ilorin", rating: 5, body: "They are registered with CAC and the number is on the page. That is what made me trust them enough to order.", date: "2026-09-27" },
 ];
 
-const vacuum: Sample[] = [
-  { name: "Chidera N.", location: "Enugu", rating: 5, title: "Paid upfront and it came sealed", body: "A big purchase like this from a website I had never used made me nervous. It came in the original sealed box, the rider waited while I gave him the code, and the receipt matched what I paid.", date: "2026-12-01" },
-  { name: "Dayo K.", location: "Lagos", rating: 5, title: "Handles the dog hair", body: "Two dogs and no more hair balls in the corners. It goes around the cables under my desk without getting stuck.", date: "2026-11-27" },
-  { name: "Blessing I.", location: "Port Harcourt", rating: 4, body: "Setup took about 30 minutes because it maps the house first. After that it just works. Read the guide before you start.", date: "2026-11-24" },
-  { name: "Segun A.", location: "Ibadan", rating: 5, title: "Works around NEPA", body: "I schedule it for when there is light. If power goes it stops, and when it comes back the dock charges it and it carries on.", date: "2026-11-20" },
-  { name: "Ifeanyi O.", location: "Abuja", rating: 5, body: "The dust in Abuja during harmattan is serious. This runs every morning and my floors stay clean even with the windows open.", date: "2026-11-17" },
-  { name: "Ronke F.", location: "Lagos", rating: 5, title: "Gave me back my Saturdays", body: "I used to spend Saturday morning sweeping. Now I press one button in the app and go and do something else.", date: "2026-11-14" },
-  { name: "Musa T.", location: "Kaduna", rating: 4, body: "Very good on tiles. On my thick rug it is slower and I go over it twice.", date: "2026-11-11" },
-  { name: "Adaeze P.", location: "Onitsha", rating: 5, body: "I asked a lot of questions on WhatsApp before buying and they answered every one honestly, including what it cannot do.", date: "2026-11-08" },
-  { name: "Olumide S.", location: "Lagos", rating: 5, title: "Genuine product", body: "I checked the serial number with the brand and it is original. That was my main worry with buying online here.", date: "2026-11-05" },
-  { name: "Bukola E.", location: "Ibadan", rating: 5, body: "Quiet enough to run while I am on calls in the next room.", date: "2026-11-02" },
-  { name: "Hassan G.", location: "Kano", rating: 5, body: "Delivered to Kano in five days. Box was in perfect condition.", date: "2026-10-29" },
-  { name: "Ijeoma R.", location: "Owerri", rating: 3, title: "Good, but mind your cables", body: "It works well, but it chewed a phone charger cable on the first day. Now I pick things off the floor before it runs. They helped me set no-go zones in the app.", date: "2026-10-26" },
-  { name: "Yemi B.", location: "Lagos", rating: 5, body: "My mum has bad knees, so I bought this for her flat. She calls it her house help.", date: "2026-10-23" },
-  { name: "Sandra U.", location: "Calabar", rating: 5, title: "Easy to empty", body: "The dock empties the bin by itself. I have only changed the bag once in two months.", date: "2026-10-20" },
-  { name: "Tunde M.", location: "Abuja", rating: 4, body: "Does a great job. The app took a while to connect to my WiFi the first time.", date: "2026-10-16" },
-  { name: "Esther A.", location: "Benin City", rating: 5, body: "I was afraid it would come damaged because of the roads. It was packed with extra foam and arrived without a scratch.", date: "2026-10-12" },
-  { name: "Kelechi O.", location: "Aba", rating: 5, body: "Worth the money. Cleaner floors and less dust on the furniture too.", date: "2026-10-08" },
-  { name: "Nike J.", location: "Lagos", rating: 5, title: "Clear about delivery", body: "They told me the exact day the rider would come and he came that day.", date: "2026-10-04" },
-  { name: "Abdul R.", location: "Ilorin", rating: 5, body: "It finds its way back to the dock on its own every time. Even under the bed it gets out.", date: "2026-09-30" },
-  { name: "Gloria C.", location: "Port Harcourt", rating: 5, body: "Paying with my card on their checkout felt safe, and the email receipt had everything I needed for my records.", date: "2026-09-26" },
+const pump: Sample[] = [
+  { name: "Chidera N.", location: "Enugu", rating: 5, title: "Scared to pay first, glad I did", body: "With a new baby I did not want to gamble with money. The receipt came to my email as soon as I paid, and the rider only handed over the box when I gave him my code. Sealed Dr Isla box, everything inside.", date: "2026-12-03", variant: "Colour: Pink", photos: ["https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789084/Ad64f9d703ae74d5bbd955a58520bddf3t.jpg_960x960q75.jpg__jmm4tj.avif"] },
+  { name: "Funmi A.", location: "Lagos", rating: 5, title: "I pump in traffic now", body: "Third Mainland bridge, an hour each way. I put it in before I leave the house and I get to work with milk in the cup. Nobody in the bus knew.", date: "2026-11-30", variant: "Colour: Blue" },
+  { name: "Halima S.", location: "Kaduna", rating: 5, body: "I bought the pair and pump both sides at once. Twenty minutes and I am done. The free storage bags were a nice surprise.", date: "2026-11-27", variant: "Colour: Pink", photos: ["https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789085/Abfae5538717a4438b6b48a1caeb02365P.jpg_960x960q75.jpg__e0e8bp.avif"] },
+  { name: "Ijeoma U.", location: "Port Harcourt", rating: 4, title: "Takes a few tries to fit", body: "The first two days I did not get much because the fit was off. I switched to the smaller insert and it sealed properly. Now it works well. Read the guide before you start.", date: "2026-11-24", variant: "Colour: Blue" },
+  { name: "Bukola O.", location: "Ibadan", rating: 5, title: "Quiet for real", body: "I pump at my desk in an open office. My colleague sitting next to me only found out when I told her.", date: "2026-11-21", variant: "Colour: Pink" },
+  { name: "Aisha M.", location: "Abuja", rating: 5, body: "Back at work after 4 months and I was worried I would have to stop breastfeeding. This pump made it possible. I store the milk and my mum feeds him during the day.", date: "2026-11-18", variant: "Colour: Blue", photos: ["https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789083/A660c2cc98a4b4f9c8c210624451ab74ae.jpg_960x960q75.jpg__vvwc9v.avif"] },
+  { name: "Ngozi E.", location: "Enugu", rating: 5, body: "Picked it up at the park in Enugu. The agent asked for my code before releasing it. Box was neat and nothing was missing.", date: "2026-11-15", variant: "Colour: Pink", photos: ["https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789084/A09c26b2a9ada46c9ae8e96ba42d6fa02b.jpg_960x960q75.jpg__kxhpap.avif"] },
+  { name: "Tola B.", location: "Lagos", rating: 4, title: "Good battery, charge every night", body: "It lasts me a full day of pumping if I charge it at night. I keep a power bank in my bag for long days. One star off because I wish the cup held a bit more.", date: "2026-11-12", variant: "Colour: Blue" },
+  { name: "Zainab Y.", location: "Kano", rating: 5, title: "No light, no problem", body: "We had no light for three days and I charged it from my power bank with the USB-C cable. That alone made it worth it.", date: "2026-11-09", variant: "Colour: Pink" },
+  { name: "Esther A.", location: "Benin City", rating: 5, body: "Easy to wash. Only a few parts and they all come apart without a struggle.", date: "2026-11-06", variant: "Colour: Pink", photos: ["https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789084/S99cf5c03fc274578a81663e95ecd0a08Y_tynnvj.avif"] },
+  { name: "Damilola K.", location: "Abeokuta", rating: 5, title: "Wore it to church", body: "Long service, baby at home with dad. I pumped during the service with my wrapper on and no one could tell.", date: "2026-11-03", variant: "Colour: Blue" },
+  { name: "Grace I.", location: "Uyo", rating: 3, title: "Works, but not as strong as my big pump", body: "It is convenient and I use it every day at work. I still use my old double pump at home in the morning because I get a bit more milk from it. They explained this on WhatsApp before I paid, so no surprise.", date: "2026-10-31", variant: "Colour: Blue" },
+  { name: "Ruth O.", location: "Jos", rating: 5, body: "The display is easy to read. I can see which level I am on without taking it out.", date: "2026-10-28", variant: "Colour: Pink", photos: ["https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789083/A9554e51e76594f3eab6f07ca4b8fb0ffZ.jpg_960x960q75.jpg__o6jhfu.avif"] },
+  { name: "Amara C.", location: "Owerri", rating: 5, title: "Bought a second one", body: "Started with one, then came back for another so I could do both sides together. Should have bought the pair from the start and got the free bags.", date: "2026-10-25", variant: "Colour: Pink" },
+  { name: "Kemi L.", location: "Ibadan", rating: 5, body: "I asked three questions on WhatsApp before I paid and got clear answers each time. That is why I trusted them with this.", date: "2026-10-22", variant: "Colour: Blue", photos: ["https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789083/A18383fa6302f447d8d5f82f3e7b4d7fbc.jpg_960x960q75.jpg__zpk87f.avif"] },
+  { name: "Hauwa D.", location: "Abuja", rating: 5, body: "Paid by transfer on the checkout page and got the receipt with the delivery code straight away. Came in four days.", date: "2026-10-19", variant: "Colour: Pink" },
+  { name: "Ebere N.", location: "Asaba", rating: 4, body: "Comfortable once you find your level. A little bulky under a fitted dress, fine under a loose top.", date: "2026-10-16", variant: "Colour: Blue" },
+  { name: "Folake S.", location: "Lagos", rating: 5, title: "Gift for my sister", body: "Sent it to my sister after her baby came. She calls it the best gift she got, better than the clothes.", date: "2026-10-13", variant: "Colour: Pink", photos: ["https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789085/A815bdc7776c94c928111fb6e9cf36ea58.jpg_960x960q75.jpg__edtgbs.avif"] },
+  { name: "Mariam T.", location: "Ilorin", rating: 5, body: "I can hold my baby and pump at the same time. That is all I wanted.", date: "2026-10-10", variant: "Colour: Blue" },
+  { name: "Joy E.", location: "Port Harcourt", rating: 5, title: "Exactly as described", body: "The box had the pump, both inserts, spare valves, the cable and the pouch. Same as the list on the website.", date: "2026-10-07", variant: "Colour: Pink", photos: ["https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789084/A065b46d2aa5e4e73b7a38372e05238f6z.jpg_960x960q75.jpg__uo32ac.avif"] },
+];
+
+const milkBags: Sample[] = [
+  { name: "Bisi F.", location: "Ibadan", rating: 5, title: "No leaks in my freezer", body: "I fill them, press both zips and freeze them flat. Not one has leaked in a month.", date: "2026-12-01", photos: ["https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789085/Abfae5538717a4438b6b48a1caeb02365P.jpg_960x960q75.jpg__e0e8bp.avif"] },
+  { name: "Chioma N.", location: "Lagos", rating: 5, body: "The label is big enough to write the date and the amount. My nanny always knows which one to use first.", date: "2026-11-26" },
+  { name: "Fatima A.", location: "Abuja", rating: 5, title: "Bought the pack of three", body: "I pump at work every day, so one box goes fast. The pack of three lasts me over a month and saves money.", date: "2026-11-22" },
+  { name: "Toyin R.", location: "Lagos", rating: 4, body: "Strong bags, they stand up while I pour. I wish the pen was a marker, it fades a bit in the freezer.", date: "2026-11-18" },
+  { name: "Ada O.", location: "Enugu", rating: 5, body: "Came with my pump order, everything packed in one box and picked up at the park in Enugu.", date: "2026-11-14" },
+  { name: "Sekinat B.", location: "Ilorin", rating: 5, body: "Pours into the bottle without spilling. I used to lose milk with the cheap ones.", date: "2026-11-10" },
+  { name: "Precious E.", location: "Warri", rating: 5, title: "Freezer looks organised now", body: "I lay them flat, then stand them in a box like files. My husband says the freezer has never looked this neat.", date: "2026-11-06" },
+  { name: "Nkechi U.", location: "Owerri", rating: 4, body: "Good bags. Fill to 200 ml, not to the top, because milk expands when it freezes.", date: "2026-11-02" },
+  { name: "Mercy J.", location: "Kaduna", rating: 5, body: "Ordered twice now. They always arrive sealed in the box.", date: "2026-10-29" },
+  { name: "Lola D.", location: "Lagos", rating: 5, body: "I like that they come sterilised. One less thing to worry about at 2am.", date: "2026-10-25" },
+  { name: "Habiba S.", location: "Kano", rating: 5, body: "Thick and strong. None split when I thawed them in warm water.", date: "2026-10-21" },
+  { name: "Ronke P.", location: "Ibadan", rating: 5, title: "Easy reorder", body: "When I was running low I reordered on WhatsApp and paid on the secure page. Came in three days.", date: "2026-10-17" },
 ];
 
 const mules: Sample[] = [
@@ -101,6 +116,6 @@ const lamp: Sample[] = [
 ];
 
 export const sampleReviews: Record<string, Review[]> = Object.fromEntries(
-  Object.entries({ "cherry-shoulder-bag": bag, "roomba-robot-vacuum": vacuum, "lug-sole-mules": mules, "glow-table-lamp": lamp })
+  Object.entries({ "cherry-shoulder-bag": bag, "dr-isla-wearable-breast-pump": pump, "dr-isla-milk-storage-bags": milkBags, "lug-sole-mules": mules, "glow-table-lamp": lamp })
     .map(([id, list]) => [id, list.map((review) => ({ ...review, sample: true }))]),
 );

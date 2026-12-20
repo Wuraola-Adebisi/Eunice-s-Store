@@ -38,11 +38,15 @@ export default async function ProductPage({ params }: PageProps) {
   const [product, all, settings] = await Promise.all([getStorefrontProduct(slug), getStorefrontProducts(), getSettings()]);
   if (!product) notFound();
   const index = all.findIndex((item) => item.id === product.id);
+  // Extras offered in the buy box: only ones shoppers can buy now and that need no size or colour choice.
+  const addOns = (product.addOns ?? []).map((id) => all.find((item) => item.id === id))
+    .filter((item): item is NonNullable<typeof item> => !!item && item.id !== product.id && !item.noPromo && item.availability === "inStock" && item.landing.options.length === 0)
+    .slice(0, 3);
   return (
     <div className="site-shell" data-palette={product.palette} style={paletteVars(product.palette)}>
       <JsonLd data={[productLd(getSiteUrl(), product, settings), breadcrumbLd(getSiteUrl(), [["Home", "/"], ["Shop", "/shop"], [product.name, `/shop/${product.id}`]])]} />
       <LandingHeader />
-      <LandingPage product={product} settings={settings} index={index} related={!settings.relatedProducts || settings.focusedPages ? [] : all.filter((item) => item.id !== product.id).slice(0, 3)} />
+      <LandingPage product={product} settings={settings} index={index} addOns={addOns} related={!settings.relatedProducts || settings.focusedPages ? [] : all.filter((item) => item.id !== product.id && !item.noPromo).slice(0, 3)} />
       <LandingFooter />
       <CartDrawer />
       <FloatingActions />

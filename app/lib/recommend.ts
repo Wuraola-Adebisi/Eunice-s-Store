@@ -1,5 +1,5 @@
 /** The few product fields recommendations need, so it works for server records and client products alike. */
-type Recommendable = { id: string; category: string; priceKobo: number; availability?: string; isBestseller?: boolean; isFeatured?: boolean; isNew?: boolean; published?: boolean };
+type Recommendable = { id: string; category: string; priceKobo: number; availability?: string; isBestseller?: boolean; isFeatured?: boolean; isNew?: boolean; published?: boolean; noPromo?: boolean };
 
 /**
  * Picks products to suggest. Products in the same category as `like` come first, then bestsellers, featured and new ones.
@@ -11,7 +11,7 @@ export function recommend<T extends Recommendable>(products: T[], { like = [], e
   const score = (p: T) => (categories.has(p.category.toLowerCase()) ? 4 : 0) + (p.isBestseller ? 2 : 0) + (p.isFeatured ? 1 : 0) + (p.isNew ? 0.5 : 0);
   return products
     .map((p, i) => ({ p, i }))
-    .filter(({ p }) => !skip.has(p.id) && p.published !== false && p.availability !== "outOfStock")
+    .filter(({ p }) => !skip.has(p.id) && p.published !== false && !p.noPromo && p.availability !== "outOfStock")
     .sort((a, b) => score(b.p) - score(a.p) || a.i - b.i)
     .slice(0, limit)
     .map(({ p }) => p);

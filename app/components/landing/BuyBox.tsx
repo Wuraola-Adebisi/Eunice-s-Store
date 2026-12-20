@@ -15,6 +15,7 @@ import BuyProof from "./BuyProof";
 import NewsletterForm from "../NewsletterForm";
 import { packSizes } from "../../lib/offers";
 import OptionPicker from "./pack/OptionPicker";
+import AddOns from "./pack/AddOns";
 import { useCart } from "../useCart";
 import { pixelEvent, pixelValue } from "../../lib/pixel";
 import { gaEvent, naira, variantOf } from "../../lib/analytics";
@@ -23,11 +24,11 @@ import { Sticker, Stars } from "./Graphics";
 import { Price } from "../Price";
 import ProductAbout from "./ProductAbout";
 
-type Props = { product: ProductRecord; settings: StoreSettings; arrival: string; rating: { average: number; count: number } | null };
+type Props = { product: ProductRecord; settings: StoreSettings; arrival: string; rating: { average: number; count: number } | null; addOns?: ProductRecord[] };
 
 const needsChoice = (name: string) => /size/i.test(name);
 
-export default function BuyBox({ product, settings, arrival, rating }: Props) {
+export default function BuyBox({ product, settings, arrival, rating, addOns = [] }: Props) {
   const { addItem, openDrawer } = useCart();
   const options = product.landing.options;
   const [qty, setQty] = useState(1);
@@ -36,6 +37,8 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
   const [error, setError] = useState("");
   const cta = useRef<HTMLButtonElement>(null);
   const [added, setAdded] = useState(false);
+  const [extras, setExtras] = useState<string[]>([]);
+  const toggleExtra = (id: string) => setExtras((current) => (current.includes(id) ? current.filter((x) => x !== id) : [...current, id]));
 
   const units = useMemo(() => Array.from({ length: qty }, (_, index) => choices[index] ?? initial()), [qty, choices]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -89,9 +92,17 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
       else grouped.set(key, { options: unit, quantity: 1 });
     }
     for (const entry of grouped.values()) addItem(product.id, entry.quantity, entry.options);
+    const chosenExtras = addOns.filter((item) => extras.includes(item.id));
+    for (const item of chosenExtras) addItem(item.id, 1, {});
+    const total = pay + chosenExtras.reduce((sum, item) => sum + item.priceKobo, 0);
     burst(cta.current);
-    pixelEvent("AddToCart", { content_ids: [product.id], content_name: product.name, content_type: "product", value: pixelValue(pay), currency: "NGN" });
-    gaEvent("add_to_cart", { currency: "NGN", value: naira(pay), items: [...grouped.values()].map((g) => ({ item_id: product.id, item_name: product.name, price: naira(product.priceKobo), quantity: g.quantity, item_variant: variantOf(g.options) })) });
+    pixelEvent("AddToCart", { content_ids: [product.id, ...chosenExtras.map((item) => item.id)], content_name: product.name, content_type: "product", value: pixelValue(total), currency: "NGN" });
+    gaEvent("add_to_cart", { currency: "NGN", value: naira(total), items: [
+      ...[...grouped.values()].map((g) => ({ item_id: product.id, item_name: product.name, price: naira(product.priceKobo), quantity: g.quantity, item_variant: variantOf(g.options) })),
+      ...chosenExtras.map((item) => ({ item_id: item.id, item_name: item.name, price: naira(item.priceKobo), quantity: 1 })),
+    ] });
+    if (chosenExtras.length) gaEvent("add_on_added", { items: chosenExtras.map((item) => item.id).join(","), from: product.id });
+    setExtras([]);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1600);
     window.setTimeout(openDrawer, 350);
@@ -138,6 +149,8 @@ export default function BuyBox({ product, settings, arrival, rating }: Props) {
           </div>
         )}
         {error && <p className="lp-error" role="alert">{error}</p>}
+
+        {!unavailable && <AddOns items={addOns} picked={extras} onToggle={toggleExtra} />}
 
         <div className="lp-buy-row" data-buy-row>
           <QtyStepper qty={qty} onChange={pickPack} max={stockLimit(product)} compact />

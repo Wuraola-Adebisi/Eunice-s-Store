@@ -252,6 +252,8 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
             </>;
           }} />
         <Text label="Free gift" value={l.gift?.name} onChange={(v) => L((x) => { x.gift = { ...(x.gift ?? {}), name: v }; })} hint="For example Pair of crew socks. Tick Free gift on the packs that include it" />
+        <Check label="Feeding bottle, teat or pacifier (Nigerian rules bar promoting these, so it is kept out of suggestions and extras)" checked={draft.noPromo} onChange={(v) => edit((d) => { d.noPromo = v || undefined; })} />
+        <Csv label="Extras to offer in the buy box" values={draft.addOns ?? []} onChange={(v) => edit((d) => { d.addOns = v.map((x) => x.trim().toLowerCase()).filter(Boolean).slice(0, 3); })} hint="Up to 3 product addresses, separated by commas, for example dr-isla-milk-storage-bags. Shoppers tick them to add them at their own price. Hidden or sold-out ones are skipped" />
         {l.gift?.name && <Photo label="Gift photo (optional)" value={l.gift.image} onChange={(url) => L((x) => { x.gift = { ...(x.gift ?? { name: "" }), image: url }; })} onRemove={() => L((x) => { if (x.gift) delete x.gift.image; })} />}
       </Section>
 

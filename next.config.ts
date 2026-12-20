@@ -25,7 +25,8 @@ const nextConfig: NextConfig = {
       // The cushion was replaced by the juicer. Old links land on the new product.
       { source: "/shop/velvet-cushion", destination: "/shop/cherry-shoulder-bag", permanent: false },
       { source: "/shop/cold-press-juicer", destination: "/shop/cherry-shoulder-bag", permanent: false },
-      { source: "/shop/retro-runner-sneakers", destination: "/shop/roomba-robot-vacuum", permanent: false },
+      { source: "/shop/retro-runner-sneakers", destination: "/shop/dr-isla-wearable-breast-pump", permanent: false },
+      { source: "/shop/roomba-robot-vacuum", destination: "/shop/dr-isla-wearable-breast-pump", permanent: false },
     ];
   },
   async headers() {
