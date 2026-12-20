@@ -7,6 +7,7 @@ import { freeUnitsFor, perksAt } from "../../../lib/pricing";
 import { formatPrice } from "../../../lib/products";
 import { Price } from "../../Price";
 import PackArt from "./PackArt";
+import { giftLabel, lowerFirst } from "../../../lib/gift";
 
 type Props = { product: ProductRecord; packs: number[]; freeDelivery: boolean };
 type Row = { key: string; on: boolean; text: string; isNew: boolean };
@@ -41,7 +42,7 @@ export default function PackCards({ product, packs, freeDelivery }: Props) {
         const before = columns[index - 1];
         const rows: Row[] = [];
         if (showDelivery) rows.push({ key: "delivery", on: column.delivery, text: "Free delivery", isNew: column.delivery && !!before && !before.delivery });
-        if (showGift) rows.push({ key: "gift", on: column.gift, text: gift?.name ? `Free ${gift.name.toLowerCase()}` : "Free gift", isNew: column.gift && !!before && !before.gift });
+        if (showGift) rows.push({ key: "gift", on: column.gift, text: gift?.name ? `Free ${lowerFirst(giftLabel(gift)!)}` : "Free gift", isNew: column.gift && !!before && !before.gift });
         if (showSaving) rows.push({ key: "saving", on: column.saving > 0, text: column.saving > 0 ? `${formatPrice(column.saving)} off` : "Money off", isNew: column.saving > (before?.saving ?? 0) && !!before });
         const name = column.freeUnits > 0 ? `Buy ${column.count - column.freeUnits}, get ${column.freeUnits} free` : column.count === 1 ? "Single" : `Pack of ${column.count}`;
         return (

@@ -45,7 +45,10 @@ export type LandingContent = {
   /** Two or three word product strengths for the moving strip under the buy box. */
   strip?: string[];
   options: { name: string; values: string[] }[];
-  gift?: { name: string; image?: string };
+  /** worthKobo is what the gift would cost on its own. Only fill it with a real price. */
+  gift?: { name: string; image?: string; worthKobo?: number };
+  /** A full-width line in the brand colour after the reviews, about how the buyer feels. highlight is part of text shown in the accent colour. */
+  statement?: { text: string; highlight?: string };
   /** Short opening section: a question, two plain lines and one highlighted sentence. */
   intro?: { title: string; lines: string[]; highlight: string };
   /** The everyday problem, as three numbered points. */
@@ -115,6 +118,7 @@ export const landingContent: Record<string, LandingContent> = {
     ],
   },
   "dr-isla-wearable-breast-pump": {
+    statement: { text: "Feeding your baby shouldn't put the rest of your life on hold. Pump on the way to work, at your desk or at a party. We'll handle the rest.", highlight: "We'll handle the rest." },
     banners: [
       { src: "/products/banners/pump-on-the-move.jpg", phoneSrc: "/products/banners/pump-on-the-move-phone.jpg", alt: "Pump on the way. Nobody will know. A mum walking with her pram while the pump works under her top.", after: "details", link: "buy" },
       { src: "/products/banners/pump-the-pair.jpg", phoneSrc: "/products/banners/pump-the-pair-phone.jpg", alt: "Both sides at once. Half the time. Buy the pair and get a free box of 30 storage bags.", after: "how", link: "buy" },
@@ -131,7 +135,7 @@ export const landingContent: Record<string, LandingContent> = {
     highlights: ["Fits inside your bra", "Quiet enough for the office", "Charges by USB-C"],
     strip: ["Hands free", "Cordless", "Quiet", "4 modes", "12 levels", "USB-C charging", "BPA free", "Easy to clean"],
     options: [{ name: "Colour", values: ["Pink", "Blue"] }],
-    gift: { name: "Box of 30 Dr Isla milk storage bags", image: "/products/milk-bags/1.jpg" },
+    gift: { name: "Box of 30 Dr Isla milk storage bags", image: "/products/milk-bags/1.jpg", worthKobo: 600000 },
     different: { title: "Why mums choose this pump", intro: "Pumping should fit around your day. You should not have to plan your day around pumping.", points: [
       { title: "Nothing to hold, nothing to plug in", body: "The pump and the milk cup sit together inside your bra. Your hands stay free for the baby, the laptop or the steering wheel." },
       { title: "Quiet", body: "It runs at 40 dB or less, about as loud as a quiet room, so you can pump in a meeting or next to a sleeping baby." },
@@ -178,6 +182,7 @@ export const landingContent: Record<string, LandingContent> = {
     ],
   },
   "dr-isla-milk-storage-bags": {
+    statement: { text: "Feeding your baby shouldn't put the rest of your life on hold. Pump on the way to work, at your desk or at a party. We'll handle the rest.", highlight: "We'll handle the rest." },
     banners: [
       { src: "/products/banners/bags-every-drop.jpg", phoneSrc: "/products/banners/bags-every-drop-phone.jpg", alt: "Every drop. Sealed and dated. Breast milk storage bags with two zips and a write-on label.", after: "details", link: "buy" },
     ],
@@ -234,6 +239,7 @@ export const landingContent: Record<string, LandingContent> = {
     ],
   },
   "lansinoh-wearable-breast-pump": {
+    statement: { text: "Feeding your baby shouldn't put the rest of your life on hold. Pump on the way to work, at your desk or at a party. We'll handle the rest.", highlight: "We'll handle the rest." },
     seo: {
       title: "Lansinoh Wearable Breast Pump: price in Nigeria | Double, hands free",
       description: "Buy the original Lansinoh wearable double breast pump online in Nigeria. Hands free, cordless, 8 suction levels, 4 flange sizes. Free delivery across Nigeria.",
@@ -281,6 +287,7 @@ export const landingContent: Record<string, LandingContent> = {
     ],
   },
   "lansinoh-milk-storage-bags": {
+    statement: { text: "Feeding your baby shouldn't put the rest of your life on hold. Pump on the way to work, at your desk or at a party. We'll handle the rest.", highlight: "We'll handle the rest." },
     seo: {
       title: "Lansinoh Breastmilk Storage Bags: price in Nigeria | 50 bags",
       description: "Buy original Lansinoh breastmilk storage bags online in Nigeria. 50 pre-sterilised 180 ml bags with double zip seal. Free delivery across Nigeria.",
@@ -332,6 +339,7 @@ export const landingContent: Record<string, LandingContent> = {
     ],
   },
   "mamijoy-milk-storage-bags": {
+    statement: { text: "Feeding your baby shouldn't put the rest of your life on hold. Pump on the way to work, at your desk or at a party. We'll handle the rest.", highlight: "We'll handle the rest." },
     seo: {
       title: "Mamijoy Breast Milk Storage Bags: price in Nigeria | 250 ml",
       description: "Buy Mamijoy breast milk storage bags online in Nigeria. 30 sterilised 250 ml bags, BPA free, leak-proof, pen included. Free delivery across Nigeria.",

@@ -3,6 +3,7 @@ import { packList } from "../lib/offers";
 import { perksAt } from "../lib/pricing";
 import { formatPrice } from "../lib/products";
 import { PriceText } from "./Price";
+import { giftLabel } from "../lib/gift";
 
 /** One short line about the closest offer the buyer has not unlocked yet. */
 export function nudgeText(lines: PricedLine[]) {
@@ -23,7 +24,7 @@ export function nudgeText(lines: PricedLine[]) {
       const now = perksAt(quantity, product);
       const then = perksAt(next.units, product);
       const gap = next.units - quantity;
-      const giftName = (product as { landing?: { gift?: { name?: string } } }).landing?.gift?.name?.trim();
+      const giftName = giftLabel((product as { landing?: { gift?: { name: string; worthKobo?: number } } }).landing?.gift);
       const newGift = then.gift && !now.gift ? (giftName ? `a free ${giftName.charAt(0).toLowerCase()}${giftName.slice(1)}` : "a free gift") : "";
       if (then.savingKobo > now.savingKobo) consider(gap, `Add ${gap} more ${name} and save ${formatPrice(then.savingKobo)}${newGift ? `, plus ${newGift}` : ""}.`);
       else if (newGift) consider(gap, `Add ${gap} more ${name} for ${newGift}.`);

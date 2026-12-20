@@ -28,7 +28,7 @@ function discountAmount(subtotalKobo: number, discount?: AppliedDiscount | null)
   return Math.min(Math.max(raw, 0), subtotalKobo);
 }
 
-export type Gift = { productId: string; productName: string; name: string; image?: string };
+export type Gift = { productId: string; productName: string; name: string; image?: string; worthKobo?: number };
 
 export type PricedCart = {
   lines: PricedLine[];
@@ -79,7 +79,7 @@ export function priceCart(
   input: PriceLineInput[],
   settings: StoreSettings,
   delivery: DeliveryChoice,
-  giftFor: (product: StoreProduct) => { name: string; image?: string } | undefined = () => undefined,
+  giftFor: (product: StoreProduct) => { name: string; image?: string; worthKobo?: number } | undefined = () => undefined,
   discount?: AppliedDiscount | null,
 ): PricedCart {
   // Each product's offers are worked out across all of its lines, so mixed sizes still count together.

@@ -5,6 +5,7 @@ import type { PricedCart } from "./pricing";
 import type { SavedCart } from "./carts";
 import { formatPrice } from "./products";
 import { secret } from "./db";
+import { giftLabel } from "./gift";
 
 export const BLUE = "#1749b8";
 export const DEEP = "#0b2868";
@@ -67,7 +68,7 @@ export function renderOrderEmail(kind: EmailKind, order: Order, settings: StoreS
   }).join("");
 
   const gifts = order.gifts.length
-    ? `<div style="margin-top:18px;padding:14px 16px;border-radius:14px;background:${NEON};color:${INK};font-size:14px"><strong>Free gift${order.gifts.length > 1 ? "s" : ""} in your parcel:</strong> ${order.gifts.map((gift) => esc(gift.name)).join(", ")}</div>` : "";
+    ? `<div style="margin-top:18px;padding:14px 16px;border-radius:14px;background:${NEON};color:${INK};font-size:14px"><strong>Free gift${order.gifts.length > 1 ? "s" : ""} in your parcel:</strong> ${order.gifts.map((gift) => esc(giftLabel(gift) ?? gift.name)).join(", ")}</div>` : "";
 
   const deliveryLine = order.deliveryType === "park"
     ? `<strong style="color:${INK}">Park pickup</strong><br>${esc(order.parkName ?? "")}<br>${esc([order.city, order.state].filter(Boolean).join(", "))}`

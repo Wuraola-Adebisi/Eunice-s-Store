@@ -23,6 +23,7 @@ import ProductGallery from "../ProductGallery";
 import { Sticker, Stars } from "./Graphics";
 import { Price } from "../Price";
 import ProductAbout from "./ProductAbout";
+import { giftLabel } from "../../lib/gift";
 
 type Props = { product: ProductRecord; settings: StoreSettings; arrival: string; rating: { average: number; count: number } | null; addOns?: ProductRecord[]; boughtTogether?: boolean };
 
@@ -71,7 +72,7 @@ export default function BuyBox({ product, settings, arrival, rating, addOns = []
   const unavailable = product.availability === "outOfStock" || product.availability === "comingSoon";
   // What the same quantity would cost at full price, so a sale or pack saving can be shown against it.
   const fullKobo = (product.compareAtPriceKobo && product.compareAtPriceKobo > product.priceKobo ? product.compareAtPriceKobo : product.priceKobo) * qty;
-  const packs = packSizes(product, product.landing.gift?.name, settings.freeDelivery);
+  const packs = packSizes(product, giftLabel(product.landing.gift), settings.freeDelivery);
   const stockText = product.availability === "inStock" ? (typeof product.stock === "number" && product.stock <= LOW_STOCK ? `Only ${product.stock} left` : "In stock") : product.availability === "comingSoon" ? "Coming soon" : "Sold out";
 
   function add() {

@@ -95,6 +95,7 @@ function cleaned(draft: ProductRecord): ProductRecord {
   l.faqs = l.faqs.filter(([q, a]) => keep(q) && keep(a));
   if (l.specs) l.specs = l.specs.filter(([k, v]) => keep(k) && keep(v));
   if (!l.story.image) delete l.story.image;
+  if (l.statement && !l.statement.text.trim()) delete l.statement;
   if (l.intro) { l.intro.lines = l.intro.lines.filter(keep); if (!keep(l.intro.title)) delete l.intro; }
   if (l.problem) { l.problem.points = l.problem.points.filter((p) => keep(p.title)); if (!keep(l.problem.title) || !l.problem.points.length) delete l.problem; }
   if (l.different) { l.different.points = l.different.points.filter((p) => keep(p.title)); if (!keep(l.different.title) || !l.different.points.length) delete l.different; }
@@ -217,6 +218,8 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
       <Section title="Top of the page" hint="Headline, short line, choices like size or colour">
         <Text label="Headline" value={l.headline} onChange={(v) => L((x) => { x.headline = v; })} wide />
         <Area label="Line under the headline" value={l.subheadline} onChange={(v) => L((x) => { x.subheadline = v; })} rows={2} />
+        <Area label="Feeling line (band after the reviews)" rows={2} value={l.statement?.text ?? ""} onChange={(v) => L((x) => { x.statement = { ...(x.statement ?? {}), text: v }; })} hint="One or two sentences about how your buyer feels, shown big on the page colour. Leave empty to hide the band" />
+        {l.statement?.text && <Text label="Words to highlight in that line" value={l.statement.highlight} onChange={(v) => L((x) => { x.statement = { text: x.statement?.text ?? "", highlight: v || undefined }; })} hint="Copy a few words exactly from the line, for example We'll handle the rest." />}
         <Text label="Round sticker words" value={l.sticker} onChange={(v) => L((x) => { x.sticker = v; })} hint="Two short words, for example Soft landing" max={24} />
         <List<string> label="Quick selling points" hint="Short ticks under the headline" items={l.highlights} onChange={(items) => L((x) => { x.highlights = items; })} blank={() => ""} addLabel="Add a point" max={6}
           render={(s, set) => <input className="ed-input" value={s} onChange={(e) => set(e.target.value)} placeholder="Soft velvet" />} />
@@ -256,6 +259,7 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
         <Check label="Feeding bottle, teat or pacifier (Nigerian rules bar promoting these, so it is kept out of suggestions and extras)" checked={draft.noPromo} onChange={(v) => edit((d) => { d.noPromo = v || undefined; })} />
         <Csv label="Extras to offer in the buy box" values={draft.addOns ?? []} onChange={(v) => edit((d) => { d.addOns = v.map((x) => x.trim().toLowerCase()).filter(Boolean).slice(0, 3); })} hint="Up to 3 product addresses, separated by commas, for example dr-isla-milk-storage-bags. Shoppers tick them to add them at their own price. Hidden or sold-out ones are skipped" />
         <Text label="Why add this as an extra" value={draft.addOnNote} onChange={(v) => edit((d) => { d.addOnNote = v || undefined; })} hint="One short reason shown under this product when another page offers it as an extra, for example So no drop you pump goes to waste. Leave empty to use the tagline" wide />
+        {l.gift?.name && <Naira label="What the gift is worth (optional)" kobo={l.gift.worthKobo || undefined} optional onChange={(v) => L((x) => { x.gift = { ...(x.gift ?? { name: "" }), worthKobo: v || undefined }; })} hint="Its real price if bought alone. Shows as worth ₦X next to the gift. Leave empty if you are not sure" />}
         {l.gift?.name && <Photo label="Gift photo (optional)" value={l.gift.image} onChange={(url) => L((x) => { x.gift = { ...(x.gift ?? { name: "" }), image: url }; })} onRemove={() => L((x) => { if (x.gift) delete x.gift.image; })} />}
       </Section>
 

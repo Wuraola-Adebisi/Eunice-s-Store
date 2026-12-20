@@ -24,11 +24,13 @@ import TrustSection from "./sections/TrustSection";
 import PixelEvent from "../pixel/PixelEvent";
 import PerksStrip from "./PerksStrip";
 import RelatedSection from "./sections/RelatedSection";
+import StatementSection from "./sections/StatementSection";
 import SectionCta from "./SectionCta";
 import PageBanner from "./PageBanner";
 import RememberView from "../RememberView";
 import DiscoveryShelf from "../DiscoveryShelf";
 import type { MediaSlot } from "../../lib/landing-content";
+import { giftLabel } from "../../lib/gift";
 
 type Block = { id: string; theme: "white" | "soft" | "blue"; node: ReactNode; cta?: boolean };
 type Props = { product: ProductRecord; settings: StoreSettings; index: number; related?: ProductRecord[]; addOns?: ProductRecord[]; boughtTogether?: boolean };
@@ -43,7 +45,7 @@ export default async function LandingPage({ product, settings, related = [], add
   const rating = ratingSummary(product);
   const arrival = deliveryWindow(settings.deliveryDaysMin, settings.deliveryDaysMax);
   const faqs = pageFaqs(product, settings, productFaqs);
-  const packs = packSizes(product, landing.gift?.name, settings.freeDelivery);
+  const packs = packSizes(product, giftLabel(landing.gift), settings.freeDelivery);
 
   // The product's photos handed out down the page in turn, so each section has one and neighbours differ.
   const photos = [product.image, ...(product.galleryImages ?? [])];
@@ -59,6 +61,7 @@ export default async function LandingPage({ product, settings, related = [], add
     // then pick a pack, then the proof that paying first is safe, how ordering works and straight answers to what is left.
     { id: "details", cta: true, theme: "white", node: <UpCloseSection product={product} title={text("lp.detailsTitle")} /> },
     landing.reviews.length > 0 && { id: "reviews", cta: true, theme: "white", node: <ReviewsSection reviews={landing.reviews} rating={rating} alt={product.imageAlt} image={product.image} /> },
+    !!landing.statement?.text.trim() && { id: "statement", theme: "blue", node: <StatementSection text={landing.statement!.text} highlight={landing.statement!.highlight} /> },
     (landing.different?.points.length ?? 0) > 0 && { id: "different", cta: true, theme: "soft", node: <DifferentSection product={product} media={media("different", 3)} /> },
     landing.benefits.length > 0 && { id: "features", cta: true, theme: "white", node: <FeaturesSection product={product} title={text("lp.featuresTitle")} media={media("features", 1)} /> },
     landing.steps.length > 0 && { id: "how", cta: true, theme: "white", node: <HowItWorksSection product={product} media={media("how", 2)} /> },

@@ -1,10 +1,11 @@
 import type { ProductRecord } from "./cms";
 import type { StoreSettings } from "./settings";
 import { offersOf } from "./offers";
+import { giftLabel } from "./gift";
 
 /** The strip under the buy box: the product's own strengths first, then the offers. Anything without a real figure behind it is left out. */
 export function perksOf(product: ProductRecord, settings: StoreSettings, rating: { average: number; count: number } | null): string[] {
-  const offers = offersOf(product, product.landing.gift?.name, settings.freeDelivery).map((offer) => offer.short);
+  const offers = offersOf(product, giftLabel(product.landing.gift), settings.freeDelivery).map((offer) => offer.short);
   return [
     ...(product.landing.strip ?? []),
     ...offers,

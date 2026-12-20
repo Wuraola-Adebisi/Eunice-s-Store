@@ -1269,3 +1269,8 @@
   .lp-addon-img { width: 48px; height: 60px; }
   .lp-addon-price { grid-column: 3; }
 }
+
+/* Statement band: one big feeling line on the brand colour */
+.lp-statement { text-align: center; }
+.lp-statement p { max-width: 30ch; margin: 0 auto; font-size: clamp(1.45rem, 1.1rem + 1.6vw, 2.35rem); line-height: 1.3; font-weight: 600; letter-spacing: -.01em; color: var(--sec-ink); text-wrap: balance; }
+.lp-statement span { color: var(--neon); }

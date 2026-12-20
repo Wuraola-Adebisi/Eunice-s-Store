@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useStoreData, useText } from "./StoreData";
 import { offersOf } from "../lib/offers";
 import { PriceText } from "./Price";
+import { giftLabel } from "../lib/gift";
 
 export default function AnnouncementBar() {
   const { products } = useStoreData();
@@ -17,7 +18,7 @@ export default function AnnouncementBar() {
     const list: { text: string; href: string; cta: string }[] = [{ text: text(settings.freeDelivery ? "bar.free" : "bar.paid"), href: "/shipping", cta: text("bar.link") }];
     // A product page also mentions that product's own extra deal.
     const current = products.find((product) => pathname === `/shop/${product.id}`);
-    if (current) for (const offer of offersOf(current, current.gift?.name, settings.freeDelivery)) if (offer.kind !== "delivery") list.push({ text: `${current.name}: ${offer.short}`, href: "#buy", cta: "See it" });
+    if (current) for (const offer of offersOf(current, giftLabel(current.gift), settings.freeDelivery)) if (offer.kind !== "delivery") list.push({ text: `${current.name}: ${offer.short}`, href: "#buy", cta: "See it" });
     return list;
   }, [products, pathname, settings.freeDelivery, text]);
   const [index, setIndex] = useState(0);

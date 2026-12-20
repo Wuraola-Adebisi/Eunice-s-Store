@@ -1,4 +1,5 @@
 import { formatPrice, type PackOffer, type StoreProduct } from "./products";
+import { lowerFirst } from "./gift";
 
 type OfferKind = "free-unit" | "delivery" | "gift" | "bundle";
 export type Offer = { kind: OfferKind; units: number; title: string; short: string };
@@ -61,7 +62,7 @@ export function offersOf(product: OfferProduct, giftName?: string, freeDeliveryE
   const every = product.freeUnitEvery ?? 0;
   if (every > 1) list.push({ kind: "free-unit", units: every, title: `Buy ${every - 1}, get 1 free`, short: `Buy ${every - 1}, get 1 free` });
   const gift = product.giftMinUnits ?? 0;
-  if (gift > 0 && giftName) list.push({ kind: "gift", units: gift, title: "A free gift", short: gift === 1 ? `Free ${giftName.toLowerCase()}` : `Buy ${gift}, get a free ${giftName.toLowerCase()}` });
+  if (gift > 0 && giftName) list.push({ kind: "gift", units: gift, title: "A free gift", short: gift === 1 ? `Free ${lowerFirst(giftName)}` : `Buy ${gift}, get a free ${lowerFirst(giftName)}` });
   return list;
 }
 
@@ -78,7 +79,7 @@ function packOffersOf(product: OfferProduct, packs: PackOffer[], giftName?: stri
   const every = product.freeUnitEvery ?? 0;
   if (every > 1) list.push({ kind: "free-unit", units: every, title: `Buy ${every - 1}, get 1 free`, short: `Buy ${every - 1}, get 1 free` });
   const gift = packs.find((pack) => pack.gift)?.units ?? 0;
-  if (gift > 0 && giftName) list.push({ kind: "gift", units: gift, title: "A free gift", short: gift === 1 ? `Free ${giftName.toLowerCase()}` : `Buy ${gift}, get a free ${giftName.toLowerCase()}` });
+  if (gift > 0 && giftName) list.push({ kind: "gift", units: gift, title: "A free gift", short: gift === 1 ? `Free ${lowerFirst(giftName)}` : `Buy ${gift}, get a free ${lowerFirst(giftName)}` });
   return list;
 }
 

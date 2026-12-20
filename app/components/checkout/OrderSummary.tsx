@@ -3,6 +3,7 @@ import { formatPrice } from "../../lib/products";
 import type { PricedCart } from "../../lib/pricing";
 import { useCurrency } from "../CurrencyProvider";
 import type { useDiscount } from "./useDiscount";
+import { giftLabel } from "../../lib/gift";
 
 type Props = { priced: PricedCart; discount: ReturnType<typeof useDiscount> };
 
@@ -28,7 +29,7 @@ export default function OrderSummary({ priced, discount }: Props) {
           <strong>{formatPrice(line.totalKobo)}</strong>
         </div>
       ))}
-      {priced.gifts.length > 0 && <p className="summary-gifts">Free gift: {priced.gifts.map((gift) => gift.name).join(", ")}</p>}
+      {priced.gifts.length > 0 && <p className="summary-gifts">Free gift: {priced.gifts.map((gift) => giftLabel(gift)).join(", ")}</p>}
       {priced.discountKobo > 0 && <div className="checkout-order-line summary-saved"><span>Discount ({priced.discountCode}) <button type="button" className="text-link" onClick={discount.clear}>Remove</button></span><strong>-{formatPrice(priced.discountKobo)}</strong></div>}
       <div className="checkout-order-line"><span>Delivery</span><strong>{feeText}</strong></div>
       <div className="checkout-order-total"><span>Total</span><strong>{formatPrice(priced.totalKobo)}</strong></div>
