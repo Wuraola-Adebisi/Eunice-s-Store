@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
       { source: "/shop/cold-press-juicer", destination: "/shop/cherry-shoulder-bag", permanent: false },
       { source: "/shop/retro-runner-sneakers", destination: "/shop/dr-isla-wearable-breast-pump", permanent: false },
       { source: "/shop/roomba-robot-vacuum", destination: "/shop/dr-isla-wearable-breast-pump", permanent: false },
+      { source: "/shop/mamijoy-milk-storage-bags", destination: "/shop/dr-isla-milk-storage-bags", permanent: true },
+      { source: "/shop/lansinoh-wearable-breast-pump", destination: "/shop/dr-isla-wearable-breast-pump", permanent: false },
+      { source: "/shop/glass-feeding-bottle", destination: "/shop", permanent: false },
     ];
   },
   async headers() {

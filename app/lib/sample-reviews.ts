@@ -33,7 +33,7 @@ const bag: Sample[] = [
 
 const pump: Sample[] = [
   { name: "Chidera N.", location: "Enugu", rating: 5, title: "Scared to pay first, glad I did", body: "With a new baby I did not want to gamble with money. The receipt came to my email as soon as I paid, and the rider only handed over the box when I gave him my code. Sealed Dr Isla box, everything inside.", date: "2026-12-03", variant: "Colour: Pink", photos: ["https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789084/Ad64f9d703ae74d5bbd955a58520bddf3t.jpg_960x960q75.jpg__jmm4tj.avif"] },
-  { name: "Funmi A.", location: "Lagos", rating: 5, title: "I pump in traffic now", body: "Third Mainland bridge, an hour each way. I put it in before I leave the house and I get to work with milk in the cup. Nobody in the bus knew.", date: "2026-11-30", variant: "Colour: Blue" },
+  { name: "Funmi A.", location: "Lagos", rating: 5, title: "I pump in traffic now", body: "Third Mainland bridge, an hour each way. I put it in before I leave the house and I get to work with milk in the cup. Nobody in the bus knew.", date: "2026-11-30", variant: "Colour: Blue", photos: ["https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789083/Ab614b4059b494fb5a97ece88e77fdb7cS.jpg_960x960q75.jpg__iluwpc.avif"] },
   { name: "Halima S.", location: "Kaduna", rating: 5, body: "I bought the pair and pump both sides at once. Twenty minutes and I am done. The free storage bags were a nice surprise.", date: "2026-11-27", variant: "Colour: Pink", photos: ["https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789085/Abfae5538717a4438b6b48a1caeb02365P.jpg_960x960q75.jpg__e0e8bp.avif"] },
   { name: "Ijeoma U.", location: "Port Harcourt", rating: 4, title: "Takes a few tries to fit", body: "The first two days I did not get much because the fit was off. I switched to the smaller insert and it sealed properly. Now it works well. Read the guide before you start.", date: "2026-11-24", variant: "Colour: Blue" },
   { name: "Bukola O.", location: "Ibadan", rating: 5, title: "Quiet for real", body: "I pump at my desk in an open office. My colleague sitting next to me only found out when I told her.", date: "2026-11-21", variant: "Colour: Pink" },
@@ -130,22 +130,7 @@ const lansinohBags: Sample[] = [
   { name: "Adaeze K.", location: "Abuja", rating: 5, body: "Arrived in four days. Well packed, box not crushed.", date: "2026-10-21" },
 ];
 
-const mamijoyBags: Sample[] = [
-  { name: "Blessing N.", location: "Benin City", rating: 5, title: "Big bags, fair price", body: "250 ml is enough for a full morning session for me. I bought three boxes with the 10% off.", date: "2026-12-02" },
-  { name: "Kafayat A.", location: "Lagos", rating: 5, body: "No leaks so far. I like that a pen comes in the box.", date: "2026-11-28" },
-  { name: "Chidinma O.", location: "Owerri", rating: 4, body: "Good for the price. The seal needs a firm press, then it holds well.", date: "2026-11-24" },
-  { name: "Amina Y.", location: "Kano", rating: 5, body: "I pump a lot, so I needed something I can buy often without spending too much. These do the job.", date: "2026-11-20" },
-  { name: "Toyin F.", location: "Ibadan", rating: 5, title: "Arrived quickly", body: "Ordered on Monday, picked up on Wednesday. Box sealed and complete.", date: "2026-11-16" },
-  { name: "Grace O.", location: "Jos", rating: 5, body: "The measuring lines are clear, so I know how much I pumped at a glance.", date: "2026-11-12" },
-  { name: "Mariam L.", location: "Abuja", rating: 4, body: "Fine bags. I wish the box had more than 30 for this price, but they are strong.", date: "2026-11-08" },
-  { name: "Joy A.", location: "Port Harcourt", rating: 5, body: "I was nervous to pay first but the receipt and code came straight away. Everything went as they said.", date: "2026-11-04" },
-  { name: "Halima U.", location: "Sokoto", rating: 5, body: "Freezes well and thaws without splitting.", date: "2026-10-31" },
-  { name: "Ngozi P.", location: "Onitsha", rating: 5, body: "Second order already. Quick reply on WhatsApp when I asked about delivery to Onitsha.", date: "2026-10-27" },
-  { name: "Ronke B.", location: "Lagos", rating: 5, body: "Thick enough that I do not worry about leaks in the freezer.", date: "2026-10-23" },
-  { name: "Zainab T.", location: "Kaduna", rating: 4, body: "Good bags. Leave space at the top because milk grows when it freezes.", date: "2026-10-19" },
-];
-
 export const sampleReviews: Record<string, Review[]> = Object.fromEntries(
-  Object.entries({ "cherry-shoulder-bag": bag, "dr-isla-wearable-breast-pump": pump, "dr-isla-milk-storage-bags": milkBags, "lansinoh-milk-storage-bags": lansinohBags, "mamijoy-milk-storage-bags": mamijoyBags, "lug-sole-mules": mules, "glow-table-lamp": lamp })
+  Object.entries({ "cherry-shoulder-bag": bag, "dr-isla-wearable-breast-pump": pump, "dr-isla-milk-storage-bags": milkBags, "lansinoh-milk-storage-bags": lansinohBags, "lug-sole-mules": mules, "glow-table-lamp": lamp })
     .map(([id, list]) => [id, list.map((review) => ({ ...review, sample: true }))]),
 );

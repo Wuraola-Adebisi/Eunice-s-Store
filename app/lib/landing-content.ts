@@ -119,11 +119,6 @@ export const landingContent: Record<string, LandingContent> = {
   },
   "dr-isla-wearable-breast-pump": {
     statement: { text: "Feeding your baby shouldn't put the rest of your life on hold. Pump on the way to work, at your desk or at a party. We'll handle the rest.", highlight: "We'll handle the rest." },
-    banners: [
-      { src: "/products/banners/pump-on-the-move.jpg", phoneSrc: "/products/banners/pump-on-the-move-phone.jpg", alt: "Pump on the way. Nobody will know. A mum walking with her pram while the pump works under her top.", after: "details", link: "buy" },
-      { src: "/products/banners/pump-the-pair.jpg", phoneSrc: "/products/banners/pump-the-pair-phone.jpg", alt: "Both sides at once. Half the time. Buy the pair and get a free box of 30 storage bags.", after: "how", link: "buy" },
-      { src: "/products/banners/pump-paying-first.jpg", phoneSrc: "/products/banners/pump-paying-first-phone.jpg", alt: "Paying first? Your parcel only comes out with your 4-digit delivery code.", after: "know", link: "none" },
-    ],
     seo: {
       title: "Wearable Breast Pump: price in Nigeria | Hands free, quiet, cordless",
       description: "Buy the Dr Isla wearable breast pump online in Nigeria. Cordless, fits in your bra, 4 modes, 12 levels, USB-C charging. Free delivery to Lagos, Abuja, Ibadan and every state.",
@@ -183,9 +178,6 @@ export const landingContent: Record<string, LandingContent> = {
   },
   "dr-isla-milk-storage-bags": {
     statement: { text: "Feeding your baby shouldn't put the rest of your life on hold. Pump on the way to work, at your desk or at a party. We'll handle the rest.", highlight: "We'll handle the rest." },
-    banners: [
-      { src: "/products/banners/bags-every-drop.jpg", phoneSrc: "/products/banners/bags-every-drop-phone.jpg", alt: "Every drop. Sealed and dated. Breast milk storage bags with two zips and a write-on label.", after: "details", link: "buy" },
-    ],
     seo: {
       title: "Breast Milk Storage Bags: price in Nigeria | 30 bags, 250 ml",
       description: "Buy Dr Isla breast milk storage bags online in Nigeria. 30 pre-sterilised 250 ml bags with double zip seal and write-on label. Free delivery across Nigeria.",
@@ -236,54 +228,6 @@ export const landingContent: Record<string, LandingContent> = {
       ["Will they leak?", "Each bag has two zips. Press both closed from one end to the other. If a bag from us leaks when sealed properly, send us a photo on WhatsApp and we replace the box."],
       ["How long can I keep breast milk?", "General guidance is about 4 hours at room temperature, up to 4 days in the fridge and about 6 months in a freezer. Ask your doctor or midwife for advice for your baby."],
       ["Can I reuse a bag?", "No. They are pre-sterilised for one use. Reusing them can let germs in."],
-    ],
-  },
-  "lansinoh-wearable-breast-pump": {
-    statement: { text: "Feeding your baby shouldn't put the rest of your life on hold. Pump on the way to work, at your desk or at a party. We'll handle the rest.", highlight: "We'll handle the rest." },
-    seo: {
-      title: "Lansinoh Wearable Breast Pump: price in Nigeria | Double, hands free",
-      description: "Buy the original Lansinoh wearable double breast pump online in Nigeria. Hands free, cordless, 8 suction levels, 4 flange sizes. Free delivery across Nigeria.",
-    },
-    headline: "Both sides. No wires. A name you know.",
-    sticker: "Original",
-    art: "cushion",
-    subheadline: "Lansinoh's double wearable pump. Two cordless pumps sit in your bra, so you finish both sides at once and keep your hands free.",
-    highlights: ["Pumps both sides at once", "4 flange sizes in the box", "Only 3 parts to wash"],
-    strip: ["Lansinoh", "Double", "Hands free", "Cordless", "8 levels", "4 flange sizes", "3 parts to clean", "BPA free"],
-    options: [],
-    different: { title: "Why mums choose Lansinoh", intro: "For the mum who wants the brand her midwife knows, and a pump for both sides in one box.", points: [
-      { title: "Two pumps in the box", body: "Both sides at once, so a session takes about half the time." },
-      { title: "A fit for more bodies", body: "21, 25, 28 and 30.5 mm flanges come in the box, so most mums find their size without buying extras." },
-      { title: "Settings that copy your baby", body: "3 pumping styles and 8 suction levels, with a gentle start that helps milk flow before stronger pumping." },
-      { title: "Less washing", body: "Only 3 parts to clean, and they are dishwasher safe." },
-    ] },
-    specs: [["Brand", "Lansinoh"], ["Type", "Double wearable electric pump"], ["Pumping styles", "3"], ["Suction levels", "8, up to 280 mmHg"], ["Battery", "Rechargeable, up to 8 sessions per charge"], ["Cups", "2 x 8 oz (about 240 ml)"], ["Flanges", "21, 25, 28 and 30.5 mm, two of each"], ["Cleaning", "3 parts, dishwasher safe"], ["In the box", "2 pump hubs, 2 cups, 8 flanges, 2 diaphragms, 2 charging cords, carry bag"]],
-    about: {
-      body: "The Lansinoh wearable double pump is two cordless electric pumps that sit inside your bra, one for each side. There are no tubes and nothing to hold.\n\nChoose from 3 pumping styles and 8 suction levels. Four flange sizes come in the box, so you can find a comfortable fit from day one. A full charge lasts up to 8 sessions.",
-      note: "Every body is different. If pumping hurts, lower the level or try another flange size, and talk to your midwife or doctor if the pain continues.",
-      details: ["2 wearable pumps", "8 oz cups", "3 pumping styles", "8 suction levels", "4 flange sizes", "Up to 8 sessions per charge", "BPA free"],
-      care: ["Wash the parts that touch milk after every use, by hand or in the dishwasher", "Sterilise those parts before the first use", "Never put the pump hub in water"],
-    },
-    benefitsTitle: "What it changes",
-    benefits: [
-      { title: "Half the time", body: "Both sides at once, every session.", icon: "sun" },
-      { title: "A fit that works", body: "Four flange sizes, so the fit is right for you.", icon: "heart" },
-      { title: "Back to work ready", body: "Pump at your desk with nothing on show.", icon: "eye" },
-      { title: "Easy to keep clean", body: "Three parts, dishwasher safe.", icon: "shield" },
-    ],
-    story: { title: "The premium choice", body: "If you want a pump from a name mums have trusted for decades, this is it. Add Lansinoh storage bags and you are set.", image: "/products/lansinoh-bags/6.jpg" },
-    stepsTitle: "How to use it",
-    steps: [
-      { title: "Charge and wash", body: "Charge both pumps fully, then wash and sterilise the parts that touch milk." },
-      { title: "Find your flange", body: "Try the sizes in the box. Your nipple should move freely without rubbing." },
-      { title: "Pump both sides", body: "Fit one in each side of your bra, start gently and adjust the level." },
-    ],
-    reviews: [],
-    faqs: [
-      ["Is it original Lansinoh?", "Yes. It comes in the sealed Lansinoh box with every part on this page. If what arrives is not original, you get your money back."],
-      ["Why does it cost more than the Dr Isla pump?", "This is two pumps from Lansinoh, with 4 flange sizes and bigger cups. The Dr Isla pump is one pump at a lower price. Both pump hands free. Pick the one that fits your budget and your comfort."],
-      ["Which flange size do I need?", "Four sizes come in the box. Your nipple should move freely in the tunnel without rubbing. If you are not sure, send us a message on WhatsApp and we will walk you through it."],
-      ["Does it hurt?", "It should not. Start on a low level and go up slowly. If it pinches, try another flange size. Pain that does not go away is a reason to talk to your midwife or doctor."],
     ],
   },
   "lansinoh-milk-storage-bags": {
@@ -338,43 +282,6 @@ export const landingContent: Record<string, LandingContent> = {
       ["How long can I keep breast milk?", "General guidance is about 4 hours at room temperature, up to 4 days in the fridge and about 6 months in a freezer. Ask your doctor or midwife for advice for your baby."],
     ],
   },
-  "mamijoy-milk-storage-bags": {
-    statement: { text: "Feeding your baby shouldn't put the rest of your life on hold. Pump on the way to work, at your desk or at a party. We'll handle the rest.", highlight: "We'll handle the rest." },
-    seo: {
-      title: "Mamijoy Breast Milk Storage Bags: price in Nigeria | 250 ml",
-      description: "Buy Mamijoy breast milk storage bags online in Nigeria. 30 sterilised 250 ml bags, BPA free, leak-proof, pen included. Free delivery across Nigeria.",
-    },
-    headline: "More room for every pump.",
-    sticker: "250 ml",
-    art: "cushion",
-    subheadline: "Large 250 ml bags with a leak-proof seal and a pen in the box, at a price that makes stocking up easy.",
-    highlights: ["250 ml bags", "Leak-proof seal", "Pen in the box"],
-    strip: ["30 bags", "250 ml each", "Sterilised", "Leak proof", "BPA free", "Pen included"],
-    options: [],
-    specs: [["Brand", "Mamijoy"], ["In the box", "30 bags and a pen"], ["Size", "250 ml per bag"], ["Material", "Food-grade, BPA free"], ["Sterilised", "Yes"], ["Seal", "Leak-proof zip"]],
-    about: {
-      body: "A box of 30 Mamijoy breast milk storage bags. Each one holds up to 250 ml, so one bag takes a full session for most mums.\n\nThe bags are sterilised before packing, BPA free and close with a leak-proof seal. Write the date with the pen in the box.",
-      details: ["30 bags per box", "250 ml each", "Sterilised", "Leak-proof seal", "Pen included", "BPA free"],
-      care: ["Single use only", "Leave a little space at the top, as milk expands when frozen", "Thaw in the fridge or in a bowl of warm water, never in the microwave"],
-    },
-    benefitsTitle: "What you get",
-    benefits: [
-      { title: "Big bags", body: "250 ml, so a full session fits in one bag.", icon: "layers" },
-      { title: "Easy on the pocket", body: "Stock up with the pack of three for 10% off.", icon: "heart" },
-    ],
-    story: { title: "Stock up without stress", body: "Bags run out faster than you think. Buy three boxes and save 10%.", image: "/products/mamijoy-bags/1.jpg" },
-    stepsTitle: "How to use them",
-    steps: [
-      { title: "Fill", body: "Pour in your milk, leaving a little space at the top." },
-      { title: "Seal and label", body: "Close the seal and write the date with the pen." },
-      { title: "Freeze flat", body: "Lay it flat to freeze, then stack upright." },
-    ],
-    reviews: [],
-    faqs: [
-      ["How is this different from the Dr Isla bags?", "Both hold 250 ml. The Dr Isla bags have a double zip and a stand-up base. The Mamijoy bags are a simple, lower priced option for mums who use a lot of bags."],
-      ["How long can I keep breast milk?", "General guidance is about 4 hours at room temperature, up to 4 days in the fridge and about 6 months in a freezer. Ask your doctor or midwife for advice for your baby."],
-    ],
-  },
   "baby-pacifier": {
     seo: { title: "Baby Pacifier: price in Nigeria", description: "Buy a soft silicone baby pacifier online in Nigeria. Comes with a cover. Free delivery across Nigeria." },
     headline: "A little calm, when you need it.",
@@ -387,25 +294,6 @@ export const landingContent: Record<string, LandingContent> = {
     benefits: [
       { title: "Gentle on gums", body: "Soft, food-grade silicone.", icon: "heart" },
       { title: "Clean in your bag", body: "A cover keeps the teat clean when you are out.", icon: "shield" },
-    ],
-    story: { title: "", body: "" },
-    stepsTitle: "How to use it",
-    steps: [],
-    reviews: [],
-    faqs: [],
-  },
-  "glass-feeding-bottle": {
-    seo: { title: "Glass Baby Feeding Bottle: price in Nigeria", description: "Buy a glass baby feeding bottle online in Nigeria. Soft silicone teat, easy to sterilise. Free delivery across Nigeria." },
-    headline: "Feed from glass. Clean it with ease.",
-    sticker: "Glass",
-    art: "cushion",
-    subheadline: "A glass feeding bottle with a soft silicone teat, for expressed milk or formula. Glass does not hold smells and is easy to sterilise.",
-    highlights: ["Glass body", "Soft silicone teat", "Easy to sterilise"],
-    options: [],
-    benefitsTitle: "What you get",
-    benefits: [
-      { title: "Easy to keep clean", body: "Glass does not hold smells or stains.", icon: "shield" },
-      { title: "Gentle teat", body: "Soft silicone that is kind to small mouths.", icon: "heart" },
     ],
     story: { title: "", body: "" },
     stepsTitle: "How to use it",

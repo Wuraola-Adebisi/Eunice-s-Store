@@ -59,9 +59,10 @@ export default async function LandingPage({ product, settings, related = [], add
   const blocks: (Block | false)[] = [
     // The order follows how people decide: see it up close, hear from buyers, see why it is worth it and how it is used,
     // then pick a pack, then the proof that paying first is safe, how ordering works and straight answers to what is left.
+    // The feeling line comes straight after the buy box, before any detail.
+    !!landing.statement?.text.trim() && { id: "statement", theme: "blue", node: <StatementSection text={landing.statement!.text} highlight={landing.statement!.highlight} /> },
     { id: "details", cta: true, theme: "white", node: <UpCloseSection product={product} title={text("lp.detailsTitle")} /> },
     landing.reviews.length > 0 && { id: "reviews", cta: true, theme: "white", node: <ReviewsSection reviews={landing.reviews} rating={rating} alt={product.imageAlt} image={product.image} /> },
-    !!landing.statement?.text.trim() && { id: "statement", theme: "blue", node: <StatementSection text={landing.statement!.text} highlight={landing.statement!.highlight} /> },
     (landing.different?.points.length ?? 0) > 0 && { id: "different", cta: true, theme: "soft", node: <DifferentSection product={product} media={media("different", 3)} /> },
     landing.benefits.length > 0 && { id: "features", cta: true, theme: "white", node: <FeaturesSection product={product} title={text("lp.featuresTitle")} media={media("features", 1)} /> },
     landing.steps.length > 0 && { id: "how", cta: true, theme: "white", node: <HowItWorksSection product={product} media={media("how", 2)} /> },

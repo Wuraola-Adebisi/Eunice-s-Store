@@ -115,14 +115,14 @@ export const products: StoreProduct[] = [
     priceKobo: 5800000,
     currency: "NGN",
     category: "Mum and baby",
-    image: "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789083/Ab614b4059b494fb5a97ece88e77fdb7cS.jpg_960x960q75.jpg__iluwpc.avif",
-    imageAlt: "The Dr Isla wearable breast pump in pink, with its digital display on top",
+    // Product shots from the seller. The two pump-and-box shots are only 220 px, so they sit last until bigger copies come.
+    image: "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789084/S99cf5c03fc274578a81663e95ecd0a08Y_tynnvj.avif",
+    imageAlt: "What comes in the Dr Isla wearable breast pump box: the pump, two breast shield adapters, two duckbill valves, a bag, a USB-C cable and the manual",
     galleryImages: [
-      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789084/S99cf5c03fc274578a81663e95ecd0a08Y_tynnvj.avif",
       "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789084/Sda09cc6b95c84141bd008b18d31655bdg_ldrwry.avif",
-      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789084/A065b46d2aa5e4e73b7a38372e05238f6z.jpg_960x960q75.jpg__uo32ac.avif",
-      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789083/A9554e51e76594f3eab6f07ca4b8fb0ffZ.jpg_960x960q75.jpg__o6jhfu.avif",
       "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789085/Sa2536b5d7614440cbf69d033aa8de54ah_pxvbvg.avif",
+      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789083/Sc6295f10dc504d94a1bfd3395a7abef5Z.jpg_220x220q75.jpg__dod9e6.avif",
+      "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789085/S6f28bf7757464d1caddbeba6205803d5e.jpg_220x220q75.jpg__sxbjlq.avif",
     ],
     // ac_none takes the sound out of the video itself, so it stays silent even when opened full screen.
     videos: ["https://res.cloudinary.com/dnkfg07ov/video/upload/ac_none/v1797789141/0ad1c5d6-8fd4-47d3-9b01-dc00eb241a54-h265-hd_rkbuw5.mp4"],
@@ -133,7 +133,7 @@ export const products: StoreProduct[] = [
     isNew: true,
     // Two pumps means both sides at once. The pair saves money and comes with a free box of storage bags.
     packs: [{ units: 1 }, { units: 2, saveKobo: 1000000, gift: true }],
-    addOns: ["dr-isla-milk-storage-bags", "lansinoh-milk-storage-bags", "mamijoy-milk-storage-bags"],
+    addOns: ["dr-isla-milk-storage-bags", "lansinoh-milk-storage-bags"],
   },
   {
     id: "dr-isla-milk-storage-bags",
@@ -157,27 +157,6 @@ export const products: StoreProduct[] = [
     packs: [{ units: 1 }, { units: 3, saveKobo: 150000, gift: true }],
   },
   {
-    id: "lansinoh-wearable-breast-pump",
-    name: "Lansinoh Wearable Breast Pump (Double)",
-    tagline: "Lansinoh's hands-free pump for both sides, with 4 flange sizes in the box.",
-    description: "Lansinoh's double wearable electric breast pump: two cordless hubs with 8 oz cups, 3 pumping styles, 8 suction levels and 4 flange sizes.",
-    // Hidden until stock from a genuine Lansinoh source is in hand and real photos are added. The photo is a stand-in
-    // (it shows a different Lansinoh pump). Placeholder price. Set the real one in admin.
-    published: false,
-    priceKobo: 39500000,
-    currency: "NGN",
-    category: "Mum and baby",
-    image: "/products/lansinoh-bags/6.jpg",
-    imageAlt: "Lansinoh breast pump",
-    isFeatured: false,
-    availability: "inStock",
-    tone: "lilac",
-    palette: "baby-blue",
-    isNew: true,
-    // It is already a pair, so there is no pack. Storage bags are offered as an extra instead.
-    addOns: ["lansinoh-milk-storage-bags", "dr-isla-milk-storage-bags"],
-  },
-  {
     id: "lansinoh-milk-storage-bags",
     addOnNote: "Double zip seal, and they freeze flat to save space.",
     name: "Lansinoh Breastmilk Storage Bags",
@@ -196,46 +175,6 @@ export const products: StoreProduct[] = [
     palette: "baby-blue",
     isNew: true,
     packs: [{ units: 1 }, { units: 2, savePercent: 10 }],
-  },
-  {
-    id: "mamijoy-milk-storage-bags",
-    addOnNote: "Bigger 250 ml bags for long pumping sessions.",
-    name: "Mamijoy Breast Milk Storage Bags",
-    tagline: "Big 250 ml bags at an easy price, for mums who pump a lot.",
-    description: "A box of 30 sterilised 250 ml breast milk storage bags with a leak-proof seal, BPA free, with a pen in the box.",
-    // Placeholder price. Set the real one in admin.
-    priceKobo: 550000,
-    currency: "NGN",
-    category: "Mum and baby",
-    image: "/products/mamijoy-bags/1.jpg",
-    imageAlt: "A box of Mamijoy breast milk storage bags with a pen",
-    isFeatured: false,
-    availability: "inStock",
-    tone: "sky",
-    palette: "baby-blue",
-    isNew: true,
-    packs: [{ units: 1 }, { units: 3, savePercent: 10 }],
-  },
-  {
-    id: "glass-feeding-bottle",
-    name: "Glass Baby Feeding Bottle",
-    tagline: "Warm the milk you stored and feed from glass, with a soft, slow-flow teat.",
-    description: "A glass feeding bottle with a soft silicone teat, for expressed milk or formula.",
-    // Hidden until real photos, sizes and a price are added in admin. The photo is only a stand-in.
-    published: false,
-    priceKobo: 950000,
-    currency: "NGN",
-    category: "Mum and baby",
-    image: "https://res.cloudinary.com/dnkfg07ov/image/upload/v1797789083/A9554e51e76594f3eab6f07ca4b8fb0ffZ.jpg_960x960q75.jpg__o6jhfu.avif",
-    imageAlt: "A baby feeding bottle filled with breast milk",
-    isFeatured: false,
-    availability: "inStock",
-    tone: "sky",
-    palette: "baby-blue",
-    isNew: true,
-    // Nigerian rules (NAFDAC 2019) bar discounts, tie-in sales and promotion of feeding bottles, teats and pacifiers.
-    // So this one has no packs and no extras, and is never suggested or offered as an extra. Keep it out of ads too.
-    noPromo: true,
   },
   {
     id: "baby-pacifier",
