@@ -24,11 +24,11 @@ import { Sticker, Stars } from "./Graphics";
 import { Price } from "../Price";
 import ProductAbout from "./ProductAbout";
 
-type Props = { product: ProductRecord; settings: StoreSettings; arrival: string; rating: { average: number; count: number } | null; addOns?: ProductRecord[] };
+type Props = { product: ProductRecord; settings: StoreSettings; arrival: string; rating: { average: number; count: number } | null; addOns?: ProductRecord[]; boughtTogether?: boolean };
 
 const needsChoice = (name: string) => /size/i.test(name);
 
-export default function BuyBox({ product, settings, arrival, rating, addOns = [] }: Props) {
+export default function BuyBox({ product, settings, arrival, rating, addOns = [], boughtTogether = false }: Props) {
   const { addItem, openDrawer } = useCart();
   const options = product.landing.options;
   const [qty, setQty] = useState(1);
@@ -150,7 +150,7 @@ export default function BuyBox({ product, settings, arrival, rating, addOns = []
         )}
         {error && <p className="lp-error" role="alert">{error}</p>}
 
-        {!unavailable && <AddOns items={addOns} picked={extras} onToggle={toggleExtra} />}
+        {!unavailable && <AddOns items={addOns} picked={extras} onToggle={toggleExtra} boughtTogether={boughtTogether} />}
 
         <div className="lp-buy-row" data-buy-row>
           <QtyStepper qty={qty} onChange={pickPack} max={stockLimit(product)} compact />

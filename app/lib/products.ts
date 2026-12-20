@@ -54,6 +54,8 @@ export type StoreProduct = {
    * Each one is added to the cart at its own price. Hidden ones and sold-out ones are skipped.
    */
   addOns?: string[];
+  /** Why someone would add this product as an extra, shown under its name in another product's buy box. Falls back to the tagline. */
+  addOnNote?: string;
   /**
    * True for feeding bottles, teats and pacifiers. Nigerian rules (NAFDAC 2019) bar promoting them, so they are left out of
    * suggestions, "you might like" shelves, extras and offers. They can still be bought from their own page and the shop.
@@ -135,6 +137,7 @@ export const products: StoreProduct[] = [
   },
   {
     id: "dr-isla-milk-storage-bags",
+    addOnNote: "So no drop you pump goes to waste.",
     name: "Dr Isla Breast Milk Storage Bags",
     tagline: "Every drop you pumped, sealed, labelled and safe in the freezer.",
     description: "A box of 30 pre-sterilised 250 ml breast milk storage bags with a double zip seal, a write-on label, a measuring scale and a pen in the box.",
@@ -176,6 +179,7 @@ export const products: StoreProduct[] = [
   },
   {
     id: "lansinoh-milk-storage-bags",
+    addOnNote: "Double zip seal, and they freeze flat to save space.",
     name: "Lansinoh Breastmilk Storage Bags",
     tagline: "The bags hospitals and mums trust, now delivered to your door.",
     description: "A box of 50 pre-sterilised Lansinoh breastmilk storage bags, 180 ml each, with a double zip seal, a write-on label and a pour spout.",
@@ -195,6 +199,7 @@ export const products: StoreProduct[] = [
   },
   {
     id: "mamijoy-milk-storage-bags",
+    addOnNote: "Bigger 250 ml bags for long pumping sessions.",
     name: "Mamijoy Breast Milk Storage Bags",
     tagline: "Big 250 ml bags at an easy price, for mums who pump a lot.",
     description: "A box of 30 sterilised 250 ml breast milk storage bags with a leak-proof seal, BPA free, with a pen in the box.",

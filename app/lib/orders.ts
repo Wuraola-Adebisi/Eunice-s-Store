@@ -136,3 +136,24 @@ export async function recordWebhookEvent(eventId: string) {
 export async function forgetWebhookEvent(eventId: string) {
   await getDb().prepare("DELETE FROM webhook_events WHERE id = ?").bind(eventId).run();
 }
+
+/** How many real orders (paid, shipped or delivered) must hold both items before we call them "Frequently bought together". */
+export const BOUGHT_TOGETHER_MIN = 10;
+
+/**
+ * True only when every given extra has been bought in the same order as the product at least BOUGHT_TOGETHER_MIN times.
+ * Any database problem counts as "not yet", so the page falls back to plain wording.
+ */
+export async function boughtTogether(productId: string, extraIds: string[]): Promise<boolean> {
+  if (!extraIds.length) return false;
+  try {
+    const sql = `SELECT COUNT(*) AS n FROM orders o WHERE o.status IN ('paid', 'shipped', 'delivered')
+      AND EXISTS (SELECT 1 FROM json_each(o.items_json) WHERE json_extract(value, '$.productId') = ?1)
+      AND EXISTS (SELECT 1 FROM json_each(o.items_json) WHERE json_extract(value, '$.productId') = ?2)`;
+    const db = getDb();
+    const counts = await Promise.all(extraIds.map((id) => db.prepare(sql).bind(productId, id).first<{ n: number }>()));
+    return counts.every((row) => (row?.n ?? 0) >= BOUGHT_TOGETHER_MIN);
+  } catch {
+    return false;
+  }
+}

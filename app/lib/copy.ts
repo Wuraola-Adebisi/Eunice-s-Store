@@ -19,6 +19,7 @@ export const COPY_FIELDS: CopyField[] = [
   { key: "home.trust3Text", group: "Homepage three promises", label: "Third, sentence", value: "Message us before or after you order." },
   { key: "home.discoverTitle", group: "Homepage discovery shelf", label: "Heading", value: "Find your next favourite" },
   { key: "home.discoverLead", group: "Homepage discovery shelf", label: "Sentence", value: "Picked with you in mind. The more you look around, the better these get.", long: true },
+  { key: "lp.relatedTitle", group: "Product page headings", label: "Related products heading (mum and baby pages say \"More for you and baby\")", value: "You may also like" },
   { key: "lp.discoverTitle", group: "Product page headings", label: "Keep exploring shelf at the bottom", value: "Keep exploring" },
   { key: "home.faqTitle", group: "Homepage questions", label: "Heading", value: "Questions, answered" },
   { key: "home.faqIntro", group: "Homepage questions", label: "Sentence", value: "Short answers about orders, delivery and returns." },

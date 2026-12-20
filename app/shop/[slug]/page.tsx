@@ -12,6 +12,7 @@ import PageView from "../../components/PageView";
 import { getStorefrontProducts, getStorefrontProduct, getSettings } from "../../lib/cms";
 import { breadcrumbLd, productLd, seoDefaults } from "../../lib/seo";
 import { getSiteUrl } from "../../lib/site";
+import { boughtTogether } from "../../lib/orders";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -42,11 +43,17 @@ export default async function ProductPage({ params }: PageProps) {
   const addOns = (product.addOns ?? []).map((id) => all.find((item) => item.id === id))
     .filter((item): item is NonNullable<typeof item> => !!item && item.id !== product.id && !item.noPromo && item.availability === "inStock" && item.landing.options.length === 0)
     .slice(0, 3);
+  const together = await boughtTogether(product.id, addOns.map((item) => item.id));
+  // Related products: same category first, so a pump page shows other mum and baby items before anything else.
+  const related = !settings.relatedProducts || settings.focusedPages ? [] : all
+    .filter((item) => item.id !== product.id && !item.noPromo)
+    .sort((a, b) => Number(b.category === product.category) - Number(a.category === product.category))
+    .slice(0, 3);
   return (
     <div className="site-shell" data-palette={product.palette} style={paletteVars(product.palette)}>
       <JsonLd data={[productLd(getSiteUrl(), product, settings), breadcrumbLd(getSiteUrl(), [["Home", "/"], ["Shop", "/shop"], [product.name, `/shop/${product.id}`]])]} />
       <LandingHeader />
-      <LandingPage product={product} settings={settings} index={index} addOns={addOns} related={!settings.relatedProducts || settings.focusedPages ? [] : all.filter((item) => item.id !== product.id && !item.noPromo).slice(0, 3)} />
+      <LandingPage product={product} settings={settings} index={index} addOns={addOns} boughtTogether={together} related={related} />
       <LandingFooter />
       <CartDrawer />
       <FloatingActions />

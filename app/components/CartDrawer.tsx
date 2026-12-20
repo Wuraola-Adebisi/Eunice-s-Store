@@ -80,7 +80,7 @@ export default function CartDrawer() {
                 );
               })}
             </ul>
-            <MiniSuggestions title="Pairs well with your order" inCart={priced.lines.map((l) => l.product.id)} limit={2} onPick={closeDrawer} />
+            <MiniSuggestions title="Goes well with your order" inCart={priced.lines.map((l) => l.product.id)} limit={2} onPick={closeDrawer} />
             <div className="drawer-foot">
               {priced.savingsKobo > 0 && <div className="drawer-saved"><span>You saved</span><strong><Price kobo={priced.savingsKobo}/></strong></div>}
               <div className="drawer-subtotal"><span>Subtotal</span><strong><Price kobo={priced.subtotalKobo}/></strong></div>
