@@ -47,7 +47,7 @@ const isSlug = (value: string) => value.length <= 60 && SLUG.test(value);
 const REPLACED: Record<string, string> = { "velvet-cushion": "cherry-shoulder-bag", "cold-press-juicer": "cherry-shoulder-bag", "retro-runner-sneakers": "dr-isla-wearable-breast-pump", "roomba-robot-vacuum": "dr-isla-wearable-breast-pump" };
 
 /** Products added alongside a swap. A saved list made before the swap gets them too, right after the product they came with. */
-const ADDED_WITH: Record<string, string[]> = { "roomba-robot-vacuum": ["dr-isla-milk-storage-bags", "glass-feeding-bottle", "baby-pacifier"], "retro-runner-sneakers": ["dr-isla-milk-storage-bags", "glass-feeding-bottle", "baby-pacifier"] };
+const ADDED_WITH: Record<string, string[]> = { "roomba-robot-vacuum": ["dr-isla-milk-storage-bags", "lansinoh-wearable-breast-pump", "lansinoh-milk-storage-bags", "mamijoy-milk-storage-bags", "glass-feeding-bottle", "baby-pacifier"], "retro-runner-sneakers": ["dr-isla-milk-storage-bags", "lansinoh-wearable-breast-pump", "lansinoh-milk-storage-bags", "mamijoy-milk-storage-bags", "glass-feeding-bottle", "baby-pacifier"] };
 
 /** The ordered list of product ids. Before anything is saved it is the four starting products. */
 async function catalogueIds(): Promise<string[]> {

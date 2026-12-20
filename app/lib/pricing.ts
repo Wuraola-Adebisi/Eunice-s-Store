@@ -1,4 +1,4 @@
-import { packAt, packList } from "./offers";
+import { packAt, packList, packSavingKobo } from "./offers";
 import type { StoreProduct } from "./products";
 import type { StoreSettings } from "./settings";
 
@@ -44,7 +44,7 @@ export type PricedCart = {
   gifts: Gift[];
 };
 
-type PerkProduct = Pick<StoreProduct, "bundleMinUnits" | "bundleSaveKobo" | "freeDeliveryMinUnits" | "giftMinUnits" | "packs">;
+type PerkProduct = Pick<StoreProduct, "bundleMinUnits" | "bundleSaveKobo" | "freeDeliveryMinUnits" | "giftMinUnits" | "packs"> & { priceKobo?: number };
 
 /**
  * What this many of one product unlocks. With packs, the order gets the offers of the biggest pack it reaches,
@@ -56,7 +56,7 @@ export function perksAt(quantity: number, product: PerkProduct): { savingKobo: n
   if (packs) {
     const pack = packAt(packs, quantity);
     if (!pack) return { savingKobo: 0, freeDelivery: false, gift: false };
-    return { savingKobo: (pack.saveKobo ?? 0) * Math.floor(quantity / pack.units), freeDelivery: pack.freeDelivery === true, gift: pack.gift === true };
+    return { savingKobo: packSavingKobo(pack, product.priceKobo ?? 0) * Math.floor(quantity / pack.units), freeDelivery: pack.freeDelivery === true, gift: pack.gift === true };
   }
   const set = product.bundleMinUnits ?? 0;
   const save = product.bundleSaveKobo ?? 0;

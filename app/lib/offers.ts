@@ -14,9 +14,16 @@ export function packList(product: Pick<StoreProduct, "packs">): PackOffer[] | nu
     const units = Math.floor(Number(pack?.units));
     if (!Number.isFinite(units) || units < 1 || units > 99 || seen.has(units)) continue;
     seen.add(units);
-    list.push({ units, freeDelivery: pack.freeDelivery === true, gift: pack.gift === true, saveKobo: Math.max(0, Math.floor(Number(pack.saveKobo) || 0)) });
+    const percent = Math.min(90, Math.max(0, Math.round(Number(pack.savePercent) || 0)));
+    list.push({ units, freeDelivery: pack.freeDelivery === true, gift: pack.gift === true, saveKobo: Math.max(0, Math.floor(Number(pack.saveKobo) || 0)), ...(percent > 0 ? { savePercent: percent } : {}) });
   }
   return list.sort((a, b) => a.units - b.units);
+}
+
+/** Money off one full pack. A percentage is worked out on the pack's full price and rounded to the nearest naira. */
+export function packSavingKobo(pack: PackOffer, priceKobo: number): number {
+  if (pack.savePercent) return Math.round((priceKobo * pack.units * pack.savePercent) / 100 / 100) * 100;
+  return pack.saveKobo ?? 0;
 }
 
 /** The biggest pack this quantity reaches. Its offers are the ones the order gets. */
@@ -63,8 +70,9 @@ function packOffersOf(product: OfferProduct, packs: PackOffer[], giftName?: stri
   const del = freeDeliveryEverywhere ? 1 : packs.find((pack) => pack.freeDelivery)?.units ?? 0;
   if (del > 0) list.push({ kind: "delivery", units: del, title: "Free delivery", short: del === 1 ? "Free delivery" : `Buy ${del}, get free delivery` });
   for (const pack of packs) {
-    if (!pack.saveKobo) continue;
-    const text = pack.units === 1 ? `Save ${formatPrice(pack.saveKobo)}` : `Buy ${pack.units}, save ${formatPrice(pack.saveKobo)}`;
+    if (!pack.saveKobo && !pack.savePercent) continue;
+    const amount = pack.savePercent ? `${pack.savePercent}%` : formatPrice(pack.saveKobo ?? 0);
+    const text = pack.units === 1 ? `Save ${amount}` : `Buy ${pack.units}, save ${amount}`;
     list.push({ kind: "bundle", units: pack.units, title: text, short: text });
   }
   const every = product.freeUnitEvery ?? 0;

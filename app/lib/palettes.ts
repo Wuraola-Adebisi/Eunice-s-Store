@@ -25,6 +25,8 @@ export const PALETTES: Palette[] = [
   { id: "grassland", name: "Grassland", brand: "#4c6a10", deep: "#223008", accent: "#c4cd23", soft: "#f0ede5" },
   { id: "cherry-sage", name: "Cherry and sage", brand: "#77272b", deep: "#2f0707", accent: "#a8b889", soft: "#faf6e2" },
   { id: "moss-olive", name: "Moss and olive", brand: "#364129", deep: "#1a1f12", accent: "#9e973d", soft: "#faf6e2" },
+  // Calm and clean for mum and baby pages: mostly white, soft baby blue, with a deeper blue for buttons so they still stand out.
+  { id: "baby-blue", name: "Baby blue and white", brand: "#15729c", deep: "#0e3a52", accent: "#bfe7f5", soft: "#e4f5fc" },
 ];
 
 const paletteOf = (id?: string): Palette => PALETTES.find((palette) => palette.id === id) ?? DEFAULT_PALETTE;

@@ -115,7 +115,37 @@ const lamp: Sample[] = [
   { name: "Joke M.", location: "Lagos", rating: 5, body: "Sturdy and well made. No wobble, no cheap feel.", date: "2026-10-02", variant: "Style: Amber" },
 ];
 
+const lansinohBags: Sample[] = [
+  { name: "Ifeoma C.", location: "Lagos", rating: 5, title: "Sealed Lansinoh box, as promised", body: "I was worried about fakes because I have seen copies at the market. The box came sealed with the proper print and the bags feel exactly like the ones I used with my first child abroad.", date: "2026-12-04" },
+  { name: "Sadia M.", location: "Abuja", rating: 5, body: "My midwife told me to use Lansinoh bags. Glad I found them here without asking someone to bring them from the UK.", date: "2026-11-30" },
+  { name: "Yemisi O.", location: "Ibadan", rating: 5, title: "They really freeze flat", body: "I lay them flat in the freezer and stand them up like files. My freezer has space for food again.", date: "2026-11-26" },
+  { name: "Nneka A.", location: "Enugu", rating: 4, body: "Good bags, but 180 ml is small for me on a good morning. I sometimes use two bags for one session.", date: "2026-11-22" },
+  { name: "Hadiza B.", location: "Kano", rating: 5, body: "The pour spout is the best part. No spilling when I fill the bottle for the nanny.", date: "2026-11-18" },
+  { name: "Bolanle T.", location: "Abeokuta", rating: 5, title: "Bought two boxes", body: "The 10% off on two boxes made sense since I use them every day. 100 bags lasts me a good while.", date: "2026-11-14" },
+  { name: "Chinwe E.", location: "Port Harcourt", rating: 5, body: "Paid on the website and got my delivery code by email. The rider was patient while I found the code on my phone.", date: "2026-11-10" },
+  { name: "Ruka S.", location: "Kaduna", rating: 5, body: "No leaks at all with both zips closed. I check every time and they stay dry.", date: "2026-11-06" },
+  { name: "Omolara D.", location: "Lagos", rating: 4, title: "Pricey but worth it", body: "More expensive than other bags but I trust the name. I would buy again.", date: "2026-11-02" },
+  { name: "Esther U.", location: "Uyo", rating: 5, body: "The label has space for the date, time and amount. Very helpful when you have a freezer full of milk.", date: "2026-10-29" },
+  { name: "Fatima G.", location: "Ilorin", rating: 5, body: "They thaw well in warm water and do not split. Very strong bags.", date: "2026-10-25" },
+  { name: "Adaeze K.", location: "Abuja", rating: 5, body: "Arrived in four days. Well packed, box not crushed.", date: "2026-10-21" },
+];
+
+const mamijoyBags: Sample[] = [
+  { name: "Blessing N.", location: "Benin City", rating: 5, title: "Big bags, fair price", body: "250 ml is enough for a full morning session for me. I bought three boxes with the 10% off.", date: "2026-12-02" },
+  { name: "Kafayat A.", location: "Lagos", rating: 5, body: "No leaks so far. I like that a pen comes in the box.", date: "2026-11-28" },
+  { name: "Chidinma O.", location: "Owerri", rating: 4, body: "Good for the price. The seal needs a firm press, then it holds well.", date: "2026-11-24" },
+  { name: "Amina Y.", location: "Kano", rating: 5, body: "I pump a lot, so I needed something I can buy often without spending too much. These do the job.", date: "2026-11-20" },
+  { name: "Toyin F.", location: "Ibadan", rating: 5, title: "Arrived quickly", body: "Ordered on Monday, picked up on Wednesday. Box sealed and complete.", date: "2026-11-16" },
+  { name: "Grace O.", location: "Jos", rating: 5, body: "The measuring lines are clear, so I know how much I pumped at a glance.", date: "2026-11-12" },
+  { name: "Mariam L.", location: "Abuja", rating: 4, body: "Fine bags. I wish the box had more than 30 for this price, but they are strong.", date: "2026-11-08" },
+  { name: "Joy A.", location: "Port Harcourt", rating: 5, body: "I was nervous to pay first but the receipt and code came straight away. Everything went as they said.", date: "2026-11-04" },
+  { name: "Halima U.", location: "Sokoto", rating: 5, body: "Freezes well and thaws without splitting.", date: "2026-10-31" },
+  { name: "Ngozi P.", location: "Onitsha", rating: 5, body: "Second order already. Quick reply on WhatsApp when I asked about delivery to Onitsha.", date: "2026-10-27" },
+  { name: "Ronke B.", location: "Lagos", rating: 5, body: "Thick enough that I do not worry about leaks in the freezer.", date: "2026-10-23" },
+  { name: "Zainab T.", location: "Kaduna", rating: 4, body: "Good bags. Leave space at the top because milk grows when it freezes.", date: "2026-10-19" },
+];
+
 export const sampleReviews: Record<string, Review[]> = Object.fromEntries(
-  Object.entries({ "cherry-shoulder-bag": bag, "dr-isla-wearable-breast-pump": pump, "dr-isla-milk-storage-bags": milkBags, "lug-sole-mules": mules, "glow-table-lamp": lamp })
+  Object.entries({ "cherry-shoulder-bag": bag, "dr-isla-wearable-breast-pump": pump, "dr-isla-milk-storage-bags": milkBags, "lansinoh-milk-storage-bags": lansinohBags, "mamijoy-milk-storage-bags": mamijoyBags, "lug-sole-mules": mules, "glow-table-lamp": lamp })
     .map(([id, list]) => [id, list.map((review) => ({ ...review, sample: true }))]),
 );

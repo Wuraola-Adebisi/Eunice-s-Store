@@ -62,7 +62,11 @@ export type StoreProduct = {
 };
 
 /** One pack on the product page and what it comes with. An order gets the offers of the biggest pack it reaches. */
-export type PackOffer = { units: number; freeDelivery?: boolean; gift?: boolean; saveKobo?: number };
+/**
+ * `saveKobo` is money off the pack. `savePercent` is a percentage off the pack's full price, for example 10.
+ * When both are set the percentage is used.
+ */
+export type PackOffer = { units: number; freeDelivery?: boolean; gift?: boolean; saveKobo?: number; savePercent?: number };
 
 export function isOnSale(product: StoreProduct) {
   return typeof product.compareAtPriceKobo === "number" && product.compareAtPriceKobo > product.priceKobo;
@@ -123,11 +127,11 @@ export const products: StoreProduct[] = [
     isFeatured: true,
     availability: "inStock",
     tone: "sky",
-    palette: "denim-pistachio",
+    palette: "baby-blue",
     isNew: true,
     // Two pumps means both sides at once. The pair saves money and comes with a free box of storage bags.
     packs: [{ units: 1 }, { units: 2, saveKobo: 1000000, gift: true }],
-    addOns: ["dr-isla-milk-storage-bags"],
+    addOns: ["dr-isla-milk-storage-bags", "lansinoh-milk-storage-bags", "mamijoy-milk-storage-bags"],
   },
   {
     id: "dr-isla-milk-storage-bags",
@@ -144,10 +148,68 @@ export const products: StoreProduct[] = [
     isFeatured: false,
     availability: "inStock",
     tone: "sky",
-    palette: "denim-pistachio",
+    palette: "baby-blue",
     isNew: true,
     // Bags run out every few weeks, so the bigger pack is the one to push. It comes with the baby tongue cleaner as a gift.
     packs: [{ units: 1 }, { units: 3, saveKobo: 150000, gift: true }],
+  },
+  {
+    id: "lansinoh-wearable-breast-pump",
+    name: "Lansinoh Wearable Breast Pump (Double)",
+    tagline: "Lansinoh's hands-free pump for both sides, with 4 flange sizes in the box.",
+    description: "Lansinoh's double wearable electric breast pump: two cordless hubs with 8 oz cups, 3 pumping styles, 8 suction levels and 4 flange sizes.",
+    // Hidden until stock from a genuine Lansinoh source is in hand and real photos are added. The photo is a stand-in
+    // (it shows a different Lansinoh pump). Placeholder price. Set the real one in admin.
+    published: false,
+    priceKobo: 39500000,
+    currency: "NGN",
+    category: "Mum and baby",
+    image: "/products/lansinoh-bags/6.jpg",
+    imageAlt: "Lansinoh breast pump",
+    isFeatured: false,
+    availability: "inStock",
+    tone: "lilac",
+    palette: "baby-blue",
+    isNew: true,
+    // It is already a pair, so there is no pack. Storage bags are offered as an extra instead.
+    addOns: ["lansinoh-milk-storage-bags", "dr-isla-milk-storage-bags"],
+  },
+  {
+    id: "lansinoh-milk-storage-bags",
+    name: "Lansinoh Breastmilk Storage Bags",
+    tagline: "The bags hospitals and mums trust, now delivered to your door.",
+    description: "A box of 50 pre-sterilised Lansinoh breastmilk storage bags, 180 ml each, with a double zip seal, a write-on label and a pour spout.",
+    // Placeholder price. Set the real one in admin. Only sell stock from Lansinoh or an authorised seller.
+    priceKobo: 1800000,
+    currency: "NGN",
+    category: "Mum and baby",
+    image: "/products/lansinoh-bags/1.jpg",
+    imageAlt: "A box of 50 Lansinoh breastmilk storage bags",
+    galleryImages: ["/products/lansinoh-bags/2.jpg", "/products/lansinoh-bags/3.jpg", "/products/lansinoh-bags/4.jpg", "/products/lansinoh-bags/5.jpg", "/products/lansinoh-bags/6.jpg", "/products/lansinoh-bags/7.jpg"],
+    isFeatured: false,
+    availability: "inStock",
+    tone: "lilac",
+    palette: "baby-blue",
+    isNew: true,
+    packs: [{ units: 1 }, { units: 2, savePercent: 10 }],
+  },
+  {
+    id: "mamijoy-milk-storage-bags",
+    name: "Mamijoy Breast Milk Storage Bags",
+    tagline: "Big 250 ml bags at an easy price, for mums who pump a lot.",
+    description: "A box of 30 sterilised 250 ml breast milk storage bags with a leak-proof seal, BPA free, with a pen in the box.",
+    // Placeholder price. Set the real one in admin.
+    priceKobo: 550000,
+    currency: "NGN",
+    category: "Mum and baby",
+    image: "/products/mamijoy-bags/1.jpg",
+    imageAlt: "A box of Mamijoy breast milk storage bags with a pen",
+    isFeatured: false,
+    availability: "inStock",
+    tone: "sky",
+    palette: "baby-blue",
+    isNew: true,
+    packs: [{ units: 1 }, { units: 3, savePercent: 10 }],
   },
   {
     id: "glass-feeding-bottle",
@@ -164,7 +226,7 @@ export const products: StoreProduct[] = [
     isFeatured: false,
     availability: "inStock",
     tone: "sky",
-    palette: "denim-pistachio",
+    palette: "baby-blue",
     isNew: true,
     // Nigerian rules (NAFDAC 2019) bar discounts, tie-in sales and promotion of feeding bottles, teats and pacifiers.
     // So this one has no packs and no extras, and is never suggested or offered as an extra. Keep it out of ads too.
@@ -185,7 +247,7 @@ export const products: StoreProduct[] = [
     isFeatured: false,
     availability: "inStock",
     tone: "sky",
-    palette: "denim-pistachio",
+    palette: "baby-blue",
     isNew: true,
     // Same rule as the bottle: no packs, no offers, never suggested, no ads.
     noPromo: true,

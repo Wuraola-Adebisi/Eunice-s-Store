@@ -242,10 +242,11 @@ export default function ProductEditor({ product }: { product: ProductRecord }) {
         <Num label="Pieces sold so far" value={draft.soldCount} onChange={(v) => edit((d) => { d.soldCount = v; })} hint="Only enter a real number. It shows in the perks strip. Leave empty to hide it" />
         <List<PackOffer> label="Packs" hint="Up to 3, shown as cards on the product page. An order gets the offers of the biggest pack it reaches. If free delivery is on for the whole store in Settings, every pack gets it anyway" items={packs} onChange={(items) => edit((d) => { d.packs = items; })} blank={() => ({ units: (packs[packs.length - 1]?.units ?? 0) + 1, freeDelivery: false, gift: false, saveKobo: 0 })} addLabel="Add a pack" max={3}
           render={(pack, set) => {
-            const saving = perksAt(pack.units, { packs: [pack] }).savingKobo;
+            const saving = perksAt(pack.units, { packs: [pack], priceKobo: draft.priceKobo }).savingKobo;
             return <>
               <Num label="Pieces in this pack" value={pack.units} onChange={(v) => set({ ...pack, units: v ?? 0 })} />
               <Naira label="Money off this pack" kobo={pack.saveKobo || undefined} optional onChange={(v) => set({ ...pack, saveKobo: v ?? 0 })} hint="Leave empty for no money off" />
+              <Num label="Or a percentage off" value={pack.savePercent || undefined} onChange={(v) => set({ ...pack, savePercent: v ? Math.min(90, Math.max(0, Math.round(v))) : undefined })} hint="For example 10 for 10% off this pack. Used instead of the money off when filled in" />
               <Check label="Free delivery" checked={pack.freeDelivery} onChange={(v) => set({ ...pack, freeDelivery: v })} />
               <Check label="Free gift" checked={pack.gift} onChange={(v) => set({ ...pack, gift: v })} />
               {pack.units >= 1 && draft.priceKobo > 0 && <p className="ed-hint ed-wide">Shoppers pay {formatPrice(draft.priceKobo * pack.units - saving)} for {pack.units === 1 ? "1 piece" : `${pack.units} pieces`}{saving > 0 ? `, down from ${formatPrice(draft.priceKobo * pack.units)}` : ""}.</p>}

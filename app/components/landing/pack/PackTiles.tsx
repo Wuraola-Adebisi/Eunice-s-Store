@@ -4,6 +4,7 @@ import Image from "next/image";
 import type { ProductRecord } from "../../../lib/cms";
 import { formatPrice } from "../../../lib/products";
 import { freeUnitsFor, perksAt } from "../../../lib/pricing";
+import { packList } from "../../../lib/offers";
 import { Price } from "../../Price";
 
 type Props = { product: ProductRecord; packs: number[]; qty: number; freeDelivery: boolean; onPick: (units: number) => void };
@@ -12,6 +13,7 @@ type Props = { product: ProductRecord; packs: number[]; qty: number; freeDeliver
 export default function PackTiles({ product, packs, qty, freeDelivery, onPick }: Props) {
   const gift = product.landing.gift?.name;
   const best = packs[packs.length - 1];
+  const list = packList(product) ?? [];
   return (
     <fieldset className="pk-tiles" style={{ "--pk-cols": packs.length } as React.CSSProperties}>
       <legend>Choose a pack</legend>
@@ -19,7 +21,8 @@ export default function PackTiles({ product, packs, qty, freeDelivery, onPick }:
         const perks = perksAt(units, product);
         const full = product.priceKobo * units;
         const pay = product.priceKobo * (units - freeUnitsFor(units, product)) - perks.savingKobo;
-        const tag = pay < full ? `Save ${formatPrice(full - pay)}${perks.gift && gift ? " + gift" : ""}` : perks.gift && gift ? "Free gift" : perks.freeDelivery && !freeDelivery ? "Free delivery" : "";
+        const percent = list.find((pack) => pack.units === units)?.savePercent;
+        const tag = pay < full ? `${percent ? `${percent}% off` : `Save ${formatPrice(full - pay)}`}${perks.gift && gift ? " + gift" : ""}` : perks.gift && gift ? "Free gift" : perks.freeDelivery && !freeDelivery ? "Free delivery" : "";
         const selected = qty === units;
         return (
           <label key={units} className={selected ? "pk-tile is-selected" : "pk-tile"}>
