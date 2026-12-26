@@ -50,6 +50,8 @@ export default function ProductSpotlight({ product, settings, index }: { product
           </dl>
 
           <QuickAdd product={client} full />
+          {/* Phones get one clear way in instead of the full form. The product page has everything else. */}
+          <Link className="button-primary spot-view" href={`/shop/${product.id}`}>See it</Link>
           <Link className="spot-more" href={`/shop/${product.id}`}>See the full page, reviews and FAQs</Link>
         </article>
       </div>

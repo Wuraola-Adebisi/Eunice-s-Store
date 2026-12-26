@@ -1274,3 +1274,62 @@
 .lp-statement { text-align: center; }
 .lp-statement p { max-width: 30ch; margin: 0 auto; font-size: clamp(1.45rem, 1.1rem + 1.6vw, 2.35rem); line-height: 1.3; font-weight: 600; letter-spacing: -.01em; color: var(--sec-ink); text-wrap: balance; }
 .lp-statement span { color: var(--neon); }
+
+/* ---- Calmer phones ----
+   One job per block: fewer things on screen at once, more room around them, short things centred
+   and long reading text left-aligned. Desktop keeps the full spotlights. */
+.spot-view { display: none; }
+.lp-faq-more { margin: 14px 0 0; font-weight: 700; }
+.lp-faq-more a { color: var(--sec-ink, var(--ink)); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  /* Moving bands and the photo pile add noise on a small screen. */
+  .home-band, .lp-ticker, .hero-photos, .hero-simple-sparkle, .hero-blob-b, .image-strip { display: none; }
+  .footer-links div { gap: 0; }
+  .hero-simple { min-height: 0; padding: 56px var(--page-x) 48px; }
+  .hero-jump { margin-top: 28px; }
+
+  /* Promo: a short card, no picture. */
+  .promo-art { display: none; }
+  .promo-title { font-size: 30px; }
+  .promo-copy { justify-items: center; text-align: center; }
+
+  /* Product spotlights: photo, name, one line, price, one button. */
+  .spot { padding: 48px var(--page-x) 56px; }
+  .spot-grid { gap: 20px; }
+  .spot-thumbs, .spot-desc, .spot-points, .spot-facts, .spot-more, .spot-sparkle, .spot-art, .spot-card .quick-add, .spot-card-top .wishlist-button { display: none; }
+  .spot-sticker { width: 84px; height: 84px; font-size: 13px; top: -12px; left: -6px; }
+  .spot-card { gap: 10px; padding: 24px 20px; justify-items: center; text-align: center; }
+  .spot-card-top { justify-content: center; }
+  .spot-card h2 { font-size: 26px; }
+  .spot-rating { justify-content: center; }
+  .spot-tag { margin: 0; }
+  .spot-price { justify-content: center; }
+  .spot-view { display: inline-flex; justify-content: center; width: 100%; margin-top: 6px; }
+
+  /* The shelf repeats the products listed just above it on the homepage. */
+  main > .discover { display: none; }
+
+  /* Reviews: a row you swipe through, one card at a time. */
+  .home-reviews { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--page-x) * -1); padding: 0 var(--page-x) 8px; scrollbar-width: none; }
+  .home-reviews::-webkit-scrollbar { display: none; }
+  .home-reviews li { flex: 0 0 84%; scroll-snap-align: center; }
+  .home-review-photo { aspect-ratio: 16 / 10; }
+
+  /* Product cards: name, rating, price and one button. */
+  .product-card .card-rating blockquote, .product-card .product-variants, .product-card .product-stock, .product-card .quick-actions .button-light { display: none; }
+
+  /* Short things centred, reading text left. */
+  .section-heading { justify-content: center; text-align: center; }
+  .lp-h2, .discover-head, .brand-story-copy, .faq-preview-intro, .lp-faq-title, .lp-section .lp-lead, .df-lead, .lp-faq-lead, .lp-verify-body { text-align: center; }
+  .discover-head p, .lp-section .lp-lead { margin-inline: auto; }
+  .brand-story-photos { display: none; }
+
+  /* Product page: the borrowed photos repeat the gallery, the pack cards repeat the buy box,
+     and the star bars and sort repeat what the score already says. */
+  .sp-photo.is-auto, #offers, .rv-bars, .rv-sort { display: none; }
+  .lp-section { --section-y: 56px; }
+
+  /* Buy box extras: smaller photo, price on the same line. */
+  .lp-addon { grid-template-columns: 22px 44px minmax(0, 1fr) auto; gap: 10px; padding: 10px 12px; }
+  .lp-addon-img { width: 44px; height: 55px; }
+}

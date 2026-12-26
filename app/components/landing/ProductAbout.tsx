@@ -13,7 +13,7 @@ export default function ProductAbout({ about }: { about: LandingContent["about"]
   return (
     <div className="lp-about">
       {hasDescription && (
-        <details open>
+        <details>
           <summary>Description {icon}</summary>
           <div className="lp-about-body">
             {paragraphs.map((text) => <p key={text}>{text}</p>)}

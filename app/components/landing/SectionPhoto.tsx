@@ -9,14 +9,16 @@ type Props = {
   src: string; alt: string; shape?: "tall" | "square" | "wide" | "round"; className?: string;
   /** "fill" crops to the frame. "whole" keeps the picture's own shape so designed graphics with words are never cut. */
   fit?: "fill" | "whole";
+  /** True when no picture was chosen in admin and the section borrowed a product photo. Phones skip these, so the same photo is not shown again and again. */
+  auto?: boolean;
 };
 
 const SIZES = "(max-width: 860px) 92vw, 40vw";
 
 /** The picture beside a section's text: a photo, an animated GIF or a short silent video. */
-export default function SectionPhoto({ src, alt, shape = "tall", className = "", fit = "fill" }: Props) {
+export default function SectionPhoto({ src, alt, shape = "tall", className = "", fit = "fill", auto = false }: Props) {
   const whole = fit === "whole";
-  const classes = ["sp-photo", whole ? "is-whole" : `is-${shape}`, whole && shape === "round" ? "is-small" : "", className].filter(Boolean).join(" ");
+  const classes = ["sp-photo", whole ? "is-whole" : `is-${shape}`, whole && shape === "round" ? "is-small" : "", auto ? "is-auto" : "", className].filter(Boolean).join(" ");
   let media;
   if (isVideo(src)) {
     media = <SectionVideo src={src} poster={videoPoster(src, 900)} label={alt} className="sp-media" />;
@@ -32,4 +34,4 @@ export default function SectionPhoto({ src, alt, shape = "tall", className = "",
 }
 
 /** What a section is handed to show beside its text. */
-export type SectionPicture = { src: string; alt: string; fit: "fill" | "whole" };
+export type SectionPicture = { src: string; alt: string; fit: "fill" | "whole"; auto?: boolean };

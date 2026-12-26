@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SectionPhoto, { type SectionPicture } from "../SectionPhoto";
 import FaqAnswer from "../../FaqAnswer";
 import type { Faq } from "../../../lib/page-faqs";
@@ -24,6 +25,7 @@ export default function FaqSection({ faqs, media, title, lead, productLabel, sto
                 <details key={faq.q} open={g === 0 && i === 0} data-faq={faq.q}><summary>{faq.q}</summary><FaqAnswer text={faq.a} after={faq.href && <> <a href={faq.href.url}>{faq.href.label}</a>.</>} /></details>
               ))}
             </div>
+            {group.id === "store" && <p className="lp-faq-more"><Link href="/faq">See all questions</Link></p>}
           </div>
         ))}
       </div>

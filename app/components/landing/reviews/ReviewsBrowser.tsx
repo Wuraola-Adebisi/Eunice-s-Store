@@ -1,7 +1,7 @@
 "use client";
 
 import { gaEvent } from "../../../lib/analytics";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import type { Review } from "../../../lib/landing-content";
 import { Stars } from "../Graphics";
@@ -31,6 +31,8 @@ export default function ReviewsBrowser({ reviews, rating, alt, image }: { review
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("recent");
   const [shown, setShown] = useState(PAGE);
+  // Phones start with three reviews so the page keeps moving. "Show more" still adds a full page.
+  useEffect(() => { if (window.matchMedia("(max-width: 760px)").matches) setShown(3); }, []);
 
   const photos = useMemo(() => reviews.flatMap((r) => r.photos ?? []), [reviews]);
   const topics = useMemo(() => TOPICS.map((t) => ({ ...t, count: reviews.filter((r) => t.words.test(textOf(r))).length })).filter((t) => t.count > 0), [reviews]);

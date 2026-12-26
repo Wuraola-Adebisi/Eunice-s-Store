@@ -10,6 +10,8 @@ const PLACES = ["hp-a", "hp-b", "hp-c", "hp-d"];
 export default async function HomeHero() {
   const [all, text] = await Promise.all([getAllProducts(), getText()]);
   const products = all.slice(0, 4);
+  // One button per category, pointing at the first product in it, so a range like mum and baby shows once.
+  const categories = all.filter((p, i) => all.findIndex((q) => q.category === p.category) === i);
   const BAND = text("home.band").split("\n").map((line) => line.trim()).filter(Boolean);
   const line1 = text("home.heroLine1");
   const mark = text("home.heroHighlight");
@@ -33,7 +35,7 @@ export default async function HomeHero() {
         <div className="hero-simple-inner">
           <h1 id="home-hero-heading"><span className="hero-line">{at < 0 ? line1 : <>{line1.slice(0, at)}<mark>{mark}</mark>{line1.slice(at + mark.length)}</>}</span><span className="hero-line">{text("home.heroLine2")}</span></h1>
           <Link className="button-primary hero-button" href="#shop">{text("home.heroButton")}</Link>
-          <ul className="hero-jump" aria-label="Jump to a product">{all.map((product) => <li key={product.id}><a href={`#p-${product.id}`}>{product.category}</a></li>)}</ul>
+          <ul className="hero-jump" aria-label="Jump to a product">{categories.map((product) => <li key={product.id}><a href={`#p-${product.id}`}>{product.category}</a></li>)}</ul>
         </div>
       </section>
       <div className="home-band" aria-hidden="true">

@@ -53,7 +53,7 @@ export default async function LandingPage({ product, settings, related = [], add
   // A picture, GIF or video chosen in admin for a section wins. Otherwise the section gets the next product photo.
   const media = (slot: MediaSlot, n: number) => {
     const chosen = landing.media?.[slot];
-    return chosen?.src ? { src: chosen.src, fit: chosen.fit ?? "fill", alt: chosen.alt?.trim() || product.imageAlt } : { src: photo(n), fit: "fill" as const, alt: product.imageAlt };
+    return chosen?.src ? { src: chosen.src, fit: chosen.fit ?? "fill", alt: chosen.alt?.trim() || product.imageAlt } : { src: photo(n), fit: "fill" as const, alt: product.imageAlt, auto: true };
   };
 
   const blocks: (Block | false)[] = [
